@@ -1,0 +1,204 @@
+{
+ "note": "DESK-MODEL, Ling-flash, k = 4, context 2048, sums of cells",
+ "ram": {
+  "without the slot's copy": {
+   "routed experts, bal 2 bits": 24.96,
+   "organs IQ2_KS (attention, shared, dense FFN)": 0.47,
+   "head: stored rows (Q6_K) + ternary preview": 0.69,
+   "embedding (stored)": 0.36,
+   "router f32 + norms": 0.13,
+   "KV q8_0 at 2048": 0.07,
+   "total_gb": 26.69
+  },
+  "slot copy": {
+   "stored (Q4_K_M)": {
+    "bpw": 4.833,
+    "copy_gb": 60.32,
+    "total_gb": 87.01,
+    "fits_72": false,
+    "fits_80": false
+   },
+   "IQ4_KS": {
+    "bpw": 4.25,
+    "copy_gb": 53.05,
+    "total_gb": 79.74,
+    "fits_72": false,
+    "fits_80": true
+   },
+   "IQ3_K": {
+    "bpw": 3.44,
+    "copy_gb": 42.94,
+    "total_gb": 69.63,
+    "fits_72": true,
+    "fits_80": true
+   },
+   "IQ3_KS": {
+    "bpw": 3.19,
+    "copy_gb": 39.82,
+    "total_gb": 66.5,
+    "fits_72": true,
+    "fits_80": true
+   }
+  },
+  "max_copy_bpw_in_72_gb": 3.63,
+  "kv_q8_at_32k_gb": 1.14
+ },
+ "slot": {
+  "stored (Q4_K_M)": {
+   "slot_ms": 3.92,
+   "sx19_form_ms": 46.97,
+   "over_line_ms": 6.48
+  },
+  "IQ4_KS": {
+   "slot_ms": 3.03,
+   "sx19_form_ms": 46.08,
+   "over_line_ms": 5.59
+  },
+  "IQ3_K": {
+   "slot_ms": 1.8,
+   "sx19_form_ms": 44.85,
+   "over_line_ms": 4.36
+  },
+  "IQ3_KS": {
+   "slot_ms": 1.42,
+   "sx19_form_ms": 44.47,
+   "over_line_ms": 3.98
+  }
+ },
+ "attention": {
+  "iq2_ks_ms": 8.62,
+  "stored_bpw": 5.073,
+  "all_layers": {
+   "IQ2_KL": 4.08,
+   "IQ3_KS": 6.44,
+   "IQ3_K": 7.62,
+   "IQ4_KS": 11.44,
+   "stored (Q4_K_M)": 15.32
+  },
+  "stored_layers": {
+   "4 of 32": 1.92,
+   "8 of 32": 3.83,
+   "16 of 32": 7.66
+  },
+  "stored_projections": {
+   "V": {
+    "share": 0.056,
+    "ms": 0.85
+   },
+   "K + V": {
+    "share": 0.111,
+    "ms": 1.7
+   },
+   "O": {
+    "share": 0.444,
+    "ms": 6.81
+   },
+   "QKV (fused)": {
+    "share": 0.556,
+    "ms": 8.51
+   }
+  }
+ },
+ "mtp": {
+  "rest_ms": 29.03,
+  "experts_and_slot_ms": 17.94,
+  "rows": [
+   {
+    "batch2_overhead": 0.0,
+    "reuse": 0.0,
+    "draft_ms": 1.5,
+    "step_ms": 66.41,
+    "acceptance_for_line": 0.64,
+    "acceptance_to_break_even": 0.41
+   },
+   {
+    "batch2_overhead": 0.0,
+    "reuse": 0.0,
+    "draft_ms": 3.0,
+    "step_ms": 67.91,
+    "acceptance_for_line": 0.68,
+    "acceptance_to_break_even": 0.45
+   },
+   {
+    "batch2_overhead": 0.0,
+    "reuse": 0.36,
+    "draft_ms": 1.5,
+    "step_ms": 59.95,
+    "acceptance_for_line": 0.48,
+    "acceptance_to_break_even": 0.28
+   },
+   {
+    "batch2_overhead": 0.0,
+    "reuse": 0.36,
+    "draft_ms": 3.0,
+    "step_ms": 61.45,
+    "acceptance_for_line": 0.52,
+    "acceptance_to_break_even": 0.31
+   },
+   {
+    "batch2_overhead": 0.0,
+    "reuse": 0.5,
+    "draft_ms": 1.5,
+    "step_ms": 57.44,
+    "acceptance_for_line": 0.42,
+    "acceptance_to_break_even": 0.22
+   },
+   {
+    "batch2_overhead": 0.0,
+    "reuse": 0.5,
+    "draft_ms": 3.0,
+    "step_ms": 58.94,
+    "acceptance_for_line": 0.46,
+    "acceptance_to_break_even": 0.25
+   },
+   {
+    "batch2_overhead": 0.3,
+    "reuse": 0.0,
+    "draft_ms": 1.5,
+    "step_ms": 75.12,
+    "acceptance_for_line": 0.86,
+    "acceptance_to_break_even": 0.6
+   },
+   {
+    "batch2_overhead": 0.3,
+    "reuse": 0.0,
+    "draft_ms": 3.0,
+    "step_ms": 76.62,
+    "acceptance_for_line": 0.89,
+    "acceptance_to_break_even": 0.63
+   },
+   {
+    "batch2_overhead": 0.3,
+    "reuse": 0.36,
+    "draft_ms": 1.5,
+    "step_ms": 68.66,
+    "acceptance_for_line": 0.7,
+    "acceptance_to_break_even": 0.46
+   },
+   {
+    "batch2_overhead": 0.3,
+    "reuse": 0.36,
+    "draft_ms": 3.0,
+    "step_ms": 70.16,
+    "acceptance_for_line": 0.73,
+    "acceptance_to_break_even": 0.49
+   },
+   {
+    "batch2_overhead": 0.3,
+    "reuse": 0.5,
+    "draft_ms": 1.5,
+    "step_ms": 66.15,
+    "acceptance_for_line": 0.63,
+    "acceptance_to_break_even": 0.41
+   },
+   {
+    "batch2_overhead": 0.3,
+    "reuse": 0.5,
+    "draft_ms": 3.0,
+    "step_ms": 67.65,
+    "acceptance_for_line": 0.67,
+    "acceptance_to_break_even": 0.44
+   }
+  ]
+ }
+}
