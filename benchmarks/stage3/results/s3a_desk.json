@@ -1,0 +1,29 @@
+{
+ "note": "DESK-MODEL, Ling-flash, k = 4: residual bytes at 32 GB/s on top of the bal slot's measured rate; no kernel reads both today",
+ "rows": {
+  "2 bits + fp16 scale per 256": {
+   "residual_gb": 25.74,
+   "total_gb": 52.43,
+   "fits_72": true,
+   "slot_ms": 3.14,
+   "sx19_form_ms": 46.19,
+   "over_line_ms": 5.7
+  },
+  "2 bits + fp16 scale per 32": {
+   "residual_gb": 31.21,
+   "total_gb": 57.9,
+   "fits_72": true,
+   "slot_ms": 3.81,
+   "sx19_form_ms": 46.86,
+   "over_line_ms": 6.37
+  },
+  "for comparison: IQ3_KS copy": {
+   "total_gb": 66.5,
+   "slot_ms": 1.42
+  },
+  "for comparison: stored copy": {
+   "total_gb": 87.01,
+   "slot_ms": 3.92
+  }
+ }
+}
