@@ -1,0 +1,44 @@
+{
+ "note": "weight-level gate, mini's routed experts, layers 1-19, 8 experts per tensor",
+ "seed": 20261129,
+ "tensors": 57,
+ "parent_off_bal_share": 0.001050317496584173,
+ "forms": {
+  "parent": {
+   "weighted_rel": 0.13096187556461295,
+   "rel": 0.12653313222853352,
+   "bits_per_weight_read_by_slot": 2.0
+  },
+  "P0": {
+   "weighted_rel": 0.0018278680538390015,
+   "rel": 0.004439261313168147,
+   "bits_per_weight_read_by_slot": 4.833
+  },
+  "IQ3_KS": {
+   "weighted_rel": 0.019085778530599683,
+   "rel": 0.023615882972522036,
+   "bits_per_weight_read_by_slot": 3.19
+  },
+  "R-add-256": {
+   "weighted_rel": 0.019216983951508095,
+   "rel": 0.019827427814163207,
+   "bits_per_weight_read_by_slot": 4.062
+  },
+  "R-add-32": {
+   "weighted_rel": 0.013684904123534146,
+   "rel": 0.016543876903025702,
+   "bits_per_weight_read_by_slot": 4.5
+  },
+  "R-split": {
+   "weighted_rel": 0.00902202824568364,
+   "rel": 0.010518073962112146,
+   "bits_per_weight_read_by_slot": 4.25
+  }
+ },
+ "gate": {
+  "R-add-256": false,
+  "R-add-32": true,
+  "R-split": true
+ },
+ "seconds": 2466.0
+}
