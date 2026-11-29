@@ -136,7 +136,9 @@ def build() -> dict:
                 mm[o + e * per:o + (e + 1) * per] = np.frombuffer(b, dtype=np.uint8)
             print(n, f"{time.time() - t0:.0f}s", flush=True)
     mm.flush()
-    del mm, rd
+    del mm, rd, T, t                       # the reader's memmaps keep the file open on Windows
+    import gc
+    gc.collect()
     tmp.replace(COPY)
     return {"tensors": len(names), "build_s": round(time.time() - t0, 1)}
 

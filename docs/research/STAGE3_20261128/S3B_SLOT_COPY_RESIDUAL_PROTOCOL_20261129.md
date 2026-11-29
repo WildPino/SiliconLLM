@@ -69,3 +69,8 @@
 - no GPU.
 
 **Code:** `benchmarks/stage3/s3b_split.py` (`python -I benchmarks/stage3/s3b_split.py chain`).
+
+**Fix during the run (2026-11-29).**
+- **What happened:** the export wrote all 57 tensors and flushed them, then stopped on the last rename. The GGUF reader's memory maps still held the file open, which Windows refuses.
+- **The fix:** the code now drops those references before the rename. The completed file was moved into place by hand, and the chain resumes at the controls.
+- **Why that is safe:** "the gate reproduced" samples every tensor, so a tensor not written would fail it. No line, arm or control changes.
