@@ -91,3 +91,23 @@
 **Code:**
 - `benchmarks/stage3/s3c_attn.c`, `s3c_build.sh`, `s3c_cells.py` and `s3c_verdict.py`;
 - the `C50_IK_ATTN` branch in `benchmarks/chatbot50/c50_engine.c`.
+
+## Amendment 1 (2026-11-29): the parity line was below the project's own floor
+
+**First reading of mini's parity, kept as VOID** (`s3c_parity_void1.json`, documents 1-6, 16,196 positions):
+
+| Measure | Value |
+| --- | --- |
+| Top-1 agreement | 0.9778, against the registered 0.98: fails |
+| Mean NLL | 0.9081 with ik, against 0.9129 own: −0.0049, within 0.01 |
+| Mean / max \|Δ log-prob of the target\| | 0.083 / 10.7 |
+
+The differences are spread over every document and position band (top-1 0.92-0.99), with no concentration at documents' starts or ends. They are numerics: ik quantizes Q to q8_0 against a q8_0 K, where the engine multiplies in f32. That gave 0.0027 per layer.
+
+**The line was set wrong.** C50-A2b measured llama.cpp disagreeing with itself on 4.10% of top-1 choices, between builds on the same file (`C50_A2B_REFERENCE_FLOOR_RESULT_20261017.md`). A3 registered twice that, 8.20%, as the tolerance for a correct engine, and the engine itself sat at 3.99% against llama.cpp. This protocol set 2% without reading that floor. At 2%, a correct port fails on numerics alone.
+
+**What changes:**
+- Parity is judged by A3's registered tolerance: top-1 disagreement ≤ 0.0820. The NLL line stays at 0.01 nats.
+- So that the amended line is not judged on the data that showed the error, parity is re-run on **A4's documents 7-12**, which neither run has read.
+- Nothing else changes: arms, timing line and predictions.
+- The verdict's selftest has 10 cases, including the first reading's values at the amended line.

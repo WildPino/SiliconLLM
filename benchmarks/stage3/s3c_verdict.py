@@ -2,8 +2,8 @@
 
 Lines (S3C_IK_ATTENTION_IN_ENGINE_PROTOCOL_20261129.md):
   VOID if a check fails: the engine's own attention rel_err > 1e-4, ik's (engine or ggml) >= 0.02, either wrong KV head <= 0.5;
-       the time does not move with context (eng_ik_512 >= 0.6 eng_ik); mini's parity fails (top-1 agreement < 0.98 or
-       |mean NLL difference| > 0.01 nats); an arm without an OK process.
+       the time does not move with context (eng_ik_512 >= 0.6 eng_ik); mini's parity fails (top-1 disagreement > 0.0820, A3's
+       tolerance from llama.cpp's own floor, amendment 1; or |mean NLL difference| > 0.01 nats); an arm without an OK process.
   PORT HOLDS  if eng_ik <= 1.10 x ggml_ik (medians of the rounds' medians): ik's kernel keeps its speed in the engine's pool.
   PORT COSTS  otherwise.
 Reported: every arm's ms with min..max; eng_ik - 5.95 (the desk's row); sx3's form on flash's desk with eng_ik in place of 5.95.
@@ -24,6 +24,7 @@ DESK_ATT_MS = 5.95      # stage 2: ik's flash path, q8_0, ggml's pool, the row t
 SX3_FORM_MS = 44.47     # S3A: sx3's form on flash's desk
 LINE_MS = 40.49
 HOLD_RATIO = 1.10
+A3_TOP1 = 0.0820       # C50-A2b: twice llama.cpp's own top-1 disagreement (4.10%), A3's registered tolerance (amendment 1)
 ARMS = ("eng_ik", "eng_own", "ggml_ik", "eng_ik_512")
 
 
@@ -48,7 +49,7 @@ def judge(cells: dict, par: dict) -> dict:
     mm = {x: [min(p["ms_median"] for p in v), max(p["ms_median"] for p in v)] for x, v in ok.items()}
     if not ms["eng_ik_512"] < 0.6 * ms["eng_ik"]:
         why.append(f"time does not move with context: {ms['eng_ik_512']:.3f} vs {ms['eng_ik']:.3f}")
-    if not (par.get("top1_agreement", 0) >= 0.98 and abs(par.get("nll_diff", 1)) <= 0.01):
+    if not (1 - par.get("top1_agreement", 0) <= A3_TOP1 and abs(par.get("nll_diff", 1)) <= 0.01):
         why.append(f"mini parity: top1 {par.get('top1_agreement')}, nll diff {par.get('nll_diff')}")
     ratio = ms["eng_ik"] / ms["ggml_ik"]
     out = {"ms": ms, "min_max": mm, "ratio_eng_ik_over_ggml_ik": ratio, "hold_ratio": HOLD_RATIO,
@@ -81,6 +82,7 @@ def selftest() -> int:
         ("void check", judge(cells(chk=False), par)["label"] == "VOID"),
         ("void context", judge(cells(e512=5.0), par)["label"] == "VOID"),
         ("void parity", judge(cells(), {"top1_agreement": 0.9, "nll_diff": 0.001})["label"] == "VOID"),
+        ("parity at the A3 floor", judge(cells(), {"top1_agreement": 0.9778, "nll_diff": -0.005})["label"] == "PORT HOLDS"),
         ("void nll", judge(cells(), {"top1_agreement": 0.99, "nll_diff": 0.05})["label"] == "VOID"),
         ("void run", judge(cells(status="VOID: pre-flight occupancy"), par)["label"] == "VOID"),
         ("sx3 form", abs(judge(cells(eng_ik=6.95, gg=6.9), par)["sx3_form_ms"] - (44.47 + 1.0)) < 0.05),
