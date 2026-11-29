@@ -340,8 +340,9 @@ static void att_chunk(att_job *a, int tid) {
             const uint16_t *k = a->kc + ((size_t)pos * NKV + kv) * HD;
             if (a->kq) {
                 const uint8_t *kb = a->kq + ((size_t)pos * NKV + kv) * KVROW;
-                __m256 q8[4] = {_mm256_setzero_ps(), _mm256_setzero_ps(), _mm256_setzero_ps(), _mm256_setzero_ps()};
+                __m256 q8[NH / NKV];   /* one accumulator per query head of the group: 4 on mini, 8 at flash's shape (S3C) */
                 unsigned b;
+                for (h = 0; h < G; ++h) q8[h] = _mm256_setzero_ps();
                 for (b = 0; b < HD / 32; ++b, kb += KVB) {
                     uint16_t hs;
                     __m256 dv;
@@ -355,7 +356,8 @@ static void att_chunk(att_job *a, int tid) {
                 for (h = 0; h < G; ++h) a->sc[tid][kv * G + h][pos - p0] = c50_hsum_float_8(q8[h]) * scale;
                 continue;
             }
-            __m256 s8[4] = {_mm256_setzero_ps(), _mm256_setzero_ps(), _mm256_setzero_ps(), _mm256_setzero_ps()};
+            __m256 s8[NH / NKV];
+            for (h = 0; h < G; ++h) s8[h] = _mm256_setzero_ps();
             for (d = 0; d < HD; d += 8) {
                 const __m256 kk = _mm256_cvtph_ps(_mm_loadu_si128((const __m128i *)(k + d)));
                 for (h = 0; h < G; ++h) s8[h] = _mm256_fmadd_ps(_mm256_loadu_ps(a->q + (kv * G + h) * HD + d), kk, s8[h]);
@@ -430,6 +432,69 @@ static void att_combine(att_job *a) {
         for (d = 0; d < HD; ++d) o[d] /= l;
     }
 }
+
+#ifdef C50_IK_ATTN
+#define C50_ATT_NAME (g_attik ? "ik_flash" : "f32")
+/* Stage 3, S3C: --att ik calls ik_llama.cpp's flash attention (iqk_flash_attn_noalibi, linked from ik's libggml.a) from
+   every thread of this pool, on the q8_0 cache in this engine's layout, passed by strides.  The cache is read up to the
+   position rounded to 32, the rows past the position masked with -inf.  Needs --kv q8_0.  Nothing of ik is copied. */
+#include <stdbool.h>
+typedef void (*ik_barrier_t)(void *);
+struct ggml_init_params { size_t mem_size; void *mem_buffer; bool no_alloc; };
+extern void *ggml_init(struct ggml_init_params params);
+extern bool iqk_flash_attn_noalibi(int type_q, int type_mask, float max_bias, int neq3, int neq2, long nbq3, long nbq2,
+                                   int nek3, int nek2, long nbk3, long nbk2, int nev3, int nev2, long nbv3, long nbv2,
+                                   int ne2, int ne1, long nb1, int type_k, int type_v, int Dk, int Dv, int nq, int nk,
+                                   int stride_q, int stride_k, int stride_v, int stride_m,
+                                   const void *q, const void *k, const void *v, const void *mask, const void *sinks,
+                                   float scale, float softcap, float *qkv, void *work_buffer, ik_barrier_t barrier,
+                                   void *barrier_data, int ith, int nth, int n_swa, void *indexer);
+static int g_attik;
+static volatile LONG g_ikb_count, g_ikb_gen, g_ik_fail;
+static uint16_t *g_ik_mask;      /* MAXCTX f16: 0 up to the position, -inf past it */
+static char *g_ik_work;
+typedef struct { const float *q; const uint8_t *k, *v; unsigned nk; float *out; } ik_att_job;
+
+static void ik_barrier(void *p) {
+    LONG gen = g_ikb_gen;
+    (void)p;
+    if (InterlockedIncrement(&g_ikb_count) == g_nt) { g_ikb_count = 0; MemoryBarrier(); InterlockedIncrement(&g_ikb_gen); }
+    else while (g_ikb_gen == gen) _mm_pause();
+}
+
+static void ik_att_worker(int tid, void *p) {
+    const ik_att_job *j = p;
+    const long row = (long)NKV * KVROW;
+    if (!iqk_flash_attn_noalibi(0, 1, 0.0f, 1, NH, (long)NH * HD * 4, (long)HD * 4, 1, NKV, row * j->nk, (long)KVROW,
+                                1, NKV, row * j->nk, (long)KVROW, 1, NH, (long)HD * 4, 8, 8, HD, HD, 1, (int)j->nk,
+                                NH * HD * 4, (int)row, (int)row, (int)(j->nk * 2), j->q, j->k, j->v, g_ik_mask, NULL,
+                                1.0f / sqrtf((float)HD), 0.0f, j->out, g_ik_work, ik_barrier, NULL, tid, g_nt, 0, NULL))
+        InterlockedIncrement(&g_ik_fail);
+}
+
+static void ik_init(void) {
+    struct ggml_init_params ip = {1024 * 1024, NULL, true};
+    size_t slots = (size_t)(4 * NT_MAX + NKV), i;
+    if (!ggml_init(ip)) { fprintf(stderr, "ggml_init failed\n"); exit(2); }   /* fills the fp16 table ik reads q8_0 scales with */
+    g_ik_mask = _aligned_malloc((size_t)MAXCTX * 2, 64);
+    for (i = 0; i < MAXCTX; ++i) g_ik_mask[i] = 0xFC00;
+    g_ik_work = _aligned_malloc(2 * slots * (HD + 16) * (NH / NKV) * sizeof(float), 64);
+}
+
+/* one layer at position pos: K and V rows 0..pos are written; read up to the next multiple of 32 */
+static void ik_attention(const float *q, const uint8_t *k, const uint8_t *v, unsigned pos, float *out) {
+    ik_att_job j;
+    unsigned nk = (pos + 1 + 31) / 32 * 32, i;
+    if (nk < 64) nk = 64;
+    for (i = 0; i < nk; ++i) g_ik_mask[i] = i <= pos ? 0 : 0xFC00;
+    j.q = q; j.k = k; j.v = v; j.nk = nk; j.out = out;
+    run(ik_att_worker, &j);
+    if (g_ik_fail) { fprintf(stderr, "iqk_flash_attn_noalibi refused the call\n"); exit(3); }
+}
+#endif
+#ifndef C50_ATT_NAME
+#define C50_ATT_NAME "f32"
+#endif
 
 /* ------------------------------------------------------------ small kernels -- */
 /* ggml_compute_forward_rms_norm_f32: sum of squares in double, scale = 1/sqrtf(mean + eps) */
@@ -578,8 +643,14 @@ static void forward(const model_t *md, state_t *st, int token, unsigned pos) {
             vc[(size_t)pos * NKV * HD + i] = _cvtss_sh(st->qkv[(NH + NKV) * HD + i], 0);
         }
         st->att.q = st->qkv; st->att.kc = kc; st->att.vc = vc; st->att.npos = pos + 1; st->att.out = st->ao;
-        run(att_worker, &st->att);
-        att_combine(&st->att);
+#ifdef C50_IK_ATTN
+        if (g_attik) ik_attention(st->qkv, st->att.kq, st->att.vq, pos, st->ao);
+        else
+#endif
+        {
+            run(att_worker, &st->att);
+            att_combine(&st->att);
+        }
         lap(O_KV);
         act_set(&st->xa, st->ao, D);
         matvec(&L->o, &st->xa, st->tmp, D);
@@ -1069,6 +1140,13 @@ int main(int argc, char **argv) {
             g_rbf16 = !strcmp(argv[i], "f32") ? 0 : !strcmp(argv[i], "bf16") ? 1 : -1;
             if (g_rbf16 < 0) { fprintf(stderr, "--router must be f32 or bf16\n"); return 2; }
         }
+#ifdef C50_IK_ATTN
+        else if (!strcmp(argv[i], "--att") && i + 1 < argc) {
+            ++i;
+            g_attik = !strcmp(argv[i], "ik") ? 1 : !strcmp(argv[i], "own") ? 0 : -1;
+            if (g_attik < 0) { fprintf(stderr, "--att must be own or ik\n"); return 2; }
+        }
+#endif
         else if (!strcmp(argv[i], "--selftest")) return selftest();
         else if (!strcmp(argv[i], "--bench") && i + 1 < argc) bench_path = argv[++i];
         else if (!strcmp(argv[i], "--ctx") && i + 1 < argc) bench_ctx = (unsigned)atoi(argv[++i]);
@@ -1106,6 +1184,10 @@ int main(int argc, char **argv) {
     st->rope_base = (float)(C50_PLANT_ROPE_BASE);
 #endif
     if (!st->kc || !st->vc || !st->logits || !row) { fprintf(stderr, "allocation failed\n"); return 2; }
+#ifdef C50_IK_ATTN
+    if (g_attik && !g_kvq8) { fprintf(stderr, "--att ik needs --kv q8_0\n"); return 2; }
+    if (g_attik) ik_init();
+#endif
     start_pool();
     type_summary(md, types, sizeof types);
     if (bench_path) {
@@ -1120,10 +1202,10 @@ int main(int argc, char **argv) {
         positions += n - 1; ++docs;
     }
     rewind(fi);
-    printf("CONFIG engine=c50_engine model=%s docs=%u positions=%zu threads=%d cores=%s kv=f16 "
-           "attention=f32 eps=%g rope_base=%g weights_scale=%g dump=%d hidden=%d types=[%s] mem=%s prio=%s organs=%d "
+    printf("CONFIG engine=c50_engine model=%s docs=%u positions=%zu threads=%d cores=%s kv=%s "
+           "attention=%s eps=%g rope_base=%g weights_scale=%g dump=%d hidden=%d types=[%s] mem=%s prio=%s organs=%d "
            "experts=%u router=%s hash=%d\n",
-           model_path, docs, positions, g_nt, g_cores,
+           model_path, docs, positions, g_nt, g_cores, g_kvq8 ? "q8_0" : "f16", C50_ATT_NAME,
            st->eps, st->rope_base, st->wscale, dump, hidden, types, g_mem_name[g_mem], g_prio ? "high" : "normal", g_organs,
            g_ne, g_rbf16 ? "bf16" : "f32", g_hash);
     fflush(stdout);
