@@ -74,3 +74,9 @@
 - **What happened:** the export wrote all 57 tensors and flushed them, then stopped on the last rename. The GGUF reader's memory maps still held the file open, which Windows refuses.
 - **The fix:** the code now drops those references before the rename. The completed file was moved into place by hand, and the chain resumes at the controls.
 - **Why that is safe:** "the gate reproduced" samples every tensor, so a tensor not written would fail it. No line, arm or control changes.
+
+**VOID, first export (2026-11-29), kept in `s3b_export_void1.json`.**
+- **What failed:** "same as the gate". The faster k-means differed from the gate's by up to 9.6% of the scale. Every other control passed: the gate reproduced at 0.00905 against 0.00902, with structure, container and untouched all good.
+- **The cause:** in 2-5 rows of 2,048 in `ffn_down`, some imatrix columns weigh zero, so a centroid can sit empty. Sorting the centroids then reached a different, equally valid solution.
+- **The fix:** the export's k-means now keeps the gate's unsorted centroids and its first-index nearest assignment, and only computes the weighted masks once per level. It equals the gate bit for bit on the seven experts that differed, and the selftest now asks for exact equality.
+- **The run:** the copy is rebuilt from scratch. No line, arm or threshold changes.

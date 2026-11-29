@@ -66,7 +66,9 @@ def desk() -> dict:
 
 
 def r_split_fast(W: np.ndarray, d: np.ndarray, lev: np.ndarray, w: np.ndarray) -> np.ndarray:
-    """G.r_split with the assignment by midpoints of sorted centroids (1-D k-means keeps them ordered)."""
+    """G.r_split, bit for bit: the same unsorted centroids and first-index nearest assignment (sequential strict comparisons equal
+    argmin), with the weighted masks computed once per level.  A first version sorted the centroids and assigned by midpoints; where an
+    imatrix column is zero a centroid can sit empty, and sorting then reached another solution in 2-5 rows of 2,048 (S3B's VOID)."""
     pos = np.where(d > 0, d, np.nan)
     med = np.nan_to_num(np.nanmedian(pos, axis=1, keepdims=True), nan=1.0)
     d = np.where(d > 0, d, med).astype(np.float32)
@@ -75,9 +77,13 @@ def r_split_fast(W: np.ndarray, d: np.ndarray, lev: np.ndarray, w: np.ndarray) -
     wb = np.broadcast_to(w, W.shape)
 
     def assign(c):
-        c = np.sort(c, axis=1)
-        mid = (c[:, 1:] + c[:, :-1]) / 2
-        return c, (u > mid[:, 0:1]).astype(np.int8) + (u > mid[:, 1:2]) + (u > mid[:, 2:3])
+        best = np.abs(u - c[:, 0:1])
+        a = np.zeros(u.shape, dtype=np.int64)
+        for k in range(1, 4):
+            dk = np.abs(u - c[:, k:k + 1])
+            better = dk < best
+            a[better], best = k, np.where(better, dk, best)
+        return a
     for L in np.unique(lev).tolist():
         m = lev == L
         big = np.float32(1e30)
@@ -87,15 +93,15 @@ def r_split_fast(W: np.ndarray, d: np.ndarray, lev: np.ndarray, w: np.ndarray) -
         c = lo + (hi - lo) * np.array([0.125, 0.375, 0.625, 0.875], dtype=np.float32)[None, :]
         wm, wu = wb * m, wb * u * m
         for _ in range(G.ITERS):
-            c, a = assign(c)
+            a = assign(c)
             for k in range(4):
                 mk = a == k
                 den = (wm * mk).sum(axis=1)
                 num = (wu * mk).sum(axis=1)
                 c[:, k] = np.where(den > 0, num / np.where(den > 0, den, 1), c[:, k])
         c = c.astype(np.float16).astype(np.float32)
-        c, a = assign(c)
-        out = np.where(m, np.take_along_axis(c, a.astype(np.int64), axis=1) * d, out)
+        a = assign(c)
+        out = np.where(m, np.take_along_axis(c, a, axis=1) * d, out)
     return out
 
 
@@ -276,7 +282,7 @@ def selftest() -> int:
     d = np.full((4, 64), 0.5, dtype=np.float32)
     lev = rng.choice([-3, -1, 1, 3], size=(4, 64)).astype(np.int8)
     w = rng.random((1, 64)).astype(np.float32)
-    cases.append((float(np.abs(r_split_fast(W, d, lev, w) - G.r_split(W, d, lev, w)).max()) <= 1e-6, True))
+    cases.append((float(np.abs(r_split_fast(W, d, lev, w) - G.r_split(W, d, lev, w)).max()) == 0.0, True))
     bad = [i for i, (x, y) in enumerate(cases) if x != y]
     print("selftest", "PASS" if not bad else f"FAIL {bad} {[cases[i] for i in bad]}", len(cases))
     return 0 if not bad else 1
