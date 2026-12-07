@@ -159,9 +159,16 @@ Il protocollo sostituisce i bracci e la base qui sotto (base m1 invece del denso
   registrata (margine di almeno 0,10 e 4 errori standard sul controllo piu forte), dopo la fase 4 si apre una fase
   dedicata a D-R con un nucleo piu grande, da dimensionare allora. D-R non si chiude: cambia scala.
 
-### Fase 5: nel motore (ABBOZZO)
+### Fase 5: nel motore (VIA DATO IL 2026-12-07, protocollo in scrittura)
 
-- Export nel motore C, parita dei logit con PyTorch, tok/s a due taglie di banca.
+- Export nel motore C di e8k ed e32k, le banche della fase 4; parita dei logit con PyTorch; tok/s.
+- **Prima di tutto, la RAM di e32k.** Nel run della fase 4 il trainer ha occupato molto piu dei 25,8 GB di stato. Si
+  cerca la causa con un profilo della memoria da checkpoint, e si scrive quanta RAM serve davvero per e32k e per una
+  banca da 40 GB. Nessun numero di RAM va in un documento pubblico finche non e spiegato.
+- **D-R a nucleo D256 e "non mostrato con sonde sature", non chiuso.** Nella fase 4 la rubrica esplicita passa in
+  tutti i bracci, ma le rubriche con nome (64 e 512 funzioni) sono gia sature in e2k. Si registra prima una sonda di
+  procedure con rubriche abbastanza grandi da lasciare e2k in basso, come K16384 per la memoria, con regola e
+  controlli scritti prima. Entra nel prossimo run di allenamento; non blocca la fase 5.
 
 ## 6. Regole contro la deriva
 
@@ -204,3 +211,4 @@ Questo piano parte da un charter iniziale. Cosa ne toglie, e perche:
 | 2026-11-28 | Protocollo della fase 4 registrato. Il ritmo (G1) si legge contro lo stesso codice sulla GPU, m1 resta una lettura (motivo nel protocollo, §8); aggiunta l'equivalenza lunga e2k-h (G0). D-M = G0 e G1; il gate su log E e G2. |
 | 2026-11-28 | Via ai run della fase 4 come registrata. Aggiunte prima dei run due letture: il ritmo proiettato con un calcolo sparso al costo del banco denso di m1, e la regola su P con nome (e32k contro e2k) se l'esplicita passa in e32k. |
 | 2026-12-07 | Fine fase 4: D-M PASS (ritmo 0,709 con 25,8 GB sull'host), G2 PASS sulla soglia (e8k→e32k 0,0052; K16384 0,054→0,160). D-R misurabile a nucleo D256 per il ripiego (esplicita 0,924), nessun segnale su P con nome. Proposta: fase 5 con e8k ed e32k. |
+| 2026-12-07 | Via alla fase 5 con e8k ed e32k (export nel motore, parita dei logit, tok/s). Prima la causa della RAM di e32k e la RAM vera per e32k e a 40 GB. D-R a nucleo D256: non mostrato con sonde sature; una sonda di procedure che e2k non risolve, registrata prima, entra nel prossimo run. |

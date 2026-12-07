@@ -44,9 +44,8 @@ consumer. Il costo dell'host cresce linearmente con la banca. Sul ragionamento (
     4,73 s a passo, cioe **0,70 di m1**. Il limite, con tutto l'aggiornamento dell'host esposto (2,39 s), e 0,52;
   - nel run, mediana delle finestre: e32k 921, e2k 1.310 token/s, cioe 0,70. La cella di ritmo regge per tutto il run.
 - **Ore di run:** e2k 55,8, e8k 65,5, e32k 75,4, e2k-h ~6,5. In tutto circa 205 h contro le ~220 stimate.
-- **RAM dell'host di e32k:** al passo 25.300 il trainer occupava 52 GB residenti, con 107 GB di memoria impegnata. La
-  stima era 25,8 GB di stato. La crescita misurata in due minuti era di circa 1 GB l'ora; la causa non e stata
-  cercata. Il run e finito senza errori.
+- **RAM dell'host di e32k:** durante il run il trainer occupava molto piu dei 25,8 GB di stato stimati. La causa si
+  cerca all'inizio della fase 5; i numeri si riportano quando sono spiegati. Il run e finito senza errori.
 - **Uso degli esperti** (eff_min finale): 0,940, 0,847, 0,694. In e32k e rimasto fra 0,69 e 0,74 per tutto il run,
   sopra il pavimento di 0,5. Il carico massimo sulla media: 2,5, 4,1, 8,3.
 - **K, la rubrica** (memorizzazione; rubriche da 256, 2.048 e 16.384 voci):
