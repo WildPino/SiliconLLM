@@ -11,6 +11,8 @@
   "6",
   "--ubatch",
   "512",
+  "--ctx",
+  "8192",
   "--max-projected-s",
   "86400",
   "--exact-from",
@@ -28,10 +30,16 @@
   "--moe-dump",
   "E:\\SiliconLLM_Artifacts\\stage3\\s3d\\reuse_ids.bin"
  ],
- "returncode": 3,
- "config": [],
- "moe": [],
- "stderr_tail": "load: special_eos_id is not in special_eog_ids - the tokenizer config may be incorrect\n..................................................................\nterminate called after throwing an instance of 'std::runtime_error'\n  what():  document length outside [2, ctx]\n",
+ "returncode": 0,
+ "config": [
+  "CONFIG model=E:\\SiliconLLM_Artifacts\\stage2\\s2n\\q4\\e2e_rowx.gguf n_vocab=157184 docs=12 positions=29921 threads=6 ubatch=512 ctx=8192 flash_attn=disabled kv=f16 top=0 ref_top=- hook=1 moe_mode=top moe_k=4 moe_p=0.0000 moe_seed=0 moe_mass=16 override_experts=0 max_projected_s=86400 dump_h=- preview=- two_pass_k=0 tail_offset=1 exact_from=C:\\SiliconLLM_fast\\s3a\\slot3-q8.gguf exact_mode=top exact_layers=1-19 exact_seed=20261104 moe_dump=E:\\SiliconLLM_Artifacts\\stage3\\s3d\\reuse_ids.bin system_info=[CPU : SSE3 = 1 | SSSE3 = 1 | AVX = 1 | AVX2 = 1 | F16C = 1 | FMA = 1 | BMI2 = 1 | LLAMAFILE = 1 | OPENMP = 1 | REPACK = 1 | ]"
+ ],
+ "moe": [
+  "MOE mode=top k=4 p=0.0000 seed=0 decode_only=0 n_expert_used=8 layers=19 input_tokens=29921 tensors=1254 slots=4547992 kept=2273996 mean_kept=4.0000 decode_slots=0 decode_mean_kept=0.0000 misordered=419864 tokens_seen=568499",
+  "DUMP records=1254",
+  "MIX mode=top layers=19 token_layers=568499 replaced=568499 mean_top_weight=0.19289 mean_read_weight=0.19289 slot_rel_err=0.566143 mean_slot_rel_err=0.541995"
+ ],
+ "stderr_tail": "load: special_eos_id is not in special_eog_ids - the tokenizer config may be incorrect\n..................................................................\n",
  "tool_sha256": "fab4e235b7f41f9048a527c45b70edcbebf30596414b23339fb370e72c13257c",
- "status": "FAILED"
+ "status": "COMPLETE"
 }
