@@ -1,0 +1,399 @@
+{
+ "cell": "S3C-cells",
+ "started": "2026-12-07T16:30:19",
+ "cell_sha256": "3755929a130a0875dda6ffb60f7b69af4a0c5e27e756ce58b67703692fe6fdc4",
+ "ggml_sha256": "21fb4fee4c88d196388828bae15b4a63323450ca0743b21999a1a056a4afc805",
+ "rounds": 3,
+ "processes": [
+  {
+   "arm": "eng_ik",
+   "cmd": [
+    "D:\\_THINGS\\Progetti\\SiliconLLM\\benchmarks\\stage3\\bin\\s3c_attn.exe",
+    "--att",
+    "ik",
+    "--ctx",
+    "2048"
+   ],
+   "returncode": 0,
+   "config": [
+    "CONFIG {\"cell\": \"S3C\", \"att\": \"ik\", \"kv\": \"q8_0\", \"ctx\": 2048, \"steps\": 64, \"nh\": 32, \"nkv\": 4, \"hd\": 128, \"nl\": 32, \"threads\": 6, \"cores\": \"0,2,4,6,8,10\", \"path\": \"c50_engine ik_attention\"}"
+   ],
+   "stderr_tail": "",
+   "system_pct": 50.911956766494036,
+   "foreign_pct": 1.5311866696689935,
+   "wall_s": 5.7279558181762695,
+   "cell": "S3C",
+   "att": "ik",
+   "ctx": 2048,
+   "ms_median": 5.425,
+   "ms_mean": 5.65,
+   "ms_min": 5.371,
+   "ms_max": 8.103,
+   "mb": 71.3,
+   "gbytes_per_s": 13.14,
+   "ik_fail": 0,
+   "status": "OK",
+   "round": 0
+  },
+  {
+   "arm": "eng_own",
+   "cmd": [
+    "D:\\_THINGS\\Progetti\\SiliconLLM\\benchmarks\\stage3\\bin\\s3c_attn.exe",
+    "--att",
+    "own",
+    "--ctx",
+    "2048"
+   ],
+   "returncode": 0,
+   "config": [
+    "CONFIG {\"cell\": \"S3C\", \"att\": \"own\", \"kv\": \"q8_0\", \"ctx\": 2048, \"steps\": 64, \"nh\": 32, \"nkv\": 4, \"hd\": 128, \"nl\": 32, \"threads\": 6, \"cores\": \"0,2,4,6,8,10\", \"path\": \"c50_engine att_worker\"}"
+   ],
+   "stderr_tail": "",
+   "system_pct": 52.07269756994078,
+   "foreign_pct": 2.225852562793547,
+   "wall_s": 6.385172128677368,
+   "cell": "S3C",
+   "att": "own",
+   "ctx": 2048,
+   "ms_median": 14.383,
+   "ms_mean": 14.629,
+   "ms_min": 14.255,
+   "ms_max": 17.166,
+   "mb": 71.3,
+   "gbytes_per_s": 4.96,
+   "ik_fail": 0,
+   "status": "OK",
+   "round": 0
+  },
+  {
+   "arm": "ggml_ik",
+   "cmd": [
+    "D:\\_THINGS\\Progetti\\SiliconLLM\\benchmarks\\stage2\\bin\\s2l_attn.exe",
+    "--path",
+    "fa",
+    "--kv",
+    "q8_0",
+    "--ctx",
+    "2048",
+    "--threads",
+    "6"
+   ],
+   "returncode": 0,
+   "config": [
+    "CONFIG {\"path\": \"fa\", \"kv\": \"q8_0\", \"ctx\": 2048, \"nh\": 32, \"nkv\": 4, \"hd\": 128, \"nl\": 32, \"threads\": 6, \"tokens\": 32, \"reps\": 5, \"mb\": 71.3}"
+   ],
+   "stderr_tail": "",
+   "system_pct": 28.758169934640524,
+   "foreign_pct": 2.8594771241830066,
+   "wall_s": 1.5961027145385742,
+   "path": "fa",
+   "kv": "q8_0",
+   "ctx": 2048,
+   "ms_median": 5.793,
+   "ms_min": 5.686,
+   "ms_max": 6.061,
+   "gbytes_per_s": 12.31,
+   "rel_err": 0.00633,
+   "rel_err_wrong": 1.467,
+   "status": "OK",
+   "round": 0
+  },
+  {
+   "arm": "eng_ik_512",
+   "cmd": [
+    "D:\\_THINGS\\Progetti\\SiliconLLM\\benchmarks\\stage3\\bin\\s3c_attn.exe",
+    "--att",
+    "ik",
+    "--ctx",
+    "512"
+   ],
+   "returncode": 0,
+   "config": [
+    "CONFIG {\"cell\": \"S3C\", \"att\": \"ik\", \"kv\": \"q8_0\", \"ctx\": 512, \"steps\": 64, \"nh\": 32, \"nkv\": 4, \"hd\": 128, \"nl\": 32, \"threads\": 6, \"cores\": \"0,2,4,6,8,10\", \"path\": \"c50_engine ik_attention\"}"
+   ],
+   "stderr_tail": "",
+   "system_pct": 52.232142857142854,
+   "foreign_pct": 2.5,
+   "wall_s": 1.464858055114746,
+   "cell": "S3C",
+   "att": "ik",
+   "ctx": 512,
+   "ms_median": 1.435,
+   "ms_mean": 1.51,
+   "ms_min": 1.398,
+   "ms_max": 1.94,
+   "mb": 17.8,
+   "gbytes_per_s": 12.42,
+   "ik_fail": 0,
+   "status": "OK",
+   "round": 0
+  },
+  {
+   "arm": "eng_own",
+   "cmd": [
+    "D:\\_THINGS\\Progetti\\SiliconLLM\\benchmarks\\stage3\\bin\\s3c_attn.exe",
+    "--att",
+    "own",
+    "--ctx",
+    "2048"
+   ],
+   "returncode": 0,
+   "config": [
+    "CONFIG {\"cell\": \"S3C\", \"att\": \"own\", \"kv\": \"q8_0\", \"ctx\": 2048, \"steps\": 64, \"nh\": 32, \"nkv\": 4, \"hd\": 128, \"nl\": 32, \"threads\": 6, \"cores\": \"0,2,4,6,8,10\", \"path\": \"c50_engine att_worker\"}"
+   ],
+   "stderr_tail": "",
+   "system_pct": 51.46699266503668,
+   "foreign_pct": 1.6503667481662592,
+   "wall_s": 6.380753993988037,
+   "cell": "S3C",
+   "att": "own",
+   "ctx": 2048,
+   "ms_median": 14.308,
+   "ms_mean": 14.52,
+   "ms_min": 14.17,
+   "ms_max": 17.954,
+   "mb": 71.3,
+   "gbytes_per_s": 4.98,
+   "ik_fail": 0,
+   "status": "OK",
+   "round": 1
+  },
+  {
+   "arm": "ggml_ik",
+   "cmd": [
+    "D:\\_THINGS\\Progetti\\SiliconLLM\\benchmarks\\stage2\\bin\\s2l_attn.exe",
+    "--path",
+    "fa",
+    "--kv",
+    "q8_0",
+    "--ctx",
+    "2048",
+    "--threads",
+    "6"
+   ],
+   "returncode": 0,
+   "config": [
+    "CONFIG {\"path\": \"fa\", \"kv\": \"q8_0\", \"ctx\": 2048, \"nh\": 32, \"nkv\": 4, \"hd\": 128, \"nl\": 32, \"threads\": 6, \"tokens\": 32, \"reps\": 5, \"mb\": 71.3}"
+   ],
+   "stderr_tail": "",
+   "system_pct": 30.363036303630363,
+   "foreign_pct": 2.6402640264026402,
+   "wall_s": 1.5808055400848389,
+   "path": "fa",
+   "kv": "q8_0",
+   "ctx": 2048,
+   "ms_median": 5.85,
+   "ms_min": 5.725,
+   "ms_max": 6.091,
+   "gbytes_per_s": 12.19,
+   "rel_err": 0.00633,
+   "rel_err_wrong": 1.467,
+   "status": "OK",
+   "round": 1
+  },
+  {
+   "arm": "eng_ik_512",
+   "cmd": [
+    "D:\\_THINGS\\Progetti\\SiliconLLM\\benchmarks\\stage3\\bin\\s3c_attn.exe",
+    "--att",
+    "ik",
+    "--ctx",
+    "512"
+   ],
+   "returncode": 0,
+   "config": [
+    "CONFIG {\"cell\": \"S3C\", \"att\": \"ik\", \"kv\": \"q8_0\", \"ctx\": 512, \"steps\": 64, \"nh\": 32, \"nkv\": 4, \"hd\": 128, \"nl\": 32, \"threads\": 6, \"cores\": \"0,2,4,6,8,10\", \"path\": \"c50_engine ik_attention\"}"
+   ],
+   "stderr_tail": "",
+   "system_pct": 50.806451612903224,
+   "foreign_pct": 1.7025089605734767,
+   "wall_s": 1.4457473754882812,
+   "cell": "S3C",
+   "att": "ik",
+   "ctx": 512,
+   "ms_median": 1.383,
+   "ms_mean": 1.4,
+   "ms_min": 1.364,
+   "ms_max": 1.908,
+   "mb": 17.8,
+   "gbytes_per_s": 12.89,
+   "ik_fail": 0,
+   "status": "OK",
+   "round": 1
+  },
+  {
+   "arm": "eng_ik",
+   "cmd": [
+    "D:\\_THINGS\\Progetti\\SiliconLLM\\benchmarks\\stage3\\bin\\s3c_attn.exe",
+    "--att",
+    "ik",
+    "--ctx",
+    "2048"
+   ],
+   "returncode": 0,
+   "config": [
+    "CONFIG {\"cell\": \"S3C\", \"att\": \"ik\", \"kv\": \"q8_0\", \"ctx\": 2048, \"steps\": 64, \"nh\": 32, \"nkv\": 4, \"hd\": 128, \"nl\": 32, \"threads\": 6, \"cores\": \"0,2,4,6,8,10\", \"path\": \"c50_engine ik_attention\"}"
+   ],
+   "stderr_tail": "",
+   "system_pct": 51.51721014492754,
+   "foreign_pct": 1.7210144927536233,
+   "wall_s": 5.748974323272705,
+   "cell": "S3C",
+   "att": "ik",
+   "ctx": 2048,
+   "ms_median": 5.565,
+   "ms_mean": 5.736,
+   "ms_min": 5.498,
+   "ms_max": 7.88,
+   "mb": 71.3,
+   "gbytes_per_s": 12.81,
+   "ik_fail": 0,
+   "status": "OK",
+   "round": 1
+  },
+  {
+   "arm": "ggml_ik",
+   "cmd": [
+    "D:\\_THINGS\\Progetti\\SiliconLLM\\benchmarks\\stage2\\bin\\s2l_attn.exe",
+    "--path",
+    "fa",
+    "--kv",
+    "q8_0",
+    "--ctx",
+    "2048",
+    "--threads",
+    "6"
+   ],
+   "returncode": 0,
+   "config": [
+    "CONFIG {\"path\": \"fa\", \"kv\": \"q8_0\", \"ctx\": 2048, \"nh\": 32, \"nkv\": 4, \"hd\": 128, \"nl\": 32, \"threads\": 6, \"tokens\": 32, \"reps\": 5, \"mb\": 71.3}"
+   ],
+   "stderr_tail": "",
+   "system_pct": 29.166666666666668,
+   "foreign_pct": 3.0833333333333335,
+   "wall_s": 1.5638706684112549,
+   "path": "fa",
+   "kv": "q8_0",
+   "ctx": 2048,
+   "ms_median": 5.901,
+   "ms_min": 5.743,
+   "ms_max": 6.061,
+   "gbytes_per_s": 12.08,
+   "rel_err": 0.00633,
+   "rel_err_wrong": 1.467,
+   "status": "OK",
+   "round": 2
+  },
+  {
+   "arm": "eng_ik_512",
+   "cmd": [
+    "D:\\_THINGS\\Progetti\\SiliconLLM\\benchmarks\\stage3\\bin\\s3c_attn.exe",
+    "--att",
+    "ik",
+    "--ctx",
+    "512"
+   ],
+   "returncode": 0,
+   "config": [
+    "CONFIG {\"cell\": \"S3C\", \"att\": \"ik\", \"kv\": \"q8_0\", \"ctx\": 512, \"steps\": 64, \"nh\": 32, \"nkv\": 4, \"hd\": 128, \"nl\": 32, \"threads\": 6, \"cores\": \"0,2,4,6,8,10\", \"path\": \"c50_engine ik_attention\"}"
+   ],
+   "stderr_tail": "",
+   "system_pct": 51.075268817204304,
+   "foreign_pct": 1.6129032258064515,
+   "wall_s": 1.448028564453125,
+   "cell": "S3C",
+   "att": "ik",
+   "ctx": 512,
+   "ms_median": 1.408,
+   "ms_mean": 1.419,
+   "ms_min": 1.388,
+   "ms_max": 1.616,
+   "mb": 17.8,
+   "gbytes_per_s": 12.66,
+   "ik_fail": 0,
+   "status": "OK",
+   "round": 2
+  },
+  {
+   "arm": "eng_ik",
+   "cmd": [
+    "D:\\_THINGS\\Progetti\\SiliconLLM\\benchmarks\\stage3\\bin\\s3c_attn.exe",
+    "--att",
+    "ik",
+    "--ctx",
+    "2048"
+   ],
+   "returncode": 0,
+   "config": [
+    "CONFIG {\"cell\": \"S3C\", \"att\": \"ik\", \"kv\": \"q8_0\", \"ctx\": 2048, \"steps\": 64, \"nh\": 32, \"nkv\": 4, \"hd\": 128, \"nl\": 32, \"threads\": 6, \"cores\": \"0,2,4,6,8,10\", \"path\": \"c50_engine ik_attention\"}"
+   ],
+   "stderr_tail": "",
+   "system_pct": 51.90217391304348,
+   "foreign_pct": 2.128623188405797,
+   "wall_s": 5.749295711517334,
+   "cell": "S3C",
+   "att": "ik",
+   "ctx": 2048,
+   "ms_median": 5.608,
+   "ms_mean": 5.678,
+   "ms_min": 5.554,
+   "ms_max": 6.543,
+   "mb": 71.3,
+   "gbytes_per_s": 12.71,
+   "ik_fail": 0,
+   "status": "OK",
+   "round": 2
+  },
+  {
+   "arm": "eng_own",
+   "cmd": [
+    "D:\\_THINGS\\Progetti\\SiliconLLM\\benchmarks\\stage3\\bin\\s3c_attn.exe",
+    "--att",
+    "own",
+    "--ctx",
+    "2048"
+   ],
+   "returncode": 0,
+   "config": [
+    "CONFIG {\"cell\": \"S3C\", \"att\": \"own\", \"kv\": \"q8_0\", \"ctx\": 2048, \"steps\": 64, \"nh\": 32, \"nkv\": 4, \"hd\": 128, \"nl\": 32, \"threads\": 6, \"cores\": \"0,2,4,6,8,10\", \"path\": \"c50_engine att_worker\"}"
+   ],
+   "stderr_tail": "",
+   "system_pct": 51.608306188925084,
+   "foreign_pct": 1.8526058631921825,
+   "wall_s": 6.393462181091309,
+   "cell": "S3C",
+   "att": "own",
+   "ctx": 2048,
+   "ms_median": 14.431,
+   "ms_mean": 14.577,
+   "ms_min": 14.143,
+   "ms_max": 17.188,
+   "mb": 71.3,
+   "gbytes_per_s": 4.94,
+   "ik_fail": 0,
+   "status": "OK",
+   "round": 2
+  }
+ ],
+ "occ_bar_pct": 4.39,
+ "checks": {
+  "own": {
+   "att": "own",
+   "rel_err": 0.0,
+   "rel_err_wrong_head": 1.4188,
+   "ik_fail": 0
+  },
+  "ik": {
+   "att": "ik",
+   "rel_err": 0.002727,
+   "rel_err_wrong_head": 1.4187,
+   "ik_fail": 0
+  }
+ },
+ "preflight": {
+  "mean": 1.5804333898264933,
+  "admissible": true
+ },
+ "finished": "2026-12-07T16:32:04",
+ "verdict_input": "COMPLETE"
+}
