@@ -1,7 +1,7 @@
 """Stage 3, S3D part 2: expert reuse between adjacent tokens on mini, at sx3's form.  CPU, no idle machine.
 
 run      sx3's form (e2e_rowx's file, top slot in layers 1-19 from the IQ3_KS copy, S3A's command) scores A4's documents 1-12 (29,921
-         positions) at k = 4, mass 16, every position, with the hook writing the kept ids (--moe-dump).  Books itself in PRENOTAZIONI.md.
+         positions; context 8192, as the engine read them in S3C: document 2 has 4,617 tokens, past the tool's default 4096) at k = 4, mass 16, every position, with the hook writing the kept ids (--moe-dump).  Books itself in PRENOTAZIONI.md.
 measure  from the dump: rho = mean over MoE layers and adjacent positions of |S_t & S_t+1| / 4; the top slot repeated; rho per layer; the
          union over three positions.  Trivial control: the same on pairs 64 positions apart in one document; random is 4/256.
          Writes the trace part 3 reads: 4,096 adjacent pairs, for flash's MoE layers 1-31 the ids of mini's layer max(1, round(i * 19 / 31)).
@@ -120,7 +120,7 @@ def run(a: argparse.Namespace) -> int:
     try:
         docs = ART / "docs1_12.tsv"
         docs.write_text("\n".join(DOCS.read_text(encoding="utf-8").splitlines()[:12]) + "\n", encoding="utf-8")
-        cmd = [str(TOOL), "--model", str(MODEL), "--ids", str(docs), "--out", str(ART / "reuse"), "--threads", "6", "--ubatch", "512",
+        cmd = [str(TOOL), "--model", str(MODEL), "--ids", str(docs), "--out", str(ART / "reuse"), "--threads", "6", "--ubatch", "512", "--ctx", "8192",
                "--max-projected-s", str(24 * 3600), "--exact-from", str(COPY), "--exact-mode", "top", "--exact-layers", "1-19",
                "--moe-mode", "top", "--moe-k", "4", "--moe-mass", "16", "--moe-dump", str(DUMP)]
         print(stamp(), "RUN", " ".join(cmd), flush=True)
