@@ -6,7 +6,8 @@
  *
  * c50_tq2_0_dot_avx2 is ggml_vec_dot_tq2_0_q8_K's AVX2 path (ggml/src/ggml-cpu/arch/x86/quants.c, 5b335f4), transcribed
  * as the engine's other dots are; s3d_tq2_check.c compares it bit for bit with the compiled mainline function.  Its 16-bit
- * sums hold code 3: per lane at most 8 products of 3 x 128, 6,144.
+ * sums hold code 3: per lane at most 8 products of 3 x 128, 6,144.  The per-block multiply-add is an explicit FMA, as the
+ * compiled mainline function does it (gcc contracts it), so the result is the same whatever the compiler's contraction.
  */
 #ifndef C50_TQ2_H
 #define C50_TQ2_H
@@ -53,7 +54,8 @@ static float c50_tq2_0_dot_avx2(const uint8_t *x, const strat01_q8_k_block *y, u
             sumi0 = _mm256_add_epi16(sumi0, sumi1);
             sumi0 = _mm256_sub_epi16(sumi0, ysum);
             sumi0 = _mm256_madd_epi16(sumi0, _mm256_set1_epi16(1));
-            sumf = _mm256_add_ps(_mm256_mul_ps(_mm256_cvtepi32_ps(sumi0), d), sumf);
+            /* mainline's source writes add(mul(..)); its gcc build (fp-contract=fast) emits one FMA, kept explicit here */
+            sumf = _mm256_fmadd_ps(_mm256_cvtepi32_ps(sumi0), d, sumf);
         }
     }
     return c50_hsum_float_8(sumf);
