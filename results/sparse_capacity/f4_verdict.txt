@@ -1,0 +1,20 @@
+G1 PACE: e32k 926 tok/s / fastest GPU arm 1306 = 0.709 (>= 0.5) -> PASS
+  reading: e32k / m1 (phase 2, dense, E = 128) 926 / 2475 = 0.374; e2k / m1 = 0.528 (the cost of the sparse computation alone)
+  reading: exposed host cost (e32k step - e32k step with the host update skipped) 0.81 s of 8.85 s
+  reading, projected pace if the sparse computation cost as much as m1's dense bank: m1 step 3.31 s + sparse routing over m1's router scan 0.61 s + exposed host 0.81 s = 4.73 s -> 0.699 of m1; with the whole host update exposed (2.39 s, the bound: a shorter forward hides less) 6.31 s -> 0.524 of m1
+  e2k: step 6.27 s (min 6.02, median 6.24, max 6.71); CPU load 3/5%; other python: 1
+  e8k: step 7.85 s (min 7.21, median 7.84, max 8.56); CPU load 5/3%; other python: 1
+  e32k: step 8.85 s (min 7.73, median 8.84, max 9.05); CPU load 3/5%; other python: 1
+  m1: step 3.31 s (min 3.14, median 3.30, max 3.82); CPU load 5/6%; other python: 1
+G0 EQUIVALENCE: curve BPB e2k-h - e2k step 2000 +0.0053, step 4000 -0.0008 (|.| <= 0.01) -> PASS
+BPB val: e2k 0.9230, e8k 0.9139, e32k 0.9087; top-1: e2k 0.6442, e8k 0.6472, e32k 0.6494
+expert usage eff_min (final): e2k 0.940, e8k 0.847, e32k 0.694
+steps: e2k->e8k +0.0090, e8k->e32k +0.0052; half B at the fitted temperature e8k->e32k +0.0062
+G2 LOG E: monotone True, last step 0.0052 and 0.0062 (>= 0.005) -> PASS
+  curve gap e8k - e32k: step 14000 +0.0032, end +0.0039 -> flat: if G2 fails, the gain closes at this core
+D-R fallback (reading): explicit book in e32k 0.924, strongest control 0.043, margin +0.881 (195.5 SE) -> passes: D-R measurable at this core
+  P64: e32k 1.000 (n 256), strongest control 0.090, margin +0.910 (50.9 SE); e2k 1.000, e32k - e2k +0.000 (0.0 SE) -> no signal
+  P512: e32k 0.977 (n 2048), strongest control 0.047, margin +0.929 (198.0 SE); e2k 0.998, e32k - e2k -0.021 (-6.2 SE) -> no signal
+D-R named books (registered reading, not a gate of D-M): NO SIGNAL
+D-M (G0 and G1): PASS
+PHASE 4 GATE (G2, log E): PASS

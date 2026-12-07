@@ -1,0 +1,8 @@
+G1 PACE: e32k 926 tok/s / fastest GPU arm 1306 = 0.709 (>= 0.5) -> PASS
+  reading: e32k / m1 (phase 2, dense, E = 128) 926 / 2475 = 0.374; e2k / m1 = 0.528 (the cost of the sparse computation alone)
+  reading: exposed host cost (e32k step - e32k step with the host update skipped) 0.81 s of 8.85 s
+  reading, projected pace if the sparse computation cost as much as m1's dense bank: m1 step 3.31 s + sparse routing over m1's router scan 0.61 s + exposed host 0.81 s = 4.73 s -> 0.699 of m1; with the whole host update exposed (2.39 s, the bound: a shorter forward hides less) 6.31 s -> 0.524 of m1
+  e2k: step 6.27 s (min 6.02, median 6.24, max 6.71); CPU load 3/5%; other python: 1
+  e8k: step 7.85 s (min 7.21, median 7.84, max 8.56); CPU load 5/3%; other python: 1
+  e32k: step 8.85 s (min 7.73, median 8.84, max 9.05); CPU load 3/5%; other python: 1
+  m1: step 3.31 s (min 3.14, median 3.30, max 3.82); CPU load 5/6%; other python: 1
