@@ -54,6 +54,7 @@ struct Options {
     unsigned long long exact_seed = 20261104;
     std::string model, ids, out, ref_top, mode = "none", dump_h, preview;
     int threads = 6, ubatch = 512, ctx = 4096, top = 0, moe_k = 0, override_experts = 0, moe_mass = 0, two_pass_k = 0, tail_offset = 1;
+    std::string moe_dump;   // S3D: kept ids per token (s1_moe_hook.h)
     double moe_p = 0.0;
     unsigned long long moe_seed = 0;
     bool no_hook = false;
@@ -127,6 +128,7 @@ int main(int argc, char ** argv) {
         else if (a == "--moe-p") o.moe_p = std::stod(next());
         else if (a == "--moe-seed") o.moe_seed = std::stoull(next());
         else if (a == "--moe-mass") o.moe_mass = std::stoi(next());
+        else if (a == "--moe-dump") o.moe_dump = next();
         else if (a == "--no-hook") o.no_hook = true;
         else if (a == "--override-experts") o.override_experts = std::stoi(next());
         else if (a == "--max-projected-s") o.max_projected_s = std::stod(next());
@@ -184,6 +186,7 @@ int main(int argc, char ** argv) {
     hook.p = o.moe_p;
     hook.seed = o.moe_seed;
     hook.mass_k = o.moe_mass;
+    if (!o.moe_dump.empty() && !(hook.dump = fopen(o.moe_dump.c_str(), "wb"))) throw std::runtime_error("--moe-dump: cannot open");
     llama_context_params cp = llama_context_default_params();
     cp.n_ctx = static_cast<uint32_t>(o.ctx);
     cp.n_batch = static_cast<uint32_t>(o.ubatch);
@@ -233,11 +236,11 @@ int main(int argc, char ** argv) {
     }
     printf("CONFIG model=%s n_vocab=%d docs=%zu positions=%zu threads=%d ubatch=%d ctx=%d flash_attn=disabled "
            "kv=f16 top=%d ref_top=%s hook=%d moe_mode=%s moe_k=%d moe_p=%.4f moe_seed=%llu moe_mass=%d override_experts=%d "
-           "max_projected_s=%.0f dump_h=%s preview=%s two_pass_k=%d tail_offset=%d exact_from=%s exact_mode=%s exact_layers=%s exact_seed=%llu system_info=[%s]\n", o.model.c_str(), n_vocab, docs.size(), positions, o.threads,
+           "max_projected_s=%.0f dump_h=%s preview=%s two_pass_k=%d tail_offset=%d exact_from=%s exact_mode=%s exact_layers=%s exact_seed=%llu moe_dump=%s system_info=[%s]\n", o.model.c_str(), n_vocab, docs.size(), positions, o.threads,
            o.ubatch, o.ctx, o.top, o.ref_top.empty() ? "-" : o.ref_top.c_str(), o.no_hook ? 0 : 1, o.mode.c_str(),
            o.moe_k, o.moe_p, o.moe_seed, o.moe_mass, o.override_experts, o.max_projected_s, o.dump_h.empty() ? "-" : o.dump_h.c_str(),
            o.preview.empty() ? "-" : o.preview.c_str(), o.two_pass_k, o.tail_offset, o.exact_from.empty() ? "-" : o.exact_from.c_str(), o.exact_mode.c_str(),
-           o.exact_layers.empty() ? "-" : o.exact_layers.c_str(), static_cast<unsigned long long>(o.exact_seed), llama_print_system_info());
+           o.exact_layers.empty() ? "-" : o.exact_layers.c_str(), static_cast<unsigned long long>(o.exact_seed), o.moe_dump.empty() ? "-" : o.moe_dump.c_str(), llama_print_system_info());
     fflush(stdout);
 
     FILE * fpos = fopen((o.out + ".pos.bin").c_str(), "wb");
@@ -335,6 +338,7 @@ int main(int argc, char ** argv) {
     if (pctx) printf("TWOPASS k=%d tail_offset=%d positions=%llu missed=%llu\n", tp.k, tp.tail_offset ? 1 : 0,
                      static_cast<unsigned long long>(tp.positions), static_cast<unsigned long long>(tp.missed));
     llama_batch_free(batch);
+    if (hook.dump) { fclose(hook.dump); hook.dump = nullptr; }
     s1::print_moe(hook, positions);  // every scored position is one input token
     if (!o.exact_from.empty()) s2x::print_mix(mix);
     std::ofstream js(o.out + ".json");

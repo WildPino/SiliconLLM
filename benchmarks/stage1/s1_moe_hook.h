@@ -36,6 +36,10 @@
 // For this the hook also copies "ffn_moe_probs-<layer>" ([n_expert, n_tokens], the unbiased
 // probabilities) and "ffn_moe_topk-<layer>" (the selected ids, a strided view).  Every row is checked:
 // it must sum to 1 and equal probs[id] / S slot by slot, or the hook records an error.
+//
+// dump (stage 3, S3D): with mass_k and mode top, the kept ids of every token go to a file, one record per layer and ubatch:
+//   int32 layer, int32 n_tokens, int32 k, int16 ids[n_tokens * k] (slot order: the first is the highest biased score).
+// Rows the mode does not act on (prompt rows of a decode-only run) are written with their first k ids too.
 #pragma once
 
 #include "ggml.h"
@@ -76,6 +80,8 @@ struct MoeHook {
     int64_t probs_tok = 0, ids_tok = 0;
     double mass_factor_sum = 0.0;         // sum over rows of S / D
     uint64_t mass_rows = 0;
+    FILE * dump = nullptr;                // S3D: the kept ids (see above)
+    uint64_t dump_records = 0;
     std::string error;
 };
 
@@ -206,6 +212,7 @@ inline bool moe_cb(struct ggml_tensor * t, bool ask, void * user_data) {
             return fail("ffn_moe_weights_norm: probs or ids of this layer were not seen first");
         if (h->mass_k < n) return fail("--moe-mass below n_expert_used");
     }
+    if (h->dump && (kind != 4 || h->mode != "top")) return fail("--moe-dump needs --moe-mass and --moe-mode top");
     if (layer < 0 || layer >= MAX_LAYERS || n < 1 || n > MAX_USED) return fail("ffn_moe_weights: layer or width out of range");
     if (h->n_used == 0) h->n_used = n;
     if (h->n_used != n) return fail("ffn_moe_weights: n_expert_used changed");
@@ -216,6 +223,15 @@ inline bool moe_cb(struct ggml_tensor * t, bool ask, void * user_data) {
     const bool act = !h->decode_only || h->in_decode;
     float * w = static_cast<float *>(t->data);
     h->tensors += 1;
+    if (h->dump) {   // S3D: the kept ids, slot order, before the rows are touched (mode top keeps slots 0..k-1)
+        const int32_t head[3] = {layer, static_cast<int32_t>(n_tok), h->k};
+        std::vector<int16_t> kid(static_cast<size_t>(n_tok) * h->k);
+        for (int64_t i = 0; i < n_tok; ++i)
+            for (int j = 0; j < h->k; ++j) kid[i * h->k + j] = static_cast<int16_t>(h->ids[i * n + j]);
+        if (fwrite(head, sizeof head, 1, h->dump) != 1 || fwrite(kid.data(), sizeof(int16_t), kid.size(), h->dump) != kid.size())
+            return fail("--moe-dump: write failed");
+        h->dump_records += 1;
+    }
     int ord[MAX_USED];
     for (int64_t i = 0; i < n_tok; ++i) {
         float * row = w + i * n;
@@ -289,6 +305,7 @@ inline void print_moe(const MoeHook & h, uint64_t input_tokens) {
            static_cast<unsigned long long>(h.slots), static_cast<unsigned long long>(h.kept), mean(h.kept, h.slots),
            static_cast<unsigned long long>(h.dslots), mean(h.dkept, h.dslots),
            static_cast<unsigned long long>(h.misordered), static_cast<unsigned long long>(h.tokens_seen));
+    if (h.dump_records) printf("DUMP records=%llu\n", static_cast<unsigned long long>(h.dump_records));
     if (h.mass_k)
         printf("MASS mass_k=%d rows=%llu mean_factor=%.6f\n", h.mass_k, static_cast<unsigned long long>(h.mass_rows),
                h.mass_rows ? h.mass_factor_sum / h.mass_rows : 0.0);
