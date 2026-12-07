@@ -15,7 +15,8 @@
 
 enum { GG_U8, GG_I8, GG_U16, GG_I16, GG_U32, GG_I32, GG_F32, GG_BOOL, GG_STR, GG_ARR, GG_U64, GG_I64, GG_F64 };
 /* ggml tensor types used by the artifacts of this campaign */
-enum { GT_F32 = 0, GT_F16 = 1, GT_Q8_0 = 8, GT_Q4_K = 12, GT_Q5_K = 13, GT_Q6_K = 14, GT_IQ4_XS = 23, GT_BF16 = 30 };
+enum { GT_F32 = 0, GT_F16 = 1, GT_Q8_0 = 8, GT_Q4_K = 12, GT_Q5_K = 13, GT_Q6_K = 14, GT_IQ4_XS = 23, GT_I8 = 24, GT_BF16 = 30,
+       GT_TQ2_0 = 35 };
 
 typedef struct { const char *name; uint32_t name_len, n_dims, type; uint64_t dims[4], offset; const uint8_t *data; } gg_tensor;
 typedef struct { const char *key; uint32_t key_len, type; const uint8_t *val; } gg_kv;
@@ -62,6 +63,8 @@ static uint64_t gg_type_row_bytes(uint32_t type, uint64_t n) {
     case GT_Q5_K: return n / 256 * 176;
     case GT_Q6_K: return n / 256 * 210;
     case GT_IQ4_XS: return n / 256 * 136;
+    case GT_I8: return n;
+    case GT_TQ2_0: return n / 256 * 66;
     default: return 0;
     }
 }
@@ -70,6 +73,7 @@ static const char *gg_type_name(uint32_t type) {
     switch (type) {
     case GT_F32: return "F32"; case GT_F16: return "F16"; case GT_BF16: return "BF16"; case GT_Q8_0: return "Q8_0";
     case GT_Q4_K: return "Q4_K"; case GT_Q5_K: return "Q5_K"; case GT_Q6_K: return "Q6_K"; case GT_IQ4_XS: return "IQ4_XS";
+    case GT_I8: return "I8"; case GT_TQ2_0: return "TQ2_0";
     default: return "?";
     }
 }
@@ -148,6 +152,12 @@ static float gguf_f(const gguf *g, const char *key) {
     if (!k || k->type != GG_F32) { fprintf(stderr, "gguf: missing f32 key %s\n", key); exit(2); }
     memcpy(&v, k->val, 4);
     return v;
+}
+
+static const gg_tensor *gguf_find(const gguf *g, const char *name) {
+    uint64_t i, n = strlen(name);
+    for (i = 0; i < g->n_tensors; ++i) if (g->t[i].name_len == n && !memcmp(g->t[i].name, name, n)) return &g->t[i];
+    return NULL;
 }
 
 static const gg_tensor *gguf_tensor(const gguf *g, const char *name) {

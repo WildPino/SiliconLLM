@@ -43,6 +43,9 @@
  *   --hash-copies             arm H: the router reads only T0's 256 rows (copy 0 of each group)
  *                             and selects as T0 does; each selected expert then goes to one of its
  *                             byte-identical copies by a fixed hash of (layer, position, expert).
+ * S3D (stage 3): routed experts in TQ2_0 with four codes are bal.  Each such tensor needs <name>.bal_flat (I8, one bit per
+ *   group of 256 per row: 1 = an outlier group on the ternary grid); the other groups read s * (q - 1.5): TQ2_0's dot plus
+ *   -0.5 * s * sum y per group (c50_tq2.h).  --bal-nocorr drops the correction (planted control; printed as bal=).
  * H2 option (Phase 3 portability; printed on the CONFIG line as threads= and cores=):
  *   --threads N               worker threads, one per physical core, the first N cores (default 6, the
  *                             3600X).  Attention keeps A3's six position chunks whatever N is, so the
@@ -60,6 +63,7 @@
 
 #include "c50_kquants_a3.h"
 #include "c50_gguf.h"
+#include "c50_tq2.h"
 
 #define NT_MAX 32
 static int g_nt = 6;   /* H2: worker threads, one per physical core (--threads; default 6, the 3600X) */
@@ -94,7 +98,9 @@ static unsigned g_ne = NE0;   /* S1: experts in the GGUF */
 static int g_rbf16, g_hash;   /* S1: BF16 router; hashed copies (arm H) */
 
 /* ------------------------------------------------------------------ weights -- */
-typedef struct { uint32_t type; unsigned cols; uint64_t rows; size_t rb; const uint8_t *data; } wt;
+typedef struct { uint32_t type; unsigned cols; uint64_t rows; size_t rb; const uint8_t *data;
+                 const uint8_t *flat; unsigned flrb; } wt;   /* S3D: bal's outlier bits (TQ2_0 only), flrb bytes per row */
+static int g_balnocorr;   /* S3D planted control: bal's correction switched off */
 
 static wt wt_get(const gguf *g, const char *name, unsigned cols) {
     const gg_tensor *t = gguf_tensor(g, name);
@@ -105,6 +111,22 @@ static wt wt_get(const gguf *g, const char *name, unsigned cols) {
     w.rb = gg_type_row_bytes(t->type, t->dims[0]);
     w.data = t->data;
     if (w.cols != cols || !w.rb) { fprintf(stderr, "tensor %s: cols %u (want %u), type %s\n", name, w.cols, cols, gg_type_name(t->type)); exit(2); }
+    w.flat = NULL; w.flrb = 0;
+    if (w.type == GT_TQ2_0) {   /* S3D: bal; its outlier groups are marked in <name without .weight>.bal_flat */
+        char fn[160];
+        const gg_tensor *f;
+        size_t k = strlen(name);
+        if (k < 7 || strcmp(name + k - 7, ".weight") || k + 3 > sizeof fn) { fprintf(stderr, "tensor %s: TQ2_0 name\n", name); exit(2); }
+        memcpy(fn, name, k - 7);
+        strcpy(fn + k - 7, ".bal_flat");
+        f = gguf_find(g, fn);
+        w.flrb = (w.cols / 256 + 7) / 8;
+        if (!f || f->type != GT_I8 || f->dims[0] != w.flrb || f->dims[1] * f->dims[2] * f->dims[3] != w.rows) {
+            fprintf(stderr, "tensor %s: TQ2_0 needs %s, I8 [%u, %llu]\n", name, fn, w.flrb, (unsigned long long)w.rows);
+            exit(2);
+        }
+        w.flat = f->data;
+    }
     return w;
 }
 
@@ -129,6 +151,7 @@ typedef struct {
     strat01_q8_k_block k[FFD / 256];
     c50_block_q8_0 z[FFD / 32];
     float f[FFD];
+    float ys[FFD / 256];         /* S3D: d_y * sum of bsums per Q8_K block, for bal's correction */
     int has_k, has_z;
 } act_t;
 
@@ -141,6 +164,7 @@ static void act_prepare(act_t *a, uint32_t type, unsigned n) {
         if (!a->has_z) { c50_quantize_row_q8_0(a->f, a->z, n); a->has_z = 1; }
     } else if (!a->has_k) {
         if (!strat01_quantize_q8_k_row(a->f, n, a->k)) { fprintf(stderr, "q8_K quantization failed\n"); exit(2); }
+        c50_bal_ysum(a->k, n, a->ys);
         a->has_k = 1;
     }
 }
@@ -157,6 +181,7 @@ static float dot_row(uint32_t type, const uint8_t *row, const act_t *a, unsigned
     case GT_Q6_K: return strat01_q6k_q8k_dot_avx2(row, a->k, cols);
     case GT_IQ4_XS: return c50_iq4_xs_dot_avx2((const c50_block_iq4_xs *)row, a->k, cols);
     case GT_Q8_0: return c50_q8_0_dot_avx2((const c50_block_q8_0 *)row, a->z, cols);
+    case GT_TQ2_0: return c50_tq2_0_dot_avx2(row, a->k, cols);   /* S3D: bal's correction is added by the caller */
     case GT_F32: {
         const float *w = (const float *)row;
         __m256 s = _mm256_setzero_ps();
@@ -302,7 +327,10 @@ static void mv_worker(int tid, void *p) {
     for (r = a; r < b; ++r) {
         unsigned s = r / j->rows_per_seg, lr = r % j->rows_per_seg;
         const wt *w = j->w[s];
-        j->out[r] = dot_row(w->type, w->data + (j->r0[s] + lr) * w->rb, j->act[s], j->cols);
+        const uint8_t *rp = w->data + (j->r0[s] + lr) * w->rb;
+        float v = dot_row(w->type, rp, j->act[s], j->cols);
+        if (w->flat && !g_balnocorr) v += c50_bal_corr(rp, w->flat + (j->r0[s] + lr) * w->flrb, j->act[s]->ys, j->cols);
+        j->out[r] = v;
     }
 }
 
@@ -995,6 +1023,57 @@ static int selftest(void) {
                gg_type_name(types[t]), worst_gen, worst_or, detected, trials);
         fail |= worst_gen > 1e-5 || worst_or > 1e-5 || detected < 190;
     }
+    {   /* S3D: bal in TQ2_0, four codes, about 1/8 of the groups flat (ternary codes only): the AVX2 dot plus the correction
+           against a double oracle on c50_bal_dequant's weights.  Planted: one code moved by a step in a four-level group, and
+           the correction switched off; each must exceed the bound in >= 190 of 200 trials. */
+        static uint8_t trow[D / 256 * C50_TQ2_BLOCK], tbad[sizeof trow], flat[(D / 256 + 7) / 8];
+        double worst = 0;
+        unsigned det_code = 0, det_corr = 0, b, j, l;
+        for (k = 0; k < trials; ++k) {
+            double ref = 0, absn = 0, blk = 0, ref_bad = 0;
+            float v, c;
+            for (i = 0; i < n; ++i) a.f[i] = (float)((int64_t)(rnd() >> 40) - (1 << 23)) / (float)(1 << 23);
+            a.has_k = a.has_z = 0;
+            act_prepare(&a, GT_TQ2_0, n);
+            for (i = 0; i < sizeof trow; ++i) trow[i] = (uint8_t)rnd();
+            for (i = 0; i < sizeof flat; ++i) flat[i] = (uint8_t)(rnd() & rnd() & rnd());
+            for (b = 0; b < n / 256; ++b) {
+                uint8_t *x = trow + (size_t)b * C50_TQ2_BLOCK;
+                uint16_t h = (uint16_t)(0x1C00U | (rnd() & 0x3FFU));
+                memcpy(x + 64, &h, 2);
+                if (flat[b >> 3] >> (b & 7) & 1)   /* a flat group holds ternary codes: 3 -> 2 */
+                    for (j = 0; j < 64; ++j)
+                        for (l = 0; l < 4; ++l)
+                            if (((x[j] >> (2 * l)) & 3) == 3) x[j] = (uint8_t)(x[j] & ~(1U << (2 * l)));
+            }
+            c = c50_bal_corr(trow, flat, a.ys, n);
+            v = c50_tq2_0_dot_avx2(trow, a.k, n) + c;
+            for (i = 0; i < n; ++i) xa[i] = a.k[i / 256].qs[i % 256] * a.k[i / 256].d;
+            c50_bal_dequant(trow, flat, w, n);
+            for (i = 0; i < n; ++i) {
+                ref += (double)w[i] * xa[i];
+                blk += (double)w[i] * xa[i];
+                if ((i + 1) % 256 == 0) { absn += fabs(blk); blk = 0; }
+            }
+            memcpy(tbad, trow, sizeof trow);
+            {
+                size_t bi, off = rnd() % 64;
+                unsigned sh = 2 * (unsigned)(rnd() % 4), q;
+                do bi = rnd() % (n / 256); while (flat[bi >> 3] >> (bi & 7) & 1);
+                q = (tbad[bi * C50_TQ2_BLOCK + off] >> sh) & 3;
+                q = q == 3 ? 2 : q + 1;
+                tbad[bi * C50_TQ2_BLOCK + off] = (uint8_t)((tbad[bi * C50_TQ2_BLOCK + off] & ~(3U << sh)) | (q << sh));
+            }
+            c50_bal_dequant(tbad, flat, w, n);
+            for (i = 0; i < n; ++i) ref_bad += (double)w[i] * xa[i];
+            if (fabs((double)v - ref) / absn > worst) worst = fabs((double)v - ref) / absn;
+            if (fabs((double)v - ref_bad) / absn > 1e-5) ++det_code;
+            if (fabs((double)(v - c) - ref) / absn > 1e-5) ++det_corr;
+        }
+        printf("selftest TQ2_0 bal: worst |avx2+corr-oracle| %.2e (bound 1e-5); planted code detected %u/%u, correction off %u/%u\n",
+               worst, det_code, trials, det_corr, trials);
+        fail |= worst > 1e-5 || det_code < 190 || det_corr < 190;
+    }
     printf("selftest %s\n", fail ? "FAIL" : "PASS");
     return fail;
 }
@@ -1125,6 +1204,7 @@ int main(int argc, char **argv) {
             if (g_nt < 1 || g_nt > NT_MAX) { fprintf(stderr, "--threads must be 1..%d\n", NT_MAX); return 2; }
         }
         else if (!strcmp(argv[i], "--hash-copies")) g_hash = 1;
+        else if (!strcmp(argv[i], "--bal-nocorr")) g_balnocorr = 1;
         else if (!strcmp(argv[i], "--barrier-extra") && i + 1 < argc) g_barrier_extra = atoi(argv[++i]);
         else if (!strcmp(argv[i], "--experts-used") && i + 1 < argc) {
             g_ku = (unsigned)atoi(argv[++i]);
@@ -1204,10 +1284,10 @@ int main(int argc, char **argv) {
     rewind(fi);
     printf("CONFIG engine=c50_engine model=%s docs=%u positions=%zu threads=%d cores=%s kv=%s "
            "attention=%s eps=%g rope_base=%g weights_scale=%g dump=%d hidden=%d types=[%s] mem=%s prio=%s organs=%d "
-           "experts=%u router=%s hash=%d\n",
+           "experts=%u router=%s hash=%d bal=%s\n",
            model_path, docs, positions, g_nt, g_cores, g_kvq8 ? "q8_0" : "f16", C50_ATT_NAME,
            st->eps, st->rope_base, st->wscale, dump, hidden, types, g_mem_name[g_mem], g_prio ? "high" : "normal", g_organs,
-           g_ne, g_rbf16 ? "bf16" : "f32", g_hash);
+           g_ne, g_rbf16 ? "bf16" : "f32", g_hash, g_balnocorr ? "nocorr" : "corr");
     fflush(stdout);
     snprintf(path, sizeof path, "%s.pos.bin", out);
     fpos = fopen(path, "wb");
