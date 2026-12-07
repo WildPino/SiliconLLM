@@ -198,7 +198,8 @@ def save_ckpt(path, m, opt, hws, i, data, cfg_key, train_sec, extra=None):
 
 def load_ckpt(path, m, opt, hws, data, dev):
     m.updater.wait()
-    ck = torch.load(path, map_location="cpu", weights_only=False)
+    ck = torch.load(path, map_location="cpu", weights_only=False, mmap=True)    # mapped: a plain load leaves ~2x the file
+                                                                             # committed after the copy (sc4_memprof.py)
     m.load_state_dict({k: v.to(dev) for k, v in ck["model"].items()}); opt.load_state_dict(ck["opt"])
     for hw, hs in zip(hws, ck["host"]):
         hw.load_state(hs)

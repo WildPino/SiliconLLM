@@ -8,7 +8,7 @@
 # backward of the next step. Same maths as AdamW on fp32 masters followed by w_q (kernel selftest: bitwise AdamW, codes
 # equal to w_q). The backward returns, per layer, the dense gradient of the codes divided by the scales (the
 # straight-through gradient of w_q, as sc2_model._RoundSTE) to a pinned host buffer, with its norm for the clip.
-import threading, time
+import queue, threading, time
 import torch
 import sc2_model as SM
 import sc4_adamw as KA
@@ -132,15 +132,14 @@ def build(V, E, dev, seed, nthreads=6):
     return m, hws
 
 
-class Updater:
-    """The host update of all layers in a background thread, in layer order: layer l's codes reach the GPU (its event
-    is set) while the forward of the next step already runs on layers < l. Same operations in the same order as the
-    synchronous update; the kernel runs in C with the GIL released (ctypes)."""
+class UpdaterPerStep:
+    """Phase 4's updater, kept for the memory A/B (sc4_memprof.py --legacy-updater): a new thread at every step. The
+    kernel's OpenMP runtime (MinGW libgomp) builds a pool of nthreads - 1 workers for every new calling thread and never
+    frees it when that thread ends: about 5 threads and ~2.8 MB of committed memory are left behind per step."""
     def __init__(s, hws):
         s.hws = hws; s.th = None; s.last = {}
 
-    def start(s, stepno, lr, gscale, betas, wd, eps, skip_layer=None, sync=False):
-        s.wait()
+    def _job(s, stepno, lr, gscale, betas, wd, eps, skip_layer):
         for hw in s.hws:
             hw.ready.clear(); hw.t = dict(grad_out=hw.t.get("grad_out", 0.0), upload=0.0, host_adam=0.0)
         def run():
@@ -149,6 +148,11 @@ class Updater:
                 hw.step(stepno, lr, gscale, betas, wd, eps, skip=(skip_layer == "all" or li == skip_layer))
                 hw.ready.set()
             s.last = dict(host_update=time.perf_counter() - t0, host_adam=sum(hw.t["host_adam"] for hw in s.hws))
+        return run
+
+    def start(s, stepno, lr, gscale, betas, wd, eps, skip_layer=None, sync=False):
+        s.wait()
+        run = s._job(stepno, lr, gscale, betas, wd, eps, skip_layer)
         if sync:
             run()
         else:
@@ -157,6 +161,42 @@ class Updater:
     def wait(s):
         if s.th is not None:
             s.th.join(); s.th = None
+        torch.cuda.synchronize()
+
+
+class Updater(UpdaterPerStep):
+    """The host update of all layers in a background thread, in layer order: layer l's codes reach the GPU (its event
+    is set) while the forward of the next step already runs on layers < l. Same operations in the same order as the
+    synchronous update; the kernel runs in C with the GIL released (ctypes). One worker thread lives for the whole run,
+    so the kernel's OpenMP pool is built once (UpdaterPerStep leaked one pool per step)."""
+    def __init__(s, hws):
+        super().__init__(hws)
+        s.jobs = queue.Queue(); s.done = threading.Event(); s.done.set(); s.err = None; s.worker = None
+
+    def _loop(s):
+        while True:
+            run = s.jobs.get()
+            try:
+                run()
+            except BaseException as e:                                       # surfaced by wait()
+                s.err = e
+                for hw in s.hws:
+                    hw.ready.set()
+            s.done.set()
+
+    def start(s, stepno, lr, gscale, betas, wd, eps, skip_layer=None, sync=False):
+        s.wait()
+        run = s._job(stepno, lr, gscale, betas, wd, eps, skip_layer)
+        if sync:
+            run(); return
+        if s.worker is None:
+            s.worker = threading.Thread(target=s._loop, daemon=True); s.worker.start()
+        s.done.clear(); s.jobs.put(run)
+
+    def wait(s):
+        s.done.wait()
+        if s.err is not None:
+            e, s.err = s.err, None; raise e
         torch.cuda.synchronize()
 
 

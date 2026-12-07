@@ -45,10 +45,31 @@ MEM_COMMIT, MEM_PRIVATE, MEM_MAPPED, MEM_IMAGE = 0x1000, 0x20000, 0x40000, 0x100
 TYPES = {MEM_PRIVATE: "private", MEM_MAPPED: "mapped", MEM_IMAGE: "image"}
 
 
+class TE32(ctypes.Structure):
+    _fields_ = [("dwSize", W.DWORD), ("cntUsage", W.DWORD), ("th32ThreadID", W.DWORD), ("th32OwnerProcessID", W.DWORD),
+                ("tpBasePri", ctypes.c_long), ("tpDeltaPri", ctypes.c_long), ("dwFlags", W.DWORD)]
+
+
+K32.CreateToolhelp32Snapshot.restype = W.HANDLE; K32.CreateToolhelp32Snapshot.argtypes = [W.DWORD, W.DWORD]
+K32.Thread32First.argtypes = [W.HANDLE, ctypes.c_void_p]; K32.Thread32Next.argtypes = [W.HANDLE, ctypes.c_void_p]
+K32.CloseHandle.argtypes = [W.HANDLE]
+
+
+def nthreads():
+    """Threads of this process (Toolhelp snapshot)."""
+    h = K32.CreateToolhelp32Snapshot(0x4, 0); e = TE32(); e.dwSize = ctypes.sizeof(TE32); n = 0; me = os.getpid()
+    ok = K32.Thread32First(h, ctypes.byref(e))
+    while ok:
+        n += e.th32OwnerProcessID == me
+        ok = K32.Thread32Next(h, ctypes.byref(e))
+    K32.CloseHandle(h)
+    return n
+
+
 def counters():
     c = PMC(); c.cb = ctypes.sizeof(PMC)
     assert K32.K32GetProcessMemoryInfo(K32.GetCurrentProcess(), ctypes.byref(c), c.cb), ctypes.get_last_error()
-    return dict(private_gb=c.PrivateUsage / GB, ws_gb=c.WorkingSetSize / GB, peak_ws_gb=c.PeakWorkingSetSize / GB,
+    return dict(threads=nthreads(), private_gb=c.PrivateUsage / GB, ws_gb=c.WorkingSetSize / GB, peak_ws_gb=c.PeakWorkingSetSize / GB,
                 peak_private_gb=c.PeakPagefileUsage / GB)
 
 
@@ -106,7 +127,8 @@ def host_stats():
 def main():
     ap = argparse.ArgumentParser(); ap.add_argument("--data-dir", required=True)
     ap.add_argument("--steps", type=int, default=300); ap.add_argument("--more", type=int, default=100)
-    ap.add_argument("--no-save", action="store_true"); ap.add_argument("--no-load", action="store_true"); ap.add_argument("--arm", default="e32k")
+    ap.add_argument("--no-save", action="store_true"); ap.add_argument("--no-load", action="store_true");
+    ap.add_argument("--legacy-updater", action="store_true", help="phase 4's updater (a new thread per step)"); ap.add_argument("--arm", default="e32k")
     ap.add_argument("--out", default=os.path.join(S4.ROOT, "results", "sparse_capacity", "f5_memprof.jsonl"))
     a = ap.parse_args()
     dev = torch.device("cuda"); arm = S4.ARMS[a.arm]
@@ -121,11 +143,15 @@ def main():
             reg = regions(); rec.update(summary(reg, prev[0])); prev[0] = reg
         log.write(json.dumps(rec) + "\n"); log.flush()
         print(stage, {k: (round(v, 3) if isinstance(v, float) else v) for k, v in rec.items()
-                      if k in ("private_gb", "ws_gb", "gpu_reserved_gb", "net_new_gb", "committed_gb", "new_or_grown")}, flush=True)
-    snap("start", git_head=head, dirty=dirty.splitlines(), arm=a.arm)
+                      if k in ("threads", "private_gb", "ws_gb", "gpu_reserved_gb", "net_new_gb", "committed_gb", "new_or_grown")}, flush=True)
+    snap("start", git_head=head, dirty=dirty.splitlines(), arm=a.arm, legacy_updater=a.legacy_updater, steps=a.steps,
+         more=a.more, load=not a.no_load)
     torch.zeros(1, device=dev); snap("cuda_init")
     data = S4.Data4(a.data_dir, 0); snap("data")
     m, opt, hws = S4.build_arm(arm, data.V, 0, dev)
+    if a.legacy_updater:
+        import sc4_host as H4
+        m.updater = H4.UpdaterPerStep(hws)
     expect = dict(state_gb=sum(hw.nbytes()["host"] for hw in hws) / GB,
                   codes_scales_host_gb=sum(t.numel() * t.element_size() for hw in hws for d in (hw.codes_h, hw.scale_h)
                                            for t in d.values()) / GB)
