@@ -111,6 +111,8 @@ def run(a: argparse.Namespace) -> int:
             print(stamp(), "OCCUPATO not empty, waiting:", [x[:60] for x in busy], flush=True)
             time.sleep(600)
         lines, nl = B.read()
+        s, e = B.section(lines, b"CODA")
+        lines = lines[:s] + [x for x in lines[s:e] if TAG.encode() not in x] + lines[e:]
         _, b = B.section(lines, b"OCCUPATO")
         lines.insert(b, ROW.format(pid=os.getpid(), start=time.strftime("%Y-%m-%d %H:%M")).encode("utf-8"))
         B.write(lines, nl)
