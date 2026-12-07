@@ -137,7 +137,7 @@ Il protocollo sostituisce i bracci e la base qui sotto (base m1 invece del denso
   - equivalenza con l'addestramento solo-GPU su un braccio della fase 2: BPB entro 2σ, curve sovrapposte;
   - ritmo almeno al 50% di quello solo-GPU, a pari parametri attivi.
 
-### Fase 4: oltre la VRAM (PROTOCOLLO REGISTRATO: [`F4_BEYOND_VRAM_PROTOCOL.md`](F4_BEYOND_VRAM_PROTOCOL.md))
+### Fase 4: oltre la VRAM (FINITA: [`F4_BEYOND_VRAM_RESULT.md`](F4_BEYOND_VRAM_RESULT.md); protocollo [`F4_BEYOND_VRAM_PROTOCOL.md`](F4_BEYOND_VRAM_PROTOCOL.md))
 
 - Almeno una banca che non entra nella GPU (banca piu stato ≥ 20 GB), con gli stessi parametri attivi e la stessa soglia
   di token per esperto.
@@ -203,3 +203,4 @@ Questo piano parte da un charter iniziale. Cosa ne toglie, e perche:
 | 2026-11-28 | Dopo la seconda taratura delle sonde R (D-R non misurabile a nucleo D256), via alla fase 4 a nucleo D256 per D-M: banca ternaria sul bus (kernel fuso), bersaglio 20 GB, letture K / esplicita / P64-P512. Il gate su log E si legge a parita di router e token (un braccio piccolo nella GPU). Ripiego per D-R: se l'esplicita non passa nel run della fase 4, dopo si apre una fase D-R con un nucleo piu grande. |
 | 2026-11-28 | Protocollo della fase 4 registrato. Il ritmo (G1) si legge contro lo stesso codice sulla GPU, m1 resta una lettura (motivo nel protocollo, §8); aggiunta l'equivalenza lunga e2k-h (G0). D-M = G0 e G1; il gate su log E e G2. |
 | 2026-11-28 | Via ai run della fase 4 come registrata. Aggiunte prima dei run due letture: il ritmo proiettato con un calcolo sparso al costo del banco denso di m1, e la regola su P con nome (e32k contro e2k) se l'esplicita passa in e32k. |
+| 2026-12-07 | Fine fase 4: D-M PASS (ritmo 0,709 con 25,8 GB sull'host), G2 PASS sulla soglia (e8k→e32k 0,0052; K16384 0,054→0,160). D-R misurabile a nucleo D256 per il ripiego (esplicita 0,924), nessun segnale su P con nome. Proposta: fase 5 con e8k ed e32k. |
