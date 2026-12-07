@@ -159,7 +159,7 @@ Il protocollo sostituisce i bracci e la base qui sotto (base m1 invece del denso
   registrata (margine di almeno 0,10 e 4 errori standard sul controllo piu forte), dopo la fase 4 si apre una fase
   dedicata a D-R con un nucleo piu grande, da dimensionare allora. D-R non si chiude: cambia scala.
 
-### Fase 5: nel motore (VIA DATO IL 2026-12-07, protocollo in scrittura)
+### Fase 5: nel motore (VIA DATO IL 2026-12-07; protocollo [`F5_ENGINE_PROTOCOL.md`](F5_ENGINE_PROTOCOL.md))
 
 - Export nel motore C di e8k ed e32k, le banche della fase 4; parita dei logit con PyTorch; tok/s.
 - **Prima di tutto, la RAM di e32k.** Nel run della fase 4 il trainer ha occupato molto piu dei 25,8 GB di stato. Si
@@ -213,3 +213,4 @@ Questo piano parte da un charter iniziale. Cosa ne toglie, e perche:
 | 2026-12-07 | Fine fase 4: D-M PASS (ritmo 0,709 con 25,8 GB sull'host), G2 PASS sulla soglia (e8k→e32k 0,0052; K16384 0,054→0,160). D-R misurabile a nucleo D256 per il ripiego (esplicita 0,924), nessun segnale su P con nome. Proposta: fase 5 con e8k ed e32k. |
 | 2026-12-07 | Via alla fase 5 con e8k ed e32k (export nel motore, parita dei logit, tok/s). Prima la causa della RAM di e32k e la RAM vera per e32k e a 40 GB. D-R a nucleo D256: non mostrato con sonde sature; una sonda di procedure che e2k non risolve, registrata prima, entra nel prossimo run. |
 | 2026-12-07 | Fase 5, RAM di e32k: cause trovate e corrette (thread per passo con pool OpenMP perso, load non mappato), equivalenza 13/13. ~32 GB residenti, 47 impegnati di cui 15 della GPU ([F5_RAM_E32K](F5_RAM_E32K.md)). Sonda D-R grande registrata. |
+| 2026-12-08 | Fase 5: protocollo del motore registrato ([F5_ENGINE_PROTOCOL](F5_ENGINE_PROTOCOL.md)), D-M = G-P e G-T. Run D-R preparato (e2k s0, e2k s1, e32k; dry fatti), emendamento in DR_PROC_BIG §5; aspetta il via. |

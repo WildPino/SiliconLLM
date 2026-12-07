@@ -37,9 +37,11 @@ niente del ragionamento a piu passi, ne che la banca tenga un algoritmo.
   | grandi | 2.048, 4.096, 8.192, 16.384, 32.768 | 11/60 ciascuna | ~89, 44, 22, 11, 5,6 | 1,00 / 1,00 / 1,00 / 0,97 / 0,70 |
 
   A confronto, in K della fase 4: K2048 aveva 111 esposizioni (e2k 0,92), K16384 ne aveva 14 (e2k 0,006).
-- **Il soffitto dell'oracolo.** Con poche righe i dati possono non fissare la risposta. Si ripete il flusso del run (il
-  suo seed e il numero di righe con nome). Una domanda nuova conta come **determinata** se tutte le coppie (σ, π)
-  coerenti con le righe emesse danno la stessa risposta. Il soffitto e la quota di domande determinate.
+- **Il soffitto dell'oracolo.** Con poche righe i dati possono non fissare la risposta.
+  - Il trainer registra ogni riga con nome che sta intera in una finestra di allenamento (emendamento del 07-12, §5).
+  - Una domanda nuova conta come **determinata** se tutte le coppie (σ, π) coerenti con quelle righe danno la stessa
+    risposta.
+  - Il soffitto e la quota di domande determinate.
 - **La rubrica esplicita di questa famiglia** (4%), con la regola scritta nella chiamata:
   `assert sub_6_8_9_7_5_3_0_4_1_2__perm_2_3_0_1("3 8 1 2") == "8 9 7 1"`. E una lettura, non una condizione.
 - **Lettura:**
@@ -99,6 +101,21 @@ riportano i numeri come lettura.
   non si confrontano con la fase 4.
 - **Le letture** costano 6 rubriche per 8.192 domande piu i controlli, alla fine; a ogni curva un campione ridotto.
   Il dry del run che la ospita da i tempi.
+
+**Il run, emendamento del 2026-12-07 prima del lancio** (`sc_dr_train.py`, `sc_dr_chain.py`, `sc_dr_verdict.py`):
+- **Bracci e ordine:** e2k s0, e2k s1, e32k s0, con la ricetta, il router e le quote della fase 4. e8k s0 si aggiunge
+  solo se l'utente lo chiede: serve alla condizione 3 di §4, che senza banca intermedia non si legge.
+- **Regola di conduzione:** dopo e2k s0, `sc_dr_verdict.py --measurable-only`.
+  - Se il positivo con nome non passa, o nessuna rubrica grande soddisfa le due condizioni di §3, la catena si ferma.
+    La sonda e non misurabile e i run grandi non partono.
+- **Il soffitto si calcola sulle righe davvero allenate:** il registro del trainer, non il flusso ripetuto, che
+  contava anche le righe tagliate al bordo delle finestre.
+- **Le letture alle curve** (ogni 2.000 passi): le domande nuove sulle prime 128 funzioni del campione fisso di ogni
+  rubrica, e 256 domande dell'esplicita. Alla fine si fanno tutte, viste e nuove, piu K.
+- **Pausa per le celle di tempo della fase 5:**
+  - con il file `PAUSE` il run salva il checkpoint a fine passo ed esce;
+  - la catena aspetta che il file sparisca e riprende dal checkpoint;
+  - la ripresa richiede lo stesso braccio, lo stesso seed e lo stesso hash dei sorgenti dell'allenamento.
 
 ## 6. Letture accanto e cosa toglie
 

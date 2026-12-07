@@ -112,10 +112,12 @@ def e_stream(keys, seed):
             yield e_prefix(rule, x) + p_answer(apply_rule(rule, x))
 
 
-def eval_sample(book, seed):
-    """The frozen sample of EVAL_FN functions of a book (all of them if the book is smaller)."""
+def eval_sample(book, seed, n=EVAL_FN):
+    """The frozen sample of EVAL_FN functions of a book (all of them if the book is smaller), in a fixed random order; a
+    curve reading takes its first n."""
     names = sorted(book)
-    return names if len(names) <= EVAL_FN else sorted(random.Random(seed).sample(names, EVAL_FN))
+    names = names if len(names) <= EVAL_FN else random.Random(seed).sample(names, EVAL_FN)
+    return names[:n]
 
 
 PERMS = list(itertools.permutations(range(DIG)))
@@ -160,6 +162,19 @@ def replay(books, pool, seed, n_lines, wanted):
     return ex
 
 
+def oracle_from_log(books, pool, held, ex):
+    """The oracle ceiling from the examples a run actually trained on (the trainer's log of named lines that lay whole
+    inside a training window): ex = {name: [(input, output), ...]}. Same output as oracle()."""
+    out = {}
+    for bi, b in enumerate(books):
+        names = eval_sample(b, SEED + 10 + bi)
+        det = [determined(ex.get(nm, []), x) for nm in names for x in held[nm][:TEST_PER_FN]]
+        cnt = [sum(e[0] == x for e in ex.get(nm, [])) for nm in names for x in pool[nm][:TEST_PER_FN]]
+        out[str(len(b))] = dict(ceiling=sum(det) / len(det), held_determined=det, seen_counts=cnt,
+                                lines_per_fn=sum(len(ex.get(nm, [])) for nm in names) / len(names))
+    return out
+
+
 def oracle(books, pool, held, seed, n_lines):
     """Per large book, on the frozen sample: the oracle ceiling (share of held-out items the emitted lines determine)
     and, for the seen items, how many times each was emitted. The deciding book needs a ceiling of at least 0.8."""
@@ -188,36 +203,69 @@ def cluster_se(per_fn):
 FILL_SEED = 424242
 
 
-def contexts(data, books, unseen, pool, held, need):
+def contexts(data, books, unseen, pool, held, need, n_fn=EVAL_FN, kinds=("held", "seen")):
     """The questions with their contexts, rebuilt from a fixed filler seed at every call, so two arms (and two calls)
     see the same tokens: per book (held, seen) lists of (context, answer), and the unseen-name list."""
     import sc_rt_train as RT
     fg = named_stream(books, pool, FILL_SEED); out = []
     for bi, b in enumerate(books):
-        names = eval_sample(b, SEED + 10 + bi); per = {}
-        for kind, src in (("held", held), ("seen", pool)):
+        names = eval_sample(b, SEED + 10 + bi, n_fn); per = {}
+        for kind, src in [(k, held if k == "held" else pool) for k in kinds]:
             per[kind] = [(RT.fill(data, fg, need, f"f_{nm}(") + data.enc(p_prefix(nm, x)), data.enc(p_answer(apply_rule(b[nm], x))))
                          for nm in names for x in src[nm][:TEST_PER_FN]]
         out.append((names, per))
     un = [(RT.fill(data, fg, need) + data.enc(p_prefix(nm, x)), data.enc(p_answer(apply_rule(unseen[nm], x))))
-          for nm in sorted(unseen) for x in held[nm][:TEST_PER_FN]]
+          for nm in sorted(unseen)[:n_fn] for x in held[nm][:TEST_PER_FN]]
     return out, un
 
 
-def evaluate(model, data, dev, mb, books, unseen, pool, held):
+def score_both(model, items, dev, mb):
+    """One forward per item: exact match of all answer tokens (greedy, as sc2_train.score_items) and the fraction of
+    answer tokens right (as sc_rt_train.score_tokens)."""
+    import torch, sc2_train as T
+    SEQ = T.SEQ; model.eval(); ok, tok = [], []
+    with torch.no_grad():
+        for i in range(0, len(items), mb):
+            rows, spans = [], []
+            for ctx, ans in items[i:i + mb]:
+                seq = (ctx + ans)[-(SEQ + 1):]; assert len(seq) == SEQ + 1
+                rows.append(seq); spans.append((SEQ + 1 - len(ans), len(ans)))
+            xy = torch.tensor(rows, device=dev)
+            with torch.autocast(dev.type, dtype=torch.bfloat16):
+                lg, _ = model(xy[:, :-1])
+            pred = lg.argmax(-1)
+            for j, (a0, na) in enumerate(spans):
+                hit = (pred[j, a0 - 1:a0 - 1 + na] == xy[j, a0:a0 + na]).float()
+                ok.append(bool(hit.min() > 0)); tok.append(float(hit.mean()))
+    model.train()
+    return ok, tok
+
+
+def eval_explicit(model, data, dev, mb, etest, ekeys, n=None):
+    """The explicit book of this family (a reading): exact match on held-out (rule, input) pairs, contexts from the
+    explicit stream with a fixed seed; control: copy of the input."""
+    import sc2_train as T, sc_rt_train as RT
+    tests = etest if n is None else etest[:n]; fg = e_stream(ekeys, FILL_SEED)
+    items = [(RT.fill(data, fg, T.SEQ + 1) + data.enc(e_prefix(r, x)), data.enc(p_answer(apply_rule(r, x)))) for r, x in tests]
+    ok, tok = score_both(model, items, dev, mb)
+    return dict(acc=sum(ok) / len(ok), tok_acc=sum(tok) / len(tok), n=len(ok),
+                ctl_copy=sum(x == apply_rule(r, x) for r, x in tests) / len(tests))
+
+
+def evaluate(model, data, dev, mb, books, unseen, pool, held, n_fn=EVAL_FN, kinds=("held", "seen")):
     """Per book: held-out and seen accuracy (exact, all answer tokens greedy) with per-item results (for the pairing and
     the oracle filter), the SE over functions, token accuracy, and the controls: copy, the best of BLIND_RULES rules of
     the unseen controls applied to every tested function (name-blind), and the unseen names (the model on names it
     never saw, exact and per token: the practical floor)."""
     import sc2_train as T, sc_rt_train as RT
     SEQ = T.SEQ; out = {}
-    ctx, un = contexts(data, books, unseen, pool, held, SEQ + 1)
+    ctx, un = contexts(data, books, unseen, pool, held, SEQ + 1, n_fn, kinds)
     blind = random.Random(SEED + 20).sample(sorted(unseen.values()), BLIND_RULES)
     def run(items):
-        ok = T.score_items(model, items, dev, mb); tok = RT.score_tokens(model, items, dev, mb); return ok, tok
+        return score_both(model, items, dev, mb)
     for bi, b in enumerate(books):
         names, per = ctx[bi]; size = len(b); rec = dict(size=size, n_fn=len(names))
-        for kind in ("held", "seen"):
+        for kind in kinds:
             ok, tok = run(per[kind])
             per_fn = [sum(ok[i:i + TEST_PER_FN]) / TEST_PER_FN for i in range(0, len(ok), TEST_PER_FN)]
             rec[kind] = dict(acc=sum(ok) / len(ok), se_fn=cluster_se(per_fn), tok_acc=sum(tok) / len(tok), n=len(ok),
