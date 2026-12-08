@@ -3,8 +3,8 @@
 2026-12-07. Domanda **D-R** del [piano](PLAN.md), registrata durante la fase 5 e prima di qualunque run che la usi.
 Codice: `benchmarks/sparse_capacity/sc_proc_big.py` (rubriche, flussi, letture, soffitto dell'oracolo; selftest 15/15).
 
-**Stato: REGISTRATO** il 2026-12-07, dopo due giri del revisore (§7). Non lancia niente da solo: entra nel run che la
-ospita (§5).
+**Stato: REGISTRATO** il 2026-12-07, dopo due giri del revisore (§7). Run che la ospita (§5) con via il 2026-12-08:
+e2k s0, e2k s1, e32k, senza e8k; e8k si aggiunge in coda solo se esce un segnale, per la condizione di monotonia.
 
 **Perche.** Nella fase 4 ([`F4_BEYOND_VRAM_RESULT.md`](F4_BEYOND_VRAM_RESULT.md) §3) le rubriche con nome da 64 e 512
 funzioni erano gia sature in e2k (1,000 e 0,998). Erano anche povere: 361 regole condivise, quindi un nome valeva circa

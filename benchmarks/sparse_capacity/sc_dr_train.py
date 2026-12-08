@@ -32,7 +32,7 @@ import sc_rt_train as RT    # noqa: E402
 ROOT = T.ROOT
 CKPT_ROOT = "E:/SiliconLLM_Artifacts/sparse_capacity/dr"
 PAUSE = os.path.join(CKPT_ROOT, "PAUSE")
-REGISTERED = False            # set to True only in the commit that registers the run
+REGISTERED = True             # set to True only in the commit that registers the run
 ARMS = {k: S4.ARMS[k] for k in ("e2k", "e8k", "e32k")}
 SEQ, MB, TOKENS = S4.SEQ, S4.MB, S4.TOKENS
 S_K, S_P, S_E = S4.S_K, S4.S_P, S4.S_E
