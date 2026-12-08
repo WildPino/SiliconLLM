@@ -1,0 +1,82 @@
+{
+ "cell": "S3D-cells",
+ "started": "2026-12-08T01:14:05",
+ "cell_sha256": "dbd15caa1dbed559d676a346de36fd1c2d365392b300829f5e1b24fd737ca8cf",
+ "trace": "E:\\SiliconLLM_Artifacts\\stage3\\s3d\\trace_pairs.bin",
+ "trace_sha256": "70bff8e98c4640d56faef8158aaeb9837947f3fb46ac6979d9ffb13d26b7bca4",
+ "rounds": 3,
+ "processes": [],
+ "occ_bar_pct": 4.39,
+ "checks": {
+  "E1": {
+   "arm": "E1",
+   "experts": {
+    "rel_err": 0.007374,
+    "rel_err_wrong": 1.4538,
+    "two_cols": 0.0
+   },
+   "experts_down": {
+    "rel_err": 0.006987,
+    "rel_err_wrong": 1.4143,
+    "two_cols": 0.0
+   }
+  },
+  "E1_bn": {
+   "arm": "E1_bn",
+   "experts": {
+    "rel_err": 0.006907,
+    "rel_err_wrong": 1.4374,
+    "two_cols": 0.0
+   },
+   "experts_down": {
+    "rel_err": 0.00713,
+    "rel_err_wrong": 1.3991,
+    "two_cols": 0.0
+   }
+  },
+  "E1s": {
+   "arm": "E1s",
+   "experts": {
+    "rel_err": 0.007312,
+    "rel_err_wrong": 1.4385,
+    "two_cols": 0.0
+   },
+   "experts_down": {
+    "rel_err": 0.007004,
+    "rel_err_wrong": 1.4178,
+    "two_cols": 0.0
+   },
+   "slot": {
+    "rel_err": 0.006485,
+    "rel_err_wrong": 1.4503,
+    "two_cols": 0.0
+   }
+  },
+  "O": {
+   "arm": "O",
+   "organs": {
+    "rel_err": 0.007636,
+    "rel_err_wrong": 1.4622,
+    "two_cols": 0.0
+   }
+  },
+  "H": {
+   "arm": "H",
+   "head": {
+    "rel_err": 0.006297,
+    "rel_err_wrong": 1.3833,
+    "two_cols": 0.0
+   }
+  },
+  "A": {
+   "arm": "A",
+   "att_one_vs_two": 8.28e-07,
+   "ik_fail": 0
+  }
+ },
+ "preflight": {
+  "mean": 10.67430132862955,
+  "admissible": false
+ },
+ "verdict_input": "VOID: pre-flight occupancy"
+}
