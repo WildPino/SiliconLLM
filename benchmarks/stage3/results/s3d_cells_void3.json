@@ -1,0 +1,412 @@
+{
+ "cell": "S3D-cells",
+ "started": "2026-12-08T02:15:17",
+ "cell_sha256": "dbd15caa1dbed559d676a346de36fd1c2d365392b300829f5e1b24fd737ca8cf",
+ "trace": "E:\\SiliconLLM_Artifacts\\stage3\\s3d\\trace_pairs.bin",
+ "trace_sha256": "70bff8e98c4640d56faef8158aaeb9837947f3fb46ac6979d9ffb13d26b7bca4",
+ "rounds": 3,
+ "processes": [
+  {
+   "arm": "E1",
+   "cmd": [
+    "D:\\_THINGS\\Progetti\\SiliconLLM\\benchmarks\\stage3\\bin\\s3d_step.exe",
+    "--arm",
+    "E1"
+   ],
+   "returncode": 0,
+   "config": [
+    {
+     "cell": "S3D",
+     "arm": "E1",
+     "share": 0,
+     "trace": "-",
+     "pairs": 0,
+     "ny": 1,
+     "nq": 1,
+     "a2": "two",
+     "ctx": 2048,
+     "steps": 64,
+     "moe_layers": 31,
+     "experts_per_layer": 64,
+     "d": 4096,
+     "ffe": 1024,
+     "threads": 6,
+     "cores": "0,2,4,6,8,10"
+    }
+   ],
+   "stderr_tail": "",
+   "system_pct": 49.8051104374188,
+   "foreign_pct": 3.2481593763534,
+   "wall_s": 2.987701177597046,
+   "cell": "S3D",
+   "share": 0,
+   "ny": 1,
+   "nq": 1,
+   "a2": "two",
+   "ctx": 2048,
+   "ms_median": 10.6,
+   "ms_mean": 10.76,
+   "ms_min": 10.386,
+   "ms_max": 11.919,
+   "units_per_layer": 4.0,
+   "ik_fail": 0,
+   "status": "OK",
+   "round": 0
+  },
+  {
+   "arm": "E1_bn",
+   "cmd": [
+    "D:\\_THINGS\\Progetti\\SiliconLLM\\benchmarks\\stage3\\bin\\s3d_step.exe",
+    "--arm",
+    "E1_bn"
+   ],
+   "returncode": 0,
+   "config": [
+    {
+     "cell": "S3D",
+     "arm": "E1_bn",
+     "share": 0,
+     "trace": "-",
+     "pairs": 0,
+     "ny": 1,
+     "nq": 1,
+     "a2": "two",
+     "ctx": 2048,
+     "steps": 64,
+     "moe_layers": 31,
+     "experts_per_layer": 64,
+     "d": 4096,
+     "ffe": 1024,
+     "threads": 6,
+     "cores": "0,2,4,6,8,10"
+    }
+   ],
+   "stderr_tail": "",
+   "system_pct": 50.69953364423718,
+   "foreign_pct": 5.063291139240507,
+   "wall_s": 1.954063892364502,
+   "cell": "S3D",
+   "share": 0,
+   "ny": 1,
+   "nq": 1,
+   "a2": "two",
+   "ctx": 2048,
+   "ms_median": 10.152,
+   "ms_mean": 10.303,
+   "ms_min": 9.841,
+   "ms_max": 14.024,
+   "units_per_layer": 4.0,
+   "ik_fail": 0,
+   "status": "VOID",
+   "round": 0
+  },
+  {
+   "arm": "E1_bn",
+   "cmd": [
+    "D:\\_THINGS\\Progetti\\SiliconLLM\\benchmarks\\stage3\\bin\\s3d_step.exe",
+    "--arm",
+    "E1_bn"
+   ],
+   "returncode": 0,
+   "config": [
+    {
+     "cell": "S3D",
+     "arm": "E1_bn",
+     "share": 0,
+     "trace": "-",
+     "pairs": 0,
+     "ny": 1,
+     "nq": 1,
+     "a2": "two",
+     "ctx": 2048,
+     "steps": 64,
+     "moe_layers": 31,
+     "experts_per_layer": 64,
+     "d": 4096,
+     "ffe": 1024,
+     "threads": 6,
+     "cores": "0,2,4,6,8,10"
+    }
+   ],
+   "stderr_tail": "",
+   "system_pct": 50.069060773480665,
+   "foreign_pct": 4.62707182320442,
+   "wall_s": 1.8946032524108887,
+   "cell": "S3D",
+   "share": 0,
+   "ny": 1,
+   "nq": 1,
+   "a2": "two",
+   "ctx": 2048,
+   "ms_median": 10.2,
+   "ms_mean": 10.315,
+   "ms_min": 9.866,
+   "ms_max": 13.725,
+   "units_per_layer": 4.0,
+   "ik_fail": 0,
+   "status": "VOID",
+   "round": 0
+  },
+  {
+   "arm": "E1_bn",
+   "cmd": [
+    "D:\\_THINGS\\Progetti\\SiliconLLM\\benchmarks\\stage3\\bin\\s3d_step.exe",
+    "--arm",
+    "E1_bn"
+   ],
+   "returncode": 0,
+   "config": [
+    {
+     "cell": "S3D",
+     "arm": "E1_bn",
+     "share": 0,
+     "trace": "-",
+     "pairs": 0,
+     "ny": 1,
+     "nq": 1,
+     "a2": "two",
+     "ctx": 2048,
+     "steps": 64,
+     "moe_layers": 31,
+     "experts_per_layer": 64,
+     "d": 4096,
+     "ffe": 1024,
+     "threads": 6,
+     "cores": "0,2,4,6,8,10"
+    }
+   ],
+   "stderr_tail": "",
+   "system_pct": 50.47425474254742,
+   "foreign_pct": 5.2168021680216805,
+   "wall_s": 1.924736738204956,
+   "cell": "S3D",
+   "share": 0,
+   "ny": 1,
+   "nq": 1,
+   "a2": "two",
+   "ctx": 2048,
+   "ms_median": 10.113,
+   "ms_mean": 10.308,
+   "ms_min": 9.872,
+   "ms_max": 14.412,
+   "units_per_layer": 4.0,
+   "ik_fail": 0,
+   "status": "VOID",
+   "round": 0
+  },
+  {
+   "arm": "E1_bn",
+   "cmd": [
+    "D:\\_THINGS\\Progetti\\SiliconLLM\\benchmarks\\stage3\\bin\\s3d_step.exe",
+    "--arm",
+    "E1_bn"
+   ],
+   "returncode": 0,
+   "config": [
+    {
+     "cell": "S3D",
+     "arm": "E1_bn",
+     "share": 0,
+     "trace": "-",
+     "pairs": 0,
+     "ny": 1,
+     "nq": 1,
+     "a2": "two",
+     "ctx": 2048,
+     "steps": 64,
+     "moe_layers": 31,
+     "experts_per_layer": 64,
+     "d": 4096,
+     "ffe": 1024,
+     "threads": 6,
+     "cores": "0,2,4,6,8,10"
+    }
+   ],
+   "stderr_tail": "",
+   "system_pct": 51.21951219512195,
+   "foreign_pct": 5.691056910569106,
+   "wall_s": 1.924290418624878,
+   "cell": "S3D",
+   "share": 0,
+   "ny": 1,
+   "nq": 1,
+   "a2": "two",
+   "ctx": 2048,
+   "ms_median": 10.19,
+   "ms_mean": 10.337,
+   "ms_min": 9.858,
+   "ms_max": 12.096,
+   "units_per_layer": 4.0,
+   "ik_fail": 0,
+   "status": "VOID",
+   "round": 0
+  },
+  {
+   "arm": "E1_bn",
+   "cmd": [
+    "D:\\_THINGS\\Progetti\\SiliconLLM\\benchmarks\\stage3\\bin\\s3d_step.exe",
+    "--arm",
+    "E1_bn"
+   ],
+   "returncode": 0,
+   "config": [
+    {
+     "cell": "S3D",
+     "arm": "E1_bn",
+     "share": 0,
+     "trace": "-",
+     "pairs": 0,
+     "ny": 1,
+     "nq": 1,
+     "a2": "two",
+     "ctx": 2048,
+     "steps": 64,
+     "moe_layers": 31,
+     "experts_per_layer": 64,
+     "d": 4096,
+     "ffe": 1024,
+     "threads": 6,
+     "cores": "0,2,4,6,8,10"
+    }
+   ],
+   "stderr_tail": "",
+   "system_pct": 50.642325895875594,
+   "foreign_pct": 5.409060175794456,
+   "wall_s": 1.930469274520874,
+   "cell": "S3D",
+   "share": 0,
+   "ny": 1,
+   "nq": 1,
+   "a2": "two",
+   "ctx": 2048,
+   "ms_median": 10.287,
+   "ms_mean": 10.544,
+   "ms_min": 9.869,
+   "ms_max": 22.41,
+   "units_per_layer": 4.0,
+   "ik_fail": 0,
+   "status": "VOID",
+   "round": 0
+  },
+  {
+   "arm": "E1_bn",
+   "cmd": [
+    "D:\\_THINGS\\Progetti\\SiliconLLM\\benchmarks\\stage3\\bin\\s3d_step.exe",
+    "--arm",
+    "E1_bn"
+   ],
+   "returncode": 0,
+   "config": [
+    {
+     "cell": "S3D",
+     "arm": "E1_bn",
+     "share": 0,
+     "trace": "-",
+     "pairs": 0,
+     "ny": 1,
+     "nq": 1,
+     "a2": "two",
+     "ctx": 2048,
+     "steps": 64,
+     "moe_layers": 31,
+     "experts_per_layer": 64,
+     "d": 4096,
+     "ffe": 1024,
+     "threads": 6,
+     "cores": "0,2,4,6,8,10"
+    }
+   ],
+   "stderr_tail": "",
+   "system_pct": 50.61391541609822,
+   "foreign_pct": 4.843110504774898,
+   "wall_s": 1.9204132556915283,
+   "cell": "S3D",
+   "share": 0,
+   "ny": 1,
+   "nq": 1,
+   "a2": "two",
+   "ctx": 2048,
+   "ms_median": 10.27,
+   "ms_mean": 10.383,
+   "ms_min": 9.848,
+   "ms_max": 11.65,
+   "units_per_layer": 4.0,
+   "ik_fail": 0,
+   "status": "VOID",
+   "round": 0
+  }
+ ],
+ "occ_bar_pct": 4.39,
+ "checks": {
+  "E1": {
+   "arm": "E1",
+   "experts": {
+    "rel_err": 0.007374,
+    "rel_err_wrong": 1.4538,
+    "two_cols": 0.0
+   },
+   "experts_down": {
+    "rel_err": 0.006987,
+    "rel_err_wrong": 1.4143,
+    "two_cols": 0.0
+   }
+  },
+  "E1_bn": {
+   "arm": "E1_bn",
+   "experts": {
+    "rel_err": 0.006907,
+    "rel_err_wrong": 1.4374,
+    "two_cols": 0.0
+   },
+   "experts_down": {
+    "rel_err": 0.00713,
+    "rel_err_wrong": 1.3991,
+    "two_cols": 0.0
+   }
+  },
+  "E1s": {
+   "arm": "E1s",
+   "experts": {
+    "rel_err": 0.007312,
+    "rel_err_wrong": 1.4385,
+    "two_cols": 0.0
+   },
+   "experts_down": {
+    "rel_err": 0.007004,
+    "rel_err_wrong": 1.4178,
+    "two_cols": 0.0
+   },
+   "slot": {
+    "rel_err": 0.006485,
+    "rel_err_wrong": 1.4503,
+    "two_cols": 0.0
+   }
+  },
+  "O": {
+   "arm": "O",
+   "organs": {
+    "rel_err": 0.007636,
+    "rel_err_wrong": 1.4622,
+    "two_cols": 0.0
+   }
+  },
+  "H": {
+   "arm": "H",
+   "head": {
+    "rel_err": 0.006297,
+    "rel_err_wrong": 1.3833,
+    "two_cols": 0.0
+   }
+  },
+  "A": {
+   "arm": "A",
+   "att_one_vs_two": 8.28e-07,
+   "ik_fail": 0
+  }
+ },
+ "preflight": {
+  "mean": 3.291930417495943,
+  "admissible": true
+ },
+ "verdict_input": "VOID: more than 5 replacements (E1_bn)"
+}
