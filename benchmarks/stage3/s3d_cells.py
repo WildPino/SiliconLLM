@@ -4,7 +4,8 @@ Arms (protocol S3D_BAL_IN_ENGINE_TWO_TOKEN_STEP_PROTOCOL_20261207.md), all in bi
   E1 (judged), E1_bn, E1s, E2_0, E2_2, E2_4, E2_tr (part 2's trace), O1, O2, H1, H2, A1, A2 (two queries in one call), A1_512.
 Before any timing: --check on E1, E1_bn, E1s, O, H and A (every path against a double product on dequantized rows, the wrong rows,
 two columns against one; attention with two queries in one call against two calls).  3 rounds, rotated; occupancy, pre-flight and
-replacements as S3C.  Every process states its CONFIG, checked against the arm's; the expert arms print the distinct experts read
+replacements as S3C.  The short arms (H, A) take more steps (1024, 512, 2048 at context 512), so that a process lasts seconds:
+the first session was VOID on H1, whose sub-second processes read 10-20% foreign occupancy against 3% for the others.  Every process states its CONFIG, checked against the arm's; the expert arms print the distinct experts read
 per layer.  The run prints numbers only; s3d_verdict.py reads them.
 
 chain: waits until part 1's parity and part 2's trace exist and PRENOTAZIONI.md's OCCUPATO holds no other row (every 10 minutes, at
@@ -47,11 +48,11 @@ ARMS = {
     "E2_tr": (["--arm", "E2_tr", "--trace", str(TRACE)], {"arm": "E2_tr", "trace": str(TRACE)}),
     "O1": (["--arm", "O", "--ny", "1"], {"arm": "O", "ny": 1}),
     "O2": (["--arm", "O", "--ny", "2"], {"arm": "O", "ny": 2}),
-    "H1": (["--arm", "H", "--ny", "1"], {"arm": "H", "ny": 1}),
-    "H2": (["--arm", "H", "--ny", "2"], {"arm": "H", "ny": 2}),
-    "A1": (["--arm", "A", "--ctx", "2048", "--nq", "1"], {"arm": "A", "ctx": 2048, "nq": 1}),
-    "A2": (["--arm", "A", "--ctx", "2048", "--nq", "2", "--a2", "one"], {"arm": "A", "ctx": 2048, "nq": 2, "a2": "one"}),
-    "A1_512": (["--arm", "A", "--ctx", "512", "--nq", "1"], {"arm": "A", "ctx": 512, "nq": 1}),
+    "H1": (["--arm", "H", "--ny", "1", "--steps", "1024"], {"arm": "H", "ny": 1}),
+    "H2": (["--arm", "H", "--ny", "2", "--steps", "1024"], {"arm": "H", "ny": 2}),
+    "A1": (["--arm", "A", "--ctx", "2048", "--nq", "1", "--steps", "512"], {"arm": "A", "ctx": 2048, "nq": 1}),
+    "A2": (["--arm", "A", "--ctx", "2048", "--nq", "2", "--a2", "one", "--steps", "512"], {"arm": "A", "ctx": 2048, "nq": 2, "a2": "one"}),
+    "A1_512": (["--arm", "A", "--ctx", "512", "--nq", "1", "--steps", "2048"], {"arm": "A", "ctx": 512, "nq": 1}),
 }
 CHECKS = {"E1": ["--arm", "E1"], "E1_bn": ["--arm", "E1_bn"], "E1s": ["--arm", "E1s"], "O": ["--arm", "O"], "H": ["--arm", "H"],
           "A": ["--arm", "A", "--ctx", "2048"]}

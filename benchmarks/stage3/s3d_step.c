@@ -101,19 +101,26 @@ static mat_t make(int type, unsigned rows, unsigned cols, unsigned count) {
         m.flat = big((size_t)m.flrb * total);   /* zero: every group four-level (mini flagged about 0.01% of its groups) */
         return m;
     }
-    {
+    {   /* 256 template rows, quantized once per (type, cols) */
+        static struct { int type; unsigned cols; uint8_t *tpl; } cache[8];
+        static unsigned ncache;
         const unsigned nt = 256;
-        float *src = malloc(sizeof(float) * cols * nt);
-        uint8_t *tpl;
+        uint8_t *tpl = NULL;
+        unsigned c;
         m.rb = ggml_row_size(type, cols);
-        tpl = malloc(m.rb * nt);
-        for (i = 0; i < (size_t)cols * nt; ++i) src[i] = 0.02f * gauss();
-        if (type == T_IQ2_KS) quantize_iq2_ks(src, tpl, nt, cols, NULL, NULL);
-        else if (type == T_IQ3_KS) quantize_iq3_ks(src, tpl, nt, cols, NULL, NULL);
-        else for (i = 0; i < nt; ++i) quantize_row_iq2_bn(src + i * cols, tpl + i * m.rb, cols);
+        for (c = 0; c < ncache; ++c) if (cache[c].type == type && cache[c].cols == cols) tpl = cache[c].tpl;
+        if (!tpl) {
+            float *src = malloc(sizeof(float) * cols * nt);
+            tpl = malloc(m.rb * nt);
+            for (i = 0; i < (size_t)cols * nt; ++i) src[i] = 0.02f * gauss();
+            if (type == T_IQ2_KS) quantize_iq2_ks(src, tpl, nt, cols, NULL, NULL);
+            else if (type == T_IQ3_KS) quantize_iq3_ks(src, tpl, nt, cols, NULL, NULL);
+            else for (i = 0; i < nt; ++i) quantize_row_iq2_bn(src + i * cols, tpl + i * m.rb, cols);
+            free(src);
+            if (ncache < 8) { cache[ncache].type = type; cache[ncache].cols = cols; cache[ncache].tpl = tpl; ++ncache; }
+        }
         m.data = big(m.rb * total);
         for (i = 0; i < total; ++i) memcpy(m.data + i * m.rb, tpl + (rnd64() % nt) * m.rb, m.rb);
-        free(src); free(tpl);
     }
     return m;
 }
@@ -143,15 +150,16 @@ static void seg_rows(const seg_t *s, unsigned a, unsigned b) {
         InterlockedIncrement(&g_ikfail);
 }
 
+/* every thread takes its slice of every segment, in 16-row units: segments of different cost (the slot's IQ3_KS rows, rows dotted
+   with two activations) are spread over all threads.  The engine's mv_worker cuts the job's rows into contiguous blocks, which is
+   balanced only when every segment costs the same; S3D's first session (VOID) showed it is not, here. */
 static void job_worker(int tid, void *p) {
     const job_t *j = p;
-    unsigned total = 0, i, a, b, base = 0;
-    for (i = 0; i < j->n; ++i) total += j->s[i].rows / 16;
-    a = (unsigned)((uint64_t)total * tid / g_nt) * 16; b = (unsigned)((uint64_t)total * (tid + 1) / g_nt) * 16;
-    for (i = 0; i < j->n && base < b; ++i) {
-        const unsigned lo = base, hi = base + j->s[i].rows;
-        if (hi > a) seg_rows(&j->s[i], (a > lo ? a : lo) - lo, (b < hi ? b : hi) - lo);
-        base = hi;
+    unsigned i;
+    for (i = 0; i < j->n; ++i) {
+        const unsigned n16 = j->s[i].rows / 16;
+        const unsigned a = (unsigned)((uint64_t)n16 * tid / g_nt) * 16, b = (unsigned)((uint64_t)n16 * (tid + 1) / g_nt) * 16;
+        if (b > a) seg_rows(&j->s[i], a, b);
     }
 }
 static void run_job(job_t *j) { run(job_worker, j); if (g_ikfail) { fprintf(stderr, "iqk_mul_mat refused a call\n"); exit(3); } }
