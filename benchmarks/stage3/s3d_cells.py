@@ -9,7 +9,8 @@ sessions 1 and 3 were VOID on processes of 0-3 s (H1 read 10-20% foreign occupan
 processes that free up to 16 GB), while 17 s processes read 3%.  Every process states its CONFIG, checked against the arm's; the expert arms print the distinct experts read
 per layer.  The run prints numbers only; s3d_verdict.py reads them.
 
-chain: waits until part 1's parity and part 2's trace exist and PRENOTAZIONI.md's OCCUPATO holds no other row (every 10 minutes, at
+chain: waits until part 1's parity and part 2's trace exist, the processes named by --wait-closed are not running, and
+PRENOTAZIONI.md's OCCUPATO holds no other row (every 10 minutes, at
 most 72 h), books itself, runs the cells, then s3d_verdict.py, and releases its row.
 
 Usage: python -I benchmarks/stage3/s3d_cells.py run --out benchmarks/stage3/results/s3d_cells.json [--dry]
@@ -161,6 +162,14 @@ def drop(lines: list[bytes], sec: bytes) -> list[bytes]:
     return lines[:s] + [x for x in lines[s:e] if TAG.encode() not in x] + lines[e:]
 
 
+def running(names: list[str]) -> list[str]:
+    """Which of these process names are running (tasklist, image names without .exe)."""
+    if not names:
+        return []
+    out = subprocess.run(["tasklist", "/fo", "csv", "/nh"], capture_output=True, text=True).stdout.lower()
+    return [n for n in names if f'"{n.lower()}.exe"' in out]
+
+
 def chain(a: argparse.Namespace) -> int:
     t0, need = time.time(), [RES / "s3d_parity.json", RES / "s3d_parity_planted.json", RES / "s3d_reuse.json", TRACE]
     while True:
@@ -168,12 +177,13 @@ def chain(a: argparse.Namespace) -> int:
         lines, _ = B.read()
         s, e = B.section(lines, b"OCCUPATO")
         busy = [x.decode("utf-8", "replace") for x in lines[s:e] if x.strip() and TAG.encode() not in x]
-        if not missing and not busy:
+        apps = running(a.wait_closed)
+        if not missing and not busy and not apps:
             break
         if time.time() - t0 > 72 * 3600:
             print(stamp(), "gave up after 72 h:", missing, busy, flush=True)
             return 1
-        print(stamp(), "waiting:", missing, [x[:60] for x in busy], flush=True)
+        print(stamp(), "waiting:", missing, [x[:60] for x in busy], apps, flush=True)
         time.sleep(600)
 
     def take(lines):
@@ -212,6 +222,8 @@ def main() -> int:
     r.add_argument("--trace", type=Path, default=TRACE, help="E2_tr's trace (default: part 2's)")
     r.set_defaults(fn=run)
     c = sp.add_parser("chain")
+    c.add_argument("--wait-closed", default="", type=lambda x: [y for y in x.split(",") if y],
+                   help="process names that must not be running (the fourth session read HWiNFO64 and Task Manager at 1.85%% together)")
     c.set_defaults(fn=chain)
     a = ap.parse_args()
     return a.fn(a)
