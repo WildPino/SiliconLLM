@@ -91,6 +91,7 @@ def one(arm: str, dry: bool) -> dict:
         rec["status"] = "FAILED"
         return rec
     rec.update(rows[0])
+    rec["cell_arm"], rec["arm"] = rows[0].get("arm"), arm   # the RESULT line names the cell's arm (E2, O, H, A), not the runner's
     rec["status"] = "OK" if foreign == foreign and foreign < S0.OCC_BAR else "VOID"
     return rec
 

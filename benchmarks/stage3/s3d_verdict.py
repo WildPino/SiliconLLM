@@ -34,11 +34,28 @@ def parity_ok(p: dict) -> bool:
     return 1 - p.get("top1_agreement", 0) <= A3_TOP1 and abs(p.get("nll_diff", 1)) <= NLL_TOL
 
 
+def arm_of(p: dict) -> str:
+    """The arm a process ran, read from its command line.  s3d_cells.py up to 318bdfd let the cell's RESULT line overwrite its own
+    arm name with the cell's (E2, O, H, A), so the name comes from the arguments, which the runner checked against CONFIG."""
+    cmd = [str(x) for x in p.get("cmd", [])]
+    if "--arm" not in cmd:
+        return p.get("arm", "")
+    opt = lambda k, d: cmd[cmd.index(k) + 1] if k in cmd else d  # noqa: E731
+    a = opt("--arm", "")
+    if a == "E2":
+        return f"E2_{opt('--share', '0')}"
+    if a in ("O", "H"):
+        return f"{a}{opt('--ny', '1')}"
+    if a == "A":
+        return "A1_512" if opt("--ctx", "2048") == "512" else f"A{opt('--nq', '1')}"
+    return a
+
+
 def judge(cells: dict, par: dict, planted: dict, reuse: dict) -> dict:
     why = []
     if cells.get("verdict_input") != "COMPLETE":
         why.append(f"run: {cells.get('verdict_input')}")
-    ok = {x: [p for p in cells.get("processes", []) if p.get("status") == "OK" and p.get("arm") == x] for x in ARMS}
+    ok = {x: [p for p in cells.get("processes", []) if p.get("status") == "OK" and arm_of(p) == x] for x in ARMS}
     missing = [x for x, v in ok.items() if not v]
     if missing:
         return {"label": "VOID", "why": why + [f"no OK process: {missing}"]}
@@ -122,6 +139,12 @@ def selftest() -> int:
         ("void missing arm", J(cells(drop="E2_tr"))["label"] == "VOID"),
         ("void sharing not done", J(cells(units={"E2_4": 8.0}))["label"] == "VOID"),
         ("void run", J(cells(status="VOID: pre-flight occupancy"))["label"] == "VOID"),
+        ("names from the command", [arm_of({"arm": "E2", "cmd": ["x", "--arm", "E2", "--share", "2"]}),
+                                    arm_of({"arm": "O", "cmd": ["x", "--arm", "O", "--ny", "2"]}),
+                                    arm_of({"arm": "A", "cmd": ["x", "--arm", "A", "--ctx", "512", "--nq", "1"]}),
+                                    arm_of({"arm": "A", "cmd": ["x", "--arm", "A", "--ctx", "2048", "--nq", "2", "--a2", "one"]}),
+                                    arm_of({"arm": "E2_tr", "cmd": ["x", "--arm", "E2_tr", "--trace", "t"]})]
+         == ["E2_2", "O2", "A1_512", "A2", "E2_tr"]),
     ]
     bad = [n for n, ok in cases if not ok]
     print(f"selftest {'PASS' if not bad else 'FAIL'} {len(cases) - len(bad)}/{len(cases)}", bad or "")
