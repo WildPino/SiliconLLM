@@ -1,0 +1,106 @@
+{
+ "time": "2026-12-08 10:28:54",
+ "ntok": 4096,
+ "reps": 5,
+ "rows": [
+  {
+   "arm": "e2k",
+   "threads": 1,
+   "tok_s": [
+    66.57,
+    66.68,
+    66.68,
+    66.68,
+    66.72
+   ],
+   "median": 66.68,
+   "rss_gb": 0.069,
+   "config": "CONFIG model=E:/SiliconLLM_Artifacts/sparse_capacity/f5\\e2k.sc5 V=2048 D=256 L=8 swa=5 E=2048 n1=64 n2=32 k=128 h=8 threads=1 plant_a2=0 core_MB=19.7 bank_MB=43.0 load_s=0.02 rss_GB=0.069 private_GB=0.066"
+  },
+  {
+   "arm": "e8k",
+   "threads": 1,
+   "tok_s": [
+    66.27,
+    66.28,
+    66.24,
+    66.22,
+    66.29
+   ],
+   "median": 66.27,
+   "rss_gb": 0.198,
+   "config": "CONFIG model=E:/SiliconLLM_Artifacts/sparse_capacity/f5\\e8k.sc5 V=2048 D=256 L=8 swa=5 E=8192 n1=128 n2=64 k=128 h=8 threads=1 plant_a2=0 core_MB=19.9 bank_MB=172.0 load_s=0.05 rss_GB=0.198 private_GB=0.195"
+  },
+  {
+   "arm": "e32k",
+   "threads": 1,
+   "tok_s": [
+    65.72,
+    65.7,
+    65.76,
+    65.75,
+    65.72
+   ],
+   "median": 65.72,
+   "rss_gb": 0.715,
+   "config": "CONFIG model=E:/SiliconLLM_Artifacts/sparse_capacity/f5\\e32k.sc5 V=2048 D=256 L=8 swa=5 E=32768 n1=256 n2=128 k=128 h=8 threads=1 plant_a2=0 core_MB=20.3 bank_MB=687.9 load_s=0.17 rss_GB=0.714 private_GB=0.713"
+  },
+  {
+   "arm": "e2k",
+   "threads": 6,
+   "tok_s": [
+    209.6,
+    211.0,
+    209.4,
+    211.06,
+    209.36
+   ],
+   "median": 209.6,
+   "rss_gb": 0.069,
+   "config": "CONFIG model=E:/SiliconLLM_Artifacts/sparse_capacity/f5\\e2k.sc5 V=2048 D=256 L=8 swa=5 E=2048 n1=64 n2=32 k=128 h=8 threads=6 plant_a2=0 core_MB=19.7 bank_MB=43.0 load_s=0.02 rss_GB=0.069 private_GB=0.066"
+  },
+  {
+   "arm": "e8k",
+   "threads": 6,
+   "tok_s": [
+    203.95,
+    204.61,
+    205.1,
+    205.63,
+    203.49
+   ],
+   "median": 204.61,
+   "rss_gb": 0.198,
+   "config": "CONFIG model=E:/SiliconLLM_Artifacts/sparse_capacity/f5\\e8k.sc5 V=2048 D=256 L=8 swa=5 E=8192 n1=128 n2=64 k=128 h=8 threads=6 plant_a2=0 core_MB=19.9 bank_MB=172.0 load_s=0.05 rss_GB=0.198 private_GB=0.195"
+  },
+  {
+   "arm": "e32k",
+   "threads": 6,
+   "tok_s": [
+    198.74,
+    198.18,
+    198.46,
+    199.26,
+    199.52
+   ],
+   "median": 198.74,
+   "rss_gb": 0.715,
+   "config": "CONFIG model=E:/SiliconLLM_Artifacts/sparse_capacity/f5\\e32k.sc5 V=2048 D=256 L=8 swa=5 E=32768 n1=256 n2=128 k=128 h=8 threads=6 plant_a2=0 core_MB=20.3 bank_MB=687.9 load_s=0.17 rss_GB=0.714 private_GB=0.713"
+  },
+  {
+   "arm": "e2k",
+   "threads": 1,
+   "tok_s": [
+    66.74,
+    66.77,
+    66.75,
+    66.78,
+    66.77
+   ],
+   "median": 66.77,
+   "rss_gb": 0.069,
+   "config": "CONFIG model=E:/SiliconLLM_Artifacts/sparse_capacity/f5\\e2k.sc5 V=2048 D=256 L=8 swa=5 E=2048 n1=64 n2=32 k=128 h=8 threads=1 plant_a2=0 core_MB=19.7 bank_MB=43.0 load_s=0.02 rss_GB=0.069 private_GB=0.066",
+   "repeat": true
+  }
+ ]
+}

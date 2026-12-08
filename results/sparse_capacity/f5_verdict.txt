@@ -1,0 +1,12 @@
+e2k   1 thread(s): median 66.7 tok/s, min 66.6, max 66.7, RSS 0.069 GB
+e8k   1 thread(s): median 66.3 tok/s, min 66.2, max 66.3, RSS 0.198 GB
+e32k  1 thread(s): median 65.7 tok/s, min 65.7, max 65.8, RSS 0.715 GB
+e2k   6 thread(s): median 209.6 tok/s, min 209.4, max 211.1, RSS 0.069 GB
+e8k   6 thread(s): median 204.6 tok/s, min 203.5, max 205.6, RSS 0.198 GB
+e32k  6 thread(s): median 198.7 tok/s, min 198.2, max 199.5, RSS 0.715 GB
+control: e2k against itself, ratio of medians 1.001 (worst 1.000)
+G-T (1 thread): e32k / e8k median 0.992 (>= 0.8), worst 0.991 (> 0.75) -> PASS
+reading, 6 threads: e32k / e8k median 0.971
+G-P e8k: PARITY PASS
+G-P e32k: PARITY PASS
+D-M, PHASE 5: PASS
