@@ -54,7 +54,7 @@ typedef struct {
     float *qkv,*o;                                                                    // SWA
     float *norm2,*rq,*K1,*K2,*b1,*b2;                                                 // router
     uint8_t *cg,*cu,*cd; float *sg,*su,*sd;                                           // bank: codes, scales
-    float *hs,*cbuf; float *kr,*vr; long cnt;                                         // state
+    float *hs,*cbuf; float *kr,*vr; int64_t cnt;                                         // state
 } Layer;
 static Cfg C; static Layer* LY; static float *emb,*normf,*head;
 static int plant_a2 = 0, g_debug = 0;
@@ -70,6 +70,8 @@ static void load(const char* path){
     int32_t hd[32]; if(fread(hd,4,32,f)!=32 || hd[0]!=0x4d354353 || hd[1]!=1){ fprintf(stderr,"bad header\n"); exit(1);}
     int* c=&C.V; for(int i=0;i<17;i++) c[i]=hd[2+i];
     if(C.D%32 || C.h!=8 || C.D!=256){ fprintf(stderr,"unsupported shape (D %d, h %d)\n",C.D,C.h); exit(1);}
+    if((int64_t)C.n1*C.n2!=C.E || C.k>C.E || C.k<1){ fprintf(stderr,"bad router shape\n"); exit(1);}  // expert ids fit an int
+    // every weight offset below is size_t (64 bit); ints hold only shapes and per-layer indices (< E h, < 2^31)
     emb=rdf(f,(size_t)C.V*C.D); LY=calloc(C.L,sizeof(Layer));
     for(int l=0;l<C.L;l++){ Layer* y=&LY[l]; int Dn=C.Dn;
         y->norm=rdf(f,C.D);
@@ -214,9 +216,9 @@ static void forward_token(int tok,float* logits){
             int slot=(int)(y->cnt%C.win); memcpy(y->kr+(size_t)slot*D,xz+D,D*4); memcpy(y->vr+(size_t)slot*D,xz+2*D,D*4); y->cnt++;
             int n=y->cnt<C.win?(int)y->cnt:C.win; int hdim=D/C.H; float scl=sqrtf((float)hdim);
             for(int hh=0;hh<C.H;hh++){ const float* qh=xz+hh*hdim; float m=-INFINITY;
-                for(int a=0;a<n;a++){ long pos=y->cnt-n+a; int s=(int)(pos%C.win); att[a]=dotf(qh,y->kr+(size_t)s*D+hh*hdim,hdim)/scl; if(att[a]>m) m=att[a]; }
+                for(int a=0;a<n;a++){ int64_t pos=y->cnt-n+a; int s=(int)(pos%C.win); att[a]=dotf(qh,y->kr+(size_t)s*D+hh*hdim,hdim)/scl; if(att[a]>m) m=att[a]; }
                 float z=0; for(int a=0;a<n;a++){ att[a]=expf(att[a]-m); z+=att[a]; }
-                for(int j=0;j<hdim;j++){ float acc=0; for(int a=0;a<n;a++){ long pos=y->cnt-n+a; int s=(int)(pos%C.win); acc+=(att[a]/z)*y->vr[(size_t)s*D+hh*hdim+j]; } yb[hh*hdim+j]=acc; } }
+                for(int j=0;j<hdim;j++){ float acc=0; for(int a=0;a<n;a++){ int64_t pos=y->cnt-n+a; int s=(int)(pos%C.win); acc+=(att[a]/z)*y->vr[(size_t)s*D+hh*hdim+j]; } yb[hh*hdim+j]=acc; } }
             matvec(y->o,yb,tmp,D,D); for(int i=0;i<D;i++) x[i]+=tmp[i];
         } else {
             matvec(y->in_proj,xn,xz,2*Dn,D);
@@ -246,10 +248,10 @@ static void alloc_work(void){
     q=xmalloc(C.dk*4); s1=xmalloc(C.n1*4); s2=xmalloc(C.n2*4); v1=xmalloc(C.n1*4); v2=xmalloc(C.n2*4); i1=xmalloc(C.n1*4); i2=xmalloc(C.n2*4);
 }
 
-static uint16_t* load_ids(const char* path,long long off,long n){
+static uint16_t* load_ids(const char* path,int64_t off,int64_t n){
     FILE* f=fopen(path,"rb"); if(!f){ fprintf(stderr,"no ids %s\n",path); exit(1);}
-    uint16_t* ids=malloc((size_t)n*2); _fseeki64(f,(long long)off*2,SEEK_SET);
-    if((long)fread(ids,2,n,f)!=n){ fprintf(stderr,"short ids\n"); exit(1);} fclose(f); return ids;
+    uint16_t* ids=malloc((size_t)n*2); if(off<0 || n<=0 || _fseeki64(f,off*2,SEEK_SET)!=0){ fprintf(stderr,"bad ids offset\n"); exit(1);}
+    if((int64_t)fread(ids,2,(size_t)n,f)!=n){ fprintf(stderr,"short ids\n"); exit(1);} fclose(f); return ids;
 }
 
 int main(int argc,char** argv){
@@ -266,17 +268,17 @@ int main(int argc,char** argv){
            argv[1],C.V,C.D,C.L,C.swa,C.E,C.n1,C.n2,C.k,C.h,threads,plant_a2,core_bytes/1e6,bank_bytes/1e6,now_s()-t0,rss_gb(),priv_gb());
     float* lg=xmalloc((size_t)C.V*4);
     if(!strcmp(argv[2],"--dump")){
-        const char* idp=argv[3]; long long off=strtoll(argv[4],NULL,10); long ntok=atol(argv[5]),seq=atol(argv[6]); const char* outp=argv[7];
+        const char* idp=argv[3]; int64_t off=strtoll(argv[4],NULL,10), ntok=strtoll(argv[5],NULL,10), seq=strtoll(argv[6],NULL,10); const char* outp=argv[7];
         uint16_t* ids=load_ids(idp,off,ntok); FILE* fo=fopen(outp,"wb"); double t1=now_s();
-        for(long t=0;t<ntok;t++){ if(t%seq==0) reset(); forward_token(ids[t],lg); fwrite(lg,4,C.V,fo); }
-        fclose(fo); printf("DUMP %ld tokens, %.1f tok/s, rss_GB=%.3f\n",ntok,ntok/(now_s()-t1),rss_gb()); return 0;
+        for(int64_t t=0;t<ntok;t++){ if(t%seq==0) reset(); forward_token(ids[t],lg); fwrite(lg,4,C.V,fo); }
+        fclose(fo); printf("DUMP %lld tokens, %.1f tok/s, rss_GB=%.3f\n",(long long)ntok,ntok/(now_s()-t1),rss_gb()); return 0;
     }
     if(!strcmp(argv[2],"--bench")){
-        const char* idp=argv[3]; long long off=strtoll(argv[4],NULL,10); long ntok=atol(argv[5]);
+        const char* idp=argv[3]; int64_t off=strtoll(argv[4],NULL,10), ntok=strtoll(argv[5],NULL,10);
         uint16_t* ids=load_ids(idp,off,ntok); double best=0; double* r=malloc(sizeof(double)*reps); double chk=0;
-        reset(); for(long t=0;t<64&&t<ntok;t++) forward_token(ids[t],lg);                 // warm-up
-        for(int rp=0;rp<reps;rp++){ reset(); double t1=now_s(); for(long t=0;t<ntok;t++){ forward_token(ids[t],lg); } r[rp]=ntok/(now_s()-t1); if(r[rp]>best) best=r[rp]; chk+=lg[0]; }
-        printf("BENCH tok/s:"); for(int rp=0;rp<reps;rp++) printf(" %.2f",r[rp]); printf("  (ntok %ld, threads %d, rss_GB %.3f, check %.6g)\n",ntok,threads,rss_gb(),chk);
+        reset(); for(int64_t t=0;t<64&&t<ntok;t++) forward_token(ids[t],lg);                 // warm-up
+        for(int rp=0;rp<reps;rp++){ reset(); double t1=now_s(); for(int64_t t=0;t<ntok;t++){ forward_token(ids[t],lg); } r[rp]=ntok/(now_s()-t1); if(r[rp]>best) best=r[rp]; chk+=lg[0]; }
+        printf("BENCH tok/s:"); for(int rp=0;rp<reps;rp++) printf(" %.2f",r[rp]); printf("  (ntok %lld, threads %d, rss_GB %.3f, check %.6g)\n",(long long)ntok,threads,rss_gb(),chk);
         return 0;
     }
     fprintf(stderr,"unknown mode %s\n",argv[2]); return 1;
