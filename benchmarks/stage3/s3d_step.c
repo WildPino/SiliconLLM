@@ -42,8 +42,9 @@ extern bool iqk_mul_mat(long Nx, long Ny, long ne00, int typeA, const void *A, l
                         float *C, long stride_C, int ith, int nth);
 
 #define NMOE 31U
-#define NEXP 64U
-#define VOC 157184U
+#define MAXEXP 256U
+static unsigned NEXP = 64;   /* experts per layer: 64, or flash's 256 (--nexp, amendment 1) */
+static unsigned VOC = 157184;   /* the head's rows; --voc 4096 (4.2 MB, inside L3) is amendment 1's planted control */
 #define QKVR 5120U
 
 /* a JSON string: backslashes and quotes escaped (Windows paths) */
@@ -135,8 +136,32 @@ typedef struct {
 typedef struct { seg_t s[24]; unsigned n; } job_t;
 static volatile LONG g_ikfail;
 
+/* amendment 1, --read: each segment's rows are read (AVX2 loads, xor) and not dotted, through the same jobs and split: the
+   least time the arm's own bytes take in this pool, against which the dotted arm is compared */
+static int g_read;
+static volatile LONG64 g_rsink;
+static uint64_t g_bytes;   /* weight bytes the step's jobs cover (rows x row bytes, bal's flag bits included) */
+static void read_bytes(const uint8_t *p, size_t n) {
+    __m256i a0 = _mm256_setzero_si256(), a1 = a0, a2 = a0, a3 = a0;
+    size_t i = 0;
+    uint64_t t = 0, w[4];
+    for (; i + 128 <= n; i += 128) {
+        a0 = _mm256_xor_si256(a0, _mm256_loadu_si256((const __m256i *)(p + i)));
+        a1 = _mm256_xor_si256(a1, _mm256_loadu_si256((const __m256i *)(p + i + 32)));
+        a2 = _mm256_xor_si256(a2, _mm256_loadu_si256((const __m256i *)(p + i + 64)));
+        a3 = _mm256_xor_si256(a3, _mm256_loadu_si256((const __m256i *)(p + i + 96)));
+    }
+    for (; i < n; ++i) t ^= p[i];
+    _mm256_storeu_si256((__m256i *)w, _mm256_xor_si256(_mm256_xor_si256(a0, a1), _mm256_xor_si256(a2, a3)));
+    InterlockedXor64(&g_rsink, (LONG64)(t ^ w[0] ^ w[1] ^ w[2] ^ w[3]));
+}
 static void seg_rows(const seg_t *s, unsigned a, unsigned b) {
     const mat_t *m = s->m;
+    if (g_read) {
+        read_bytes(m->data + ((size_t)s->r0 + a) * m->rb, (size_t)(b - a) * m->rb);
+        if (m->flat) read_bytes(m->flat + ((size_t)s->r0 + a) * m->flrb, (size_t)(b - a) * m->flrb);
+        return;
+    }
     if (m->type == 0) {
         unsigned r, j;
         for (r = a; r < b; ++r) {
@@ -162,7 +187,10 @@ static void job_worker(int tid, void *p) {
         if (b > a) seg_rows(&j->s[i], a, b);
     }
 }
-static void run_job(job_t *j) { run(job_worker, j); if (g_ikfail) { fprintf(stderr, "iqk_mul_mat refused a call\n"); exit(3); } }
+static void run_job(job_t *j) {
+    unsigned i;
+    for (i = 0; i < j->n; ++i) g_bytes += (uint64_t)j->s[i].rows * (j->s[i].m->rb + j->s[i].m->flrb);
+    run(job_worker, j); if (g_ikfail) { fprintf(stderr, "iqk_mul_mat refused a call\n"); exit(3); } }
 
 /* -------------------------------------------------------------------- experts -- */
 typedef struct { unsigned id; int slot; unsigned ntok, tok[2]; } unit_t;
@@ -368,8 +396,12 @@ int main(int argc, char **argv) {
         else if (!strcmp(argv[a], "--trace")) trace = argv[++a];
         else if (!strcmp(argv[a], "--threads")) g_nt = atoi(argv[++a]);
         else if (!strcmp(argv[a], "--check")) chk = 1;
+        else if (!strcmp(argv[a], "--nexp")) NEXP = (unsigned)atoi(argv[++a]);
+        else if (!strcmp(argv[a], "--read")) g_read = 1;
+        else if (!strcmp(argv[a], "--voc")) VOC = (unsigned)atoi(argv[++a]);
         else { fprintf(stderr, "unknown argument %s\n", argv[a]); return 2; }
     }
+    if (NEXP != 64 && NEXP != 256) { fprintf(stderr, "--nexp 64|256\n"); return 2; }
     if (share != 0 && share != 2 && share != 4) { fprintf(stderr, "--share 0|2|4\n"); return 2; }
     if (ny < 1 || ny > 2 || nq < 1 || nq > 2) { fprintf(stderr, "--ny and --nq are 1 or 2\n"); return 2; }
     g_attik = 1; g_kvq8 = 1;
@@ -402,7 +434,7 @@ int main(int argc, char **argv) {
         for (t = 0; t < 2; ++t) for (i = 0; i < D; ++i) X[t][i] = gauss();
         for (st = 0; st < steps + 8; ++st)
             for (l = 0; l < NMOE; ++l) {
-                unsigned perm[NEXP], m = 0, map_from[8], map_to[8], nmap = 0;
+                unsigned perm[MAXEXP], m = 0, map_from[8], map_to[8], nmap = 0;
                 for (i = 0; i < NEXP; ++i) perm[i] = i;
                 for (i = 0; i < 8; ++i) { unsigned r = i + (unsigned)(rnd64() % (NEXP - i)), x = perm[i]; perm[i] = perm[r]; perm[r] = x; }
                 if (tr) {   /* the pair's ids, mapped to distinct experts: overlap kept */
@@ -453,8 +485,8 @@ int main(int argc, char **argv) {
     printf("CONFIG {\"cell\": \"S3D\", \"arm\": \"%s\", \"share\": %u, \"trace\": ", arm, share);
     json_str(trace ? trace : "-");
     printf(", \"pairs\": %u, \"ny\": %u, \"nq\": %u, \"a2\": \"%s\", "
-           "\"ctx\": %u, \"steps\": %u, \"moe_layers\": %u, \"experts_per_layer\": %u, \"d\": %u, \"ffe\": %u, \"threads\": %d, \"cores\": \"%s\"}\n",
-           npairs, ny, nq, a2, ctx, steps, NMOE, NEXP, D, FFE, g_nt, g_cores);
+           "\"ctx\": %u, \"steps\": %u, \"moe_layers\": %u, \"experts_per_layer\": %u, \"read\": %d, \"voc\": %u, \"d\": %u, \"ffe\": %u, \"threads\": %d, \"cores\": \"%s\"}\n",
+           npairs, ny, nq, a2, ctx, steps, NMOE, NEXP, g_read, VOC, D, FFE, g_nt, g_cores);
     fflush(stdout);
     if (chk) {
         double e, w, c2;
@@ -495,12 +527,14 @@ int main(int argc, char **argv) {
         else if (arm[0] == 'H') ik_mv(&HEAD, OX[0], ny, HO, VOC, NULL, NULL);
         else for (l = 0; l < NL; ++l) attention(l, ctx, nq, !strcmp(a2, "one"));
         if (st >= 8) tm[st - 8] = now_s() - t0;
-        if (st == 7) g_units = g_layers = 0;
+        if (st == 7) g_units = g_layers = g_bytes = 0;
     }
     for (i = 0; i < steps; ++i) sum += tm[i];
     qsort(tm, steps, sizeof(double), cmpd);
     printf("RESULT {\"cell\": \"S3D\", \"arm\": \"%s\", \"share\": %u, \"ny\": %u, \"nq\": %u, \"a2\": \"%s\", \"ctx\": %u, \"ms_median\": %.3f, "
-           "\"ms_mean\": %.3f, \"ms_min\": %.3f, \"ms_max\": %.3f, \"units_per_layer\": %.3f, \"ik_fail\": %ld}\n",
-           arm, share, ny, nq, a2, ctx, 1e3 * tm[steps / 2], 1e3 * sum / steps, 1e3 * tm[0], 1e3 * tm[steps - 1], g_layers ? (double)g_units / g_layers : 0.0, (long)(g_ik_fail + g_ikfail));
+           "\"ms_mean\": %.3f, \"ms_min\": %.3f, \"ms_max\": %.3f, \"units_per_layer\": %.3f, \"ik_fail\": %ld, \"nexp\": %u, \"read\": %d, "
+           "\"bytes_per_step\": %.0f, \"gb_s\": %.3f}\n",
+           arm, share, ny, nq, a2, ctx, 1e3 * tm[steps / 2], 1e3 * sum / steps, 1e3 * tm[0], 1e3 * tm[steps - 1], g_layers ? (double)g_units / g_layers : 0.0, (long)(g_ik_fail + g_ikfail),
+           NEXP, g_read, (double)g_bytes / steps, (double)g_bytes / steps / tm[steps / 2] / 1e9);
     ExitProcess(0);
 }
