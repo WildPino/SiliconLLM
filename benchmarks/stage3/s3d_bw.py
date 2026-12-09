@@ -16,6 +16,7 @@ Usage: python -I benchmarks/stage3/s3d_bw.py run --out benchmarks/stage3/results
 from __future__ import annotations
 
 import argparse
+import ctypes
 import json
 import os
 import subprocess
@@ -36,7 +37,7 @@ DR_LOG = Path("E:/SiliconLLM_Artifacts/sparse_capacity/dr/chain.out.log")
 DR_PAUSE = Path("E:/SiliconLLM_Artifacts/sparse_capacity/dr/PAUSE")
 DR_TAG = b"Sparse Capacity: run D-R"
 TAG = "S3D emendamento 1"
-ROW = ("| {pid} | SiliconLLM, tappa 3 S3D emendamento 1: le righe legate alla banda (s3d_bw.py) | no | tutta | ~30 GB | si | {start} "
+ROW = ("| {pid} | SiliconLLM, tappa 3 S3D emendamento 1b: le righe legate alla banda (s3d_bw.py) | no | tutta | ~30 GB | si | {start} "
        "| ~30 min | BENCHMARK: nessuno lanci nulla finche c'e questa riga; il run D-R e in pausa (PAUSE); log C:/SiliconLLM_fast/s3d_bw.out.log |")
 
 ARMS = {
@@ -58,6 +59,93 @@ ARMS = {
 
 def stamp() -> str:
     return time.strftime("%Y-%m-%d %H:%M:%S")
+
+
+# Amendment 1b.  The first session was VOID on E1_256 alone: six processes read 6.6-8.0% foreign occupancy beside E1's 0.77% and
+# E1_rd's 1.47%, after a 0.41% pre-flight.  The load comes with the 25.8 GB table and leaves with it: kernel time that no readable
+# process owns (System and the memory manager cannot be read without elevation).  For the 256 arms the gate therefore reads what it
+# can name: every readable process's CPU over the cell's interval (the cell and this runner excepted), plus the whole machine in a
+# 5 s window before the cell and one after it, each past the previous process's teardown.  E1_256_spin, planted: E1_256 beside a
+# one-thread spinner (8.3% of the machine), which the gate must refuse.
+BIG = ("E1_256", "E1_256_rd")
+SPIN = "E1_256_spin"
+WIN_S, TEARDOWN_S = 5, 10
+
+
+class _FT(ctypes.Structure):
+    _fields_ = [("lo", ctypes.c_ulong), ("hi", ctypes.c_ulong)]
+
+    def val(self) -> int:
+        return (self.hi << 32) | self.lo
+
+
+def cpu_by_process() -> dict:
+    """{(pid, creation time): kernel + user ticks} for every process this user can read."""
+    k, ps = ctypes.windll.kernel32, ctypes.windll.psapi
+    pids, need = (ctypes.c_ulong * 8192)(), ctypes.c_ulong()
+    if not ps.EnumProcesses(pids, ctypes.sizeof(pids), ctypes.byref(need)):
+        raise SystemExit("EnumProcesses failed: no named-occupancy instrument.  STOP.")
+    out = {}
+    for pid in pids[: need.value // ctypes.sizeof(ctypes.c_ulong)]:
+        h = k.OpenProcess(0x1000, False, pid)   # PROCESS_QUERY_LIMITED_INFORMATION
+        if not h:
+            continue
+        c, e, kk, u = _FT(), _FT(), _FT(), _FT()
+        if k.GetProcessTimes(h, ctypes.byref(c), ctypes.byref(e), ctypes.byref(kk), ctypes.byref(u)):
+            out[(pid, c.val())] = kk.val() + u.val()
+        k.CloseHandle(h)
+    return out
+
+
+def machine(seconds: float) -> float:
+    s = E44.watch(seconds)
+    return sum(s) / len(s) if s else float("nan")
+
+
+def one_big(arm: str, dry: bool) -> dict:
+    """C.one for the 256 arms, with the named gate; E1_256_spin runs E1_256 beside the planted spinner."""
+    args, want = ARMS["E1_256" if arm == SPIN else arm]
+    cmd = [str(C.CELL)] + args + (["--steps", "4"] if dry else [])
+    want = dict(want, steps=int(cmd[len(cmd) - 1 - cmd[::-1].index("--steps") + 1]))
+    before = float("nan")
+    if not dry:
+        time.sleep(C.SETTLE_S - WIN_S)
+        before = machine(WIN_S)
+    t0 = time.time()
+    a0, s0 = cpu_by_process(), E44._system_times()
+    split = E44.Split()
+    proc = subprocess.Popen(cmd, stdout=subprocess.PIPE, stderr=subprocess.PIPE)
+    spin = subprocess.Popen([sys.executable, "-I", "-c", "import time\nt = time.time()\nwhile time.time() - t < 900: pass"]) if arm == SPIN else None
+    out, err = proc.communicate()
+    system, foreign = split.close(E44._process_times(int(proc._handle)))
+    a1, s1 = cpu_by_process(), E44._system_times()   # before the spinner is killed: a process that has exited cannot be read
+    if spin:
+        spin.kill()
+        spin.wait()
+    total = (s1[1] - s0[1]) + (s1[2] - s0[2])
+    mine = {os.getpid(), proc.pid}
+    named_by = {pid: t - a0.get((pid, ct), 0) for (pid, ct), t in a1.items() if pid not in mine and t - a0.get((pid, ct), 0) > 0}
+    named = 100.0 * sum(named_by.values()) / total if total > 0 else float("nan")
+    after = float("nan")
+    if not dry:
+        time.sleep(TEARDOWN_S)
+        after = machine(WIN_S)
+    lines = out.decode(errors="replace").splitlines()
+    config = [json.loads(x[7:]) for x in lines if x.startswith("CONFIG ")]
+    rows = [json.loads(x[7:]) for x in lines if x.startswith("RESULT ")]
+    top = sorted(named_by.items(), key=lambda kv: -kv[1])[:5]
+    rec = {"arm": arm, "cmd": cmd, "returncode": proc.returncode, "config": config, "stderr_tail": err.decode(errors="replace")[-300:],
+           "system_pct": system, "foreign_pct": foreign, "named_foreign_pct": named, "unnamed_pct": foreign - named,
+           "named_top": [[pid, 100.0 * t / total] for pid, t in top], "before_pct": before, "after_pct": after,
+           "spinner_pid": spin.pid if spin else None, "wall_s": time.time() - t0, "gate": "named"}
+    if proc.returncode or len(config) != 1 or len(rows) != 1 or any(config[0].get(k) != v for k, v in want.items()):
+        rec["status"] = "FAILED"
+        return rec
+    rec.update(rows[0])
+    rec["cell_arm"], rec["arm"] = rows[0].get("arm"), arm
+    clean = named == named and named < S0.OCC_BAR and (dry or (before < S0.OCC_BAR and after < S0.OCC_BAR))
+    rec["status"] = "OK" if clean else "VOID"
+    return rec
 
 
 def e30(dry: bool) -> dict:
@@ -95,7 +183,8 @@ def run(a: argparse.Namespace) -> int:
     def save():
         a.out.parent.mkdir(parents=True, exist_ok=True)
         a.out.write_text(json.dumps(rep, indent=1) + "\n", encoding="utf-8")
-    print("CONFIG", json.dumps({k: rep[k] for k in ("cell_sha256", "e30_sha256", "rounds")}), list(ARMS) + ["E30"], flush=True)
+    rep["gate_256"] = {"arms": list(BIG) + [SPIN], "named_and_windows_below_pct": S0.OCC_BAR, "window_s": WIN_S, "teardown_s": TEARDOWN_S}
+    print("CONFIG", json.dumps({k: rep[k] for k in ("cell_sha256", "e30_sha256", "rounds", "gate_256")}), list(ARMS) + ["E30", SPIN], flush=True)
     save()
     if not a.dry:
         pre = E44.watch(S0.PREFLIGHT_SECONDS)
@@ -107,9 +196,9 @@ def run(a: argparse.Namespace) -> int:
             return 1
     names, repl = list(ARMS) + ["E30"], {}
     for r in range(1 if a.dry else ROUNDS):
-        for arm in names[r % len(names):] + names[:r % len(names)]:
+        for arm in names[r % len(names):] + names[:r % len(names)] + ([SPIN] if r == 0 else []):
             while True:
-                rec = e30(a.dry) if arm == "E30" else C.one(arm, a.dry)
+                rec = e30(a.dry) if arm == "E30" else one_big(arm, a.dry) if arm in BIG + (SPIN,) else C.one(arm, a.dry)
                 rec["round"] = r
                 rep["processes"].append(rec)
                 save()
@@ -119,7 +208,7 @@ def run(a: argparse.Namespace) -> int:
                     rep["verdict_input"] = f"VOID: {arm} failed"
                     save()
                     return 1
-                if rec["status"] == "OK" or a.dry:
+                if rec["status"] == "OK" or a.dry or arm == SPIN:   # the planted spinner runs once and is never replaced
                     break
                 repl[arm] = repl.get(arm, 0) + 1
                 if repl[arm] > S0.MAX_REPLACEMENTS:
@@ -168,7 +257,7 @@ def chain(a: argparse.Namespace) -> int:
         time.sleep(600)
     rc = 1
     paused_at = stamp()
-    DR_PAUSE.write_text(f"S3D amendment 1, {paused_at}\n", encoding="utf-8")
+    DR_PAUSE.write_text(f"S3D amendment 1b, {paused_at}\n", encoding="utf-8")
     try:
         lines, _ = B.read()
         dr_running = any(DR_TAG in x for x in lines[slice(*B.section(lines, b"OCCUPATO"))])
@@ -198,7 +287,7 @@ def chain(a: argparse.Namespace) -> int:
                 lines = drop(lines, b"OCCUPATO")
                 s, _ = B.section(lines, b"Storico (ultime righe)")
                 out = "finita, macchina libera" if rc == 0 else f"finita con rc {rc} (vedi s3d_bw.json), macchina libera"
-                lines.insert(s, f"| {time.strftime('%d-%m')} | {os.getpid()} | SiliconLLM, tappa 3 S3D emendamento 1 (s3d_bw.py, tempi) | {out} |".encode("utf-8"))
+                lines.insert(s, f"| {time.strftime('%d-%m')} | {os.getpid()} | SiliconLLM, tappa 3 S3D emendamento 1b (s3d_bw.py, tempi) | {out} |".encode("utf-8"))
                 return lines
             edit(release)
     finally:

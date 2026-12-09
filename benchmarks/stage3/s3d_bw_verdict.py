@@ -3,6 +3,9 @@
 Lines (S3D_AMENDMENT1_BANDWIDTH_ROWS_20261208.md):
   VOID if the run is not complete; an arm has no OK process; a row and its read arm cover different bytes; the planted control
        (the head at 4,096 rows, 4.2 MB, read only) does not read above the box's theoretical peak, 51.2 GB/s.
+  Amendment 1b: the 256 arms pass a named gate (readable processes' CPU over the cell, plus 5 s of the whole machine before and
+       after, each below the 4.39% bar); VOID also if the planted spinner (E1_256_spin, one thread beside E1_256) is missing or its
+       named occupancy is not at or above the bar.
   Today's ceiling: E30's BW-CEIL (median of the four sizes >= 1 GB) per round, median over rounds; its best, the max.
   For each row X of E1, E1_bn, E1s, O1, H1 (medians of the rounds' medians):
     CACHED       if X or X_rd reads above 51.2 GB/s;
@@ -27,7 +30,7 @@ from pathlib import Path
 
 ARMS = ("E1", "E1_rd", "E1_256", "E1_256_rd", "E1_bn", "E1_bn_rd", "E1s", "E1s_rd", "O1", "O1_rd", "H1", "H1_rd", "H_hot_rd")
 ROWS = ("E1", "E1_bn", "E1s", "O1", "H1")
-PEAK, OVER, FOOT = 51.2, 1.03, 1.10
+PEAK, OVER, FOOT, BAR = 51.2, 1.03, 1.10, 4.39
 A1_S3D, SMALL1, LINE = 5.604, 3.70, 40.49
 S3D_MS = {"E1": 10.613, "E1_bn": 10.043, "E1s": 12.328, "O1": 12.114, "H1": 4.021}
 
@@ -41,6 +44,11 @@ def judge(cells: dict) -> dict:
     missing = [x for x, v in ok.items() if not v]
     if missing:
         return {"label": "VOID", "why": why + [f"no OK process: {missing}"]}
+    spin = [p for p in cells.get("processes", []) if p.get("arm") == "E1_256_spin"]
+    if not spin:
+        why.append("planted spinner missing (E1_256_spin)")
+    elif not all(p.get("named_foreign_pct", 0.0) >= BAR for p in spin):
+        why.append(f"planted spinner not refused: named {[round(p.get('named_foreign_pct', 0.0), 2) for p in spin]}% against {BAR}")
     ms = {x: st.median(p["ms_median"] for p in ok[x]) for x in ARMS}
     gb = {x: st.median(p["gb_s"] for p in ok[x]) for x in ARMS}
     by = {x: st.median(p["bytes_per_step"] for p in ok[x]) for x in ARMS}
@@ -68,7 +76,9 @@ def judge(cells: dict) -> dict:
     out = {"ms": ms, "min_max": mm, "gb_s": gb, "bytes_per_step": by, "ceiling_median_gb_s": ceil_med, "ceiling_best_gb_s": ceil_best,
            "peak_gb_s": PEAK, "rows": rows, "dot_over_read": {x: ms[x] / ms[x + "_rd"] for x in ROWS + ("E1_256",)},
            "e1_256_over_e1": ms["E1_256"] / ms["E1"], "footprint": foot, "E1s_used": e1s, "T1": t1, "margin_ms": LINE - t1,
-           "against_s3d": {x: ms[x] - S3D_MS[x] for x in ROWS}}
+           "against_s3d": {x: ms[x] - S3D_MS[x] for x in ROWS},
+           "big_unnamed_pct": {x: st.median(p.get("unnamed_pct", float("nan")) for p in ok[x]) for x in ("E1_256", "E1_256_rd")},
+           "spinner_named_pct": [p.get("named_foreign_pct") for p in spin]}
     if why:
         out.update(label="VOID", why=why)
         return out
@@ -84,7 +94,7 @@ def selftest() -> int:
                "O1": 12.1, "O1_rd": 12.0, "H1": 4.0, "H1_rd": 4.1, "H_hot_rd": 0.009}
     byt = {"E1": 403275776, "E1_256": 403275776, "E1_bn": 393097216, "E1s": 458332384, "O1": 468942848, "H1": 161585152, "H_hot_rd": 4210688}
 
-    def cells(status="COMPLETE", drop=None, bytes_over=None, best=40.8, **over):
+    def cells(status="COMPLETE", drop=None, bytes_over=None, best=40.8, spin=8.3, **over):
         m = dict(base_ms, **over)
         procs = []
         for r in range(3):
@@ -97,6 +107,8 @@ def selftest() -> int:
                 procs.append({"arm": a, "status": "OK", "round": r, "ms_median": m[a], "gb_s": b / m[a] / 1e6, "bytes_per_step": b,
                               "units_per_layer": 4.0 if a.startswith("E") else 0.0})
             procs.append({"arm": "E30", "status": "OK", "round": r, "ceiling_median_gb_s": 36.3, "ceiling_best_gb_s": best})
+        if spin is not None:
+            procs.append({"arm": "E1_256_spin", "status": "VOID" if spin >= 4.39 else "OK", "round": 0, "named_foreign_pct": spin})
         return {"verdict_input": status, "processes": procs}
     J = judge
     cases = [
@@ -113,6 +125,9 @@ def selftest() -> int:
         ("void missing arm", J(cells(drop="E1_256_rd"))["label"] == "VOID"),
         ("void bytes", J(cells(bytes_over="O1_rd"))["label"] == "VOID"),
         ("void run", J(cells(status="VOID: pre-flight occupancy"))["label"] == "VOID"),
+        ("void spinner missing", J(cells(spin=None))["label"] == "VOID"),
+        ("void spinner not refused", J(cells(spin=3.0))["label"] == "VOID"),
+        ("spinner refused passes", J(cells(spin=4.39))["label"] == "ROWS HOLD"),
     ]
     bad = [n for n, ok in cases if not ok]
     print(f"selftest {'PASS' if not bad else 'FAIL'} {len(cases) - len(bad)}/{len(cases)}", bad or "")

@@ -79,3 +79,31 @@ So the question is not cache residency by construction. It is whether the rows m
 - E1s keeps the slot's copy at 64 experts per layer. Only bal's table is taken to 256, which is the larger share of the bytes.
 
 **Thesis line.** HOLD keeps sx3 at about 26.5 tok/s on cells, and buys time for quality inside the line. Any other outcome moves the line back toward the desk.
+
+## Amendment 1b (2026-12-09): the first session is VOID on the 256 arms' own load
+
+**The session** (14:06-14:11, D-R paused, pre-flight 0.41%) stopped at E1_256, which was VOID six times in a row: 6.6-8.0% foreign occupancy against the 4.39% bar. E1 read 0.77% and E1_rd 1.47% just before. Record kept: `results/s3d_bw_void_foreign256.json`, `results/s3d_bw_verdict_void_foreign256.json`. Its two OK processes are not used.
+
+**The load comes with the 25.8 GB table.** A diagnosis outside the session, with D-R running, booked and not a timing:
+- during E1_256's loop, the machine read 12.0% busy that no readable process owns; 2.9% 15 s after the cell had ended;
+- the readable foreign processes were D-R's trainer (~5%) and under 1% else;
+- the unowned time is kernel time: System and the memory manager cannot be read without elevation.
+
+The 4.39% bar measures the whole machine minus the cell, so it charges the cell's own kernel cost to "foreign". At 256 experts per layer that cost is part of the footprint, which flash pays too.
+
+**The gate for E1_256 and E1_256_rd only** (`s3d_bw.py`, `one_big`). A process is OK if all three are below 4.39%:
+- the CPU of every readable process over the cell's interval, the cell and the runner excepted ("named");
+- the whole machine over 5 s before the cell, after 10 s of settle;
+- the whole machine over 5 s, from 10 s to 15 s after the cell ends.
+
+The other arms keep the old gate. The unowned load is recorded per process (`unnamed_pct`) and reported.
+
+**Planted control.** E1_256_spin is E1_256 beside a one-thread spinner (8.3% of the machine), run once in round 0. The verdict is VOID unless its named occupancy is at or above 4.39%. Tried: it read 8.31% for the spinner and was refused.
+
+**What it takes from the gate (rule 1).**
+- A foreign job that runs only while the 256 cell runs, inside a process this user cannot read, passes.
+- So does a process that exits before the second reading.
+
+The 64-expert arms around the 256 arms keep the old gate, so a foreign load that lasts across arms still voids the session.
+
+**Unchanged:** every line, threshold and prediction above. The session runs again whole.
