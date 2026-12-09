@@ -1,0 +1,47 @@
+{
+ "note": "DESK-MODEL, Ling-flash, k = 4: stored attention bytes over IQ2_KS, read at O1's measured 39.143 GB/s (today's rows, T1 37.139) and at the desk's 32 GB/s (S3D's rows, T1 37.767); no Q4_K/Q6_K attention kernel is timed in the engine",
+ "rows": {
+  "sxa_v": {
+   "added_mb": 28.02,
+   "ms_measured_rate": 0.716,
+   "ms_desk": 0.876,
+   "margin_left_today": 2.635,
+   "margin_left_s3d_desk": 1.847
+  },
+  "sxa_kv": {
+   "added_mb": 56.03,
+   "ms_measured_rate": 1.432,
+   "ms_desk": 1.751,
+   "margin_left_today": 1.919,
+   "margin_left_s3d_desk": 0.972
+  },
+  "sxa_all": {
+   "added_mb": 435.09,
+   "ms_measured_rate": 11.115,
+   "ms_desk": 13.597,
+   "margin_left_today": -7.764,
+   "margin_left_s3d_desk": -10.874
+  },
+  "sxa_l3 (5 of 32 on flash)": {
+   "added_mb": 67.98,
+   "ms_measured_rate": 1.737,
+   "ms_desk": 2.124,
+   "margin_left_today": 1.614,
+   "margin_left_s3d_desk": 0.599
+  },
+  "sxa_l3 (4 of 32 on flash)": {
+   "added_mb": 54.39,
+   "ms_measured_rate": 1.389,
+   "ms_desk": 1.7,
+   "margin_left_today": 1.962,
+   "margin_left_s3d_desk": 1.023
+  },
+  "codes (organs)": {
+   "added_mb": 0.0,
+   "ms_measured_rate": 0.0,
+   "ms_desk": 0.0,
+   "margin_left_today": 3.351,
+   "margin_left_s3d_desk": 2.723
+  }
+ }
+}
