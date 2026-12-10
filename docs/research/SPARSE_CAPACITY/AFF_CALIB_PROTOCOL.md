@@ -71,7 +71,20 @@ tesi: decide se D-R a D256 merita ancora un run.
   non legge) e non decide niente.
 - **Una variante passa** se fa esatte ≥ 0,5 sulle 2.048 coppie mai allenate.
 - **Si adotta la variante piu ricca che passa:** affperm se passa, altrimenti aff.
-- **Se nessuna passa, D-R a D256 e chiusa:** niente altre sonde su questo nucleo.
+- **Se nessuna passa, conta la forma delle curve** (emendamento del 2026-12-11, registrato e pushato con il run al passo
+  ~450 di 5.500, prima di qualunque lettura oltre il passo 0):
+  - y¾ e l'esatta della variante all'ultima curva entro 3/4 dei passi fatti: il passo 4.000 se il run arriva a 5.500.
+    E letta sulle prime 256 coppie di test. y_fine e l'esatta finale sulle 2.048 coppie. Δ = y_fine − y¾.
+  - Il margine e M = max(0,02; 3 · √(y¾(1 − y¾)/256 + y_fine(1 − y_fine)/2.048); 3 · s_e4):
+    - il secondo termine e l'errore di campionamento delle due letture;
+    - s_e4 e la deviazione standard dell'esplicita della fase 4 alle curve dal passo 2.500 al 5.000 (6 letture da 512
+      coppie). E la dispersione misurata fra letture di un'abilita che non cresce piu: comprende il rumore della
+      lettura e quello dell'allenamento fra una curva e l'altra.
+  - **"Non ancora"** se per almeno una variante Δ ≥ M. D-R a D256 non si chiude, e si propone all'utente il costo di
+    un prolungamento. Il prolungamento riprende dal checkpoint del run e ha una sua regola, scritta prima.
+  - **"Non sa"** se per tutte e due le varianti Δ < M (curve piatte). D-R a D256 e chiusa: niente altre sonde su
+    questo nucleo.
+  - Lo applica `sc_aff_verdict.py`, che legge le curve da `train.jsonl`.
 - **Se una passa:** si propone all'utente una prova D-R come ripresa dei checkpoint e2k ed e32k della fase 4, con
   rubriche grandi di quella variante e le regole di `DR_PROC_BIG`, con le ore. Nessun run senza il via.
 - **Letture, non condizioni:**
