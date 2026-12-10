@@ -172,6 +172,11 @@ Il protocollo sostituisce i bracci e la base qui sotto (base m1 invece del denso
 
 ## 6. Regole contro la deriva
 
+- **Ogni sonda D-R futura passa prima una taratura corta dell'esplicita** (lezione della rubrica grande, 2026-12-10).
+  Un run corto, con soglia e tetto di ore scritti prima, risponde a "il nucleo sa eseguire questa famiglia quando la
+  procedura e scritta?". Solo se passa la sonda entra in un run lungo. Il soffitto dell'oracolo dice se l'informazione
+  c'e, non se il nucleo sa usarla.
+
 - **Ogni lavoro nomina la fase e la domanda** (D-0, D-M o D-R). Un lavoro che non serve a nessuna delle tre non si fa
   senza il via dell'utente.
 - **Ogni risultato ha una riga in `INDEX.md`,** di al massimo 300 caratteri, che dice cosa cambia per D-0, D-M e D-R.
@@ -217,3 +222,4 @@ Questo piano parte da un charter iniziale. Cosa ne toglie, e perche:
 | 2026-12-08 | Via al run D-R senza e8k (e2k s0, e2k s1, e32k; stop dopo e2k s0 se non misurabile); e8k solo con un segnale. Parita del motore: PASS anche su e8k ed e32k (top-1 0,056% e 0,032%), uguale bit a bit a 1 e 6 thread, piantato fallisce. |
 | 2026-12-08 | Fine fase 5: D-M PASS ([F5_ENGINE_RESULT](F5_ENGINE_RESULT.md)). G-P passa su e8k ed e32k; G-T e32k/e8k 0,992 a 1 thread (65,7 contro 66,3 tok/s), RAM del motore = file (0,72 GB per e32k). Quota della banca nel tempo non misurata. Run D-R in corso. |
 | 2026-12-10 | D-R, rubrica grande: NON MISURABILE dopo e2k s0 ([DR_PROC_BIG_RESULT](DR_PROC_BIG_RESULT.md)). Positivo con nome 0,000, esplicita 0,000: cifre al caso, σ∘π non si esegue nemmeno scritta. Catena ferma per regola (~50 h). Proposta: D-R chiusa a D256, passa al nucleo piu grande. |
+| 2026-12-10 | Si a chiudere D-R a D256 come non misurabile, dopo un solo controllo a tetto fisso: l'esplicita di una famiglia unica costruita dalle operazioni della fase 4, ripresa da e2k. Lezione registrata in §6: taratura corta dell'esplicita prima di ogni sonda D-R. |

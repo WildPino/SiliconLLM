@@ -70,6 +70,12 @@ grande, come il piano gia prevede.
 - Costerebbe almeno ~50 h di GPU solo per e2k s0.
 
 **Cosa la smentirebbe:** una famiglia di funzioni uniche per nome che il nucleo D256 esegue gia quando sono scritte
-(esplicita sopra 0,5 su un run corto) e che non satura con e2k. Un candidato sono le composizioni uniche di 3
-operazioni della fase 4, ~15 bit per nome. Se un run corto di poche ore mostrasse l'esplicita a 3 operazioni sopra 0,5,
-una sonda di quel tipo tornerebbe a valere il suo run.
+(esplicita sopra 0,5 su un run corto) e che non satura con e2k.
+- **Correzione del 2026-12-10:** la prima versione indicava le composizioni di 3 operazioni della fase 4, con ~15 bit per
+  nome. E sbagliato. Le operazioni della fase 4 sono mappe affini uguali su ogni cifra (40) e permutazioni delle
+  posizioni (24), e le due commutano. Con 3 operazioni ci sono quindi solo 960 funzioni distinte, ~9,9 bit, cioe di
+  nuovo un puntatore condiviso (conto esaustivo: 36, 362 e 960 funzioni con 1, 2 e 3 operazioni).
+- **La famiglia giusta per questa smentita** sono le mappe affini per posizione dopo una permutazione:
+  y[i] = a_i · x[π[i]] + b_i (mod 10), con a_i in {1, 3, 7, 9} e b_i in 0-9. Sono 40^4 × 24 funzioni, ~25,9 bit come
+  σ∘π e K. Usano le stesse operazioni della fase 4 (somma, moltiplicazione, permutazione), ma con un coefficiente
+  diverso per posizione.
