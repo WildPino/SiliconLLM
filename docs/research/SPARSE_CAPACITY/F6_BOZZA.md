@@ -41,15 +41,35 @@ Parametri contati con il codice del modello (`sc2_model.Student`, attivo = 4D, e
   nucleo da 22 M sono ~11 token per parametro: il nucleo e sotto-allenato, ma D-R confronta bracci con gli stessi
   token.
 - **Bracci:** e2k s0, e2k s1 (il secondo seed che la regola D-R chiede), e16k s0. e8k solo con un segnale.
-- **Ore: oggi non si possono dire con precisione.** A D256 un passo dura 6,3 s per 8.192 token, e la GPU e usata
-  all'~1% del suo calcolo: il tempo va in overhead, non in calcolo. A D512 L12 un passo dura fra 1,5 volte (se conta
-  il numero di strati) e 6 volte (se conta il calcolo, D²L). Cioe:
+- **Ore misurate dalla cella di taglia** (2026-12-10, `results/sparse_capacity/f6_size.json`; banche sull'host,
+  allocatore limitato alla memoria fisica, PC in uso con carico 1-16%):
 
-  | | Per braccio | Tre bracci |
-  |---|---|---|
-  | Stima a tavolino | 77-310 h | 230-930 h (10-39 giorni) |
+  | Nucleo | Banca | Micro-batch che entra | tok/s | Ore per 240 M token | RAM privata dell'host |
+  |---|---|---|---|---|---|
+  | D384 L10 | e2k | 4 (16 e 8 OOM) | 562 | 119 | 18 GB |
+  | D384 L10 | e16k (1,51 G) | 4 | 291 | 229 | 45 GB |
+  | D512 L12 | e2k | 4 | 358 | 186 | 19 GB |
+  | D512 L12 | e16k (2,42 G) | 4 | 189 | 353 | 55 GB |
+  | D768 L16 | e1k | 2 (16, 8, 4 OOM) | 134 | 498 | 22 GB |
+  | D768 L16 | e8k (2,42 G) | nessuna, nemmeno 2 | - | - | 63 GB |
 
-  La cella di taglia (§4, passo 1) misura il numero vero prima del protocollo.
+  - **Tre bracci** (banca piccola s0 e s1, banca grande): D384 ~466 h (~19 giorni), D512 ~725 h (~30 giorni). D768 non
+    entra con la banca grande.
+  - **Il limite e la VRAM della banca, non il nucleo.** Il calcolo sparso materializza un'attivazione per ogni coppia
+    (token, esperto): N · k · D valori. Nel backward c'e un buffer da N · k · D in fp32: a D512 con 16 sequenze sono
+    ~4 GB per strato. Gli esperti attivi crescono con D (k = 4D / 8), quindi questa memoria cresce con D².
+  - **Il costo dell'host e per passo, non per token.** Con passi da 2.048 token l'aggiornamento della banca grande si
+    paga quattro volte di piu per token: e la differenza fra e2k ed e16k (5,7 contro 10,8 s a passo a D512).
+- **Due leve d'ingegneria, prima del protocollo** (nessuna cambia la matematica):
+  1. **Somma per gruppo invece del buffer per coppia** nel backward del calcolo sparso. Toglie il termine N · k · D e
+     lascia entrare micro-batch piu grandi. Va tenuto deterministico (le somme atomiche sulla GPU non lo sono), con il
+     selftest bit a bit della fase 4.
+  2. **Accumulo dei gradienti con la banca sull'host:** passi da 8.192 token come nella fase 4, un solo aggiornamento
+     dell'host per passo.
+  Con le due leve le ore della banca grande dovrebbero avvicinarsi a quelle della piccola. Quanto, lo dice una seconda
+  cella di taglia, non una stima.
+- **Raccomandazione per ora:** D512 L12 resta il candidato. D384 L10 e il ripiego se le leve non bastano. D768 L16 non
+  entra senza la leva 1.
 
 ## 3. Cosa misura
 
