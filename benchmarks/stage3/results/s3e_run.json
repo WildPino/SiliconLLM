@@ -1,0 +1,1465 @@
+{
+ "cell": "S2N-amendment-4-exact-slot",
+ "arms": {
+  "sxa_v": {
+   "panels": {
+    "nq": {
+     "cmd": [
+      "D:\\_THINGS\\Progetti\\SiliconLLM\\benchmarks\\stage2\\bin\\s2x_llama_generate_ua_avx2.exe",
+      "--model",
+      "E:\\SiliconLLM_Artifacts\\stage3\\s3e\\sxa_v.gguf",
+      "--prompts",
+      "E:\\SiliconLLM_Artifacts\\campaigns\\chatbot50_20261016\\s2\\inputs\\nq.tsv",
+      "--out",
+      "E:\\SiliconLLM_Artifacts\\stage1\\s1a\\sxa_v\\nq",
+      "--threads",
+      "6",
+      "--ubatch",
+      "512",
+      "--max-projected-s",
+      "86400",
+      "--max-new",
+      "32",
+      "--exact-from",
+      "C:\\SiliconLLM_fast\\s3a\\slot3-q8.gguf",
+      "--exact-mode",
+      "top",
+      "--exact-layers",
+      "1-19",
+      "--moe-mode",
+      "top",
+      "--moe-k",
+      "4",
+      "--moe-mass",
+      "16",
+      "--moe-decode-only",
+      "--stop",
+      "156892,156895"
+     ],
+     "exe_sha256": "2413c9a126a100e512b073aa1b343cb16482a7307b4e29d429b7d3e0ca9888eb",
+     "returncode": 0,
+     "wall_s": 871.5,
+     "config": [
+      "CONFIG model=E:\\SiliconLLM_Artifacts\\stage3\\s3e\\sxa_v.gguf n_vocab=157184 items=600 prompt_tokens=26059 max_new=32 stop=156892,156895 greedy=lowest_id_ties threads=6 ubatch=512 ctx=4096 flash_attn=disabled kv=f16 hook=1 moe_mode=top moe_k=4 moe_p=0.0000 moe_seed=0 moe_mass=16 decode_only=1 override_experts=0 max_projected_s=86400 preview=- two_pass_k=0 tail_offset=1 exact_from=C:\\SiliconLLM_fast\\s3a\\slot3-q8.gguf exact_mode=top exact_layers=1-19 exact_seed=20261104 system_info=[CPU : SSE3 = 1 | SSSE3 = 1 | AVX = 1 | AVX2 = 1 | F16C = 1 | FMA = 1 | BMI2 = 1 | LLAMAFILE = 1 | OPENMP = 1 | REPACK = 1 | ]"
+     ],
+     "moe": [
+      "MOE mode=top k=4 p=0.0000 seed=0 decode_only=1 n_expert_used=8 layers=19 input_tokens=31049 tensors=106210 slots=4515776 kept=4136536 mean_kept=7.3282 decode_slots=758480 decode_mean_kept=4.0000 misordered=412789 tokens_seen=564472"
+     ],
+     "mix": [
+      "MIX mode=top layers=19 token_layers=564472 replaced=564472 mean_top_weight=0.27798 mean_read_weight=0.27798 slot_rel_err=0.804446 mean_slot_rel_err=0.517529"
+     ],
+     "stdout_tail": [
+      "MASS mass_k=16 rows=564472 mean_factor=0.954300",
+      "MIX mode=top layers=19 token_layers=564472 replaced=564472 mean_top_weight=0.27798 mean_read_weight=0.27798 slot_rel_err=0.804446 mean_slot_rel_err=0.517529",
+      "DONE items=600 generated=5590 wall_s=852.2"
+     ],
+     "stderr_tail": "load: special_eos_id is not in special_eog_ids - the tokenizer config may be incorrect\n..................................................................\n",
+     "status": "COMPLETE"
+    },
+    "tqa": {
+     "cmd": [
+      "D:\\_THINGS\\Progetti\\SiliconLLM\\benchmarks\\stage2\\bin\\s2x_llama_generate_ua_avx2.exe",
+      "--model",
+      "E:\\SiliconLLM_Artifacts\\stage3\\s3e\\sxa_v.gguf",
+      "--prompts",
+      "E:\\SiliconLLM_Artifacts\\campaigns\\chatbot50_20261016\\s2\\inputs\\tqa.tsv",
+      "--out",
+      "E:\\SiliconLLM_Artifacts\\stage1\\s1a\\sxa_v\\tqa",
+      "--threads",
+      "6",
+      "--ubatch",
+      "512",
+      "--max-projected-s",
+      "86400",
+      "--max-new",
+      "32",
+      "--exact-from",
+      "C:\\SiliconLLM_fast\\s3a\\slot3-q8.gguf",
+      "--exact-mode",
+      "top",
+      "--exact-layers",
+      "1-19",
+      "--moe-mode",
+      "top",
+      "--moe-k",
+      "4",
+      "--moe-mass",
+      "16",
+      "--moe-decode-only",
+      "--stop",
+      "156892,156895"
+     ],
+     "exe_sha256": "2413c9a126a100e512b073aa1b343cb16482a7307b4e29d429b7d3e0ca9888eb",
+     "returncode": 0,
+     "wall_s": 703.1,
+     "config": [
+      "CONFIG model=E:\\SiliconLLM_Artifacts\\stage3\\s3e\\sxa_v.gguf n_vocab=157184 items=600 prompt_tokens=29300 max_new=32 stop=156892,156895 greedy=lowest_id_ties threads=6 ubatch=512 ctx=4096 flash_attn=disabled kv=f16 hook=1 moe_mode=top moe_k=4 moe_p=0.0000 moe_seed=0 moe_mass=16 decode_only=1 override_experts=0 max_projected_s=86400 preview=- two_pass_k=0 tail_offset=1 exact_from=C:\\SiliconLLM_fast\\s3a\\slot3-q8.gguf exact_mode=top exact_layers=1-19 exact_seed=20261104 system_info=[CPU : SSE3 = 1 | SSSE3 = 1 | AVX = 1 | AVX2 = 1 | F16C = 1 | FMA = 1 | BMI2 = 1 | LLAMAFILE = 1 | OPENMP = 1 | REPACK = 1 | ]"
+     ],
+     "moe": [
+      "MOE mode=top k=4 p=0.0000 seed=0 decode_only=1 n_expert_used=8 layers=19 input_tokens=32580 tensors=73720 slots=4722560 kept=4473280 mean_kept=7.5777 decode_slots=498560 decode_mean_kept=4.0000 misordered=428683 tokens_seen=590320"
+     ],
+     "mix": [
+      "MIX mode=top layers=19 token_layers=590320 replaced=590320 mean_top_weight=0.27962 mean_read_weight=0.27962 slot_rel_err=0.803949 mean_slot_rel_err=0.515063"
+     ],
+     "stdout_tail": [
+      "MASS mass_k=16 rows=590320 mean_factor=0.970415",
+      "MIX mode=top layers=19 token_layers=590320 replaced=590320 mean_top_weight=0.27962 mean_read_weight=0.27962 slot_rel_err=0.803949 mean_slot_rel_err=0.515063",
+      "DONE items=600 generated=3880 wall_s=685.1"
+     ],
+     "stderr_tail": "load: special_eos_id is not in special_eog_ids - the tokenizer config may be incorrect\n..................................................................\n",
+     "status": "COMPLETE"
+    },
+    "gsm8k": {
+     "cmd": [
+      "D:\\_THINGS\\Progetti\\SiliconLLM\\benchmarks\\stage2\\bin\\s2x_llama_generate_ua_avx2.exe",
+      "--model",
+      "E:\\SiliconLLM_Artifacts\\stage3\\s3e\\sxa_v.gguf",
+      "--prompts",
+      "E:\\SiliconLLM_Artifacts\\campaigns\\chatbot50_20261016\\a4\\inputs\\gsm8k.tsv",
+      "--out",
+      "E:\\SiliconLLM_Artifacts\\stage1\\s1a\\sxa_v\\gsm8k",
+      "--threads",
+      "6",
+      "--ubatch",
+      "512",
+      "--max-projected-s",
+      "86400",
+      "--max-new",
+      "384",
+      "--exact-from",
+      "C:\\SiliconLLM_fast\\s3a\\slot3-q8.gguf",
+      "--exact-mode",
+      "top",
+      "--exact-layers",
+      "1-19",
+      "--moe-mode",
+      "top",
+      "--moe-k",
+      "4",
+      "--moe-mass",
+      "16",
+      "--moe-decode-only",
+      "--stop",
+      "156892,156895"
+     ],
+     "exe_sha256": "2413c9a126a100e512b073aa1b343cb16482a7307b4e29d429b7d3e0ca9888eb",
+     "returncode": 0,
+     "wall_s": 2657.9,
+     "config": [
+      "CONFIG model=E:\\SiliconLLM_Artifacts\\stage3\\s3e\\sxa_v.gguf n_vocab=157184 items=100 prompt_tokens=9993 max_new=384 stop=156892,156895 greedy=lowest_id_ties threads=6 ubatch=512 ctx=4096 flash_attn=disabled kv=f16 hook=1 moe_mode=top moe_k=4 moe_p=0.0000 moe_seed=0 moe_mass=16 decode_only=1 override_experts=0 max_projected_s=86400 preview=- two_pass_k=0 tail_offset=1 exact_from=C:\\SiliconLLM_fast\\s3a\\slot3-q8.gguf exact_mode=top exact_layers=1-19 exact_seed=20261104 system_info=[CPU : SSE3 = 1 | SSSE3 = 1 | AVX = 1 | AVX2 = 1 | F16C = 1 | FMA = 1 | BMI2 = 1 | LLAMAFILE = 1 | OPENMP = 1 | REPACK = 1 | ]"
+     ],
+     "moe": [
+      "MOE mode=top k=4 p=0.0000 seed=0 decode_only=1 n_expert_used=8 layers=19 input_tokens=34588 tensors=469205 slots=5178232 kept=3309012 mean_kept=5.1122 decode_slots=3738440 decode_mean_kept=4.0000 misordered=522563 tokens_seen=647279"
+     ],
+     "mix": [
+      "MIX mode=top layers=19 token_layers=647279 replaced=647279 mean_top_weight=0.21889 mean_read_weight=0.21889 slot_rel_err=0.577598 mean_slot_rel_err=0.505277"
+     ],
+     "stdout_tail": [
+      "MASS mass_k=16 rows=647279 mean_factor=0.783009",
+      "MIX mode=top layers=19 token_layers=647279 replaced=647279 mean_top_weight=0.21889 mean_read_weight=0.21889 slot_rel_err=0.577598 mean_slot_rel_err=0.505277",
+      "DONE items=100 generated=24695 wall_s=2641.1"
+     ],
+     "stderr_tail": "load: special_eos_id is not in special_eog_ids - the tokenizer config may be incorrect\n..................................................................\n",
+     "status": "COMPLETE"
+    },
+    "arc": {
+     "cmd": [
+      "D:\\_THINGS\\Progetti\\SiliconLLM\\benchmarks\\stage2\\bin\\s2x_llama_score_ua_avx2.exe",
+      "--model",
+      "E:\\SiliconLLM_Artifacts\\stage3\\s3e\\sxa_v.gguf",
+      "--ids",
+      "E:\\SiliconLLM_Artifacts\\campaigns\\chatbot50_20261016\\a4\\inputs\\arc.tsv",
+      "--out",
+      "E:\\SiliconLLM_Artifacts\\stage1\\s1a\\sxa_v\\arc",
+      "--threads",
+      "6",
+      "--ubatch",
+      "512",
+      "--max-projected-s",
+      "86400",
+      "--ctx",
+      "4096",
+      "--exact-from",
+      "C:\\SiliconLLM_fast\\s3a\\slot3-q8.gguf",
+      "--exact-mode",
+      "top",
+      "--exact-layers",
+      "1-19",
+      "--moe-mode",
+      "none"
+     ],
+     "exe_sha256": "200d7bcb2a4f788186fadd6f0c2892053e51b17fb8ad58ff5f299a52a91f1f02",
+     "returncode": 0,
+     "wall_s": 1915.7,
+     "config": [
+      "CONFIG model=E:\\SiliconLLM_Artifacts\\stage3\\s3e\\sxa_v.gguf n_vocab=157184 docs=2397 positions=88749 threads=6 ubatch=512 ctx=4096 flash_attn=disabled kv=f16 top=0 ref_top=- hook=1 moe_mode=none moe_k=0 moe_p=0.0000 moe_seed=0 moe_mass=0 override_experts=0 max_projected_s=86400 dump_h=- preview=- two_pass_k=0 tail_offset=1 exact_from=C:\\SiliconLLM_fast\\s3a\\slot3-q8.gguf exact_mode=top exact_layers=1-19 exact_seed=20261104 system_info=[CPU : SSE3 = 1 | SSSE3 = 1 | AVX = 1 | AVX2 = 1 | F16C = 1 | FMA = 1 | BMI2 = 1 | LLAMAFILE = 1 | OPENMP = 1 | REPACK = 1 | ]"
+     ],
+     "moe": [
+      "MOE mode=none k=0 p=0.0000 seed=0 decode_only=0 n_expert_used=8 layers=19 input_tokens=88749 tensors=45543 slots=13489848 kept=13489848 mean_kept=8.0000 decode_slots=0 decode_mean_kept=0.0000 misordered=1214946 tokens_seen=1686231"
+     ],
+     "mix": [
+      "MIX mode=top layers=19 token_layers=1686231 replaced=1686231 mean_top_weight=0.26027 mean_read_weight=0.26027 slot_rel_err=0.996764 mean_slot_rel_err=0.513947"
+     ],
+     "stdout_tail": [
+      "MOE mode=none k=0 p=0.0000 seed=0 decode_only=0 n_expert_used=8 layers=19 input_tokens=88749 tensors=45543 slots=13489848 kept=13489848 mean_kept=8.0000 decode_slots=0 decode_mean_kept=0.0000 misordered=1214946 tokens_seen=1686231",
+      "MIX mode=top layers=19 token_layers=1686231 replaced=1686231 mean_top_weight=0.26027 mean_read_weight=0.26027 slot_rel_err=0.996764 mean_slot_rel_err=0.513947",
+      "DONE positions=88749 wall_s=1898.9"
+     ],
+     "stderr_tail": "load: special_eos_id is not in special_eog_ids - the tokenizer config may be incorrect\n..................................................................\n",
+     "status": "COMPLETE"
+    },
+    "mmlu": {
+     "cmd": [
+      "D:\\_THINGS\\Progetti\\SiliconLLM\\benchmarks\\stage2\\bin\\s2x_llama_score_ua_avx2.exe",
+      "--model",
+      "E:\\SiliconLLM_Artifacts\\stage3\\s3e\\sxa_v.gguf",
+      "--ids",
+      "E:\\SiliconLLM_Artifacts\\campaigns\\chatbot50_20261016\\s2\\inputs\\mmlu.tsv",
+      "--out",
+      "E:\\SiliconLLM_Artifacts\\stage1\\s1a\\sxa_v\\mmlu",
+      "--threads",
+      "6",
+      "--ubatch",
+      "512",
+      "--max-projected-s",
+      "86400",
+      "--ctx",
+      "4096",
+      "--exact-from",
+      "C:\\SiliconLLM_fast\\s3a\\slot3-q8.gguf",
+      "--exact-mode",
+      "top",
+      "--exact-layers",
+      "1-19",
+      "--moe-mode",
+      "none"
+     ],
+     "exe_sha256": "200d7bcb2a4f788186fadd6f0c2892053e51b17fb8ad58ff5f299a52a91f1f02",
+     "returncode": 0,
+     "wall_s": 2554.6,
+     "config": [
+      "CONFIG model=E:\\SiliconLLM_Artifacts\\stage3\\s3e\\sxa_v.gguf n_vocab=157184 docs=2280 positions=129316 threads=6 ubatch=512 ctx=4096 flash_attn=disabled kv=f16 top=0 ref_top=- hook=1 moe_mode=none moe_k=0 moe_p=0.0000 moe_seed=0 moe_mass=0 override_experts=0 max_projected_s=86400 dump_h=- preview=- two_pass_k=0 tail_offset=1 exact_from=C:\\SiliconLLM_fast\\s3a\\slot3-q8.gguf exact_mode=top exact_layers=1-19 exact_seed=20261104 system_info=[CPU : SSE3 = 1 | SSSE3 = 1 | AVX = 1 | AVX2 = 1 | F16C = 1 | FMA = 1 | BMI2 = 1 | LLAMAFILE = 1 | OPENMP = 1 | REPACK = 1 | ]"
+     ],
+     "moe": [
+      "MOE mode=none k=0 p=0.0000 seed=0 decode_only=0 n_expert_used=8 layers=19 input_tokens=129316 tensors=43396 slots=19656032 kept=19656032 mean_kept=8.0000 decode_slots=0 decode_mean_kept=0.0000 misordered=1779891 tokens_seen=2457004"
+     ],
+     "mix": [
+      "MIX mode=top layers=19 token_layers=2457004 replaced=2457004 mean_top_weight=0.25580 mean_read_weight=0.25580 slot_rel_err=0.896454 mean_slot_rel_err=0.506945"
+     ],
+     "stdout_tail": [
+      "MOE mode=none k=0 p=0.0000 seed=0 decode_only=0 n_expert_used=8 layers=19 input_tokens=129316 tensors=43396 slots=19656032 kept=19656032 mean_kept=8.0000 decode_slots=0 decode_mean_kept=0.0000 misordered=1779891 tokens_seen=2457004",
+      "MIX mode=top layers=19 token_layers=2457004 replaced=2457004 mean_top_weight=0.25580 mean_read_weight=0.25580 slot_rel_err=0.896454 mean_slot_rel_err=0.506945",
+      "DONE positions=129316 wall_s=2538.7"
+     ],
+     "stderr_tail": "load: special_eos_id is not in special_eog_ids - the tokenizer config may be incorrect\n..................................................................\n",
+     "status": "COMPLETE"
+    },
+    "docs": {
+     "cmd": [
+      "D:\\_THINGS\\Progetti\\SiliconLLM\\benchmarks\\stage2\\bin\\s2x_llama_score_ua_avx2.exe",
+      "--model",
+      "E:\\SiliconLLM_Artifacts\\stage3\\s3e\\sxa_v.gguf",
+      "--ids",
+      "E:\\SiliconLLM_Artifacts\\campaigns\\chatbot50_20261016\\a4\\inputs\\docs.tsv",
+      "--out",
+      "E:\\SiliconLLM_Artifacts\\stage1\\s1a\\sxa_v\\docs",
+      "--threads",
+      "6",
+      "--ubatch",
+      "512",
+      "--max-projected-s",
+      "86400",
+      "--ctx",
+      "8192",
+      "--top",
+      "32",
+      "--exact-from",
+      "C:\\SiliconLLM_fast\\s3a\\slot3-q8.gguf",
+      "--exact-mode",
+      "top",
+      "--exact-layers",
+      "1-19",
+      "--moe-mode",
+      "none",
+      "--ref-top",
+      "E:\\SiliconLLM_Artifacts\\stage1\\s1a\\ref\\docs.top.bin"
+     ],
+     "exe_sha256": "200d7bcb2a4f788186fadd6f0c2892053e51b17fb8ad58ff5f299a52a91f1f02",
+     "returncode": 0,
+     "wall_s": 3008.8,
+     "config": [
+      "CONFIG model=E:\\SiliconLLM_Artifacts\\stage3\\s3e\\sxa_v.gguf n_vocab=157184 docs=72 positions=165858 threads=6 ubatch=512 ctx=8192 flash_attn=disabled kv=f16 top=32 ref_top=E:\\SiliconLLM_Artifacts\\stage1\\s1a\\ref\\docs.top.bin hook=1 moe_mode=none moe_k=0 moe_p=0.0000 moe_seed=0 moe_mass=0 override_experts=0 max_projected_s=86400 dump_h=- preview=- two_pass_k=0 tail_offset=1 exact_from=C:\\SiliconLLM_fast\\s3a\\slot3-q8.gguf exact_mode=top exact_layers=1-19 exact_seed=20261104 system_info=[CPU : SSE3 = 1 | SSSE3 = 1 | AVX = 1 | AVX2 = 1 | F16C = 1 | FMA = 1 | BMI2 = 1 | LLAMAFILE = 1 | OPENMP = 1 | REPACK = 1 | ]"
+     ],
+     "moe": [
+      "MOE mode=none k=0 p=0.0000 seed=0 decode_only=0 n_expert_used=8 layers=19 input_tokens=165858 tensors=6878 slots=25210416 kept=25210416 mean_kept=8.0000 decode_slots=0 decode_mean_kept=0.0000 misordered=2300305 tokens_seen=3151302"
+     ],
+     "mix": [
+      "MIX mode=top layers=19 token_layers=3151302 replaced=3151302 mean_top_weight=0.25627 mean_read_weight=0.25627 slot_rel_err=0.545323 mean_slot_rel_err=0.521470"
+     ],
+     "stdout_tail": [
+      "MOE mode=none k=0 p=0.0000 seed=0 decode_only=0 n_expert_used=8 layers=19 input_tokens=165858 tensors=6878 slots=25210416 kept=25210416 mean_kept=8.0000 decode_slots=0 decode_mean_kept=0.0000 misordered=2300305 tokens_seen=3151302",
+      "MIX mode=top layers=19 token_layers=3151302 replaced=3151302 mean_top_weight=0.25627 mean_read_weight=0.25627 slot_rel_err=0.545323 mean_slot_rel_err=0.521470",
+      "DONE positions=165858 wall_s=2992.8"
+     ],
+     "stderr_tail": "load: special_eos_id is not in special_eog_ids - the tokenizer config may be incorrect\n..................................................................\n",
+     "status": "COMPLETE"
+    },
+    "chat": {
+     "cmd": [
+      "D:\\_THINGS\\Progetti\\SiliconLLM\\benchmarks\\stage2\\bin\\s2x_llama_generate_ua_avx2.exe",
+      "--model",
+      "E:\\SiliconLLM_Artifacts\\stage3\\s3e\\sxa_v.gguf",
+      "--prompts",
+      "E:\\SiliconLLM_Artifacts\\campaigns\\chatbot50_20261016\\a4\\inputs\\chat.tsv",
+      "--out",
+      "E:\\SiliconLLM_Artifacts\\stage1\\s1a\\sxa_v\\chat",
+      "--threads",
+      "6",
+      "--ubatch",
+      "512",
+      "--max-projected-s",
+      "86400",
+      "--max-new",
+      "256",
+      "--exact-from",
+      "C:\\SiliconLLM_fast\\s3a\\slot3-q8.gguf",
+      "--exact-mode",
+      "top",
+      "--exact-layers",
+      "1-19",
+      "--moe-mode",
+      "top",
+      "--moe-k",
+      "4",
+      "--moe-mass",
+      "16",
+      "--moe-decode-only",
+      "--stop",
+      "156892,156895"
+     ],
+     "exe_sha256": "2413c9a126a100e512b073aa1b343cb16482a7307b4e29d429b7d3e0ca9888eb",
+     "returncode": 0,
+     "wall_s": 467.8,
+     "config": [
+      "CONFIG model=E:\\SiliconLLM_Artifacts\\stage3\\s3e\\sxa_v.gguf n_vocab=157184 items=40 prompt_tokens=1219 max_new=256 stop=156892,156895 greedy=lowest_id_ties threads=6 ubatch=512 ctx=4096 flash_attn=disabled kv=f16 hook=1 moe_mode=top moe_k=4 moe_p=0.0000 moe_seed=0 moe_mass=16 decode_only=1 override_experts=0 max_projected_s=86400 preview=- two_pass_k=0 tail_offset=1 exact_from=C:\\SiliconLLM_fast\\s3a\\slot3-q8.gguf exact_mode=top exact_layers=1-19 exact_seed=20261104 system_info=[CPU : SSE3 = 1 | SSSE3 = 1 | AVX = 1 | AVX2 = 1 | F16C = 1 | FMA = 1 | BMI2 = 1 | LLAMAFILE = 1 | OPENMP = 1 | REPACK = 1 | ]"
+     ],
+     "moe": [
+      "MOE mode=top k=4 p=0.0000 seed=0 decode_only=1 n_expert_used=8 layers=19 input_tokens=5446 tensors=81073 slots=818360 kept=497108 mean_kept=4.8596 decode_slots=642504 decode_mean_kept=4.0000 misordered=76961 tokens_seen=102295"
+     ],
+     "mix": [
+      "MIX mode=top layers=19 token_layers=102295 replaced=102295 mean_top_weight=0.20774 mean_read_weight=0.20774 slot_rel_err=0.565806 mean_slot_rel_err=0.508782"
+     ],
+     "stdout_tail": [
+      "MASS mass_k=16 rows=102295 mean_factor=0.783712",
+      "MIX mode=top layers=19 token_layers=102295 replaced=102295 mean_top_weight=0.20774 mean_read_weight=0.20774 slot_rel_err=0.565806 mean_slot_rel_err=0.508782",
+      "DONE items=40 generated=4267 wall_s=452.5"
+     ],
+     "stderr_tail": "load: special_eos_id is not in special_eog_ids - the tokenizer config may be incorrect\n..................................................................\n",
+     "status": "COMPLETE"
+    }
+   },
+   "model": "E:\\SiliconLLM_Artifacts\\stage3\\s3e\\sxa_v.gguf",
+   "model_sha256": "900e53c9d1a5f7e2c82528c55c4c6fc197abb43e796d658a95665095d0c46f21",
+   "exact_from": "C:\\SiliconLLM_fast\\s3a\\slot3-q8.gguf",
+   "p0_sha256": "e0dd5efc131c4ec513978d6a9ab12ee8f3be12f5831d707c4ff96cb868376857",
+   "layers": "1-19",
+   "mode": "top"
+  },
+  "sxa_kv": {
+   "panels": {
+    "nq": {
+     "cmd": [
+      "D:\\_THINGS\\Progetti\\SiliconLLM\\benchmarks\\stage2\\bin\\s2x_llama_generate_ua_avx2.exe",
+      "--model",
+      "E:\\SiliconLLM_Artifacts\\stage3\\s3e\\sxa_kv.gguf",
+      "--prompts",
+      "E:\\SiliconLLM_Artifacts\\campaigns\\chatbot50_20261016\\s2\\inputs\\nq.tsv",
+      "--out",
+      "E:\\SiliconLLM_Artifacts\\stage1\\s1a\\sxa_kv\\nq",
+      "--threads",
+      "6",
+      "--ubatch",
+      "512",
+      "--max-projected-s",
+      "86400",
+      "--max-new",
+      "32",
+      "--exact-from",
+      "C:\\SiliconLLM_fast\\s3a\\slot3-q8.gguf",
+      "--exact-mode",
+      "top",
+      "--exact-layers",
+      "1-19",
+      "--moe-mode",
+      "top",
+      "--moe-k",
+      "4",
+      "--moe-mass",
+      "16",
+      "--moe-decode-only",
+      "--stop",
+      "156892,156895"
+     ],
+     "exe_sha256": "2413c9a126a100e512b073aa1b343cb16482a7307b4e29d429b7d3e0ca9888eb",
+     "returncode": 0,
+     "wall_s": 907.8,
+     "config": [
+      "CONFIG model=E:\\SiliconLLM_Artifacts\\stage3\\s3e\\sxa_kv.gguf n_vocab=157184 items=600 prompt_tokens=26059 max_new=32 stop=156892,156895 greedy=lowest_id_ties threads=6 ubatch=512 ctx=4096 flash_attn=disabled kv=f16 hook=1 moe_mode=top moe_k=4 moe_p=0.0000 moe_seed=0 moe_mass=16 decode_only=1 override_experts=0 max_projected_s=86400 preview=- two_pass_k=0 tail_offset=1 exact_from=C:\\SiliconLLM_fast\\s3a\\slot3-q8.gguf exact_mode=top exact_layers=1-19 exact_seed=20261104 system_info=[CPU : SSE3 = 1 | SSSE3 = 1 | AVX = 1 | AVX2 = 1 | F16C = 1 | FMA = 1 | BMI2 = 1 | LLAMAFILE = 1 | OPENMP = 1 | REPACK = 1 | ]"
+     ],
+     "moe": [
+      "MOE mode=top k=4 p=0.0000 seed=0 decode_only=1 n_expert_used=8 layers=19 input_tokens=31577 tensors=116242 slots=4596032 kept=4176664 mean_kept=7.2700 decode_slots=838736 decode_mean_kept=4.0000 misordered=421927 tokens_seen=574504"
+     ],
+     "mix": [
+      "MIX mode=top layers=19 token_layers=574504 replaced=574504 mean_top_weight=0.27602 mean_read_weight=0.27602 slot_rel_err=0.799728 mean_slot_rel_err=0.517070"
+     ],
+     "stdout_tail": [
+      "MASS mass_k=16 rows=574504 mean_factor=0.949799",
+      "MIX mode=top layers=19 token_layers=574504 replaced=574504 mean_top_weight=0.27602 mean_read_weight=0.27602 slot_rel_err=0.799728 mean_slot_rel_err=0.517070",
+      "DONE items=600 generated=6118 wall_s=890.8"
+     ],
+     "stderr_tail": "load: special_eos_id is not in special_eog_ids - the tokenizer config may be incorrect\n..................................................................\n",
+     "status": "COMPLETE"
+    },
+    "tqa": {
+     "cmd": [
+      "D:\\_THINGS\\Progetti\\SiliconLLM\\benchmarks\\stage2\\bin\\s2x_llama_generate_ua_avx2.exe",
+      "--model",
+      "E:\\SiliconLLM_Artifacts\\stage3\\s3e\\sxa_kv.gguf",
+      "--prompts",
+      "E:\\SiliconLLM_Artifacts\\campaigns\\chatbot50_20261016\\s2\\inputs\\tqa.tsv",
+      "--out",
+      "E:\\SiliconLLM_Artifacts\\stage1\\s1a\\sxa_kv\\tqa",
+      "--threads",
+      "6",
+      "--ubatch",
+      "512",
+      "--max-projected-s",
+      "86400",
+      "--max-new",
+      "32",
+      "--exact-from",
+      "C:\\SiliconLLM_fast\\s3a\\slot3-q8.gguf",
+      "--exact-mode",
+      "top",
+      "--exact-layers",
+      "1-19",
+      "--moe-mode",
+      "top",
+      "--moe-k",
+      "4",
+      "--moe-mass",
+      "16",
+      "--moe-decode-only",
+      "--stop",
+      "156892,156895"
+     ],
+     "exe_sha256": "2413c9a126a100e512b073aa1b343cb16482a7307b4e29d429b7d3e0ca9888eb",
+     "returncode": 0,
+     "wall_s": 713.9,
+     "config": [
+      "CONFIG model=E:\\SiliconLLM_Artifacts\\stage3\\s3e\\sxa_kv.gguf n_vocab=157184 items=600 prompt_tokens=29300 max_new=32 stop=156892,156895 greedy=lowest_id_ties threads=6 ubatch=512 ctx=4096 flash_attn=disabled kv=f16 hook=1 moe_mode=top moe_k=4 moe_p=0.0000 moe_seed=0 moe_mass=16 decode_only=1 override_experts=0 max_projected_s=86400 preview=- two_pass_k=0 tail_offset=1 exact_from=C:\\SiliconLLM_fast\\s3a\\slot3-q8.gguf exact_mode=top exact_layers=1-19 exact_seed=20261104 system_info=[CPU : SSE3 = 1 | SSSE3 = 1 | AVX = 1 | AVX2 = 1 | F16C = 1 | FMA = 1 | BMI2 = 1 | LLAMAFILE = 1 | OPENMP = 1 | REPACK = 1 | ]"
+     ],
+     "moe": [
+      "MOE mode=top k=4 p=0.0000 seed=0 decode_only=1 n_expert_used=8 layers=19 input_tokens=32620 tensors=74480 slots=4728640 kept=4476320 mean_kept=7.5731 decode_slots=504640 decode_mean_kept=4.0000 misordered=432701 tokens_seen=591080"
+     ],
+     "mix": [
+      "MIX mode=top layers=19 token_layers=591080 replaced=591080 mean_top_weight=0.27925 mean_read_weight=0.27925 slot_rel_err=0.804201 mean_slot_rel_err=0.515214"
+     ],
+     "stdout_tail": [
+      "MASS mass_k=16 rows=591080 mean_factor=0.969893",
+      "MIX mode=top layers=19 token_layers=591080 replaced=591080 mean_top_weight=0.27925 mean_read_weight=0.27925 slot_rel_err=0.804201 mean_slot_rel_err=0.515214",
+      "DONE items=600 generated=3920 wall_s=697.8"
+     ],
+     "stderr_tail": "load: special_eos_id is not in special_eog_ids - the tokenizer config may be incorrect\n..................................................................\n",
+     "status": "COMPLETE"
+    },
+    "gsm8k": {
+     "cmd": [
+      "D:\\_THINGS\\Progetti\\SiliconLLM\\benchmarks\\stage2\\bin\\s2x_llama_generate_ua_avx2.exe",
+      "--model",
+      "E:\\SiliconLLM_Artifacts\\stage3\\s3e\\sxa_kv.gguf",
+      "--prompts",
+      "E:\\SiliconLLM_Artifacts\\campaigns\\chatbot50_20261016\\a4\\inputs\\gsm8k.tsv",
+      "--out",
+      "E:\\SiliconLLM_Artifacts\\stage1\\s1a\\sxa_kv\\gsm8k",
+      "--threads",
+      "6",
+      "--ubatch",
+      "512",
+      "--max-projected-s",
+      "86400",
+      "--max-new",
+      "384",
+      "--exact-from",
+      "C:\\SiliconLLM_fast\\s3a\\slot3-q8.gguf",
+      "--exact-mode",
+      "top",
+      "--exact-layers",
+      "1-19",
+      "--moe-mode",
+      "top",
+      "--moe-k",
+      "4",
+      "--moe-mass",
+      "16",
+      "--moe-decode-only",
+      "--stop",
+      "156892,156895"
+     ],
+     "exe_sha256": "2413c9a126a100e512b073aa1b343cb16482a7307b4e29d429b7d3e0ca9888eb",
+     "returncode": 0,
+     "wall_s": 2749.2,
+     "config": [
+      "CONFIG model=E:\\SiliconLLM_Artifacts\\stage3\\s3e\\sxa_kv.gguf n_vocab=157184 items=100 prompt_tokens=9993 max_new=384 stop=156892,156895 greedy=lowest_id_ties threads=6 ubatch=512 ctx=4096 flash_attn=disabled kv=f16 hook=1 moe_mode=top moe_k=4 moe_p=0.0000 moe_seed=0 moe_mass=16 decode_only=1 override_experts=0 max_projected_s=86400 preview=- two_pass_k=0 tail_offset=1 exact_from=C:\\SiliconLLM_fast\\s3a\\slot3-q8.gguf exact_mode=top exact_layers=1-19 exact_seed=20261104 system_info=[CPU : SSE3 = 1 | SSSE3 = 1 | AVX = 1 | AVX2 = 1 | F16C = 1 | FMA = 1 | BMI2 = 1 | LLAMAFILE = 1 | OPENMP = 1 | REPACK = 1 | ]"
+     ],
+     "moe": [
+      "MOE mode=top k=4 p=0.0000 seed=0 decode_only=1 n_expert_used=8 layers=19 input_tokens=35506 tensors=486647 slots=5317768 kept=3378780 mean_kept=5.0830 decode_slots=3877976 decode_mean_kept=4.0000 misordered=538316 tokens_seen=664721"
+     ],
+     "mix": [
+      "MIX mode=top layers=19 token_layers=664721 replaced=664721 mean_top_weight=0.21685 mean_read_weight=0.21685 slot_rel_err=0.576897 mean_slot_rel_err=0.505445"
+     ],
+     "stdout_tail": [
+      "MASS mass_k=16 rows=664721 mean_factor=0.779793",
+      "MIX mode=top layers=19 token_layers=664721 replaced=664721 mean_top_weight=0.21685 mean_read_weight=0.21685 slot_rel_err=0.576897 mean_slot_rel_err=0.505445",
+      "DONE items=100 generated=25613 wall_s=2733.6"
+     ],
+     "stderr_tail": "load: special_eos_id is not in special_eog_ids - the tokenizer config may be incorrect\n..................................................................\n",
+     "status": "COMPLETE"
+    },
+    "arc": {
+     "cmd": [
+      "D:\\_THINGS\\Progetti\\SiliconLLM\\benchmarks\\stage2\\bin\\s2x_llama_score_ua_avx2.exe",
+      "--model",
+      "E:\\SiliconLLM_Artifacts\\stage3\\s3e\\sxa_kv.gguf",
+      "--ids",
+      "E:\\SiliconLLM_Artifacts\\campaigns\\chatbot50_20261016\\a4\\inputs\\arc.tsv",
+      "--out",
+      "E:\\SiliconLLM_Artifacts\\stage1\\s1a\\sxa_kv\\arc",
+      "--threads",
+      "6",
+      "--ubatch",
+      "512",
+      "--max-projected-s",
+      "86400",
+      "--ctx",
+      "4096",
+      "--exact-from",
+      "C:\\SiliconLLM_fast\\s3a\\slot3-q8.gguf",
+      "--exact-mode",
+      "top",
+      "--exact-layers",
+      "1-19",
+      "--moe-mode",
+      "none"
+     ],
+     "exe_sha256": "200d7bcb2a4f788186fadd6f0c2892053e51b17fb8ad58ff5f299a52a91f1f02",
+     "returncode": 0,
+     "wall_s": 1894.8,
+     "config": [
+      "CONFIG model=E:\\SiliconLLM_Artifacts\\stage3\\s3e\\sxa_kv.gguf n_vocab=157184 docs=2397 positions=88749 threads=6 ubatch=512 ctx=4096 flash_attn=disabled kv=f16 top=0 ref_top=- hook=1 moe_mode=none moe_k=0 moe_p=0.0000 moe_seed=0 moe_mass=0 override_experts=0 max_projected_s=86400 dump_h=- preview=- two_pass_k=0 tail_offset=1 exact_from=C:\\SiliconLLM_fast\\s3a\\slot3-q8.gguf exact_mode=top exact_layers=1-19 exact_seed=20261104 system_info=[CPU : SSE3 = 1 | SSSE3 = 1 | AVX = 1 | AVX2 = 1 | F16C = 1 | FMA = 1 | BMI2 = 1 | LLAMAFILE = 1 | OPENMP = 1 | REPACK = 1 | ]"
+     ],
+     "moe": [
+      "MOE mode=none k=0 p=0.0000 seed=0 decode_only=0 n_expert_used=8 layers=19 input_tokens=88749 tensors=45543 slots=13489848 kept=13489848 mean_kept=8.0000 decode_slots=0 decode_mean_kept=0.0000 misordered=1211901 tokens_seen=1686231"
+     ],
+     "mix": [
+      "MIX mode=top layers=19 token_layers=1686231 replaced=1686231 mean_top_weight=0.25953 mean_read_weight=0.25953 slot_rel_err=0.990200 mean_slot_rel_err=0.514301"
+     ],
+     "stdout_tail": [
+      "MOE mode=none k=0 p=0.0000 seed=0 decode_only=0 n_expert_used=8 layers=19 input_tokens=88749 tensors=45543 slots=13489848 kept=13489848 mean_kept=8.0000 decode_slots=0 decode_mean_kept=0.0000 misordered=1211901 tokens_seen=1686231",
+      "MIX mode=top layers=19 token_layers=1686231 replaced=1686231 mean_top_weight=0.25953 mean_read_weight=0.25953 slot_rel_err=0.990200 mean_slot_rel_err=0.514301",
+      "DONE positions=88749 wall_s=1878.5"
+     ],
+     "stderr_tail": "load: special_eos_id is not in special_eog_ids - the tokenizer config may be incorrect\n..................................................................\n",
+     "status": "COMPLETE"
+    },
+    "mmlu": {
+     "cmd": [
+      "D:\\_THINGS\\Progetti\\SiliconLLM\\benchmarks\\stage2\\bin\\s2x_llama_score_ua_avx2.exe",
+      "--model",
+      "E:\\SiliconLLM_Artifacts\\stage3\\s3e\\sxa_kv.gguf",
+      "--ids",
+      "E:\\SiliconLLM_Artifacts\\campaigns\\chatbot50_20261016\\s2\\inputs\\mmlu.tsv",
+      "--out",
+      "E:\\SiliconLLM_Artifacts\\stage1\\s1a\\sxa_kv\\mmlu",
+      "--threads",
+      "6",
+      "--ubatch",
+      "512",
+      "--max-projected-s",
+      "86400",
+      "--ctx",
+      "4096",
+      "--exact-from",
+      "C:\\SiliconLLM_fast\\s3a\\slot3-q8.gguf",
+      "--exact-mode",
+      "top",
+      "--exact-layers",
+      "1-19",
+      "--moe-mode",
+      "none"
+     ],
+     "exe_sha256": "200d7bcb2a4f788186fadd6f0c2892053e51b17fb8ad58ff5f299a52a91f1f02",
+     "returncode": 0,
+     "wall_s": 2621.0,
+     "config": [
+      "CONFIG model=E:\\SiliconLLM_Artifacts\\stage3\\s3e\\sxa_kv.gguf n_vocab=157184 docs=2280 positions=129316 threads=6 ubatch=512 ctx=4096 flash_attn=disabled kv=f16 top=0 ref_top=- hook=1 moe_mode=none moe_k=0 moe_p=0.0000 moe_seed=0 moe_mass=0 override_experts=0 max_projected_s=86400 dump_h=- preview=- two_pass_k=0 tail_offset=1 exact_from=C:\\SiliconLLM_fast\\s3a\\slot3-q8.gguf exact_mode=top exact_layers=1-19 exact_seed=20261104 system_info=[CPU : SSE3 = 1 | SSSE3 = 1 | AVX = 1 | AVX2 = 1 | F16C = 1 | FMA = 1 | BMI2 = 1 | LLAMAFILE = 1 | OPENMP = 1 | REPACK = 1 | ]"
+     ],
+     "moe": [
+      "MOE mode=none k=0 p=0.0000 seed=0 decode_only=0 n_expert_used=8 layers=19 input_tokens=129316 tensors=43396 slots=19656032 kept=19656032 mean_kept=8.0000 decode_slots=0 decode_mean_kept=0.0000 misordered=1777423 tokens_seen=2457004"
+     ],
+     "mix": [
+      "MIX mode=top layers=19 token_layers=2457004 replaced=2457004 mean_top_weight=0.25485 mean_read_weight=0.25485 slot_rel_err=0.894545 mean_slot_rel_err=0.507220"
+     ],
+     "stdout_tail": [
+      "MOE mode=none k=0 p=0.0000 seed=0 decode_only=0 n_expert_used=8 layers=19 input_tokens=129316 tensors=43396 slots=19656032 kept=19656032 mean_kept=8.0000 decode_slots=0 decode_mean_kept=0.0000 misordered=1777423 tokens_seen=2457004",
+      "MIX mode=top layers=19 token_layers=2457004 replaced=2457004 mean_top_weight=0.25485 mean_read_weight=0.25485 slot_rel_err=0.894545 mean_slot_rel_err=0.507220",
+      "DONE positions=129316 wall_s=2604.5"
+     ],
+     "stderr_tail": "load: special_eos_id is not in special_eog_ids - the tokenizer config may be incorrect\n..................................................................\n",
+     "status": "COMPLETE"
+    },
+    "docs": {
+     "cmd": [
+      "D:\\_THINGS\\Progetti\\SiliconLLM\\benchmarks\\stage2\\bin\\s2x_llama_score_ua_avx2.exe",
+      "--model",
+      "E:\\SiliconLLM_Artifacts\\stage3\\s3e\\sxa_kv.gguf",
+      "--ids",
+      "E:\\SiliconLLM_Artifacts\\campaigns\\chatbot50_20261016\\a4\\inputs\\docs.tsv",
+      "--out",
+      "E:\\SiliconLLM_Artifacts\\stage1\\s1a\\sxa_kv\\docs",
+      "--threads",
+      "6",
+      "--ubatch",
+      "512",
+      "--max-projected-s",
+      "86400",
+      "--ctx",
+      "8192",
+      "--top",
+      "32",
+      "--exact-from",
+      "C:\\SiliconLLM_fast\\s3a\\slot3-q8.gguf",
+      "--exact-mode",
+      "top",
+      "--exact-layers",
+      "1-19",
+      "--moe-mode",
+      "none",
+      "--ref-top",
+      "E:\\SiliconLLM_Artifacts\\stage1\\s1a\\ref\\docs.top.bin"
+     ],
+     "exe_sha256": "200d7bcb2a4f788186fadd6f0c2892053e51b17fb8ad58ff5f299a52a91f1f02",
+     "returncode": 0,
+     "wall_s": 2998.9,
+     "config": [
+      "CONFIG model=E:\\SiliconLLM_Artifacts\\stage3\\s3e\\sxa_kv.gguf n_vocab=157184 docs=72 positions=165858 threads=6 ubatch=512 ctx=8192 flash_attn=disabled kv=f16 top=32 ref_top=E:\\SiliconLLM_Artifacts\\stage1\\s1a\\ref\\docs.top.bin hook=1 moe_mode=none moe_k=0 moe_p=0.0000 moe_seed=0 moe_mass=0 override_experts=0 max_projected_s=86400 dump_h=- preview=- two_pass_k=0 tail_offset=1 exact_from=C:\\SiliconLLM_fast\\s3a\\slot3-q8.gguf exact_mode=top exact_layers=1-19 exact_seed=20261104 system_info=[CPU : SSE3 = 1 | SSSE3 = 1 | AVX = 1 | AVX2 = 1 | F16C = 1 | FMA = 1 | BMI2 = 1 | LLAMAFILE = 1 | OPENMP = 1 | REPACK = 1 | ]"
+     ],
+     "moe": [
+      "MOE mode=none k=0 p=0.0000 seed=0 decode_only=0 n_expert_used=8 layers=19 input_tokens=165858 tensors=6878 slots=25210416 kept=25210416 mean_kept=8.0000 decode_slots=0 decode_mean_kept=0.0000 misordered=2306709 tokens_seen=3151302"
+     ],
+     "mix": [
+      "MIX mode=top layers=19 token_layers=3151302 replaced=3151302 mean_top_weight=0.25593 mean_read_weight=0.25593 slot_rel_err=0.545580 mean_slot_rel_err=0.521567"
+     ],
+     "stdout_tail": [
+      "MOE mode=none k=0 p=0.0000 seed=0 decode_only=0 n_expert_used=8 layers=19 input_tokens=165858 tensors=6878 slots=25210416 kept=25210416 mean_kept=8.0000 decode_slots=0 decode_mean_kept=0.0000 misordered=2306709 tokens_seen=3151302",
+      "MIX mode=top layers=19 token_layers=3151302 replaced=3151302 mean_top_weight=0.25593 mean_read_weight=0.25593 slot_rel_err=0.545580 mean_slot_rel_err=0.521567",
+      "DONE positions=165858 wall_s=2983.3"
+     ],
+     "stderr_tail": "load: special_eos_id is not in special_eog_ids - the tokenizer config may be incorrect\n..................................................................\n",
+     "status": "COMPLETE"
+    },
+    "chat": {
+     "cmd": [
+      "D:\\_THINGS\\Progetti\\SiliconLLM\\benchmarks\\stage2\\bin\\s2x_llama_generate_ua_avx2.exe",
+      "--model",
+      "E:\\SiliconLLM_Artifacts\\stage3\\s3e\\sxa_kv.gguf",
+      "--prompts",
+      "E:\\SiliconLLM_Artifacts\\campaigns\\chatbot50_20261016\\a4\\inputs\\chat.tsv",
+      "--out",
+      "E:\\SiliconLLM_Artifacts\\stage1\\s1a\\sxa_kv\\chat",
+      "--threads",
+      "6",
+      "--ubatch",
+      "512",
+      "--max-projected-s",
+      "86400",
+      "--max-new",
+      "256",
+      "--exact-from",
+      "C:\\SiliconLLM_fast\\s3a\\slot3-q8.gguf",
+      "--exact-mode",
+      "top",
+      "--exact-layers",
+      "1-19",
+      "--moe-mode",
+      "top",
+      "--moe-k",
+      "4",
+      "--moe-mass",
+      "16",
+      "--moe-decode-only",
+      "--stop",
+      "156892,156895"
+     ],
+     "exe_sha256": "2413c9a126a100e512b073aa1b343cb16482a7307b4e29d429b7d3e0ca9888eb",
+     "returncode": 0,
+     "wall_s": 431.2,
+     "config": [
+      "CONFIG model=E:\\SiliconLLM_Artifacts\\stage3\\s3e\\sxa_kv.gguf n_vocab=157184 items=40 prompt_tokens=1219 max_new=256 stop=156892,156895 greedy=lowest_id_ties threads=6 ubatch=512 ctx=4096 flash_attn=disabled kv=f16 hook=1 moe_mode=top moe_k=4 moe_p=0.0000 moe_seed=0 moe_mass=16 decode_only=1 override_experts=0 max_projected_s=86400 preview=- two_pass_k=0 tail_offset=1 exact_from=C:\\SiliconLLM_fast\\s3a\\slot3-q8.gguf exact_mode=top exact_layers=1-19 exact_seed=20261104 system_info=[CPU : SSE3 = 1 | SSSE3 = 1 | AVX = 1 | AVX2 = 1 | F16C = 1 | FMA = 1 | BMI2 = 1 | LLAMAFILE = 1 | OPENMP = 1 | REPACK = 1 | ]"
+     ],
+     "moe": [
+      "MOE mode=top k=4 p=0.0000 seed=0 decode_only=1 n_expert_used=8 layers=19 input_tokens=5091 tensors=74328 slots=764400 kept=470128 mean_kept=4.9202 decode_slots=588544 decode_mean_kept=4.0000 misordered=73489 tokens_seen=95550"
+     ],
+     "mix": [
+      "MIX mode=top layers=19 token_layers=95550 replaced=95550 mean_top_weight=0.21069 mean_read_weight=0.21069 slot_rel_err=0.559947 mean_slot_rel_err=0.507893"
+     ],
+     "stdout_tail": [
+      "MASS mass_k=16 rows=95550 mean_factor=0.780869",
+      "MIX mode=top layers=19 token_layers=95550 replaced=95550 mean_top_weight=0.21069 mean_read_weight=0.21069 slot_rel_err=0.559947 mean_slot_rel_err=0.507893",
+      "DONE items=40 generated=3912 wall_s=414.4"
+     ],
+     "stderr_tail": "load: special_eos_id is not in special_eog_ids - the tokenizer config may be incorrect\n..................................................................\n",
+     "status": "COMPLETE"
+    }
+   },
+   "model": "E:\\SiliconLLM_Artifacts\\stage3\\s3e\\sxa_kv.gguf",
+   "model_sha256": "6afee0798f8529736b046bb6d98a980e8417339584896283fbe039f40bdc55aa",
+   "exact_from": "C:\\SiliconLLM_fast\\s3a\\slot3-q8.gguf",
+   "p0_sha256": "e0dd5efc131c4ec513978d6a9ab12ee8f3be12f5831d707c4ff96cb868376857",
+   "layers": "1-19",
+   "mode": "top"
+  },
+  "sxa_l3": {
+   "panels": {
+    "nq": {
+     "cmd": [
+      "D:\\_THINGS\\Progetti\\SiliconLLM\\benchmarks\\stage2\\bin\\s2x_llama_generate_ua_avx2.exe",
+      "--model",
+      "E:\\SiliconLLM_Artifacts\\stage3\\s3e\\sxa_l3.gguf",
+      "--prompts",
+      "E:\\SiliconLLM_Artifacts\\campaigns\\chatbot50_20261016\\s2\\inputs\\nq.tsv",
+      "--out",
+      "E:\\SiliconLLM_Artifacts\\stage1\\s1a\\sxa_l3\\nq",
+      "--threads",
+      "6",
+      "--ubatch",
+      "512",
+      "--max-projected-s",
+      "86400",
+      "--max-new",
+      "32",
+      "--exact-from",
+      "C:\\SiliconLLM_fast\\s3a\\slot3-q8.gguf",
+      "--exact-mode",
+      "top",
+      "--exact-layers",
+      "1-19",
+      "--moe-mode",
+      "top",
+      "--moe-k",
+      "4",
+      "--moe-mass",
+      "16",
+      "--moe-decode-only",
+      "--stop",
+      "156892,156895"
+     ],
+     "exe_sha256": "2413c9a126a100e512b073aa1b343cb16482a7307b4e29d429b7d3e0ca9888eb",
+     "returncode": 0,
+     "wall_s": 867.8,
+     "config": [
+      "CONFIG model=E:\\SiliconLLM_Artifacts\\stage3\\s3e\\sxa_l3.gguf n_vocab=157184 items=600 prompt_tokens=26059 max_new=32 stop=156892,156895 greedy=lowest_id_ties threads=6 ubatch=512 ctx=4096 flash_attn=disabled kv=f16 hook=1 moe_mode=top moe_k=4 moe_p=0.0000 moe_seed=0 moe_mass=16 decode_only=1 override_experts=0 max_projected_s=86400 preview=- two_pass_k=0 tail_offset=1 exact_from=C:\\SiliconLLM_fast\\s3a\\slot3-q8.gguf exact_mode=top exact_layers=1-19 exact_seed=20261104 system_info=[CPU : SSE3 = 1 | SSSE3 = 1 | AVX = 1 | AVX2 = 1 | F16C = 1 | FMA = 1 | BMI2 = 1 | LLAMAFILE = 1 | OPENMP = 1 | REPACK = 1 | ]"
+     ],
+     "moe": [
+      "MOE mode=top k=4 p=0.0000 seed=0 decode_only=1 n_expert_used=8 layers=19 input_tokens=31192 tensors=108927 slots=4537512 kept=4147404 mean_kept=7.3122 decode_slots=780216 decode_mean_kept=4.0000 misordered=422194 tokens_seen=567189"
+     ],
+     "mix": [
+      "MIX mode=top layers=19 token_layers=567189 replaced=567189 mean_top_weight=0.28027 mean_read_weight=0.28027 slot_rel_err=0.791405 mean_slot_rel_err=0.516740"
+     ],
+     "stdout_tail": [
+      "MASS mass_k=16 rows=567189 mean_factor=0.953146",
+      "MIX mode=top layers=19 token_layers=567189 replaced=567189 mean_top_weight=0.28027 mean_read_weight=0.28027 slot_rel_err=0.791405 mean_slot_rel_err=0.516740",
+      "DONE items=600 generated=5733 wall_s=849.6"
+     ],
+     "stderr_tail": "load: special_eos_id is not in special_eog_ids - the tokenizer config may be incorrect\n..................................................................\n",
+     "status": "COMPLETE"
+    },
+    "tqa": {
+     "cmd": [
+      "D:\\_THINGS\\Progetti\\SiliconLLM\\benchmarks\\stage2\\bin\\s2x_llama_generate_ua_avx2.exe",
+      "--model",
+      "E:\\SiliconLLM_Artifacts\\stage3\\s3e\\sxa_l3.gguf",
+      "--prompts",
+      "E:\\SiliconLLM_Artifacts\\campaigns\\chatbot50_20261016\\s2\\inputs\\tqa.tsv",
+      "--out",
+      "E:\\SiliconLLM_Artifacts\\stage1\\s1a\\sxa_l3\\tqa",
+      "--threads",
+      "6",
+      "--ubatch",
+      "512",
+      "--max-projected-s",
+      "86400",
+      "--max-new",
+      "32",
+      "--exact-from",
+      "C:\\SiliconLLM_fast\\s3a\\slot3-q8.gguf",
+      "--exact-mode",
+      "top",
+      "--exact-layers",
+      "1-19",
+      "--moe-mode",
+      "top",
+      "--moe-k",
+      "4",
+      "--moe-mass",
+      "16",
+      "--moe-decode-only",
+      "--stop",
+      "156892,156895"
+     ],
+     "exe_sha256": "2413c9a126a100e512b073aa1b343cb16482a7307b4e29d429b7d3e0ca9888eb",
+     "returncode": 0,
+     "wall_s": 707.7,
+     "config": [
+      "CONFIG model=E:\\SiliconLLM_Artifacts\\stage3\\s3e\\sxa_l3.gguf n_vocab=157184 items=600 prompt_tokens=29300 max_new=32 stop=156892,156895 greedy=lowest_id_ties threads=6 ubatch=512 ctx=4096 flash_attn=disabled kv=f16 hook=1 moe_mode=top moe_k=4 moe_p=0.0000 moe_seed=0 moe_mass=16 decode_only=1 override_experts=0 max_projected_s=86400 preview=- two_pass_k=0 tail_offset=1 exact_from=C:\\SiliconLLM_fast\\s3a\\slot3-q8.gguf exact_mode=top exact_layers=1-19 exact_seed=20261104 system_info=[CPU : SSE3 = 1 | SSSE3 = 1 | AVX = 1 | AVX2 = 1 | F16C = 1 | FMA = 1 | BMI2 = 1 | LLAMAFILE = 1 | OPENMP = 1 | REPACK = 1 | ]"
+     ],
+     "moe": [
+      "MOE mode=top k=4 p=0.0000 seed=0 decode_only=1 n_expert_used=8 layers=19 input_tokens=32477 tensors=71763 slots=4706904 kept=4465452 mean_kept=7.5896 decode_slots=482904 decode_mean_kept=4.0000 misordered=435716 tokens_seen=588363"
+     ],
+     "mix": [
+      "MIX mode=top layers=19 token_layers=588363 replaced=588363 mean_top_weight=0.28301 mean_read_weight=0.28301 slot_rel_err=0.790976 mean_slot_rel_err=0.514607"
+     ],
+     "stdout_tail": [
+      "MASS mass_k=16 rows=588363 mean_factor=0.971471",
+      "MIX mode=top layers=19 token_layers=588363 replaced=588363 mean_top_weight=0.28301 mean_read_weight=0.28301 slot_rel_err=0.790976 mean_slot_rel_err=0.514607",
+      "DONE items=600 generated=3777 wall_s=691.0"
+     ],
+     "stderr_tail": "load: special_eos_id is not in special_eog_ids - the tokenizer config may be incorrect\n..................................................................\n",
+     "status": "COMPLETE"
+    },
+    "gsm8k": {
+     "cmd": [
+      "D:\\_THINGS\\Progetti\\SiliconLLM\\benchmarks\\stage2\\bin\\s2x_llama_generate_ua_avx2.exe",
+      "--model",
+      "E:\\SiliconLLM_Artifacts\\stage3\\s3e\\sxa_l3.gguf",
+      "--prompts",
+      "E:\\SiliconLLM_Artifacts\\campaigns\\chatbot50_20261016\\a4\\inputs\\gsm8k.tsv",
+      "--out",
+      "E:\\SiliconLLM_Artifacts\\stage1\\s1a\\sxa_l3\\gsm8k",
+      "--threads",
+      "6",
+      "--ubatch",
+      "512",
+      "--max-projected-s",
+      "86400",
+      "--max-new",
+      "384",
+      "--exact-from",
+      "C:\\SiliconLLM_fast\\s3a\\slot3-q8.gguf",
+      "--exact-mode",
+      "top",
+      "--exact-layers",
+      "1-19",
+      "--moe-mode",
+      "top",
+      "--moe-k",
+      "4",
+      "--moe-mass",
+      "16",
+      "--moe-decode-only",
+      "--stop",
+      "156892,156895"
+     ],
+     "exe_sha256": "2413c9a126a100e512b073aa1b343cb16482a7307b4e29d429b7d3e0ca9888eb",
+     "returncode": 0,
+     "wall_s": 2834.0,
+     "config": [
+      "CONFIG model=E:\\SiliconLLM_Artifacts\\stage3\\s3e\\sxa_l3.gguf n_vocab=157184 items=100 prompt_tokens=9993 max_new=384 stop=156892,156895 greedy=lowest_id_ties threads=6 ubatch=512 ctx=4096 flash_attn=disabled kv=f16 hook=1 moe_mode=top moe_k=4 moe_p=0.0000 moe_seed=0 moe_mass=16 decode_only=1 override_experts=0 max_projected_s=86400 preview=- two_pass_k=0 tail_offset=1 exact_from=C:\\SiliconLLM_fast\\s3a\\slot3-q8.gguf exact_mode=top exact_layers=1-19 exact_seed=20261104 system_info=[CPU : SSE3 = 1 | SSSE3 = 1 | AVX = 1 | AVX2 = 1 | F16C = 1 | FMA = 1 | BMI2 = 1 | LLAMAFILE = 1 | OPENMP = 1 | REPACK = 1 | ]"
+     ],
+     "moe": [
+      "MOE mode=top k=4 p=0.0000 seed=0 decode_only=1 n_expert_used=8 layers=19 input_tokens=36115 tensors=498218 slots=5410336 kept=3425064 mean_kept=5.0645 decode_slots=3970544 decode_mean_kept=4.0000 misordered=548754 tokens_seen=676292"
+     ],
+     "mix": [
+      "MIX mode=top layers=19 token_layers=676292 replaced=676292 mean_top_weight=0.21862 mean_read_weight=0.21862 slot_rel_err=0.574542 mean_slot_rel_err=0.506952"
+     ],
+     "stdout_tail": [
+      "MASS mass_k=16 rows=676292 mean_factor=0.778648",
+      "MIX mode=top layers=19 token_layers=676292 replaced=676292 mean_top_weight=0.21862 mean_read_weight=0.21862 slot_rel_err=0.574542 mean_slot_rel_err=0.506952",
+      "DONE items=100 generated=26222 wall_s=2818.6"
+     ],
+     "stderr_tail": "load: special_eos_id is not in special_eog_ids - the tokenizer config may be incorrect\n..................................................................\n",
+     "status": "COMPLETE"
+    },
+    "arc": {
+     "cmd": [
+      "D:\\_THINGS\\Progetti\\SiliconLLM\\benchmarks\\stage2\\bin\\s2x_llama_score_ua_avx2.exe",
+      "--model",
+      "E:\\SiliconLLM_Artifacts\\stage3\\s3e\\sxa_l3.gguf",
+      "--ids",
+      "E:\\SiliconLLM_Artifacts\\campaigns\\chatbot50_20261016\\a4\\inputs\\arc.tsv",
+      "--out",
+      "E:\\SiliconLLM_Artifacts\\stage1\\s1a\\sxa_l3\\arc",
+      "--threads",
+      "6",
+      "--ubatch",
+      "512",
+      "--max-projected-s",
+      "86400",
+      "--ctx",
+      "4096",
+      "--exact-from",
+      "C:\\SiliconLLM_fast\\s3a\\slot3-q8.gguf",
+      "--exact-mode",
+      "top",
+      "--exact-layers",
+      "1-19",
+      "--moe-mode",
+      "none"
+     ],
+     "exe_sha256": "200d7bcb2a4f788186fadd6f0c2892053e51b17fb8ad58ff5f299a52a91f1f02",
+     "returncode": 0,
+     "wall_s": 1909.9,
+     "config": [
+      "CONFIG model=E:\\SiliconLLM_Artifacts\\stage3\\s3e\\sxa_l3.gguf n_vocab=157184 docs=2397 positions=88749 threads=6 ubatch=512 ctx=4096 flash_attn=disabled kv=f16 top=0 ref_top=- hook=1 moe_mode=none moe_k=0 moe_p=0.0000 moe_seed=0 moe_mass=0 override_experts=0 max_projected_s=86400 dump_h=- preview=- two_pass_k=0 tail_offset=1 exact_from=C:\\SiliconLLM_fast\\s3a\\slot3-q8.gguf exact_mode=top exact_layers=1-19 exact_seed=20261104 system_info=[CPU : SSE3 = 1 | SSSE3 = 1 | AVX = 1 | AVX2 = 1 | F16C = 1 | FMA = 1 | BMI2 = 1 | LLAMAFILE = 1 | OPENMP = 1 | REPACK = 1 | ]"
+     ],
+     "moe": [
+      "MOE mode=none k=0 p=0.0000 seed=0 decode_only=0 n_expert_used=8 layers=19 input_tokens=88749 tensors=45543 slots=13489848 kept=13489848 mean_kept=8.0000 decode_slots=0 decode_mean_kept=0.0000 misordered=1222366 tokens_seen=1686231"
+     ],
+     "mix": [
+      "MIX mode=top layers=19 token_layers=1686231 replaced=1686231 mean_top_weight=0.26104 mean_read_weight=0.26104 slot_rel_err=0.973833 mean_slot_rel_err=0.514975"
+     ],
+     "stdout_tail": [
+      "MOE mode=none k=0 p=0.0000 seed=0 decode_only=0 n_expert_used=8 layers=19 input_tokens=88749 tensors=45543 slots=13489848 kept=13489848 mean_kept=8.0000 decode_slots=0 decode_mean_kept=0.0000 misordered=1222366 tokens_seen=1686231",
+      "MIX mode=top layers=19 token_layers=1686231 replaced=1686231 mean_top_weight=0.26104 mean_read_weight=0.26104 slot_rel_err=0.973833 mean_slot_rel_err=0.514975",
+      "DONE positions=88749 wall_s=1893.4"
+     ],
+     "stderr_tail": "load: special_eos_id is not in special_eog_ids - the tokenizer config may be incorrect\n..................................................................\n",
+     "status": "COMPLETE"
+    },
+    "mmlu": {
+     "cmd": [
+      "D:\\_THINGS\\Progetti\\SiliconLLM\\benchmarks\\stage2\\bin\\s2x_llama_score_ua_avx2.exe",
+      "--model",
+      "E:\\SiliconLLM_Artifacts\\stage3\\s3e\\sxa_l3.gguf",
+      "--ids",
+      "E:\\SiliconLLM_Artifacts\\campaigns\\chatbot50_20261016\\s2\\inputs\\mmlu.tsv",
+      "--out",
+      "E:\\SiliconLLM_Artifacts\\stage1\\s1a\\sxa_l3\\mmlu",
+      "--threads",
+      "6",
+      "--ubatch",
+      "512",
+      "--max-projected-s",
+      "86400",
+      "--ctx",
+      "4096",
+      "--exact-from",
+      "C:\\SiliconLLM_fast\\s3a\\slot3-q8.gguf",
+      "--exact-mode",
+      "top",
+      "--exact-layers",
+      "1-19",
+      "--moe-mode",
+      "none"
+     ],
+     "exe_sha256": "200d7bcb2a4f788186fadd6f0c2892053e51b17fb8ad58ff5f299a52a91f1f02",
+     "returncode": 0,
+     "wall_s": 2583.8,
+     "config": [
+      "CONFIG model=E:\\SiliconLLM_Artifacts\\stage3\\s3e\\sxa_l3.gguf n_vocab=157184 docs=2280 positions=129316 threads=6 ubatch=512 ctx=4096 flash_attn=disabled kv=f16 top=0 ref_top=- hook=1 moe_mode=none moe_k=0 moe_p=0.0000 moe_seed=0 moe_mass=0 override_experts=0 max_projected_s=86400 dump_h=- preview=- two_pass_k=0 tail_offset=1 exact_from=C:\\SiliconLLM_fast\\s3a\\slot3-q8.gguf exact_mode=top exact_layers=1-19 exact_seed=20261104 system_info=[CPU : SSE3 = 1 | SSSE3 = 1 | AVX = 1 | AVX2 = 1 | F16C = 1 | FMA = 1 | BMI2 = 1 | LLAMAFILE = 1 | OPENMP = 1 | REPACK = 1 | ]"
+     ],
+     "moe": [
+      "MOE mode=none k=0 p=0.0000 seed=0 decode_only=0 n_expert_used=8 layers=19 input_tokens=129316 tensors=43396 slots=19656032 kept=19656032 mean_kept=8.0000 decode_slots=0 decode_mean_kept=0.0000 misordered=1785913 tokens_seen=2457004"
+     ],
+     "mix": [
+      "MIX mode=top layers=19 token_layers=2457004 replaced=2457004 mean_top_weight=0.25707 mean_read_weight=0.25707 slot_rel_err=0.872592 mean_slot_rel_err=0.508046"
+     ],
+     "stdout_tail": [
+      "MOE mode=none k=0 p=0.0000 seed=0 decode_only=0 n_expert_used=8 layers=19 input_tokens=129316 tensors=43396 slots=19656032 kept=19656032 mean_kept=8.0000 decode_slots=0 decode_mean_kept=0.0000 misordered=1785913 tokens_seen=2457004",
+      "MIX mode=top layers=19 token_layers=2457004 replaced=2457004 mean_top_weight=0.25707 mean_read_weight=0.25707 slot_rel_err=0.872592 mean_slot_rel_err=0.508046",
+      "DONE positions=129316 wall_s=2567.1"
+     ],
+     "stderr_tail": "load: special_eos_id is not in special_eog_ids - the tokenizer config may be incorrect\n..................................................................\n",
+     "status": "COMPLETE"
+    },
+    "docs": {
+     "cmd": [
+      "D:\\_THINGS\\Progetti\\SiliconLLM\\benchmarks\\stage2\\bin\\s2x_llama_score_ua_avx2.exe",
+      "--model",
+      "E:\\SiliconLLM_Artifacts\\stage3\\s3e\\sxa_l3.gguf",
+      "--ids",
+      "E:\\SiliconLLM_Artifacts\\campaigns\\chatbot50_20261016\\a4\\inputs\\docs.tsv",
+      "--out",
+      "E:\\SiliconLLM_Artifacts\\stage1\\s1a\\sxa_l3\\docs",
+      "--threads",
+      "6",
+      "--ubatch",
+      "512",
+      "--max-projected-s",
+      "86400",
+      "--ctx",
+      "8192",
+      "--top",
+      "32",
+      "--exact-from",
+      "C:\\SiliconLLM_fast\\s3a\\slot3-q8.gguf",
+      "--exact-mode",
+      "top",
+      "--exact-layers",
+      "1-19",
+      "--moe-mode",
+      "none",
+      "--ref-top",
+      "E:\\SiliconLLM_Artifacts\\stage1\\s1a\\ref\\docs.top.bin"
+     ],
+     "exe_sha256": "200d7bcb2a4f788186fadd6f0c2892053e51b17fb8ad58ff5f299a52a91f1f02",
+     "returncode": 0,
+     "wall_s": 3003.8,
+     "config": [
+      "CONFIG model=E:\\SiliconLLM_Artifacts\\stage3\\s3e\\sxa_l3.gguf n_vocab=157184 docs=72 positions=165858 threads=6 ubatch=512 ctx=8192 flash_attn=disabled kv=f16 top=32 ref_top=E:\\SiliconLLM_Artifacts\\stage1\\s1a\\ref\\docs.top.bin hook=1 moe_mode=none moe_k=0 moe_p=0.0000 moe_seed=0 moe_mass=0 override_experts=0 max_projected_s=86400 dump_h=- preview=- two_pass_k=0 tail_offset=1 exact_from=C:\\SiliconLLM_fast\\s3a\\slot3-q8.gguf exact_mode=top exact_layers=1-19 exact_seed=20261104 system_info=[CPU : SSE3 = 1 | SSSE3 = 1 | AVX = 1 | AVX2 = 1 | F16C = 1 | FMA = 1 | BMI2 = 1 | LLAMAFILE = 1 | OPENMP = 1 | REPACK = 1 | ]"
+     ],
+     "moe": [
+      "MOE mode=none k=0 p=0.0000 seed=0 decode_only=0 n_expert_used=8 layers=19 input_tokens=165858 tensors=6878 slots=25210416 kept=25210416 mean_kept=8.0000 decode_slots=0 decode_mean_kept=0.0000 misordered=2295285 tokens_seen=3151302"
+     ],
+     "mix": [
+      "MIX mode=top layers=19 token_layers=3151302 replaced=3151302 mean_top_weight=0.25506 mean_read_weight=0.25506 slot_rel_err=0.543289 mean_slot_rel_err=0.522822"
+     ],
+     "stdout_tail": [
+      "MOE mode=none k=0 p=0.0000 seed=0 decode_only=0 n_expert_used=8 layers=19 input_tokens=165858 tensors=6878 slots=25210416 kept=25210416 mean_kept=8.0000 decode_slots=0 decode_mean_kept=0.0000 misordered=2295285 tokens_seen=3151302",
+      "MIX mode=top layers=19 token_layers=3151302 replaced=3151302 mean_top_weight=0.25506 mean_read_weight=0.25506 slot_rel_err=0.543289 mean_slot_rel_err=0.522822",
+      "DONE positions=165858 wall_s=2987.0"
+     ],
+     "stderr_tail": "load: special_eos_id is not in special_eog_ids - the tokenizer config may be incorrect\n..................................................................\n",
+     "status": "COMPLETE"
+    },
+    "chat": {
+     "cmd": [
+      "D:\\_THINGS\\Progetti\\SiliconLLM\\benchmarks\\stage2\\bin\\s2x_llama_generate_ua_avx2.exe",
+      "--model",
+      "E:\\SiliconLLM_Artifacts\\stage3\\s3e\\sxa_l3.gguf",
+      "--prompts",
+      "E:\\SiliconLLM_Artifacts\\campaigns\\chatbot50_20261016\\a4\\inputs\\chat.tsv",
+      "--out",
+      "E:\\SiliconLLM_Artifacts\\stage1\\s1a\\sxa_l3\\chat",
+      "--threads",
+      "6",
+      "--ubatch",
+      "512",
+      "--max-projected-s",
+      "86400",
+      "--max-new",
+      "256",
+      "--exact-from",
+      "C:\\SiliconLLM_fast\\s3a\\slot3-q8.gguf",
+      "--exact-mode",
+      "top",
+      "--exact-layers",
+      "1-19",
+      "--moe-mode",
+      "top",
+      "--moe-k",
+      "4",
+      "--moe-mass",
+      "16",
+      "--moe-decode-only",
+      "--stop",
+      "156892,156895"
+     ],
+     "exe_sha256": "2413c9a126a100e512b073aa1b343cb16482a7307b4e29d429b7d3e0ca9888eb",
+     "returncode": 0,
+     "wall_s": 387.7,
+     "config": [
+      "CONFIG model=E:\\SiliconLLM_Artifacts\\stage3\\s3e\\sxa_l3.gguf n_vocab=157184 items=40 prompt_tokens=1219 max_new=256 stop=156892,156895 greedy=lowest_id_ties threads=6 ubatch=512 ctx=4096 flash_attn=disabled kv=f16 hook=1 moe_mode=top moe_k=4 moe_p=0.0000 moe_seed=0 moe_mass=16 decode_only=1 override_experts=0 max_projected_s=86400 preview=- two_pass_k=0 tail_offset=1 exact_from=C:\\SiliconLLM_fast\\s3a\\slot3-q8.gguf exact_mode=top exact_layers=1-19 exact_seed=20261104 system_info=[CPU : SSE3 = 1 | SSSE3 = 1 | AVX = 1 | AVX2 = 1 | F16C = 1 | FMA = 1 | BMI2 = 1 | LLAMAFILE = 1 | OPENMP = 1 | REPACK = 1 | ]"
+     ],
+     "moe": [
+      "MOE mode=top k=4 p=0.0000 seed=0 decode_only=1 n_expert_used=8 layers=19 input_tokens=4646 tensors=65873 slots=696760 kept=436308 mean_kept=5.0096 decode_slots=520904 decode_mean_kept=4.0000 misordered=66425 tokens_seen=87095"
+     ],
+     "mix": [
+      "MIX mode=top layers=19 token_layers=87095 replaced=87095 mean_top_weight=0.21258 mean_read_weight=0.21258 slot_rel_err=0.553338 mean_slot_rel_err=0.504303"
+     ],
+     "stdout_tail": [
+      "MASS mass_k=16 rows=87095 mean_factor=0.792006",
+      "MIX mode=top layers=19 token_layers=87095 replaced=87095 mean_top_weight=0.21258 mean_read_weight=0.21258 slot_rel_err=0.553338 mean_slot_rel_err=0.504303",
+      "DONE items=40 generated=3467 wall_s=372.1"
+     ],
+     "stderr_tail": "load: special_eos_id is not in special_eog_ids - the tokenizer config may be incorrect\n..................................................................\n",
+     "status": "COMPLETE"
+    }
+   },
+   "model": "E:\\SiliconLLM_Artifacts\\stage3\\s3e\\sxa_l3.gguf",
+   "model_sha256": "d7681f3108863330883cdf60e81bfc10770ebcfd1858728a3c6863727628202a",
+   "exact_from": "C:\\SiliconLLM_fast\\s3a\\slot3-q8.gguf",
+   "p0_sha256": "e0dd5efc131c4ec513978d6a9ab12ee8f3be12f5831d707c4ff96cb868376857",
+   "layers": "1-19",
+   "mode": "top"
+  },
+  "sxa_all": {
+   "panels": {
+    "nq": {
+     "cmd": [
+      "D:\\_THINGS\\Progetti\\SiliconLLM\\benchmarks\\stage2\\bin\\s2x_llama_generate_ua_avx2.exe",
+      "--model",
+      "E:\\SiliconLLM_Artifacts\\stage3\\s3e\\sxa_all.gguf",
+      "--prompts",
+      "E:\\SiliconLLM_Artifacts\\campaigns\\chatbot50_20261016\\s2\\inputs\\nq.tsv",
+      "--out",
+      "E:\\SiliconLLM_Artifacts\\stage1\\s1a\\sxa_all\\nq",
+      "--threads",
+      "6",
+      "--ubatch",
+      "512",
+      "--max-projected-s",
+      "86400",
+      "--max-new",
+      "32",
+      "--exact-from",
+      "C:\\SiliconLLM_fast\\s3a\\slot3-q8.gguf",
+      "--exact-mode",
+      "top",
+      "--exact-layers",
+      "1-19",
+      "--moe-mode",
+      "top",
+      "--moe-k",
+      "4",
+      "--moe-mass",
+      "16",
+      "--moe-decode-only",
+      "--stop",
+      "156892,156895"
+     ],
+     "exe_sha256": "2413c9a126a100e512b073aa1b343cb16482a7307b4e29d429b7d3e0ca9888eb",
+     "returncode": 0,
+     "wall_s": 876.9,
+     "config": [
+      "CONFIG model=E:\\SiliconLLM_Artifacts\\stage3\\s3e\\sxa_all.gguf n_vocab=157184 items=600 prompt_tokens=26059 max_new=32 stop=156892,156895 greedy=lowest_id_ties threads=6 ubatch=512 ctx=4096 flash_attn=disabled kv=f16 hook=1 moe_mode=top moe_k=4 moe_p=0.0000 moe_seed=0 moe_mass=16 decode_only=1 override_experts=0 max_projected_s=86400 preview=- two_pass_k=0 tail_offset=1 exact_from=C:\\SiliconLLM_fast\\s3a\\slot3-q8.gguf exact_mode=top exact_layers=1-19 exact_seed=20261104 system_info=[CPU : SSE3 = 1 | SSSE3 = 1 | AVX = 1 | AVX2 = 1 | F16C = 1 | FMA = 1 | BMI2 = 1 | LLAMAFILE = 1 | OPENMP = 1 | REPACK = 1 | ]"
+     ],
+     "moe": [
+      "MOE mode=top k=4 p=0.0000 seed=0 decode_only=1 n_expert_used=8 layers=19 input_tokens=31288 tensors=110751 slots=4552104 kept=4154700 mean_kept=7.3016 decode_slots=794808 decode_mean_kept=4.0000 misordered=419397 tokens_seen=569013"
+     ],
+     "mix": [
+      "MIX mode=top layers=19 token_layers=569013 replaced=569013 mean_top_weight=0.28415 mean_read_weight=0.28415 slot_rel_err=0.805722 mean_slot_rel_err=0.516919"
+     ],
+     "stdout_tail": [
+      "MASS mass_k=16 rows=569013 mean_factor=0.953183",
+      "MIX mode=top layers=19 token_layers=569013 replaced=569013 mean_top_weight=0.28415 mean_read_weight=0.28415 slot_rel_err=0.805722 mean_slot_rel_err=0.516919",
+      "DONE items=600 generated=5829 wall_s=859.9"
+     ],
+     "stderr_tail": "load: special_eos_id is not in special_eog_ids - the tokenizer config may be incorrect\n..................................................................\n",
+     "status": "COMPLETE"
+    },
+    "tqa": {
+     "cmd": [
+      "D:\\_THINGS\\Progetti\\SiliconLLM\\benchmarks\\stage2\\bin\\s2x_llama_generate_ua_avx2.exe",
+      "--model",
+      "E:\\SiliconLLM_Artifacts\\stage3\\s3e\\sxa_all.gguf",
+      "--prompts",
+      "E:\\SiliconLLM_Artifacts\\campaigns\\chatbot50_20261016\\s2\\inputs\\tqa.tsv",
+      "--out",
+      "E:\\SiliconLLM_Artifacts\\stage1\\s1a\\sxa_all\\tqa",
+      "--threads",
+      "6",
+      "--ubatch",
+      "512",
+      "--max-projected-s",
+      "86400",
+      "--max-new",
+      "32",
+      "--exact-from",
+      "C:\\SiliconLLM_fast\\s3a\\slot3-q8.gguf",
+      "--exact-mode",
+      "top",
+      "--exact-layers",
+      "1-19",
+      "--moe-mode",
+      "top",
+      "--moe-k",
+      "4",
+      "--moe-mass",
+      "16",
+      "--moe-decode-only",
+      "--stop",
+      "156892,156895"
+     ],
+     "exe_sha256": "2413c9a126a100e512b073aa1b343cb16482a7307b4e29d429b7d3e0ca9888eb",
+     "returncode": 0,
+     "wall_s": 708.3,
+     "config": [
+      "CONFIG model=E:\\SiliconLLM_Artifacts\\stage3\\s3e\\sxa_all.gguf n_vocab=157184 items=600 prompt_tokens=29300 max_new=32 stop=156892,156895 greedy=lowest_id_ties threads=6 ubatch=512 ctx=4096 flash_attn=disabled kv=f16 hook=1 moe_mode=top moe_k=4 moe_p=0.0000 moe_seed=0 moe_mass=16 decode_only=1 override_experts=0 max_projected_s=86400 preview=- two_pass_k=0 tail_offset=1 exact_from=C:\\SiliconLLM_fast\\s3a\\slot3-q8.gguf exact_mode=top exact_layers=1-19 exact_seed=20261104 system_info=[CPU : SSE3 = 1 | SSSE3 = 1 | AVX = 1 | AVX2 = 1 | F16C = 1 | FMA = 1 | BMI2 = 1 | LLAMAFILE = 1 | OPENMP = 1 | REPACK = 1 | ]"
+     ],
+     "moe": [
+      "MOE mode=top k=4 p=0.0000 seed=0 decode_only=1 n_expert_used=8 layers=19 input_tokens=32540 tensors=72960 slots=4716480 kept=4470240 mean_kept=7.5823 decode_slots=492480 decode_mean_kept=4.0000 misordered=433291 tokens_seen=589560"
+     ],
+     "mix": [
+      "MIX mode=top layers=19 token_layers=589560 replaced=589560 mean_top_weight=0.28605 mean_read_weight=0.28605 slot_rel_err=0.812215 mean_slot_rel_err=0.514753"
+     ],
+     "stdout_tail": [
+      "MASS mass_k=16 rows=589560 mean_factor=0.971035",
+      "MIX mode=top layers=19 token_layers=589560 replaced=589560 mean_top_weight=0.28605 mean_read_weight=0.28605 slot_rel_err=0.812215 mean_slot_rel_err=0.514753",
+      "DONE items=600 generated=3840 wall_s=692.6"
+     ],
+     "stderr_tail": "load: special_eos_id is not in special_eog_ids - the tokenizer config may be incorrect\n..................................................................\n",
+     "status": "COMPLETE"
+    },
+    "gsm8k": {
+     "cmd": [
+      "D:\\_THINGS\\Progetti\\SiliconLLM\\benchmarks\\stage2\\bin\\s2x_llama_generate_ua_avx2.exe",
+      "--model",
+      "E:\\SiliconLLM_Artifacts\\stage3\\s3e\\sxa_all.gguf",
+      "--prompts",
+      "E:\\SiliconLLM_Artifacts\\campaigns\\chatbot50_20261016\\a4\\inputs\\gsm8k.tsv",
+      "--out",
+      "E:\\SiliconLLM_Artifacts\\stage1\\s1a\\sxa_all\\gsm8k",
+      "--threads",
+      "6",
+      "--ubatch",
+      "512",
+      "--max-projected-s",
+      "86400",
+      "--max-new",
+      "384",
+      "--exact-from",
+      "C:\\SiliconLLM_fast\\s3a\\slot3-q8.gguf",
+      "--exact-mode",
+      "top",
+      "--exact-layers",
+      "1-19",
+      "--moe-mode",
+      "top",
+      "--moe-k",
+      "4",
+      "--moe-mass",
+      "16",
+      "--moe-decode-only",
+      "--stop",
+      "156892,156895"
+     ],
+     "exe_sha256": "2413c9a126a100e512b073aa1b343cb16482a7307b4e29d429b7d3e0ca9888eb",
+     "returncode": 0,
+     "wall_s": 2751.9,
+     "config": [
+      "CONFIG model=E:\\SiliconLLM_Artifacts\\stage3\\s3e\\sxa_all.gguf n_vocab=157184 items=100 prompt_tokens=9993 max_new=384 stop=156892,156895 greedy=lowest_id_ties threads=6 ubatch=512 ctx=4096 flash_attn=disabled kv=f16 hook=1 moe_mode=top moe_k=4 moe_p=0.0000 moe_seed=0 moe_mass=16 decode_only=1 override_experts=0 max_projected_s=86400 preview=- two_pass_k=0 tail_offset=1 exact_from=C:\\SiliconLLM_fast\\s3a\\slot3-q8.gguf exact_mode=top exact_layers=1-19 exact_seed=20261104 system_info=[CPU : SSE3 = 1 | SSSE3 = 1 | AVX = 1 | AVX2 = 1 | F16C = 1 | FMA = 1 | BMI2 = 1 | LLAMAFILE = 1 | OPENMP = 1 | REPACK = 1 | ]"
+     ],
+     "moe": [
+      "MOE mode=top k=4 p=0.0000 seed=0 decode_only=1 n_expert_used=8 layers=19 input_tokens=35707 tensors=490466 slots=5348320 kept=3394056 mean_kept=5.0768 decode_slots=3908528 decode_mean_kept=4.0000 misordered=546897 tokens_seen=668540"
+     ],
+     "mix": [
+      "MIX mode=top layers=19 token_layers=668540 replaced=668540 mean_top_weight=0.22093 mean_read_weight=0.22093 slot_rel_err=0.572924 mean_slot_rel_err=0.503248"
+     ],
+     "stdout_tail": [
+      "MASS mass_k=16 rows=668540 mean_factor=0.777230",
+      "MIX mode=top layers=19 token_layers=668540 replaced=668540 mean_top_weight=0.22093 mean_read_weight=0.22093 slot_rel_err=0.572924 mean_slot_rel_err=0.503248",
+      "DONE items=100 generated=25814 wall_s=2736.1"
+     ],
+     "stderr_tail": "load: special_eos_id is not in special_eog_ids - the tokenizer config may be incorrect\n..................................................................\n",
+     "status": "COMPLETE"
+    },
+    "arc": {
+     "cmd": [
+      "D:\\_THINGS\\Progetti\\SiliconLLM\\benchmarks\\stage2\\bin\\s2x_llama_score_ua_avx2.exe",
+      "--model",
+      "E:\\SiliconLLM_Artifacts\\stage3\\s3e\\sxa_all.gguf",
+      "--ids",
+      "E:\\SiliconLLM_Artifacts\\campaigns\\chatbot50_20261016\\a4\\inputs\\arc.tsv",
+      "--out",
+      "E:\\SiliconLLM_Artifacts\\stage1\\s1a\\sxa_all\\arc",
+      "--threads",
+      "6",
+      "--ubatch",
+      "512",
+      "--max-projected-s",
+      "86400",
+      "--ctx",
+      "4096",
+      "--exact-from",
+      "C:\\SiliconLLM_fast\\s3a\\slot3-q8.gguf",
+      "--exact-mode",
+      "top",
+      "--exact-layers",
+      "1-19",
+      "--moe-mode",
+      "none"
+     ],
+     "exe_sha256": "200d7bcb2a4f788186fadd6f0c2892053e51b17fb8ad58ff5f299a52a91f1f02",
+     "returncode": 0,
+     "wall_s": 1923.9,
+     "config": [
+      "CONFIG model=E:\\SiliconLLM_Artifacts\\stage3\\s3e\\sxa_all.gguf n_vocab=157184 docs=2397 positions=88749 threads=6 ubatch=512 ctx=4096 flash_attn=disabled kv=f16 top=0 ref_top=- hook=1 moe_mode=none moe_k=0 moe_p=0.0000 moe_seed=0 moe_mass=0 override_experts=0 max_projected_s=86400 dump_h=- preview=- two_pass_k=0 tail_offset=1 exact_from=C:\\SiliconLLM_fast\\s3a\\slot3-q8.gguf exact_mode=top exact_layers=1-19 exact_seed=20261104 system_info=[CPU : SSE3 = 1 | SSSE3 = 1 | AVX = 1 | AVX2 = 1 | F16C = 1 | FMA = 1 | BMI2 = 1 | LLAMAFILE = 1 | OPENMP = 1 | REPACK = 1 | ]"
+     ],
+     "moe": [
+      "MOE mode=none k=0 p=0.0000 seed=0 decode_only=0 n_expert_used=8 layers=19 input_tokens=88749 tensors=45543 slots=13489848 kept=13489848 mean_kept=8.0000 decode_slots=0 decode_mean_kept=0.0000 misordered=1214691 tokens_seen=1686231"
+     ],
+     "mix": [
+      "MIX mode=top layers=19 token_layers=1686231 replaced=1686231 mean_top_weight=0.26649 mean_read_weight=0.26649 slot_rel_err=0.983098 mean_slot_rel_err=0.515067"
+     ],
+     "stdout_tail": [
+      "MOE mode=none k=0 p=0.0000 seed=0 decode_only=0 n_expert_used=8 layers=19 input_tokens=88749 tensors=45543 slots=13489848 kept=13489848 mean_kept=8.0000 decode_slots=0 decode_mean_kept=0.0000 misordered=1214691 tokens_seen=1686231",
+      "MIX mode=top layers=19 token_layers=1686231 replaced=1686231 mean_top_weight=0.26649 mean_read_weight=0.26649 slot_rel_err=0.983098 mean_slot_rel_err=0.515067",
+      "DONE positions=88749 wall_s=1907.8"
+     ],
+     "stderr_tail": "load: special_eos_id is not in special_eog_ids - the tokenizer config may be incorrect\n..................................................................\n",
+     "status": "COMPLETE"
+    },
+    "mmlu": {
+     "cmd": [
+      "D:\\_THINGS\\Progetti\\SiliconLLM\\benchmarks\\stage2\\bin\\s2x_llama_score_ua_avx2.exe",
+      "--model",
+      "E:\\SiliconLLM_Artifacts\\stage3\\s3e\\sxa_all.gguf",
+      "--ids",
+      "E:\\SiliconLLM_Artifacts\\campaigns\\chatbot50_20261016\\s2\\inputs\\mmlu.tsv",
+      "--out",
+      "E:\\SiliconLLM_Artifacts\\stage1\\s1a\\sxa_all\\mmlu",
+      "--threads",
+      "6",
+      "--ubatch",
+      "512",
+      "--max-projected-s",
+      "86400",
+      "--ctx",
+      "4096",
+      "--exact-from",
+      "C:\\SiliconLLM_fast\\s3a\\slot3-q8.gguf",
+      "--exact-mode",
+      "top",
+      "--exact-layers",
+      "1-19",
+      "--moe-mode",
+      "none"
+     ],
+     "exe_sha256": "200d7bcb2a4f788186fadd6f0c2892053e51b17fb8ad58ff5f299a52a91f1f02",
+     "returncode": 0,
+     "wall_s": 2659.2,
+     "config": [
+      "CONFIG model=E:\\SiliconLLM_Artifacts\\stage3\\s3e\\sxa_all.gguf n_vocab=157184 docs=2280 positions=129316 threads=6 ubatch=512 ctx=4096 flash_attn=disabled kv=f16 top=0 ref_top=- hook=1 moe_mode=none moe_k=0 moe_p=0.0000 moe_seed=0 moe_mass=0 override_experts=0 max_projected_s=86400 dump_h=- preview=- two_pass_k=0 tail_offset=1 exact_from=C:\\SiliconLLM_fast\\s3a\\slot3-q8.gguf exact_mode=top exact_layers=1-19 exact_seed=20261104 system_info=[CPU : SSE3 = 1 | SSSE3 = 1 | AVX = 1 | AVX2 = 1 | F16C = 1 | FMA = 1 | BMI2 = 1 | LLAMAFILE = 1 | OPENMP = 1 | REPACK = 1 | ]"
+     ],
+     "moe": [
+      "MOE mode=none k=0 p=0.0000 seed=0 decode_only=0 n_expert_used=8 layers=19 input_tokens=129316 tensors=43396 slots=19656032 kept=19656032 mean_kept=8.0000 decode_slots=0 decode_mean_kept=0.0000 misordered=1782967 tokens_seen=2457004"
+     ],
+     "mix": [
+      "MIX mode=top layers=19 token_layers=2457004 replaced=2457004 mean_top_weight=0.25856 mean_read_weight=0.25856 slot_rel_err=0.889978 mean_slot_rel_err=0.506423"
+     ],
+     "stdout_tail": [
+      "MOE mode=none k=0 p=0.0000 seed=0 decode_only=0 n_expert_used=8 layers=19 input_tokens=129316 tensors=43396 slots=19656032 kept=19656032 mean_kept=8.0000 decode_slots=0 decode_mean_kept=0.0000 misordered=1782967 tokens_seen=2457004",
+      "MIX mode=top layers=19 token_layers=2457004 replaced=2457004 mean_top_weight=0.25856 mean_read_weight=0.25856 slot_rel_err=0.889978 mean_slot_rel_err=0.506423",
+      "DONE positions=129316 wall_s=2642.3"
+     ],
+     "stderr_tail": "load: special_eos_id is not in special_eog_ids - the tokenizer config may be incorrect\n..................................................................\n",
+     "status": "COMPLETE"
+    },
+    "docs": {
+     "cmd": [
+      "D:\\_THINGS\\Progetti\\SiliconLLM\\benchmarks\\stage2\\bin\\s2x_llama_score_ua_avx2.exe",
+      "--model",
+      "E:\\SiliconLLM_Artifacts\\stage3\\s3e\\sxa_all.gguf",
+      "--ids",
+      "E:\\SiliconLLM_Artifacts\\campaigns\\chatbot50_20261016\\a4\\inputs\\docs.tsv",
+      "--out",
+      "E:\\SiliconLLM_Artifacts\\stage1\\s1a\\sxa_all\\docs",
+      "--threads",
+      "6",
+      "--ubatch",
+      "512",
+      "--max-projected-s",
+      "86400",
+      "--ctx",
+      "8192",
+      "--top",
+      "32",
+      "--exact-from",
+      "C:\\SiliconLLM_fast\\s3a\\slot3-q8.gguf",
+      "--exact-mode",
+      "top",
+      "--exact-layers",
+      "1-19",
+      "--moe-mode",
+      "none",
+      "--ref-top",
+      "E:\\SiliconLLM_Artifacts\\stage1\\s1a\\ref\\docs.top.bin"
+     ],
+     "exe_sha256": "200d7bcb2a4f788186fadd6f0c2892053e51b17fb8ad58ff5f299a52a91f1f02",
+     "returncode": 0,
+     "wall_s": 3096.6,
+     "config": [
+      "CONFIG model=E:\\SiliconLLM_Artifacts\\stage3\\s3e\\sxa_all.gguf n_vocab=157184 docs=72 positions=165858 threads=6 ubatch=512 ctx=8192 flash_attn=disabled kv=f16 top=32 ref_top=E:\\SiliconLLM_Artifacts\\stage1\\s1a\\ref\\docs.top.bin hook=1 moe_mode=none moe_k=0 moe_p=0.0000 moe_seed=0 moe_mass=0 override_experts=0 max_projected_s=86400 dump_h=- preview=- two_pass_k=0 tail_offset=1 exact_from=C:\\SiliconLLM_fast\\s3a\\slot3-q8.gguf exact_mode=top exact_layers=1-19 exact_seed=20261104 system_info=[CPU : SSE3 = 1 | SSSE3 = 1 | AVX = 1 | AVX2 = 1 | F16C = 1 | FMA = 1 | BMI2 = 1 | LLAMAFILE = 1 | OPENMP = 1 | REPACK = 1 | ]"
+     ],
+     "moe": [
+      "MOE mode=none k=0 p=0.0000 seed=0 decode_only=0 n_expert_used=8 layers=19 input_tokens=165858 tensors=6878 slots=25210416 kept=25210416 mean_kept=8.0000 decode_slots=0 decode_mean_kept=0.0000 misordered=2331657 tokens_seen=3151302"
+     ],
+     "mix": [
+      "MIX mode=top layers=19 token_layers=3151302 replaced=3151302 mean_top_weight=0.25904 mean_read_weight=0.25904 slot_rel_err=0.545757 mean_slot_rel_err=0.519400"
+     ],
+     "stdout_tail": [
+      "MOE mode=none k=0 p=0.0000 seed=0 decode_only=0 n_expert_used=8 layers=19 input_tokens=165858 tensors=6878 slots=25210416 kept=25210416 mean_kept=8.0000 decode_slots=0 decode_mean_kept=0.0000 misordered=2331657 tokens_seen=3151302",
+      "MIX mode=top layers=19 token_layers=3151302 replaced=3151302 mean_top_weight=0.25904 mean_read_weight=0.25904 slot_rel_err=0.545757 mean_slot_rel_err=0.519400",
+      "DONE positions=165858 wall_s=3080.7"
+     ],
+     "stderr_tail": "load: special_eos_id is not in special_eog_ids - the tokenizer config may be incorrect\n..................................................................\n",
+     "status": "COMPLETE"
+    },
+    "chat": {
+     "cmd": [
+      "D:\\_THINGS\\Progetti\\SiliconLLM\\benchmarks\\stage2\\bin\\s2x_llama_generate_ua_avx2.exe",
+      "--model",
+      "E:\\SiliconLLM_Artifacts\\stage3\\s3e\\sxa_all.gguf",
+      "--prompts",
+      "E:\\SiliconLLM_Artifacts\\campaigns\\chatbot50_20261016\\a4\\inputs\\chat.tsv",
+      "--out",
+      "E:\\SiliconLLM_Artifacts\\stage1\\s1a\\sxa_all\\chat",
+      "--threads",
+      "6",
+      "--ubatch",
+      "512",
+      "--max-projected-s",
+      "86400",
+      "--max-new",
+      "256",
+      "--exact-from",
+      "C:\\SiliconLLM_fast\\s3a\\slot3-q8.gguf",
+      "--exact-mode",
+      "top",
+      "--exact-layers",
+      "1-19",
+      "--moe-mode",
+      "top",
+      "--moe-k",
+      "4",
+      "--moe-mass",
+      "16",
+      "--moe-decode-only",
+      "--stop",
+      "156892,156895"
+     ],
+     "exe_sha256": "2413c9a126a100e512b073aa1b343cb16482a7307b4e29d429b7d3e0ca9888eb",
+     "returncode": 0,
+     "wall_s": 355.6,
+     "config": [
+      "CONFIG model=E:\\SiliconLLM_Artifacts\\stage3\\s3e\\sxa_all.gguf n_vocab=157184 items=40 prompt_tokens=1219 max_new=256 stop=156892,156895 greedy=lowest_id_ties threads=6 ubatch=512 ctx=4096 flash_attn=disabled kv=f16 hook=1 moe_mode=top moe_k=4 moe_p=0.0000 moe_seed=0 moe_mass=16 decode_only=1 override_experts=0 max_projected_s=86400 preview=- two_pass_k=0 tail_offset=1 exact_from=C:\\SiliconLLM_fast\\s3a\\slot3-q8.gguf exact_mode=top exact_layers=1-19 exact_seed=20261104 system_info=[CPU : SSE3 = 1 | SSSE3 = 1 | AVX = 1 | AVX2 = 1 | F16C = 1 | FMA = 1 | BMI2 = 1 | LLAMAFILE = 1 | OPENMP = 1 | REPACK = 1 | ]"
+     ],
+     "moe": [
+      "MOE mode=top k=4 p=0.0000 seed=0 decode_only=1 n_expert_used=8 layers=19 input_tokens=4245 tensors=58254 slots=635808 kept=405832 mean_kept=5.1063 decode_slots=459952 decode_mean_kept=4.0000 misordered=59993 tokens_seen=79476"
+     ],
+     "mix": [
+      "MIX mode=top layers=19 token_layers=79476 replaced=79476 mean_top_weight=0.21700 mean_read_weight=0.21700 slot_rel_err=0.590731 mean_slot_rel_err=0.516442"
+     ],
+     "stdout_tail": [
+      "MASS mass_k=16 rows=79476 mean_factor=0.803467",
+      "MIX mode=top layers=19 token_layers=79476 replaced=79476 mean_top_weight=0.21700 mean_read_weight=0.21700 slot_rel_err=0.590731 mean_slot_rel_err=0.516442",
+      "DONE items=40 generated=3066 wall_s=339.1"
+     ],
+     "stderr_tail": "load: special_eos_id is not in special_eog_ids - the tokenizer config may be incorrect\n..................................................................\n",
+     "status": "COMPLETE"
+    }
+   },
+   "model": "E:\\SiliconLLM_Artifacts\\stage3\\s3e\\sxa_all.gguf",
+   "model_sha256": "dac83f00d91d349e3e2b9d2ec13d85bed3eb6ad5d4d1b345e8d3848286297d8e",
+   "exact_from": "C:\\SiliconLLM_fast\\s3a\\slot3-q8.gguf",
+   "p0_sha256": "e0dd5efc131c4ec513978d6a9ab12ee8f3be12f5831d707c4ff96cb868376857",
+   "layers": "1-19",
+   "mode": "top"
+  }
+ },
+ "inputs_manifest_sha256": {
+  "a4": "251943eaac680a05253c75f765620e50e87ef60c7780e84548b54e3d12fd2886",
+  "s2": "f99ce5225bc82dee90832bbb4a06b1cc3d22f4c530afc967a91722cb978de399"
+ }
+}

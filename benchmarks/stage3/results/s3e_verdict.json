@@ -1,0 +1,171 @@
+{
+ "valid": true,
+ "all_vs_ref": {
+  "top4dm16": 0.9722222222222143,
+  "e2e_rowx": -5.160818713450304,
+  "sx19": -2.48099415204679,
+  "sx3": -4.293859649122808,
+  "sxa_v": -5.628654970760238,
+  "sxa_kv": -5.347953216374279,
+  "sxa_l3": -4.290935672514635,
+  "sxa_all": -3.1666666666666714
+ },
+ "recall_vs_ref": {
+  "top4dm16": -1.5833333333333357,
+  "e2e_rowx": -12.833333333333336,
+  "sx19": -7.583333333333336,
+  "sx3": -9.25,
+  "sxa_v": -6.500000000000007,
+  "sxa_kv": -7.166666666666671,
+  "sxa_l3": -8.250000000000004,
+  "sxa_all": -6.666666666666664
+ },
+ "chat": {
+  "ref": 28,
+  "top4dm16": 30,
+  "e2e_rowx": 28,
+  "sx19": 26,
+  "sx3": 25,
+  "sxa_v": 22,
+  "sxa_kv": 21,
+  "sxa_l3": 25,
+  "sxa_all": 27
+ },
+ "degenerate": {
+  "ref": 0,
+  "top4dm16": 0,
+  "e2e_rowx": 0,
+  "sx19": 0,
+  "sx3": 0,
+  "sxa_v": 0,
+  "sxa_kv": 1,
+  "sxa_l3": 1,
+  "sxa_all": 1
+ },
+ "arms": {
+  "sxa_v": {
+   "recall_gain": 2.749999999999993,
+   "recall_ci95": [
+    1.0,
+    4.5
+   ],
+   "recall_label": "BUYS RECALL",
+   "all_gain": -1.3347953216374293,
+   "all_ci95": [
+    -4.5614035087719245,
+    1.7836257309941532
+   ],
+   "delta": -5.628654970760238,
+   "ci95": [
+    -9.2923976608187,
+    -1.8567251461988261
+   ],
+   "label": "UNDECIDED",
+   "chat_ok": false,
+   "flash_ms_measured": 0.716,
+   "flash_ms_desk": 0.876,
+   "margin_left_today": 2.635,
+   "margin_left_s3d_desk": 1.847,
+   "fits_margin": true,
+   "recall_per_ms": 3.840782122905018,
+   "thesis": {
+    "point_with_codes_top": -4.7953216374269045,
+    "point_label_needs": -1.3362573099415371,
+    "reaches": false
+   }
+  },
+  "sxa_kv": {
+   "recall_gain": 2.0833333333333286,
+   "recall_ci95": [
+    0.4999999999999929,
+    3.75
+   ],
+   "recall_label": "BUYS RECALL",
+   "all_gain": -1.0540935672514706,
+   "all_ci95": [
+    -4.220760233918121,
+    2.0322733918128506
+   ],
+   "delta": -5.347953216374279,
+   "ci95": [
+    -8.668201754385976,
+    -1.9838815789473754
+   ],
+   "label": "UNDECIDED",
+   "chat_ok": false,
+   "flash_ms_measured": 1.432,
+   "flash_ms_desk": 1.751,
+   "margin_left_today": 1.919,
+   "margin_left_s3d_desk": 0.972,
+   "fits_margin": true,
+   "recall_per_ms": 1.4548417132215983,
+   "thesis": {
+    "point_with_codes_top": -4.514619883040946,
+    "point_label_needs": -1.6797514619883032,
+    "reaches": false
+   }
+  },
+  "sxa_l3": {
+   "recall_gain": 0.9999999999999964,
+   "recall_ci95": [
+    -0.5,
+    2.5
+   ],
+   "recall_label": "NOT SHOWN",
+   "all_gain": 0.0029239766081730068,
+   "all_ci95": [
+    -2.198940058479524,
+    2.1784722222222257
+   ],
+   "delta": -4.290935672514635,
+   "ci95": [
+    -8.005957602339175,
+    -0.4955043859649072
+   ],
+   "label": "UNDECIDED",
+   "chat_ok": true,
+   "flash_ms_measured": 1.737,
+   "flash_ms_desk": 2.124,
+   "margin_left_today": 1.614,
+   "margin_left_s3d_desk": 0.599,
+   "fits_margin": true,
+   "recall_per_ms": 0.5757052389176721,
+   "thesis": {
+    "point_with_codes_top": -3.4576023391813018,
+    "point_label_needs": -1.2849780701754607,
+    "reaches": false
+   }
+  },
+  "sxa_all": {
+   "recall_gain": 2.5833333333333357,
+   "recall_ci95": [
+    0.6666666666666679,
+    4.5000000000000036
+   ],
+   "recall_label": "BUYS RECALL",
+   "all_gain": 1.1271929824561369,
+   "all_ci95": [
+    -2.400584795321628,
+    4.611330409356732
+   ],
+   "delta": -3.1666666666666714,
+   "ci95": [
+    -5.399122807017534,
+    -0.961988304093566
+   ],
+   "label": "UNDECIDED",
+   "chat_ok": true,
+   "flash_ms_measured": 11.115,
+   "flash_ms_desk": 13.597,
+   "margin_left_today": -7.764,
+   "margin_left_s3d_desk": -10.874,
+   "fits_margin": false,
+   "recall_per_ms": 0.23241865347128526,
+   "thesis": {
+    "point_with_codes_top": -2.333333333333338,
+    "point_label_needs": -2.7675438596491375,
+    "reaches": true
+   }
+  }
+ }
+}
