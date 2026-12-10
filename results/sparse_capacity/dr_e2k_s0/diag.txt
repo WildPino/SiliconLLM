@@ -1,0 +1,52 @@
+step 29296
+
+explicit: 512 items, answer tokens 10 of which digits 4
+  format tokens right: 1.000
+  digit right by position: [0.096, 0.088, 0.094, 0.109]
+  0.690  other digit
+  0.059  sig[x[i]] (sub, no perm)
+  0.059  x[i] (copy)
+  0.054  x[pi[i]] (perm, no sub)
+  0.050  right
+  0.026  x[pi[i]] (perm, no sub) + x[i] (copy)
+  0.026  right + sig[x[i]] (sub, no perm)
+  0.011  sig[x[i]] (sub, no perm) + x[i] (copy)
+  0.008  right + x[pi[i]] (perm, no sub)
+  0.007  right + x[i] (copy)
+  0.005  right + x[pi[i]] (perm, no sub) + sig[x[i]] (sub, no perm) + x[i] (copy)
+  0.004  x[pi[i]] (perm, no sub) + sig[x[i]] (sub, no perm)
+
+named 512, seen: 512 items, answer tokens 10 of which digits 4
+  format tokens right: 1.000
+  digit right by position: [0.094, 0.109, 0.094, 0.115]
+  0.689  other digit
+  0.068  sig[x[i]] (sub, no perm)
+  0.060  right
+  0.052  x[pi[i]] (perm, no sub)
+  0.047  x[i] (copy)
+  0.025  x[pi[i]] (perm, no sub) + x[i] (copy)
+  0.021  right + sig[x[i]] (sub, no perm)
+  0.010  right + x[pi[i]] (perm, no sub)
+  0.010  sig[x[i]] (sub, no perm) + x[i] (copy)
+  0.009  right + x[i] (copy)
+  0.005  x[pi[i]] (perm, no sub) + sig[x[i]] (sub, no perm)
+  0.003  right + x[pi[i]] (perm, no sub) + sig[x[i]] (sub, no perm) + x[i] (copy)
+
+named 512, held: 512 items, answer tokens 10 of which digits 4
+  format tokens right: 1.000
+  digit right by position: [0.123, 0.109, 0.098, 0.107]
+  0.666  other digit
+  0.060  x[pi[i]] (perm, no sub)
+  0.059  x[i] (copy)
+  0.058  right
+  0.057  sig[x[i]] (sub, no perm)
+  0.029  right + sig[x[i]] (sub, no perm)
+  0.028  x[pi[i]] (perm, no sub) + x[i] (copy)
+  0.013  sig[x[i]] (sub, no perm) + x[i] (copy)
+  0.013  right + x[pi[i]] (perm, no sub)
+  0.008  x[pi[i]] (perm, no sub) + sig[x[i]] (sub, no perm)
+  0.006  right + x[i] (copy)
+  0.003  right + x[pi[i]] (perm, no sub) + sig[x[i]] (sub, no perm) + x[i] (copy)
+
+example line: assert f_abhkx("1 9 6 3") == "5 2 7 9"
+example explicit: assert sub_3_8_9_4_2_1_0_6_5_7__perm_0_3_2_1("7 0 0 5") == "6 1 3 3"
