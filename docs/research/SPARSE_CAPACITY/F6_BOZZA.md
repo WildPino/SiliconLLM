@@ -1,6 +1,7 @@
 # F6: nucleo piu grande con D-R dall'inizio, la bozza
 
-2026-12-10. **Stato: BOZZA, da approvare.** Nessun run parte prima del via. Le fasi 0-5 del [piano](PLAN.md) sono
+2026-12-10. **Stato: BOZZA.** Via dato il 2026-12-10 ai passi 1 e 2 di §4 (cella di taglia e taratura). Il run lungo resta da
+approvare dopo il protocollo. Le fasi 0-5 del [piano](PLAN.md) sono
 finite: D-0 e D-M PASS, D-R non misurabile a nucleo D256 ([`DR_PROC_BIG_RESULT.md`](DR_PROC_BIG_RESULT.md)).
 
 **Perche.** A D256 le procedure che il nucleo sa eseguire saturano, e quelle uniche non si eseguono. La banca invece
@@ -67,10 +68,16 @@ Parametri contati con il codice del modello (`sc2_model.Student`, attivo = 4D, e
 
 ## 4. Ordine, prima di qualunque run lungo
 
-1. **Cella di taglia** (~2 h di GPU): tempo di un passo e picco di VRAM per D384 L10 e D512 L12, con e2k ed e16k
-   sull'host. Da qui le ore vere e la scelta del nucleo.
+1. **Cella di taglia** (~2 h di GPU, via dato il 2026-12-10, `sc6_size.py`): tempo di un passo, picco di VRAM e RAM
+   dell'host per D384 L10, D512 L12 e D768 L16, ciascuno con la banca piccola e la grande sull'host. Da qui le ore vere
+   e la scelta del nucleo.
+   - **Primo numero, dal collaudo della cella:** a D384 L10 entra solo una micro-batch di 4 sequenze (2.048 token,
+     ~600 tok/s). Il limite e la VRAM delle attivazioni della banca (k esperti attivi per token), non il nucleo.
+   - Con la banca sull'host il trainer non accumula i gradienti: una micro-batch piccola e un passo piccolo, e cambia
+     la ricetta. Il protocollo dovra o aggiungere l'accumulo per la banca sull'host, o tenere passi da 2.048 token.
 2. **Taratura dell'esplicita** (la regola del PLAN, §6): un run corto da zero sul nucleo scelto, con quota esplicita
-   alta, soglia 0,5 e tetto di ore scritti prima. Se nessuna famiglia unica da ~26 bit passa, la fase non parte.
+   alta, soglia 0,5 e tetto di ore scritti prima. La fase parte solo se passa una famiglia con funzioni uniche per
+   nome, che permetta una rubrica con informazione totale sopra la capacita della banca piccola.
 3. **Protocollo,** con revisore (regola 6: piu di 10 h di GPU).
 4. **Il via dell'utente.**
 5. Il run, in catena con lo stop dopo e2k s0 come nel run D-R.
