@@ -6,6 +6,7 @@ in al massimo 300 caratteri. Il piano e in [`PLAN.md`](PLAN.md).
 | Data | Fase | Documento | Esito, contro le domande |
 |---|---|---|---|
 | 2026-11-17 | 0 | [`F0_QUANT_AUDIT.md`](F0_QUANT_AUDIT.md) | Per la fase 2: pesi ternari e scale per riga gia uguali al motore; mancano le attivazioni a 63 livelli (ingresso FFN e ingresso down, per esperto) e la scala fp32 dopo il prodotto. Il motore non ha un percorso per esperti sotto h32. |
+| 2026-12-11 | D-R | [`AFF_CALIB_RESULT.md`](AFF_CALIB_RESULT.md) | NON SA: esatte 0,007 (affperm e aff) contro 0,5, controllo 0,958, curve piatte. D-R a D256 chiusa. Il nucleo fa giusta solo l'ultima cifra (1,00), le altre ~0,21. |
 | 2026-12-10 | D-R | [`AFF_CALIB_PROTOCOL.md`](AFF_CALIB_PROTOCOL.md) | Taratura dell'esplicita a D256 (ultimo controllo prima di chiudere D-R qui): affperm e aff a pari quota, ripresa di e2k, soglia 0,5. Due piloti: senza replay dell'esplicita della fase 4 il controllo cadeva. |
 | 2026-12-10 | 6 | [`F6_BOZZA.md`](F6_BOZZA.md) | BOZZA da approvare: nucleo D512 L12 (22 M), e2k contro e16k sull'host (2,36 G, ~38 GB), 240 M token, D-R dall'inizio. Prima una cella di taglia (~2 h) e la taratura dell'esplicita; ore a tavolino 230-930 h. |
 | 2026-12-10 | 5 | [`DR_PROC_BIG_RESULT.md`](DR_PROC_BIG_RESULT.md) | D-R non misurabile: dopo e2k s0 positivo con nome ed esplicita a 0,000, cifre al caso (σ∘π fuori portata del nucleo D256); run sano (K2048 0,917). Catena ferma per regola. Proposta: D-R al nucleo piu grande. |

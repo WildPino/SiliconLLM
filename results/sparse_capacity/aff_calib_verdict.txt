@@ -1,0 +1,8 @@
+steps 5500 (capped: False), wall 9.92 h
+control: phase-4 explicit 0.958 (must be > 0.7)
+affperm : exact 0.007 on 2048 held-out pairs (>= 0.5), tokens 0.761, wrong-name control 0.000, copy 0.000
+aff     : exact 0.007 on 2048 held-out pairs (>= 0.5), tokens 0.762, wrong-name control 0.000, copy 0.000
+curve rule: y34 at step 4000 (256 pairs), phase-4 explicit SD over steps 2500-5000: 0.0111 (6 readings)
+  affperm : y34 0.000, end 0.007, delta +0.007, margin 0.033 (floor 0.02, 3 SE 0.005, 3 s_e4 0.033) -> flat
+  aff     : y34 0.000, end 0.007, delta +0.007, margin 0.033 (floor 0.02, 3 SE 0.005, 3 s_e4 0.033) -> flat
+VERDICT: DOES NOT KNOW (no variant passes, curves flat) -> D-R at D256 closed

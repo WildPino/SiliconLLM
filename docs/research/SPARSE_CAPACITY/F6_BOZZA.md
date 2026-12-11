@@ -98,6 +98,8 @@ Parametri contati con il codice del modello (`sc2_model.Student`, attivo = 4D, e
 2. **Taratura dell'esplicita** (la regola del PLAN, §6): un run corto da zero sul nucleo scelto, con quota esplicita
    alta, soglia 0,5 e tetto di ore scritti prima. La fase parte solo se passa una famiglia con funzioni uniche per
    nome, che permetta una rubrica con informazione totale sopra la capacita della banca piccola.
+   Le esatte si leggono anche per posizione: a D256 l'ultima cifra era sempre giusta e le altre a ~0,21
+   ([AFF_CALIB_RESULT](AFF_CALIB_RESULT.md)).
 3. **Protocollo,** con revisore (regola 6: piu di 10 h di GPU).
 4. **Il via dell'utente.**
 5. Il run, in catena con lo stop dopo e2k s0 come nel run D-R.
