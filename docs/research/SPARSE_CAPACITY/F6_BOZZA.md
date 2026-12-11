@@ -76,6 +76,24 @@ Parametri contati con il codice del modello (`sc2_model.Student`, attivo = 4D, e
   - Le ore vere le dice la seconda cella di taglia (`sc6_size.py --full-step`, passi interi da 8.192 token).
   - Se lo scan resta il limite, la leva che manca e uno scan che non materializza i tensori B · L · 2D · N: da proporre
     con i numeri della cella.
+- **Seconda cella di taglia, con le leve** (2026-12-11, `results/sparse_capacity/f6_size_v2.json`; passi interi da
+  8.192 token con accumulo, PC in uso con carico 1-9%):
+
+  | Nucleo | Banca | Micro-batch x accumulo | tok/s (prima) | Ore per 240 M token | RAM privata dell'host |
+  |---|---|---|---|---|---|
+  | D384 L10 | e2k | 8 x 2 | 795 (562) | 84 | 19 GB |
+  | D384 L10 | e16k | 4 x 4 | 334 (291) | 200 | 45 GB |
+  | D512 L12 | e2k | 8 x 2 | 478 (358) | 139 | 24 GB |
+  | D512 L12 | e16k | 4 x 4 | 216 (189) | 309 | 56 GB |
+  | D768 L16 | e1k | 4 x 4 | 183 (134) | 364 | 22 GB |
+  | D768 L16 | e8k | nessuna, nemmeno 1 | - | - | 64 GB |
+
+  - **Tre bracci** (banca piccola s0 e s1, banca grande): D384 ~370 h (~15 giorni), D512 ~590 h (~24 giorni).
+  - **Le leve danno +14-42% di tok/s**, e il passo resta da 8.192 token come nella fase 4.
+  - **D768 con la banca grande non entra nemmeno a micro-batch 1.** La causa non e isolata: va misurata in un processo
+    pulito, perche dopo un errore di memoria il processo puo trattenere tensori.
+  - **Lo scan dell'SSM resta il limite**, in memoria e in tempo: il nucleo denso D256 fa 2,8 s per 8.192 token contro
+    0,29 s del nucleo di sola attenzione (`attn_mech/time.json`).
 - **Raccomandazione per ora:** D512 L12 resta il candidato, D384 L10 il ripiego. L'architettura del nucleo (quante
   attenzioni) la decide prima il test di meccanismo ([ATTN_MECH_PROTOCOL](ATTN_MECH_PROTOCOL.md)).
 
