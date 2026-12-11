@@ -133,13 +133,13 @@ def _pad_rows(t):
 class _GateUp(torch.autograd.Function):
     """gi, ui (N, k, h): integer sums qx[n] . qg[e, j] over the selected pairs (exact in fp32 in any order)."""
     @staticmethod
-    def forward(ctx, qx, qg, qu, lay):
+    def forward(ctx, qx, W, Wb, lay):
         # Operands are integers (|qx| <= 63, ternary weights): exact in bf16, and the products are summed in fp32 with
         # an fp32 output (out_dtype; reduced-precision reductions off), so the sums are the exact integers, bitwise
         # those of phase 2's fp32 product (selftest), with half the memory traffic and the tensor cores.
-        h = qg.shape[1]
-        W = torch.cat([qg, qu], 1)                                            # (E, 2h, D) fp32, kept for the backward
-        Wb = W.to(torch.bfloat16)
+        # W = cat(qg, qu) (E, 2h, D) fp32 and its bf16 copy Wb are made once per layer by experts_sparse and shared by
+        # the token chunks (one saved tensor, not one per chunk).
+        h = W.shape[1] // 2
         xz = _pad_rows(qx).to(torch.bfloat16)
         out = qx.new_zeros(lay.P + 1, 2 * h)
         with torch.autocast(qx.device.type, enabled=False):
@@ -165,7 +165,7 @@ class _GateUp(torch.autograd.Function):
                 dW[ex] = torch.bmm(g.transpose(1, 2), X)                      # (m, 2h, D)
                 dpair[idx.reshape(-1)] = torch.bmm(g, W[ex]).reshape(-1, qx.shape[1])
         dqx = dpair[:lay.P].view(lay.N, lay.k, -1).sum(1)
-        return dqx, dW[:, :h], dW[:, h:], None
+        return dqx, dW, None, None
 
 
 class _Down(torch.autograd.Function):
@@ -195,18 +195,35 @@ class _Down(torch.autograd.Function):
         return da[:lay.P].view_as(a), dW, None
 
 
-def experts_sparse(xf, topw, topi, qg, sg, qu, su, qd, sd):
+PAIR_BUF_BYTES = 1 << 29      # bytes of the per-pair fp32 buffers (pairs x D) of one token chunk: bounds the transient
+
+
+def n_chunks(N, k, D):
+    return max(1, math.ceil(N * k * D * 4 / PAIR_BUF_BYTES))
+
+
+def experts_sparse(xf, topw, topi, qg, sg, qu, su, qd, sd, chunks=None):
     """Phase 2's bank maths (sc2_model.Bank.forward from the act_q of x to the down) on the selected pairs only.
-    q*/s* are the ternary weights and their scales (integer-valued fp32, as sc2_model.w_q returns them)."""
+    q*/s* are the ternary weights and their scales (integer-valued fp32, as sc2_model.w_q returns them).
+    The tokens go in chunks (n_chunks: at most PAIR_BUF_BYTES of per-pair buffers each), each with its own Layout:
+    the same maths as in one piece up to fp32 rounding (the batched matmuls see other group shapes; selftest), the
+    weight gradients summed over the chunks in chunk order. Deterministic: two runs are bitwise equal."""
     N, k = topi.shape; E, h, D = qg.shape
-    lay = Layout(topi, E)
+    nc = n_chunks(N, k, D) if chunks is None else chunks
     qx, sx = SM.act_q(xf)
-    gi, ui = _GateUp.apply(qx, qg, qu, lay)
-    g = gi * sx.unsqueeze(-1) * sg.reshape(E, h)[topi]
-    u = ui * sx.unsqueeze(-1) * su.reshape(E, h)[topi]
-    hh = F.relu(g) * F.relu(u) * topw.unsqueeze(-1)
-    qh, sh = SM.act_q(hh)
-    return _Down.apply(qh * sh, qd * sd, lay)
+    W = torch.cat([qg, qu], 1); Wb = W.detach().to(torch.bfloat16)
+    sgr, sur = sg.reshape(E, h), su.reshape(E, h); wdf = qd * sd
+    per = math.ceil(N / nc); outs = []
+    for a in range(0, N, per):
+        b = min(N, a + per); ti = topi[a:b]
+        lay = Layout(ti, E)
+        gi, ui = _GateUp.apply(qx[a:b], W, Wb, lay)
+        g = gi * sx[a:b].unsqueeze(-1) * sgr[ti]
+        u = ui * sx[a:b].unsqueeze(-1) * sur[ti]
+        hh = F.relu(g) * F.relu(u) * topw[a:b].unsqueeze(-1)
+        qh, sh = SM.act_q(hh)
+        outs.append(_Down.apply(qh * sh, wdf, lay))
+    return outs[0] if len(outs) == 1 else torch.cat(outs, 0)
 
 
 class WeightSource:
@@ -343,7 +360,8 @@ def selftest(dev):
             check(f"E={E}: gradient of {nm} vs phase 2 (max abs / max)", rel(a, b), 1e-5)
         # gate/up integer sums bitwise: compare gi directly
         lay = Layout(topi, E); qx, _ = SM.act_q(xf.detach())
-        gi, _ = _GateUp.apply(qx, qg.detach(), qu.detach(), lay)
+        Wd_ = torch.cat([qg.detach(), qu.detach()], 1)
+        gi = _GateUp.apply(qx, Wd_, Wd_.to(torch.bfloat16), lay)[0]
         dense = SM.mm_exact(qx, qg.detach().reshape(E * 8, 256).T).reshape(N, E, 8).gather(1, topi.unsqueeze(-1).expand(N, 128, 8))
         check(f"E={E}: gate integer sums bitwise equal to phase 2's dense product (max abs)", float((gi - dense).abs().max()), 0)
         # unused experts get exactly zero gradient
@@ -355,6 +373,25 @@ def selftest(dev):
         gs2 = torch.autograd.grad(ys2, [x2, t2] + list(Ws.values()), gy)
         check(f"E={E}: two runs bitwise equal (forward and gradients, max abs)",
               max([float((ys2 - ys).abs().max())] + [float((a - b).abs().max()) for a, b in zip(gs2, gs)]), 0)
+    # 2b. token chunks (the per-pair buffer bound): equal to one piece up to fp32 rounding, two chunked runs bitwise
+    E, N = 2048, 1024
+    bank = SM.Bank(256, E).to(dev); xf = torch.randn(N, 256, device=dev)
+    topv, topi = torch.softmax(torch.randn(N, E, device=dev), -1).topk(128, -1); tw0 = topv / topv.sum(-1, keepdim=True) * 128
+    gy = torch.randn(N, 256, device=dev); outs = {}
+    for nc in (1, 5, 5):
+        Ws = {n: getattr(bank, n).detach().clone().requires_grad_(True) for n in ("Wg", "Wu", "Wd")}
+        x2 = xf.clone().requires_grad_(True); t2 = tw0.clone().requires_grad_(True)
+        qg, sg = SM.w_q(Ws["Wg"]); qu, su = SM.w_q(Ws["Wu"]); qd, sd = SM.w_q(Ws["Wd"])
+        y = experts_sparse(x2, t2, topi, qg, sg, qu, su, qd, sd, chunks=nc)
+        outs.setdefault(nc, []).append([y] + list(torch.autograd.grad(y, [x2, t2] + list(Ws.values()), gy)))
+    one, c5, c5b = outs[1][0], outs[5][0], outs[5][1]
+    rel = lambda a, b: float((a - b).abs().max() / b.abs().max().clamp_min(1e-30))
+    # not bitwise: the batched matmuls round differently with other group shapes (measured: up to ~4e-7 relative);
+    # the tolerance is that of the sparse maths against phase 2's (1e-6 forward)
+    for nm, a, b in zip(("forward", "x grad", "topw grad", "Wg grad", "Wu grad", "Wd grad"), c5, one):
+        check(f"chunks 5 vs 1: {nm} (max abs / max)", rel(a, b), 1e-6)
+    check("chunks 5: two runs bitwise equal (max abs)", max(float((a - b).abs().max()) for a, b in zip(c5, c5b)), 0)
+    check("n_chunks at D512, 16 x 512 tokens, k = 256 (expected 8)", abs(n_chunks(8192, 256, 512) - 8), 0)
     # 3. a whole model step runs and its loss is finite (E = 2048)
     m = build(2048, 2048).to(dev)
     xy = torch.randint(0, 2048, (2, 129), device=dev)

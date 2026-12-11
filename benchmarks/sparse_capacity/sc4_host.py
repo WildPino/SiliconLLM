@@ -15,6 +15,7 @@ import sc4_adamw as KA
 import sc4_model as M4
 
 NAMES = ("Wg", "Wu", "Wd")
+ACC_CHUNK = 1 << 24          # floats per chunk of the accumulated gradient brought back to the GPU (64 MB)
 
 
 def unpack_codes(b, n):
@@ -54,7 +55,7 @@ class HostWeights:
         s.codes = {n: torch.empty_like(t, device=dev) for n, t in s.codes_h.items()}
         s.scale = {n: torch.empty_like(t, device=dev) for n, t in s.scale_h.items()}
         s.anchor = torch.zeros((), device=dev, requires_grad=True)
-        s.norms = []; s.t = dict(grad_out=0.0, upload=0.0, host_adam=0.0); s.timed = False
+        s.norms = []; s.t = dict(grad_out=0.0, upload=0.0, host_adam=0.0); s.timed = False; s.acc_c = 0
         s.ready = threading.Event(); s.ready.set()                           # codes of the last update are on the GPU
         for n in NAMES:
             KA.pack(s.p[n], s.codes_h[n], s.scale_h[n], nthreads)
@@ -75,10 +76,19 @@ class HostWeights:
 
     def grads_out(s, dqg, dqu, dqd):
         """Straight-through gradient of w_q (g / s, the op of sc2_model._RoundSTE.backward), its norm on the GPU for the
-        clip, and the copy to the pinned host gradient (each layer's backward runs once per step)."""
+        clip, and the copy to the pinned host gradient (each layer's backward runs once per micro-batch; acc_c is the
+        micro-batch index within the step, set by the trainer)."""
         if s.timed:
             torch.cuda.synchronize(); t0 = time.perf_counter()
         G = [d / s.scale[n] for d, n in zip((dqg, dqu, dqd), NAMES)]
+        if s.acc_c > 0:
+            # gradient accumulation (micro-batch acc_c > 0 of the step): the sum so far comes back from the pinned host
+            # buffer in chunks and is added here on the GPU, in micro-batch order (deterministic); the norm for the
+            # clip is then the norm of the sum, and the sum goes back to the host buffer
+            for gr, n in zip(G, NAMES):
+                gf, hf = gr.view(-1), s.g[n].view(-1)
+                for a in range(0, gf.numel(), ACC_CHUNK):
+                    gf[a:a + ACC_CHUNK].add_(hf[a:a + ACC_CHUNK].to(s.dev, non_blocking=True))
         s.norms = list(torch._foreach_norm(G, 2.0))
         for gr, n in zip(G, NAMES):
             s.g[n].copy_(gr, non_blocking=True)                              # read on the host only after the step's sync

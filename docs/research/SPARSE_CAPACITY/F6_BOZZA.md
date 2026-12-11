@@ -55,21 +55,29 @@ Parametri contati con il codice del modello (`sc2_model.Student`, attivo = 4D, e
 
   - **Tre bracci** (banca piccola s0 e s1, banca grande): D384 ~466 h (~19 giorni), D512 ~725 h (~30 giorni). D768 non
     entra con la banca grande.
-  - **Il limite e la VRAM della banca, non il nucleo.** Il calcolo sparso materializza un'attivazione per ogni coppia
-    (token, esperto): N · k · D valori. Nel backward c'e un buffer da N · k · D in fp32: a D512 con 16 sequenze sono
-    ~4 GB per strato. Gli esperti attivi crescono con D (k = 4D / 8), quindi questa memoria cresce con D².
+  - **Il limite della VRAM e soprattutto lo scan dell'SSM, non la banca** (correzione del 2026-12-11).
+    - Lo scan tiene in fp32 tensori da B · L · 2D · N (N = 96) per strato.
+    - Misura: il nucleo denso D256 L8 senza banca, a 8.192 token per micro-batch, arriva a 10,1 GB di picco; lo stesso
+      nucleo con sola attenzione a 0,86 GB (`results/sparse_capacity/attn_mech/time.json`).
+    - La banca aggiunge un buffer transitorio da N · k · D in fp32, che cresce con D² (~4 GB per strato a D512 con 16
+      sequenze).
+    - La prima versione di questa bozza dava tutto il limite alla banca: era sbagliato.
   - **Il costo dell'host e per passo, non per token.** Con passi da 2.048 token l'aggiornamento della banca grande si
     paga quattro volte di piu per token: e la differenza fra e2k ed e16k (5,7 contro 10,8 s a passo a D512).
-- **Due leve d'ingegneria, prima del protocollo** (nessuna cambia la matematica):
-  1. **Somma per gruppo invece del buffer per coppia** nel backward del calcolo sparso. Toglie il termine N · k · D e
-     lascia entrare micro-batch piu grandi. Va tenuto deterministico (le somme atomiche sulla GPU non lo sono), con il
-     selftest bit a bit della fase 4.
-  2. **Accumulo dei gradienti con la banca sull'host:** passi da 8.192 token come nella fase 4, un solo aggiornamento
-     dell'host per passo.
-  Con le due leve le ore della banca grande dovrebbero avvicinarsi a quelle della piccola. Quanto, lo dice una seconda
-  cella di taglia, non una stima.
-- **Raccomandazione per ora:** D512 L12 resta il candidato. D384 L10 e il ripiego se le leve non bastano. D768 L16 non
-  entra senza la leva 1.
+- **Due leve d'ingegneria, fatte il 2026-12-11** (via dato; nessuna cambia la matematica):
+  1. **Calcolo sparso a blocchi di token** (`sc4_model.n_chunks`): il buffer per coppia sta sotto 512 MB.
+     - Selftest: uguale al calcolo in un pezzo entro 5e-7 relativo. Non e bit a bit, perche il prodotto a lotti arrotonda
+       diversamente con gruppi di forma diversa.
+     - Deterministico: due run sono uguali bit a bit.
+  2. **Accumulo dei gradienti con la banca sull'host** (`sc4_host.grads_out`): la somma torna dall'host e si somma sulla
+     GPU, in ordine di micro-batch.
+     - Equivalenza con la banca sulla GPU con accumulo 4 x 4 nel margine del gemello nullo.
+     - Il negativo piantato (sovrascrivere invece di sommare) cade fuori.
+  - Le ore vere le dice la seconda cella di taglia (`sc6_size.py --full-step`, passi interi da 8.192 token).
+  - Se lo scan resta il limite, la leva che manca e uno scan che non materializza i tensori B · L · 2D · N: da proporre
+    con i numeri della cella.
+- **Raccomandazione per ora:** D512 L12 resta il candidato, D384 L10 il ripiego. L'architettura del nucleo (quante
+  attenzioni) la decide prima il test di meccanismo ([ATTN_MECH_PROTOCOL](ATTN_MECH_PROTOCOL.md)).
 
 ## 3. Cosa misura
 
@@ -92,9 +100,8 @@ Parametri contati con il codice del modello (`sc2_model.Student`, attivo = 4D, e
    dell'host per D384 L10, D512 L12 e D768 L16, ciascuno con la banca piccola e la grande sull'host. Da qui le ore vere
    e la scelta del nucleo.
    - **Primo numero, dal collaudo della cella:** a D384 L10 entra solo una micro-batch di 4 sequenze (2.048 token,
-     ~600 tok/s). Il limite e la VRAM delle attivazioni della banca (k esperti attivi per token), non il nucleo.
-   - Con la banca sull'host il trainer non accumula i gradienti: una micro-batch piccola e un passo piccolo, e cambia
-     la ricetta. Il protocollo dovra o aggiungere l'accumulo per la banca sull'host, o tenere passi da 2.048 token.
+     ~600 tok/s). Il limite e soprattutto lo scan dell'SSM (vedi §2).
+   - Accumulo con la banca sull'host aggiunto il 2026-12-11: i passi restano da 8.192 token.
 2. **Taratura dell'esplicita** (la regola del PLAN, §6): un run corto da zero sul nucleo scelto, con quota esplicita
    alta, soglia 0,5 e tetto di ore scritti prima. La fase parte solo se passa una famiglia con funzioni uniche per
    nome, che permetta una rubrica con informazione totale sopra la capacita della banca piccola.

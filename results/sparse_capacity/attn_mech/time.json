@@ -1,0 +1,106 @@
+{
+ "note": "speed of each arm, PC in use: not a benchmark",
+ "seq": 512,
+ "arms": {
+  "rope": {
+   "kinds": [
+    "rope",
+    "rope",
+    "rope",
+    "rope",
+    "rope",
+    "rope",
+    "rope",
+    "rope"
+   ],
+   "params": 9441536,
+   "step_s": 0.28796839714050293,
+   "peak_gb": 0.857854464,
+   "curve_s": 5.9419426918029785
+  },
+  "attn": {
+   "kinds": [
+    "attn",
+    "attn",
+    "attn",
+    "attn",
+    "attn",
+    "attn",
+    "attn",
+    "attn"
+   ],
+   "params": 9441536,
+   "step_s": 0.2657206058502197,
+   "peak_gb": 0.857788928,
+   "curve_s": 5.578252077102661
+  },
+  "a2": {
+   "kinds": [
+    "ssm",
+    "attn",
+    "ssm",
+    "ssm",
+    "ssm",
+    "attn",
+    "ssm",
+    "ssm"
+   ],
+   "params": 10705856,
+   "step_s": 2.432568073272705,
+   "peak_gb": 10.099374592,
+   "curve_s": 35.65164065361023
+  },
+  "a1": {
+   "kinds": [
+    "ssm",
+    "ssm",
+    "ssm",
+    "ssm",
+    "ssm",
+    "attn",
+    "ssm",
+    "ssm"
+   ],
+   "params": 10916576,
+   "step_s": 2.797734260559082,
+   "peak_gb": 10.10190848,
+   "curve_s": 40.733033180236816
+  },
+  "a4": {
+   "kinds": [
+    "ssm",
+    "attn",
+    "ssm",
+    "attn",
+    "ssm",
+    "attn",
+    "ssm",
+    "attn"
+   ],
+   "params": 10284416,
+   "step_s": 1.7053825855255127,
+   "peak_gb": 10.09011456,
+   "curve_s": 25.596424341201782
+  },
+  "big1": {
+   "kinds": [
+    "ssm",
+    "ssm",
+    "ssm",
+    "ssm",
+    "ssm",
+    "ssm",
+    "ssm",
+    "attn",
+    "ssm",
+    "ssm",
+    "ssm",
+    "ssm"
+   ],
+   "params": 59901536,
+   "step_s": 13.441409826278687,
+   "peak_gb": 10.679043072,
+   "curve_s": 128.80067229270935
+  }
+ }
+}

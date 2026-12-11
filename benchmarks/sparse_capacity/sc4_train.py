@@ -119,7 +119,7 @@ def train_step(m, opt, hws, xy, V, i, steps, timed=False, skip_host_layer=None, 
     """One optimizer step on MB sequences, in micro-batches of mb (the mean loss of each, divided by their number, as
     phase 2's accumulation). Returns (loss, grad norm before the clip, timings)."""
     accum = xy.shape[0] // mb
-    assert accum * mb == xy.shape[0] and (accum == 1 or not hws)
+    assert accum * mb == xy.shape[0]
     lr = lr_at(i, steps)
     for gp in opt.param_groups: gp["lr"] = lr
     for hw in hws:
@@ -128,6 +128,8 @@ def train_step(m, opt, hws, xy, V, i, steps, timed=False, skip_host_layer=None, 
         torch.cuda.synchronize(); t0 = time.perf_counter()
     tot = 0.0
     for c in range(accum):
+        for hw in hws:
+            hw.acc_c = c                                                     # host banks: add to the sum after the first
         x = xy[c * mb:(c + 1) * mb]
         with torch.autocast(xy.device.type, dtype=torch.bfloat16):
             lg, aux = m(x[:, :-1])
@@ -225,7 +227,7 @@ def equiv(a, dev):
     g = globals(); lr0, clip0 = g["lr_at"], T.CLIP
     g["lr_at"] = lambda i, steps: T.LR                                       # the peak lr from the first step
     xs = [data.batch(MB).to(dev) for _ in range(31)]
-    def traj(E, K, host, perturb=False, skip=None, pipelined=True):
+    def traj(E, K, host, perturb=False, skip=None, pipelined=True, mb=MB):
         torch.cuda.empty_cache()
         m, o, hws = build_arm(dict(E=E, host=host), data.V, 0, dev)
         wq = SM.w_q
@@ -236,17 +238,17 @@ def equiv(a, dev):
         losses, gns = [], []
         try:
             for i in range(K):
-                l, gn, _ = train_step(m, o, hws, xs[i], data.V, i, 1000, skip_host_layer=skip, pipelined=pipelined)
+                l, gn, _ = train_step(m, o, hws, xs[i], data.V, i, 1000, skip_host_layer=skip, pipelined=pipelined, mb=mb)
                 losses.append(l); gns.append(gn)
             m.updater.wait()
         finally:
             SM.w_q = wq
         return m, o, hws, np.array(losses), np.array(gns)
-    def case(name, E, K, planted):
-        _, _, _, lg, gg = traj(E, K, False)
-        _, _, _, ln, gnl = traj(E, K, False, perturb=True)
-        mh, oh, hws, lh, gh = traj(E, K, True)
-        _, _, _, ls, _ = traj(E, K, True, skip=planted)
+    def case(name, E, K, planted, mb=MB):
+        _, _, _, lg, gg = traj(E, K, False, mb=mb)
+        _, _, _, ln, gnl = traj(E, K, False, perturb=True, mb=mb)
+        mh, oh, hws, lh, gh = traj(E, K, True, mb=mb)
+        _, _, _, ls, _ = traj(E, K, True, skip=planted, mb=mb)
         d_null, d_host, d_neg = (float(np.abs(x - lg).max()) for x in (ln, lh, ls))
         # rounding differences grow with the steps (at lr 3e-3 the null twin itself drifts by ~1e-2 in 20 steps), a
         # skipped update shows at once: the planted negative is read on the first EARLY steps
@@ -269,6 +271,20 @@ def equiv(a, dev):
         check("[E 2048, clip 0.05] the clip was on at every step: max over steps of 0.05 / grad norm", float((0.05 / gg).max()), 0.5)
         T.CLIP = clip0
         case("E 32768 on layer 0, 128 elsewhere", [32768] + [128] * 7, 10, 0)
+        case("E 2048, accumulation 4 x 4 sequences", 2048, 12, 3, mb=4)
+        # planted negative of the accumulation: the host banks overwrite instead of adding (the code before the lever)
+        go = H4.HostWeights.grads_out
+        def overwrite(hw, *g):
+            hw.acc_c = 0; return go(hw, *g)
+        H4.HostWeights.grads_out = overwrite
+        try:
+            _, _, _, lo, _ = traj(2048, 12, True, mb=4)
+        finally:
+            H4.HostWeights.grads_out = go
+        _, _, _, lg4, _ = traj(2048, 12, False, mb=4); _, _, _, lh4, _ = traj(2048, 12, True, mb=4)
+        e_h, e_o = float(np.abs(lh4 - lg4)[:EARLY].max()), float(np.abs(lo - lg4)[:EARLY].max())
+        print(f"  [accumulation] first {EARLY} steps: host {e_h:.2e}, overwriting host {e_o:.2e}")
+        check(f"[accumulation] planted overwrite far outside, first {EARLY} steps: 10 x host diff / overwrite diff", 10 * e_h / max(e_o, 1e-12), 1)
         # pipelined against synchronous, 30 steps, host path at E = 2,048
         mp, _, hp, lp, _ = traj(2048, 30, True)
         ms_, _, hs, lsy, _ = traj(2048, 30, True, pipelined=False)
