@@ -43,7 +43,7 @@ class RoPESWA(SWABlock):
         att = att.masked_fill(~mask, float("-inf")).softmax(-1)
         return s.o((att @ v).transpose(1, 2).reshape(B, L, D))
 
-REGISTERED = False
+REGISTERED = True
 AMEND = 1                              # amendment 1, after the VOID run (results/sparse_capacity/attn_mech): lines in three parts
 PARTS = ("mul", "add", "full")         # per line, uniform: b = 0 | a = 1 | the full rule (the test is full rules only)
 FAMS = ("aff",)                        # amendment 1: aff only in training and readings, as in the pilot (affperm halved

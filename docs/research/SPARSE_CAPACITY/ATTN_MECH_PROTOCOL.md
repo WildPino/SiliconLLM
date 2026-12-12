@@ -1,7 +1,7 @@
 # Test di meccanismo: quante attenzioni servono al nucleo per eseguire l'esplicita
 
-2026-12-11. **Stato: run VOID** (rope non esegue, [ATTN_MECH_RESULT](ATTN_MECH_RESULT.md)); **emendamento 1 PROPOSTO**
-(§9), non registrato. Fase 6, prima del
+2026-12-11. **Stato:** run VOID (rope non esegue, [ATTN_MECH_RESULT](ATTN_MECH_RESULT.md)); **emendamento 1 REGISTRATO**
+(§9, 2026-12-12, con il via). Fase 6, prima del
 protocollo; domanda D-R (il nucleo sa eseguire una procedura scritta con funzioni uniche per nome?). Codice:
 `benchmarks/sparse_capacity/sc_attn_mech.py`, verdetto `sc_attn_mech_verdict.py`.
 
@@ -140,7 +140,7 @@ dt_rank 16, x_proj rango 26, SWA finestra 128, quantizzazione della fase 2).
 | 8 | Errore standard con letture correlate; contesto di una sola famiglia; il log non si taglia alla ripresa | Contesto misto; il log si taglia al checkpoint; l'errore standard indipendente e conservativo (margine piu largo) |
 | 9 | Il costo dell'attenzione va argomentato dal motore, non dal trainer | Accolta: §6 |
 
-## 9. Emendamento 1 (2026-12-12, dopo il run VOID)
+## 9. Emendamento 1 (2026-12-12, dopo il run VOID; registrato con il via)
 
 - **Perche:** nel run VOID le cifre della risposta stanno a ln 10 per 3.000 passi. Con a e b uniformi, y = a·x + b e
   uniforme dato ogni sottoinsieme di (a, x, b) che non contiene insieme x e b. Il pezzo piu piccolo che informa e
@@ -159,6 +159,13 @@ dt_rank 16, x_proj rango 26, SWA finestra 128, quantizzazione della fase 2).
 - **Token:** 24,6 M per braccio, tutti di aff; ~8,2 M di righe piene.
 - **Pilota (rope, non una misura):** aff piena 0,35 al passo 1.000, 0,93 al 1.250, 0,969 a fine su 512 coppie di
   test. Agli ibridi restano ~2,2 volte quei passi prima del 2.700.
+- **Regola su D-R a D256** (aggiunta con il via; lo script la stampa sotto il verdetto). La struttura di parita vale
+  anche per σ∘π e per la taratura AFF: le due cadute a D256 potevano venire dal flusso e non dal nucleo.
+  - **a1 esegue aff:** la chiusura di D-R a D256 diventa "chiusa per il flusso, non per il nucleo". Prima della fase 6
+    si propone una prova D-R economica dai checkpoint e2k ed e32k della fase 4, con le parti facili nel flusso e le
+    sue ore.
+  - **a1 non esegue:** la chiusura resta. Se a2 esegue, la fase 6 prende 2 attenzioni (§4).
+  - **a1 "non ancora":** D-R a D256 resta indecisa, con il prolungamento di §4.
 - **Cosa si deduce se a1 esegue:** la caduta della taratura non veniva dal numero di attenzioni ma da cosa il flusso
   rendeva imparabile. Un'attenzione in piu non risolverebbe da sola D-R.
 - **Cosa toglie al design:** il flusso vero non ha accanto a ogni regola le sue parti facili. Le operazioni a parametro

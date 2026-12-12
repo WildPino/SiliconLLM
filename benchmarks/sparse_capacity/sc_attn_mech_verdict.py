@@ -96,6 +96,13 @@ def decide(R, C):
     else:
         v = "INCOMPLETE (big1 required by the rule and not run)"
     out.append("VERDICT: " + v)
+    if g("rope") == "executes":                       # amendment 1: what a1 (the phase-4 core) says about D-R at D256
+        dr = {"executes": "closed by the stream, not by the core (a1, the phase-4 core, executes aff with the three-part "
+                          "stream): propose a cheap D-R test from the phase-4 e2k and e32k checkpoints with the easy parts "
+                          "in the stream, with its hours, before phase 6",
+              "not yet": "undecided (a1 not yet)",
+              "no": "closure stands (a1 does not execute aff even with the three-part stream)"}.get(g("a1"), "a1 not run")
+        out.append("D-R AT D256: " + dr)
     return out, v
 
 
@@ -124,6 +131,10 @@ def selftest():
     C["a2"] = cv(0.0, 0.0, 0.20, 0.30); ok.append(run(R, C).startswith("SUSPENDED: a2"))     # digits 1-3 rise by 0.10
     C["a2"] = cv(0.0, 0.0, 0.20, 0.21); ok.append(run(R, C).startswith("INCOMPLETE"))        # flat: big1 needed
     C["a2"] = cv(0.02, 0.12); ok.append(run(R, C).startswith("SUSPENDED: a2"))               # exact rises by 0.10
+    dr = lambda R: [l for l in decide(R, {a: flat for a in R})[0] if l.startswith("D-R AT D256")]
+    ok.append(dr(dict(rope=r(0.9), attn=r(0.1), a2=r(0.8), a1=r(0.7), a4=r(0.9)))[0].startswith("D-R AT D256: closed by the stream"))
+    ok.append(dr(dict(rope=r(0.9), attn=r(0.1), a2=r(0.8), a1=r(0.01), a4=r(0.9)))[0].startswith("D-R AT D256: closure stands"))
+    ok.append(dr(dict(rope=r(0.2), a2=r(0.8))) == [])
     print("SELFTEST (mechanism verdict)", "PASS" if all(ok) else "FAIL", ok)
     return all(ok)
 
