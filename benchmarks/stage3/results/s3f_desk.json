@@ -1,0 +1,134 @@
+{
+ "projection": {
+  "sx3": {
+   "delta": -4.29,
+   "var_share_chat": 0.804,
+   "needs_today_normal": -1.47,
+   "needs_chat400_gsm500": -3.45,
+   "needs_infinite_chat_gsm500": -3.81,
+   "needs_infinite_chat_gsm100": -3.44
+  },
+  "sxa_v": {
+   "delta": -5.63,
+   "var_share_chat": 0.826,
+   "needs_today_normal": -1.27,
+   "needs_chat400_gsm500": -3.42,
+   "needs_infinite_chat_gsm500": -3.83,
+   "needs_infinite_chat_gsm100": -3.44
+  },
+  "sxa_all": {
+   "delta": -3.17,
+   "var_share_chat": 0.667,
+   "needs_today_normal": -2.79,
+   "needs_chat400_gsm500": -3.8,
+   "needs_infinite_chat_gsm500": -3.94,
+   "needs_infinite_chat_gsm100": -3.73
+  }
+ },
+ "levers": {
+  "note": "DESK-MODEL, Ling-flash, k = 4 unless named: ms at today's measured rows (E1, E1s), and on the desk at 32 GB/s against S3D's step; recall at each lever's ceiling or measured value, summed as if they did not overlap (an upper bound); the point moves sx3's -4.29 by recall / 3 only, other panels held",
+  "rows": {
+   "V stored (S3E)": {
+    "ms": 0.716,
+    "ms_desk": 0.876,
+    "gb": 0.028,
+    "recall": 2.75,
+    "recall_kind": "measured on mini, BUYS [+1.00, +4.50]"
+   },
+   "organ codes": {
+    "ms": 0.0,
+    "ms_desk": 0.0,
+    "gb": 0.0,
+    "recall": 2.5,
+    "recall_kind": "desk top (codes page); storing all of attention returned +2.58, V alone +2.75"
+   },
+   "k = 5": {
+    "ms": 2.623,
+    "ms_desk": 3.151,
+    "gb": 0.0,
+    "recall": 1.58,
+    "recall_kind": "ceiling: top4dm16's whole recall loss against ref (k = 8)"
+   },
+   "slot copy IQ3_K (3.44 bpw)": {
+    "ms": 0.316,
+    "ms_desk": 0.38,
+    "gb": 3.1,
+    "recall": 1.67,
+    "recall_kind": "ceiling: sx19 - sx3 (the stored copy's recall); IQ3_K's own not measured"
+   },
+   "slot copy R-split (bal + 2.125 bpw)": {
+    "ms": 1.511,
+    "ms_desk": 1.82,
+    "gb": -13.29,
+    "recall": 0.58,
+    "recall_kind": "measured on mini (S3B), NOT SHOWN over sx3; needs a kernel of our own"
+   },
+   "slot copy stored Q4_K_M": {
+    "ms": 2.076,
+    "ms_desk": 2.5,
+    "gb": 20.51,
+    "recall": 1.67,
+    "recall_kind": "measured on mini (sx19 - sx3); 87 GB does not fit 72"
+   }
+  },
+  "combos": {
+   "V + codes": {
+    "ms": 0.716,
+    "margin_left_today": 2.635,
+    "margin_left_s3d_desk": 1.847,
+    "ram_gb": 66.53,
+    "fits_ram_72": true,
+    "recall_at_ceilings": 5.25,
+    "point_recall_route": -2.54
+   },
+   "V + codes + IQ3_K": {
+    "ms": 1.032,
+    "margin_left_today": 2.319,
+    "margin_left_s3d_desk": 1.467,
+    "ram_gb": 69.63,
+    "fits_ram_72": true,
+    "recall_at_ceilings": 6.92,
+    "point_recall_route": -1.99
+   },
+   "V + codes + k = 5": {
+    "ms": 3.339,
+    "margin_left_today": 0.012,
+    "margin_left_s3d_desk": -1.304,
+    "ram_gb": 66.53,
+    "fits_ram_72": true,
+    "recall_at_ceilings": 6.83,
+    "point_recall_route": -2.02
+   },
+   "V + codes + IQ3_K + k = 5": {
+    "ms": 3.655,
+    "margin_left_today": -0.304,
+    "margin_left_s3d_desk": -1.684,
+    "ram_gb": 69.63,
+    "fits_ram_72": true,
+    "recall_at_ceilings": 8.5,
+    "point_recall_route": -1.46
+   },
+   "V + codes + R-split": {
+    "ms": 2.227,
+    "margin_left_today": 1.124,
+    "margin_left_s3d_desk": 0.027,
+    "ram_gb": 53.24,
+    "fits_ram_72": true,
+    "recall_at_ceilings": 5.83,
+    "point_recall_route": -2.35
+   },
+   "codes + k = 5 (no V)": {
+    "ms": 2.623,
+    "margin_left_today": 0.728,
+    "margin_left_s3d_desk": -0.428,
+    "ram_gb": 66.5,
+    "fits_ram_72": true,
+    "recall_at_ceilings": 4.08,
+    "point_recall_route": -2.93
+   }
+  },
+  "bal_expert_ms": 2.623,
+  "slot_iq3ks_ms": 4.023,
+  "ms_per_bpw_slot": 1.262
+ }
+}

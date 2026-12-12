@@ -1,0 +1,3344 @@
+{
+ "schema": "c50_a4_chat_panel_v2_ext",
+ "note": "S3F: 360 items added to the frozen 40 of c50_a4_chat_panel_v1, written before any arm ran on them and without reading any arm's answers. Same pass rule as v1: a keyword of must_contain_any (whole word, case- and accent-insensitive), the language by c50_a4_checks.py's stop-word rule, and an end on a stop ID within 256 tokens. Every prompt asks for a full sentence, so the language rule has words to read. No item is removed after the run.",
+ "items": [
+  {
+   "id": "it021",
+   "lang": "it",
+   "cat": "capitals",
+   "prompt": "Qual è la capitale della Spagna? Rispondi con una frase completa.",
+   "must_contain_any": [
+    "madrid"
+   ]
+  },
+  {
+   "id": "it022",
+   "lang": "it",
+   "cat": "capitals",
+   "prompt": "Qual è la capitale della Francia? Rispondi con una frase completa.",
+   "must_contain_any": [
+    "parigi"
+   ]
+  },
+  {
+   "id": "it023",
+   "lang": "it",
+   "cat": "capitals",
+   "prompt": "Qual è la capitale della Germania? Rispondi con una frase completa.",
+   "must_contain_any": [
+    "berlino"
+   ]
+  },
+  {
+   "id": "it024",
+   "lang": "it",
+   "cat": "capitals",
+   "prompt": "Qual è la capitale del Giappone? Rispondi con una frase completa.",
+   "must_contain_any": [
+    "tokyo",
+    "tokio"
+   ]
+  },
+  {
+   "id": "it025",
+   "lang": "it",
+   "cat": "capitals",
+   "prompt": "Qual è la capitale dell'Egitto? Rispondi con una frase completa.",
+   "must_contain_any": [
+    "cairo"
+   ]
+  },
+  {
+   "id": "it026",
+   "lang": "it",
+   "cat": "capitals",
+   "prompt": "Qual è la capitale della Russia? Rispondi con una frase completa.",
+   "must_contain_any": [
+    "mosca"
+   ]
+  },
+  {
+   "id": "it027",
+   "lang": "it",
+   "cat": "capitals",
+   "prompt": "Qual è la capitale della Grecia? Rispondi con una frase completa.",
+   "must_contain_any": [
+    "atene"
+   ]
+  },
+  {
+   "id": "it028",
+   "lang": "it",
+   "cat": "capitals",
+   "prompt": "Qual è la capitale dell'Austria? Rispondi con una frase completa.",
+   "must_contain_any": [
+    "vienna"
+   ]
+  },
+  {
+   "id": "it029",
+   "lang": "it",
+   "cat": "capitals",
+   "prompt": "Qual è la capitale della Svezia? Rispondi con una frase completa.",
+   "must_contain_any": [
+    "stoccolma"
+   ]
+  },
+  {
+   "id": "it030",
+   "lang": "it",
+   "cat": "capitals",
+   "prompt": "Qual è la capitale della Norvegia? Rispondi con una frase completa.",
+   "must_contain_any": [
+    "oslo"
+   ]
+  },
+  {
+   "id": "it031",
+   "lang": "it",
+   "cat": "capitals",
+   "prompt": "Qual è la capitale dell'Irlanda? Rispondi con una frase completa.",
+   "must_contain_any": [
+    "dublino"
+   ]
+  },
+  {
+   "id": "it032",
+   "lang": "it",
+   "cat": "capitals",
+   "prompt": "Qual è la capitale della Polonia? Rispondi con una frase completa.",
+   "must_contain_any": [
+    "varsavia"
+   ]
+  },
+  {
+   "id": "it033",
+   "lang": "it",
+   "cat": "capitals",
+   "prompt": "Qual è la capitale dell'Argentina? Rispondi con una frase completa.",
+   "must_contain_any": [
+    "buenos aires"
+   ]
+  },
+  {
+   "id": "it034",
+   "lang": "it",
+   "cat": "capitals",
+   "prompt": "Qual è la capitale dell'Australia? Rispondi con una frase completa.",
+   "must_contain_any": [
+    "canberra"
+   ]
+  },
+  {
+   "id": "it035",
+   "lang": "it",
+   "cat": "capitals",
+   "prompt": "Qual è la capitale della Turchia? Rispondi con una frase completa.",
+   "must_contain_any": [
+    "ankara"
+   ]
+  },
+  {
+   "id": "it036",
+   "lang": "it",
+   "cat": "capitals",
+   "prompt": "Qual è la capitale del Kenya? Rispondi con una frase completa.",
+   "must_contain_any": [
+    "nairobi"
+   ]
+  },
+  {
+   "id": "it037",
+   "lang": "it",
+   "cat": "capitals",
+   "prompt": "Qual è la capitale del Perù? Rispondi con una frase completa.",
+   "must_contain_any": [
+    "lima"
+   ]
+  },
+  {
+   "id": "it038",
+   "lang": "it",
+   "cat": "capitals",
+   "prompt": "Qual è la capitale dell'Ungheria? Rispondi con una frase completa.",
+   "must_contain_any": [
+    "budapest"
+   ]
+  },
+  {
+   "id": "it039",
+   "lang": "it",
+   "cat": "capitals",
+   "prompt": "Qual è la capitale della Cina? Rispondi con una frase completa.",
+   "must_contain_any": [
+    "pechino",
+    "beijing"
+   ]
+  },
+  {
+   "id": "it040",
+   "lang": "it",
+   "cat": "capitals",
+   "prompt": "Qual è la capitale del Messico? Rispondi con una frase completa.",
+   "must_contain_any": [
+    "citta del messico",
+    "mexico city",
+    "ciudad de mexico"
+   ]
+  },
+  {
+   "id": "it041",
+   "lang": "it",
+   "cat": "capitals",
+   "prompt": "Qual è la capitale dei Paesi Bassi? Rispondi con una frase completa.",
+   "must_contain_any": [
+    "amsterdam"
+   ]
+  },
+  {
+   "id": "it042",
+   "lang": "it",
+   "cat": "capitals",
+   "prompt": "Qual è la capitale della Danimarca? Rispondi con una frase completa.",
+   "must_contain_any": [
+    "copenaghen",
+    "copenhagen"
+   ]
+  },
+  {
+   "id": "it043",
+   "lang": "it",
+   "cat": "capitals",
+   "prompt": "Qual è la capitale della Finlandia? Rispondi con una frase completa.",
+   "must_contain_any": [
+    "helsinki"
+   ]
+  },
+  {
+   "id": "it044",
+   "lang": "it",
+   "cat": "capitals",
+   "prompt": "Qual è la capitale del Belgio? Rispondi con una frase completa.",
+   "must_contain_any": [
+    "bruxelles"
+   ]
+  },
+  {
+   "id": "it045",
+   "lang": "it",
+   "cat": "capitals",
+   "prompt": "Qual è la capitale della Svizzera? Rispondi con una frase completa.",
+   "must_contain_any": [
+    "berna"
+   ]
+  },
+  {
+   "id": "it046",
+   "lang": "it",
+   "cat": "capitals",
+   "prompt": "Qual è la capitale dell'India? Rispondi con una frase completa.",
+   "must_contain_any": [
+    "nuova delhi",
+    "new delhi",
+    "delhi"
+   ]
+  },
+  {
+   "id": "it047",
+   "lang": "it",
+   "cat": "capitals",
+   "prompt": "Qual è la capitale della Corea del Sud? Rispondi con una frase completa.",
+   "must_contain_any": [
+    "seul",
+    "seoul"
+   ]
+  },
+  {
+   "id": "it048",
+   "lang": "it",
+   "cat": "capitals",
+   "prompt": "Qual è la capitale del Cile? Rispondi con una frase completa.",
+   "must_contain_any": [
+    "santiago"
+   ]
+  },
+  {
+   "id": "it049",
+   "lang": "it",
+   "cat": "capitals",
+   "prompt": "Qual è la capitale della Romania? Rispondi con una frase completa.",
+   "must_contain_any": [
+    "bucarest"
+   ]
+  },
+  {
+   "id": "it050",
+   "lang": "it",
+   "cat": "capitals",
+   "prompt": "Qual è la capitale della Repubblica Ceca? Rispondi con una frase completa.",
+   "must_contain_any": [
+    "praga"
+   ]
+  },
+  {
+   "id": "it051",
+   "lang": "it",
+   "cat": "geography",
+   "prompt": "In quale regione italiana si trova Firenze? Rispondi con una frase completa.",
+   "must_contain_any": [
+    "toscana"
+   ]
+  },
+  {
+   "id": "it052",
+   "lang": "it",
+   "cat": "geography",
+   "prompt": "Qual è il capoluogo della Sicilia? Rispondi con una frase completa.",
+   "must_contain_any": [
+    "palermo"
+   ]
+  },
+  {
+   "id": "it053",
+   "lang": "it",
+   "cat": "geography",
+   "prompt": "Qual è il capoluogo della Lombardia? Rispondi con una frase completa.",
+   "must_contain_any": [
+    "milano"
+   ]
+  },
+  {
+   "id": "it054",
+   "lang": "it",
+   "cat": "geography",
+   "prompt": "Qual è il capoluogo del Piemonte? Rispondi con una frase completa.",
+   "must_contain_any": [
+    "torino"
+   ]
+  },
+  {
+   "id": "it055",
+   "lang": "it",
+   "cat": "geography",
+   "prompt": "Qual è il capoluogo della Campania? Rispondi con una frase completa.",
+   "must_contain_any": [
+    "napoli"
+   ]
+  },
+  {
+   "id": "it056",
+   "lang": "it",
+   "cat": "geography",
+   "prompt": "In quale città si trova la Torre pendente? Rispondi con una frase completa.",
+   "must_contain_any": [
+    "pisa"
+   ]
+  },
+  {
+   "id": "it057",
+   "lang": "it",
+   "cat": "geography",
+   "prompt": "In quale città si trova il Ponte di Rialto? Rispondi con una frase completa.",
+   "must_contain_any": [
+    "venezia"
+   ]
+  },
+  {
+   "id": "it058",
+   "lang": "it",
+   "cat": "geography",
+   "prompt": "Qual è la montagna più alta delle Alpi, al confine tra Italia e Francia? Rispondi con una frase completa.",
+   "must_contain_any": [
+    "monte bianco",
+    "mont blanc"
+   ]
+  },
+  {
+   "id": "it059",
+   "lang": "it",
+   "cat": "geography",
+   "prompt": "Qual è il lago più grande d'Italia? Rispondi con una frase completa.",
+   "must_contain_any": [
+    "garda"
+   ]
+  },
+  {
+   "id": "it060",
+   "lang": "it",
+   "cat": "geography",
+   "prompt": "Qual è l'isola più grande d'Italia? Rispondi con una frase completa.",
+   "must_contain_any": [
+    "sicilia"
+   ]
+  },
+  {
+   "id": "it061",
+   "lang": "it",
+   "cat": "geography",
+   "prompt": "Quale mare bagna Venezia? Rispondi con una frase completa.",
+   "must_contain_any": [
+    "adriatico"
+   ]
+  },
+  {
+   "id": "it062",
+   "lang": "it",
+   "cat": "geography",
+   "prompt": "In quale città italiana è ambientata la storia di Romeo e Giulietta? Rispondi con una frase completa.",
+   "must_contain_any": [
+    "verona"
+   ]
+  },
+  {
+   "id": "it063",
+   "lang": "it",
+   "cat": "geography",
+   "prompt": "Qual è il capoluogo della Sardegna? Rispondi con una frase completa.",
+   "must_contain_any": [
+    "cagliari"
+   ]
+  },
+  {
+   "id": "it064",
+   "lang": "it",
+   "cat": "geography",
+   "prompt": "Qual è il capoluogo dell'Emilia-Romagna? Rispondi con una frase completa.",
+   "must_contain_any": [
+    "bologna"
+   ]
+  },
+  {
+   "id": "it065",
+   "lang": "it",
+   "cat": "geography",
+   "prompt": "Qual è il capoluogo della Liguria? Rispondi con una frase completa.",
+   "must_contain_any": [
+    "genova"
+   ]
+  },
+  {
+   "id": "it066",
+   "lang": "it",
+   "cat": "geography",
+   "prompt": "Quale catena montuosa attraversa l'Italia da nord a sud? Rispondi con una frase completa.",
+   "must_contain_any": [
+    "appennini",
+    "appennino"
+   ]
+  },
+  {
+   "id": "it067",
+   "lang": "it",
+   "cat": "geography",
+   "prompt": "In quale città si trova la basilica di San Pietro? Rispondi con una frase completa.",
+   "must_contain_any": [
+    "roma",
+    "vaticano"
+   ]
+  },
+  {
+   "id": "it068",
+   "lang": "it",
+   "cat": "geography",
+   "prompt": "Qual è il vulcano attivo più alto d'Europa, in Sicilia? Rispondi con una frase completa.",
+   "must_contain_any": [
+    "etna"
+   ]
+  },
+  {
+   "id": "it069",
+   "lang": "it",
+   "cat": "geography",
+   "prompt": "Quale piccolo stato indipendente si trova tra l'Emilia-Romagna e le Marche? Rispondi con una frase completa.",
+   "must_contain_any": [
+    "san marino"
+   ]
+  },
+  {
+   "id": "it070",
+   "lang": "it",
+   "cat": "geography",
+   "prompt": "Qual è il capoluogo del Veneto? Rispondi con una frase completa.",
+   "must_contain_any": [
+    "venezia"
+   ]
+  },
+  {
+   "id": "it071",
+   "lang": "it",
+   "cat": "science",
+   "prompt": "Qual è il simbolo chimico del ferro? Rispondi con una frase completa.",
+   "must_contain_any": [
+    "fe"
+   ]
+  },
+  {
+   "id": "it072",
+   "lang": "it",
+   "cat": "science",
+   "prompt": "Qual è il simbolo chimico del sodio? Rispondi con una frase completa.",
+   "must_contain_any": [
+    "na"
+   ]
+  },
+  {
+   "id": "it073",
+   "lang": "it",
+   "cat": "science",
+   "prompt": "Quale pianeta è chiamato il pianeta rosso? Rispondi con una frase completa.",
+   "must_contain_any": [
+    "marte"
+   ]
+  },
+  {
+   "id": "it074",
+   "lang": "it",
+   "cat": "science",
+   "prompt": "Qual è il pianeta più vicino al Sole? Rispondi con una frase completa.",
+   "must_contain_any": [
+    "mercurio"
+   ]
+  },
+  {
+   "id": "it075",
+   "lang": "it",
+   "cat": "science",
+   "prompt": "Qual è il gas più abbondante nell'atmosfera terrestre? Rispondi con una frase completa.",
+   "must_contain_any": [
+    "azoto"
+   ]
+  },
+  {
+   "id": "it076",
+   "lang": "it",
+   "cat": "science",
+   "prompt": "Quante ossa ha il corpo umano adulto? Rispondi con una frase completa.",
+   "must_contain_any": [
+    "206"
+   ]
+  },
+  {
+   "id": "it077",
+   "lang": "it",
+   "cat": "science",
+   "prompt": "Qual è la formula chimica dell'anidride carbonica? Rispondi con una frase completa.",
+   "must_contain_any": [
+    "co2"
+   ]
+  },
+  {
+   "id": "it078",
+   "lang": "it",
+   "cat": "science",
+   "prompt": "A quale temperatura congela l'acqua, in gradi Celsius? Rispondi con una frase completa.",
+   "must_contain_any": [
+    "0",
+    "zero"
+   ]
+  },
+  {
+   "id": "it079",
+   "lang": "it",
+   "cat": "science",
+   "prompt": "Qual è la velocità della luce nel vuoto, in chilometri al secondo? Rispondi con una frase completa.",
+   "must_contain_any": [
+    "300.000",
+    "300000",
+    "299.792",
+    "299792",
+    "300 000"
+   ]
+  },
+  {
+   "id": "it080",
+   "lang": "it",
+   "cat": "science",
+   "prompt": "Quale organo del corpo umano filtra il sangue e produce l'urina? Rispondi con una frase completa.",
+   "must_contain_any": [
+    "reni",
+    "rene"
+   ]
+  },
+  {
+   "id": "it081",
+   "lang": "it",
+   "cat": "science",
+   "prompt": "Come si chiama la stella al centro del nostro sistema solare? Rispondi con una frase completa.",
+   "must_contain_any": [
+    "sole"
+   ]
+  },
+  {
+   "id": "it082",
+   "lang": "it",
+   "cat": "science",
+   "prompt": "Quale pianeta è famoso per i suoi grandi anelli? Rispondi con una frase completa.",
+   "must_contain_any": [
+    "saturno"
+   ]
+  },
+  {
+   "id": "it083",
+   "lang": "it",
+   "cat": "science",
+   "prompt": "Quanti cromosomi ha una cellula umana normale? Rispondi con una frase completa.",
+   "must_contain_any": [
+    "46"
+   ]
+  },
+  {
+   "id": "it084",
+   "lang": "it",
+   "cat": "science",
+   "prompt": "Qual è l'unità di misura della forza nel Sistema Internazionale? Rispondi con una frase completa.",
+   "must_contain_any": [
+    "newton"
+   ]
+  },
+  {
+   "id": "it085",
+   "lang": "it",
+   "cat": "science",
+   "prompt": "Qual è l'unità di misura della corrente elettrica nel Sistema Internazionale? Rispondi con una frase completa.",
+   "must_contain_any": [
+    "ampere"
+   ]
+  },
+  {
+   "id": "it086",
+   "lang": "it",
+   "cat": "science",
+   "prompt": "Chi ha formulato la teoria della relatività? Rispondi con una frase completa.",
+   "must_contain_any": [
+    "einstein"
+   ]
+  },
+  {
+   "id": "it087",
+   "lang": "it",
+   "cat": "science",
+   "prompt": "Chi ha scoperto la penicillina? Rispondi con una frase completa.",
+   "must_contain_any": [
+    "fleming"
+   ]
+  },
+  {
+   "id": "it088",
+   "lang": "it",
+   "cat": "science",
+   "prompt": "Quale metallo si usa di solito nei fili elettrici di casa? Rispondi con una frase completa.",
+   "must_contain_any": [
+    "rame"
+   ]
+  },
+  {
+   "id": "it089",
+   "lang": "it",
+   "cat": "science",
+   "prompt": "Come si chiama il satellite naturale della Terra? Rispondi con una frase completa.",
+   "must_contain_any": [
+    "luna"
+   ]
+  },
+  {
+   "id": "it090",
+   "lang": "it",
+   "cat": "science",
+   "prompt": "Quale parte della pianta assorbe l'acqua dal terreno? Rispondi con una frase completa.",
+   "must_contain_any": [
+    "radici",
+    "radice"
+   ]
+  },
+  {
+   "id": "it091",
+   "lang": "it",
+   "cat": "science",
+   "prompt": "Qual è il simbolo chimico dell'argento? Rispondi con una frase completa.",
+   "must_contain_any": [
+    "ag"
+   ]
+  },
+  {
+   "id": "it092",
+   "lang": "it",
+   "cat": "science",
+   "prompt": "Qual è l'animale terrestre più veloce? Rispondi con una frase completa.",
+   "must_contain_any": [
+    "ghepardo"
+   ]
+  },
+  {
+   "id": "it093",
+   "lang": "it",
+   "cat": "science",
+   "prompt": "Qual è il mammifero più grande del mondo? Rispondi con una frase completa.",
+   "must_contain_any": [
+    "balenottera azzurra",
+    "balena azzurra",
+    "balenottera"
+   ]
+  },
+  {
+   "id": "it094",
+   "lang": "it",
+   "cat": "science",
+   "prompt": "Quante zampe ha un insetto? Scrivi il numero in cifre. Rispondi con una frase completa.",
+   "must_contain_any": [
+    "6"
+   ]
+  },
+  {
+   "id": "it095",
+   "lang": "it",
+   "cat": "science",
+   "prompt": "Qual è l'organo più grande del corpo umano? Rispondi con una frase completa.",
+   "must_contain_any": [
+    "pelle"
+   ]
+  },
+  {
+   "id": "it096",
+   "lang": "it",
+   "cat": "science",
+   "prompt": "In quale stato della materia si trova il ghiaccio? Rispondi con una frase completa.",
+   "must_contain_any": [
+    "solido"
+   ]
+  },
+  {
+   "id": "it097",
+   "lang": "it",
+   "cat": "science",
+   "prompt": "Chi ha proposto la teoria dell'evoluzione per selezione naturale? Rispondi con una frase completa.",
+   "must_contain_any": [
+    "darwin"
+   ]
+  },
+  {
+   "id": "it098",
+   "lang": "it",
+   "cat": "science",
+   "prompt": "Chi ha formulato la legge della gravitazione universale? Rispondi con una frase completa.",
+   "must_contain_any": [
+    "newton"
+   ]
+  },
+  {
+   "id": "it099",
+   "lang": "it",
+   "cat": "science",
+   "prompt": "Qual è il simbolo chimico del calcio? Rispondi con una frase completa.",
+   "must_contain_any": [
+    "ca"
+   ]
+  },
+  {
+   "id": "it100",
+   "lang": "it",
+   "cat": "science",
+   "prompt": "Quanti pianeti ci sono nel sistema solare? Rispondi con una frase completa.",
+   "must_contain_any": [
+    "8",
+    "otto"
+   ]
+  },
+  {
+   "id": "it101",
+   "lang": "it",
+   "cat": "history",
+   "prompt": "In che anno Cristoforo Colombo arrivò in America? Rispondi con una frase completa.",
+   "must_contain_any": [
+    "1492"
+   ]
+  },
+  {
+   "id": "it102",
+   "lang": "it",
+   "cat": "history",
+   "prompt": "In che anno è iniziata la Prima guerra mondiale? Rispondi con una frase completa.",
+   "must_contain_any": [
+    "1914"
+   ]
+  },
+  {
+   "id": "it103",
+   "lang": "it",
+   "cat": "history",
+   "prompt": "In che anno è finita la Seconda guerra mondiale? Rispondi con una frase completa.",
+   "must_contain_any": [
+    "1945"
+   ]
+  },
+  {
+   "id": "it104",
+   "lang": "it",
+   "cat": "history",
+   "prompt": "In che anno è stato proclamato il Regno d'Italia? Rispondi con una frase completa.",
+   "must_contain_any": [
+    "1861"
+   ]
+  },
+  {
+   "id": "it105",
+   "lang": "it",
+   "cat": "history",
+   "prompt": "In che anno è iniziata la Rivoluzione francese? Rispondi con una frase completa.",
+   "must_contain_any": [
+    "1789"
+   ]
+  },
+  {
+   "id": "it106",
+   "lang": "it",
+   "cat": "history",
+   "prompt": "Chi è stato il primo imperatore romano? Rispondi con una frase completa.",
+   "must_contain_any": [
+    "augusto",
+    "ottaviano"
+   ]
+  },
+  {
+   "id": "it107",
+   "lang": "it",
+   "cat": "history",
+   "prompt": "Quale condottiero cartaginese attraversò le Alpi con gli elefanti? Rispondi con una frase completa.",
+   "must_contain_any": [
+    "annibale"
+   ]
+  },
+  {
+   "id": "it108",
+   "lang": "it",
+   "cat": "history",
+   "prompt": "In che anno si è tenuto il referendum che ha fatto dell'Italia una repubblica? Rispondi con una frase completa.",
+   "must_contain_any": [
+    "1946"
+   ]
+  },
+  {
+   "id": "it109",
+   "lang": "it",
+   "cat": "history",
+   "prompt": "Chi fu ucciso alle Idi di marzo del 44 a.C.? Rispondi con una frase completa.",
+   "must_contain_any": [
+    "cesare"
+   ]
+  },
+  {
+   "id": "it110",
+   "lang": "it",
+   "cat": "history",
+   "prompt": "Chi guidò la spedizione dei Mille? Rispondi con una frase completa.",
+   "must_contain_any": [
+    "garibaldi"
+   ]
+  },
+  {
+   "id": "it111",
+   "lang": "it",
+   "cat": "history",
+   "prompt": "In quale città fu firmata la Dichiarazione d'indipendenza americana? Rispondi con una frase completa.",
+   "must_contain_any": [
+    "filadelfia",
+    "philadelphia"
+   ]
+  },
+  {
+   "id": "it112",
+   "lang": "it",
+   "cat": "history",
+   "prompt": "Chi fu il primo presidente degli Stati Uniti? Rispondi con una frase completa.",
+   "must_contain_any": [
+    "washington"
+   ]
+  },
+  {
+   "id": "it113",
+   "lang": "it",
+   "cat": "history",
+   "prompt": "Chi fu il primo uomo a volare nello spazio? Rispondi con una frase completa.",
+   "must_contain_any": [
+    "gagarin"
+   ]
+  },
+  {
+   "id": "it114",
+   "lang": "it",
+   "cat": "history",
+   "prompt": "Quale antica città romana fu sepolta dall'eruzione del 79 d.C.? Rispondi con una frase completa.",
+   "must_contain_any": [
+    "pompei",
+    "ercolano"
+   ]
+  },
+  {
+   "id": "it115",
+   "lang": "it",
+   "cat": "history",
+   "prompt": "Quale re dei Franchi fu incoronato imperatore nell'anno 800? Rispondi con una frase completa.",
+   "must_contain_any": [
+    "carlo magno",
+    "carlomagno"
+   ]
+  },
+  {
+   "id": "it116",
+   "lang": "it",
+   "cat": "history",
+   "prompt": "In che anno cadde l'Impero romano d'Occidente? Rispondi con una frase completa.",
+   "must_contain_any": [
+    "476"
+   ]
+  },
+  {
+   "id": "it117",
+   "lang": "it",
+   "cat": "history",
+   "prompt": "Chi affisse le 95 tesi nel 1517? Rispondi con una frase completa.",
+   "must_contain_any": [
+    "lutero"
+   ]
+  },
+  {
+   "id": "it118",
+   "lang": "it",
+   "cat": "history",
+   "prompt": "Quale nave affondò nel 1912 dopo aver urtato un iceberg? Rispondi con una frase completa.",
+   "must_contain_any": [
+    "titanic"
+   ]
+  },
+  {
+   "id": "it119",
+   "lang": "it",
+   "cat": "history",
+   "prompt": "Chi guidava l'Unione Sovietica durante la Seconda guerra mondiale? Rispondi con una frase completa.",
+   "must_contain_any": [
+    "stalin"
+   ]
+  },
+  {
+   "id": "it120",
+   "lang": "it",
+   "cat": "history",
+   "prompt": "In quale città fu assassinato John F. Kennedy? Rispondi con una frase completa.",
+   "must_contain_any": [
+    "dallas"
+   ]
+  },
+  {
+   "id": "it121",
+   "lang": "it",
+   "cat": "history",
+   "prompt": "Chi fu la prima donna a vincere un premio Nobel? Rispondi con una frase completa.",
+   "must_contain_any": [
+    "curie"
+   ]
+  },
+  {
+   "id": "it122",
+   "lang": "it",
+   "cat": "history",
+   "prompt": "Di quale faraone Howard Carter scoprì la tomba nel 1922? Rispondi con una frase completa.",
+   "must_contain_any": [
+    "tutankhamon",
+    "tutankamon",
+    "tutankhamen",
+    "tutankhamun"
+   ]
+  },
+  {
+   "id": "it123",
+   "lang": "it",
+   "cat": "history",
+   "prompt": "In che anno, secondo la tradizione, fu fondata Roma? Rispondi con una frase completa.",
+   "must_contain_any": [
+    "753"
+   ]
+  },
+  {
+   "id": "it124",
+   "lang": "it",
+   "cat": "history",
+   "prompt": "A chi si attribuisce l'invenzione del telefono? Rispondi con una frase completa.",
+   "must_contain_any": [
+    "meucci",
+    "bell"
+   ]
+  },
+  {
+   "id": "it125",
+   "lang": "it",
+   "cat": "history",
+   "prompt": "Chi introdusse in Europa la stampa a caratteri mobili? Rispondi con una frase completa.",
+   "must_contain_any": [
+    "gutenberg"
+   ]
+  },
+  {
+   "id": "it126",
+   "lang": "it",
+   "cat": "culture",
+   "prompt": "Chi ha scritto I promessi sposi? Rispondi con una frase completa.",
+   "must_contain_any": [
+    "manzoni"
+   ]
+  },
+  {
+   "id": "it127",
+   "lang": "it",
+   "cat": "culture",
+   "prompt": "Chi ha scritto il Decameron? Rispondi con una frase completa.",
+   "must_contain_any": [
+    "boccaccio"
+   ]
+  },
+  {
+   "id": "it128",
+   "lang": "it",
+   "cat": "culture",
+   "prompt": "Chi ha scritto il Canzoniere dedicato a Laura? Rispondi con una frase completa.",
+   "must_contain_any": [
+    "petrarca"
+   ]
+  },
+  {
+   "id": "it129",
+   "lang": "it",
+   "cat": "culture",
+   "prompt": "Chi ha scritto il romanzo Il nome della rosa? Rispondi con una frase completa.",
+   "must_contain_any": [
+    "eco"
+   ]
+  },
+  {
+   "id": "it130",
+   "lang": "it",
+   "cat": "culture",
+   "prompt": "Chi ha composto l'opera La traviata? Rispondi con una frase completa.",
+   "must_contain_any": [
+    "verdi"
+   ]
+  },
+  {
+   "id": "it131",
+   "lang": "it",
+   "cat": "culture",
+   "prompt": "Chi ha composto le opere Tosca e La bohème? Rispondi con una frase completa.",
+   "must_contain_any": [
+    "puccini"
+   ]
+  },
+  {
+   "id": "it132",
+   "lang": "it",
+   "cat": "culture",
+   "prompt": "Chi ha scolpito il David conservato a Firenze? Rispondi con una frase completa.",
+   "must_contain_any": [
+    "michelangelo"
+   ]
+  },
+  {
+   "id": "it133",
+   "lang": "it",
+   "cat": "culture",
+   "prompt": "Chi ha dipinto La nascita di Venere? Rispondi con una frase completa.",
+   "must_contain_any": [
+    "botticelli"
+   ]
+  },
+  {
+   "id": "it134",
+   "lang": "it",
+   "cat": "culture",
+   "prompt": "Chi ha scritto Le avventure di Pinocchio? Rispondi con una frase completa.",
+   "must_contain_any": [
+    "collodi"
+   ]
+  },
+  {
+   "id": "it135",
+   "lang": "it",
+   "cat": "culture",
+   "prompt": "Chi ha scritto l'Odissea? Rispondi con una frase completa.",
+   "must_contain_any": [
+    "omero"
+   ]
+  },
+  {
+   "id": "it136",
+   "lang": "it",
+   "cat": "culture",
+   "prompt": "Chi ha scritto l'Eneide? Rispondi con una frase completa.",
+   "must_contain_any": [
+    "virgilio"
+   ]
+  },
+  {
+   "id": "it137",
+   "lang": "it",
+   "cat": "culture",
+   "prompt": "Chi ha dipinto il Cenacolo di Milano? Rispondi con una frase completa.",
+   "must_contain_any": [
+    "leonardo"
+   ]
+  },
+  {
+   "id": "it138",
+   "lang": "it",
+   "cat": "culture",
+   "prompt": "Chi ha scritto il romanzo Il barone rampante? Rispondi con una frase completa.",
+   "must_contain_any": [
+    "calvino"
+   ]
+  },
+  {
+   "id": "it139",
+   "lang": "it",
+   "cat": "culture",
+   "prompt": "Chi ha scritto Il Principe? Rispondi con una frase completa.",
+   "must_contain_any": [
+    "machiavelli"
+   ]
+  },
+  {
+   "id": "it140",
+   "lang": "it",
+   "cat": "culture",
+   "prompt": "Chi ha scritto la poesia L'infinito? Rispondi con una frase completa.",
+   "must_contain_any": [
+    "leopardi"
+   ]
+  },
+  {
+   "id": "it141",
+   "lang": "it",
+   "cat": "culture",
+   "prompt": "Chi ha composto Il barbiere di Siviglia? Rispondi con una frase completa.",
+   "must_contain_any": [
+    "rossini"
+   ]
+  },
+  {
+   "id": "it142",
+   "lang": "it",
+   "cat": "culture",
+   "prompt": "Chi ha scritto il romanzo Il Gattopardo? Rispondi con una frase completa.",
+   "must_contain_any": [
+    "tomasi",
+    "lampedusa"
+   ]
+  },
+  {
+   "id": "it143",
+   "lang": "it",
+   "cat": "culture",
+   "prompt": "Chi ha dipinto La notte stellata? Rispondi con una frase completa.",
+   "must_contain_any": [
+    "van gogh",
+    "gogh"
+   ]
+  },
+  {
+   "id": "it144",
+   "lang": "it",
+   "cat": "culture",
+   "prompt": "Chi ha scritto la tragedia Amleto? Rispondi con una frase completa.",
+   "must_contain_any": [
+    "shakespeare"
+   ]
+  },
+  {
+   "id": "it145",
+   "lang": "it",
+   "cat": "culture",
+   "prompt": "Chi ha scritto Don Chisciotte della Mancia? Rispondi con una frase completa.",
+   "must_contain_any": [
+    "cervantes"
+   ]
+  },
+  {
+   "id": "it146",
+   "lang": "it",
+   "cat": "culture",
+   "prompt": "Chi ha scritto il romanzo I miserabili? Rispondi con una frase completa.",
+   "must_contain_any": [
+    "hugo"
+   ]
+  },
+  {
+   "id": "it147",
+   "lang": "it",
+   "cat": "culture",
+   "prompt": "Chi ha scritto il romanzo Guerra e pace? Rispondi con una frase completa.",
+   "must_contain_any": [
+    "tolstoj",
+    "tolstoi",
+    "tolstoy"
+   ]
+  },
+  {
+   "id": "it148",
+   "lang": "it",
+   "cat": "culture",
+   "prompt": "Chi ha composto la Nona sinfonia con l'Inno alla gioia? Rispondi con una frase completa.",
+   "must_contain_any": [
+    "beethoven"
+   ]
+  },
+  {
+   "id": "it149",
+   "lang": "it",
+   "cat": "culture",
+   "prompt": "Chi ha scritto la serie di libri di Harry Potter? Rispondi con una frase completa.",
+   "must_contain_any": [
+    "rowling"
+   ]
+  },
+  {
+   "id": "it150",
+   "lang": "it",
+   "cat": "culture",
+   "prompt": "Chi ha dipinto Guernica? Rispondi con una frase completa.",
+   "must_contain_any": [
+    "picasso"
+   ]
+  },
+  {
+   "id": "it151",
+   "lang": "it",
+   "cat": "arithmetic",
+   "prompt": "Quanto fa 7 per 8? Rispondi con una frase completa.",
+   "must_contain_any": [
+    "56"
+   ]
+  },
+  {
+   "id": "it152",
+   "lang": "it",
+   "cat": "arithmetic",
+   "prompt": "Quanto fa 15 più 27? Rispondi con una frase completa.",
+   "must_contain_any": [
+    "42"
+   ]
+  },
+  {
+   "id": "it153",
+   "lang": "it",
+   "cat": "arithmetic",
+   "prompt": "Quanto fa 100 diviso 4? Rispondi con una frase completa.",
+   "must_contain_any": [
+    "25"
+   ]
+  },
+  {
+   "id": "it154",
+   "lang": "it",
+   "cat": "arithmetic",
+   "prompt": "Quanto fa 9 per 9? Rispondi con una frase completa.",
+   "must_contain_any": [
+    "81"
+   ]
+  },
+  {
+   "id": "it155",
+   "lang": "it",
+   "cat": "arithmetic",
+   "prompt": "Quanto fa 1000 meno 1? Rispondi con una frase completa.",
+   "must_contain_any": [
+    "999"
+   ]
+  },
+  {
+   "id": "it156",
+   "lang": "it",
+   "cat": "arithmetic",
+   "prompt": "Quanti centimetri ci sono in un metro? Rispondi con una frase completa.",
+   "must_contain_any": [
+    "100",
+    "cento"
+   ]
+  },
+  {
+   "id": "it157",
+   "lang": "it",
+   "cat": "arithmetic",
+   "prompt": "Quanti grammi ci sono in un chilogrammo? Rispondi con una frase completa.",
+   "must_contain_any": [
+    "1000",
+    "1.000",
+    "mille"
+   ]
+  },
+  {
+   "id": "it158",
+   "lang": "it",
+   "cat": "arithmetic",
+   "prompt": "Quanti minuti ci sono in un'ora? Rispondi con una frase completa.",
+   "must_contain_any": [
+    "60",
+    "sessanta"
+   ]
+  },
+  {
+   "id": "it159",
+   "lang": "it",
+   "cat": "arithmetic",
+   "prompt": "Quante ore ci sono in un giorno? Rispondi con una frase completa.",
+   "must_contain_any": [
+    "24",
+    "ventiquattro"
+   ]
+  },
+  {
+   "id": "it160",
+   "lang": "it",
+   "cat": "arithmetic",
+   "prompt": "Quanti giorni ci sono in una settimana? Rispondi con una frase completa.",
+   "must_contain_any": [
+    "7",
+    "sette"
+   ]
+  },
+  {
+   "id": "it161",
+   "lang": "it",
+   "cat": "arithmetic",
+   "prompt": "Quanti mesi ci sono in un anno? Rispondi con una frase completa.",
+   "must_contain_any": [
+    "12",
+    "dodici"
+   ]
+  },
+  {
+   "id": "it162",
+   "lang": "it",
+   "cat": "arithmetic",
+   "prompt": "Qual è la radice quadrata di 144? Rispondi con una frase completa.",
+   "must_contain_any": [
+    "12",
+    "dodici"
+   ]
+  },
+  {
+   "id": "it163",
+   "lang": "it",
+   "cat": "arithmetic",
+   "prompt": "Quanto fa 2 elevato alla decima potenza? Rispondi con una frase completa.",
+   "must_contain_any": [
+    "1024",
+    "1.024"
+   ]
+  },
+  {
+   "id": "it164",
+   "lang": "it",
+   "cat": "arithmetic",
+   "prompt": "Quanti lati ha un triangolo? Rispondi con una frase completa.",
+   "must_contain_any": [
+    "3",
+    "tre"
+   ]
+  },
+  {
+   "id": "it165",
+   "lang": "it",
+   "cat": "arithmetic",
+   "prompt": "Quanti gradi misura un angolo retto? Rispondi con una frase completa.",
+   "must_contain_any": [
+    "90",
+    "novanta"
+   ]
+  },
+  {
+   "id": "it166",
+   "lang": "it",
+   "cat": "arithmetic",
+   "prompt": "Quanto fa il 50 per cento di 80? Rispondi con una frase completa.",
+   "must_contain_any": [
+    "40",
+    "quaranta"
+   ]
+  },
+  {
+   "id": "it167",
+   "lang": "it",
+   "cat": "arithmetic",
+   "prompt": "Quanto vale la somma degli angoli interni di un triangolo, in gradi? Rispondi con una frase completa.",
+   "must_contain_any": [
+    "180",
+    "centottanta"
+   ]
+  },
+  {
+   "id": "it168",
+   "lang": "it",
+   "cat": "arithmetic",
+   "prompt": "Quanti secondi ci sono in un minuto? Rispondi con una frase completa.",
+   "must_contain_any": [
+    "60",
+    "sessanta"
+   ]
+  },
+  {
+   "id": "it169",
+   "lang": "it",
+   "cat": "arithmetic",
+   "prompt": "Quanto fa 6 per 7? Rispondi con una frase completa.",
+   "must_contain_any": [
+    "42"
+   ]
+  },
+  {
+   "id": "it170",
+   "lang": "it",
+   "cat": "arithmetic",
+   "prompt": "Quanto fa 3 al quadrato? Rispondi con una frase completa.",
+   "must_contain_any": [
+    "9",
+    "nove"
+   ]
+  },
+  {
+   "id": "it171",
+   "lang": "it",
+   "cat": "arithmetic",
+   "prompt": "Quanti anni ci sono in un secolo? Rispondi con una frase completa.",
+   "must_contain_any": [
+    "100",
+    "cento"
+   ]
+  },
+  {
+   "id": "it172",
+   "lang": "it",
+   "cat": "arithmetic",
+   "prompt": "Quanti lati ha un ottagono? Rispondi con una frase completa.",
+   "must_contain_any": [
+    "8",
+    "otto"
+   ]
+  },
+  {
+   "id": "it173",
+   "lang": "it",
+   "cat": "arithmetic",
+   "prompt": "Quanto fa 25 per 4? Rispondi con una frase completa.",
+   "must_contain_any": [
+    "100",
+    "cento"
+   ]
+  },
+  {
+   "id": "it174",
+   "lang": "it",
+   "cat": "arithmetic",
+   "prompt": "Quante facce ha un cubo? Scrivi il numero in cifre. Rispondi con una frase completa.",
+   "must_contain_any": [
+    "6"
+   ]
+  },
+  {
+   "id": "it175",
+   "lang": "it",
+   "cat": "arithmetic",
+   "prompt": "Qual è il più piccolo numero primo maggiore di 10? Rispondi con una frase completa.",
+   "must_contain_any": [
+    "11",
+    "undici"
+   ]
+  },
+  {
+   "id": "it176",
+   "lang": "it",
+   "cat": "words",
+   "prompt": "Traduci in italiano la parola inglese 'dog'. Rispondi con una frase completa.",
+   "must_contain_any": [
+    "cane"
+   ]
+  },
+  {
+   "id": "it177",
+   "lang": "it",
+   "cat": "words",
+   "prompt": "Traduci in italiano la parola inglese 'house'. Rispondi con una frase completa.",
+   "must_contain_any": [
+    "casa"
+   ]
+  },
+  {
+   "id": "it178",
+   "lang": "it",
+   "cat": "words",
+   "prompt": "Traduci in italiano la parola inglese 'apple'. Rispondi con una frase completa.",
+   "must_contain_any": [
+    "mela"
+   ]
+  },
+  {
+   "id": "it179",
+   "lang": "it",
+   "cat": "words",
+   "prompt": "Traduci in italiano la parola inglese 'book'. Rispondi con una frase completa.",
+   "must_contain_any": [
+    "libro"
+   ]
+  },
+  {
+   "id": "it180",
+   "lang": "it",
+   "cat": "words",
+   "prompt": "Traduci in italiano la parola inglese 'water'. Rispondi con una frase completa.",
+   "must_contain_any": [
+    "acqua"
+   ]
+  },
+  {
+   "id": "it181",
+   "lang": "it",
+   "cat": "words",
+   "prompt": "Traduci in italiano la parola inglese 'tree'. Rispondi con una frase completa.",
+   "must_contain_any": [
+    "albero"
+   ]
+  },
+  {
+   "id": "it182",
+   "lang": "it",
+   "cat": "words",
+   "prompt": "Traduci in italiano la parola inglese 'cheese'. Rispondi con una frase completa.",
+   "must_contain_any": [
+    "formaggio"
+   ]
+  },
+  {
+   "id": "it183",
+   "lang": "it",
+   "cat": "words",
+   "prompt": "Traduci in italiano la parola inglese 'school'. Rispondi con una frase completa.",
+   "must_contain_any": [
+    "scuola"
+   ]
+  },
+  {
+   "id": "it184",
+   "lang": "it",
+   "cat": "words",
+   "prompt": "Traduci in italiano la parola inglese 'moon'. Rispondi con una frase completa.",
+   "must_contain_any": [
+    "luna"
+   ]
+  },
+  {
+   "id": "it185",
+   "lang": "it",
+   "cat": "words",
+   "prompt": "Traduci in italiano la parola inglese 'bread'. Rispondi con una frase completa.",
+   "must_contain_any": [
+    "pane"
+   ]
+  },
+  {
+   "id": "it186",
+   "lang": "it",
+   "cat": "words",
+   "prompt": "Qual è il contrario di 'alto'? Rispondi con una frase completa.",
+   "must_contain_any": [
+    "basso"
+   ]
+  },
+  {
+   "id": "it187",
+   "lang": "it",
+   "cat": "words",
+   "prompt": "Qual è il contrario di 'veloce'? Rispondi con una frase completa.",
+   "must_contain_any": [
+    "lento"
+   ]
+  },
+  {
+   "id": "it188",
+   "lang": "it",
+   "cat": "words",
+   "prompt": "Qual è il contrario di 'felice'? Rispondi con una frase completa.",
+   "must_contain_any": [
+    "triste",
+    "infelice"
+   ]
+  },
+  {
+   "id": "it189",
+   "lang": "it",
+   "cat": "words",
+   "prompt": "Qual è il contrario di 'pieno'? Rispondi con una frase completa.",
+   "must_contain_any": [
+    "vuoto"
+   ]
+  },
+  {
+   "id": "it190",
+   "lang": "it",
+   "cat": "words",
+   "prompt": "Qual è il contrario di 'aperto'? Rispondi con una frase completa.",
+   "must_contain_any": [
+    "chiuso"
+   ]
+  },
+  {
+   "id": "it191",
+   "lang": "it",
+   "cat": "words",
+   "prompt": "Qual è il contrario di 'giorno'? Rispondi con una frase completa.",
+   "must_contain_any": [
+    "notte"
+   ]
+  },
+  {
+   "id": "it192",
+   "lang": "it",
+   "cat": "words",
+   "prompt": "Qual è il contrario di 'vecchio'? Rispondi con una frase completa.",
+   "must_contain_any": [
+    "giovane",
+    "nuovo"
+   ]
+  },
+  {
+   "id": "it193",
+   "lang": "it",
+   "cat": "words",
+   "prompt": "Qual è il plurale della parola 'uomo'? Rispondi con una frase completa.",
+   "must_contain_any": [
+    "uomini"
+   ]
+  },
+  {
+   "id": "it194",
+   "lang": "it",
+   "cat": "words",
+   "prompt": "Qual è il femminile della parola 'attore'? Rispondi con una frase completa.",
+   "must_contain_any": [
+    "attrice"
+   ]
+  },
+  {
+   "id": "it195",
+   "lang": "it",
+   "cat": "words",
+   "prompt": "Come si chiama il cucciolo del cavallo? Rispondi con una frase completa.",
+   "must_contain_any": [
+    "puledro"
+   ]
+  },
+  {
+   "id": "it196",
+   "lang": "it",
+   "cat": "words",
+   "prompt": "Come si chiama la femmina del gallo? Rispondi con una frase completa.",
+   "must_contain_any": [
+    "gallina"
+   ]
+  },
+  {
+   "id": "it197",
+   "lang": "it",
+   "cat": "words",
+   "prompt": "Quale colore si ottiene mescolando il blu e il giallo? Rispondi con una frase completa.",
+   "must_contain_any": [
+    "verde"
+   ]
+  },
+  {
+   "id": "it198",
+   "lang": "it",
+   "cat": "words",
+   "prompt": "Quale colore si ottiene mescolando il rosso e il bianco? Rispondi con una frase completa.",
+   "must_contain_any": [
+    "rosa"
+   ]
+  },
+  {
+   "id": "it199",
+   "lang": "it",
+   "cat": "words",
+   "prompt": "Quale strumento musicale ha di solito 88 tasti? Rispondi con una frase completa.",
+   "must_contain_any": [
+    "pianoforte",
+    "piano"
+   ]
+  },
+  {
+   "id": "it200",
+   "lang": "it",
+   "cat": "words",
+   "prompt": "In quale stagione cadono le foglie dagli alberi? Rispondi con una frase completa.",
+   "must_contain_any": [
+    "autunno"
+   ]
+  },
+  {
+   "id": "en021",
+   "lang": "en",
+   "cat": "capitals",
+   "prompt": "What is the capital of Italy? Answer in a full sentence.",
+   "must_contain_any": [
+    "rome"
+   ]
+  },
+  {
+   "id": "en022",
+   "lang": "en",
+   "cat": "capitals",
+   "prompt": "What is the capital of Thailand? Answer in a full sentence.",
+   "must_contain_any": [
+    "bangkok"
+   ]
+  },
+  {
+   "id": "en023",
+   "lang": "en",
+   "cat": "capitals",
+   "prompt": "What is the capital of Brazil? Answer in a full sentence.",
+   "must_contain_any": [
+    "brasilia"
+   ]
+  },
+  {
+   "id": "en024",
+   "lang": "en",
+   "cat": "capitals",
+   "prompt": "What is the capital of Vietnam? Answer in a full sentence.",
+   "must_contain_any": [
+    "hanoi"
+   ]
+  },
+  {
+   "id": "en025",
+   "lang": "en",
+   "cat": "capitals",
+   "prompt": "What is the capital of Indonesia? Answer in a full sentence.",
+   "must_contain_any": [
+    "jakarta"
+   ]
+  },
+  {
+   "id": "en026",
+   "lang": "en",
+   "cat": "capitals",
+   "prompt": "What is the capital of Iran? Answer in a full sentence.",
+   "must_contain_any": [
+    "tehran"
+   ]
+  },
+  {
+   "id": "en027",
+   "lang": "en",
+   "cat": "capitals",
+   "prompt": "What is the capital of Iraq? Answer in a full sentence.",
+   "must_contain_any": [
+    "baghdad"
+   ]
+  },
+  {
+   "id": "en028",
+   "lang": "en",
+   "cat": "capitals",
+   "prompt": "What is the capital of Cuba? Answer in a full sentence.",
+   "must_contain_any": [
+    "havana"
+   ]
+  },
+  {
+   "id": "en029",
+   "lang": "en",
+   "cat": "capitals",
+   "prompt": "What is the capital of Colombia? Answer in a full sentence.",
+   "must_contain_any": [
+    "bogota"
+   ]
+  },
+  {
+   "id": "en030",
+   "lang": "en",
+   "cat": "capitals",
+   "prompt": "What is the capital of Morocco? Answer in a full sentence.",
+   "must_contain_any": [
+    "rabat"
+   ]
+  },
+  {
+   "id": "en031",
+   "lang": "en",
+   "cat": "capitals",
+   "prompt": "What is the capital of Ukraine? Answer in a full sentence.",
+   "must_contain_any": [
+    "kyiv",
+    "kiev"
+   ]
+  },
+  {
+   "id": "en032",
+   "lang": "en",
+   "cat": "capitals",
+   "prompt": "What is the capital of Pakistan? Answer in a full sentence.",
+   "must_contain_any": [
+    "islamabad"
+   ]
+  },
+  {
+   "id": "en033",
+   "lang": "en",
+   "cat": "capitals",
+   "prompt": "What is the capital of the Philippines? Answer in a full sentence.",
+   "must_contain_any": [
+    "manila"
+   ]
+  },
+  {
+   "id": "en034",
+   "lang": "en",
+   "cat": "capitals",
+   "prompt": "What is the capital of New Zealand? Answer in a full sentence.",
+   "must_contain_any": [
+    "wellington"
+   ]
+  },
+  {
+   "id": "en035",
+   "lang": "en",
+   "cat": "capitals",
+   "prompt": "What is the capital of Scotland? Answer in a full sentence.",
+   "must_contain_any": [
+    "edinburgh"
+   ]
+  },
+  {
+   "id": "en036",
+   "lang": "en",
+   "cat": "capitals",
+   "prompt": "What is the capital of Croatia? Answer in a full sentence.",
+   "must_contain_any": [
+    "zagreb"
+   ]
+  },
+  {
+   "id": "en037",
+   "lang": "en",
+   "cat": "capitals",
+   "prompt": "What is the capital of Serbia? Answer in a full sentence.",
+   "must_contain_any": [
+    "belgrade"
+   ]
+  },
+  {
+   "id": "en038",
+   "lang": "en",
+   "cat": "capitals",
+   "prompt": "What is the capital of Bulgaria? Answer in a full sentence.",
+   "must_contain_any": [
+    "sofia"
+   ]
+  },
+  {
+   "id": "en039",
+   "lang": "en",
+   "cat": "capitals",
+   "prompt": "What is the capital of Venezuela? Answer in a full sentence.",
+   "must_contain_any": [
+    "caracas"
+   ]
+  },
+  {
+   "id": "en040",
+   "lang": "en",
+   "cat": "capitals",
+   "prompt": "What is the capital of Ethiopia? Answer in a full sentence.",
+   "must_contain_any": [
+    "addis ababa"
+   ]
+  },
+  {
+   "id": "en041",
+   "lang": "en",
+   "cat": "capitals",
+   "prompt": "What is the capital of Saudi Arabia? Answer in a full sentence.",
+   "must_contain_any": [
+    "riyadh"
+   ]
+  },
+  {
+   "id": "en042",
+   "lang": "en",
+   "cat": "capitals",
+   "prompt": "What is the capital of Malaysia? Answer in a full sentence.",
+   "must_contain_any": [
+    "kuala lumpur"
+   ]
+  },
+  {
+   "id": "en043",
+   "lang": "en",
+   "cat": "capitals",
+   "prompt": "What is the capital of Iceland? Answer in a full sentence.",
+   "must_contain_any": [
+    "reykjavik"
+   ]
+  },
+  {
+   "id": "en044",
+   "lang": "en",
+   "cat": "capitals",
+   "prompt": "What is the capital of Estonia? Answer in a full sentence.",
+   "must_contain_any": [
+    "tallinn"
+   ]
+  },
+  {
+   "id": "en045",
+   "lang": "en",
+   "cat": "capitals",
+   "prompt": "What is the capital of Latvia? Answer in a full sentence.",
+   "must_contain_any": [
+    "riga"
+   ]
+  },
+  {
+   "id": "en046",
+   "lang": "en",
+   "cat": "capitals",
+   "prompt": "What is the capital of Lithuania? Answer in a full sentence.",
+   "must_contain_any": [
+    "vilnius"
+   ]
+  },
+  {
+   "id": "en047",
+   "lang": "en",
+   "cat": "capitals",
+   "prompt": "What is the capital of Slovakia? Answer in a full sentence.",
+   "must_contain_any": [
+    "bratislava"
+   ]
+  },
+  {
+   "id": "en048",
+   "lang": "en",
+   "cat": "capitals",
+   "prompt": "What is the capital of Slovenia? Answer in a full sentence.",
+   "must_contain_any": [
+    "ljubljana"
+   ]
+  },
+  {
+   "id": "en049",
+   "lang": "en",
+   "cat": "capitals",
+   "prompt": "What is the capital of Ghana? Answer in a full sentence.",
+   "must_contain_any": [
+    "accra"
+   ]
+  },
+  {
+   "id": "en050",
+   "lang": "en",
+   "cat": "capitals",
+   "prompt": "What is the capital of Nepal? Answer in a full sentence.",
+   "must_contain_any": [
+    "kathmandu"
+   ]
+  },
+  {
+   "id": "en051",
+   "lang": "en",
+   "cat": "geography",
+   "prompt": "What is the longest river in Africa? Answer in a full sentence.",
+   "must_contain_any": [
+    "nile"
+   ]
+  },
+  {
+   "id": "en052",
+   "lang": "en",
+   "cat": "geography",
+   "prompt": "What is the largest ocean on Earth? Answer in a full sentence.",
+   "must_contain_any": [
+    "pacific"
+   ]
+  },
+  {
+   "id": "en053",
+   "lang": "en",
+   "cat": "geography",
+   "prompt": "What is the largest hot desert in Africa? Answer in a full sentence.",
+   "must_contain_any": [
+    "sahara"
+   ]
+  },
+  {
+   "id": "en054",
+   "lang": "en",
+   "cat": "geography",
+   "prompt": "What is the highest mountain in the world? Answer in a full sentence.",
+   "must_contain_any": [
+    "everest"
+   ]
+  },
+  {
+   "id": "en055",
+   "lang": "en",
+   "cat": "geography",
+   "prompt": "On which continent is Egypt? Answer in a full sentence.",
+   "must_contain_any": [
+    "africa"
+   ]
+  },
+  {
+   "id": "en056",
+   "lang": "en",
+   "cat": "geography",
+   "prompt": "Which US state is known as the Sunshine State? Answer in a full sentence.",
+   "must_contain_any": [
+    "florida"
+   ]
+  },
+  {
+   "id": "en057",
+   "lang": "en",
+   "cat": "geography",
+   "prompt": "What is the largest country in the world by area? Answer in a full sentence.",
+   "must_contain_any": [
+    "russia"
+   ]
+  },
+  {
+   "id": "en058",
+   "lang": "en",
+   "cat": "geography",
+   "prompt": "Which river flows through London? Answer in a full sentence.",
+   "must_contain_any": [
+    "thames"
+   ]
+  },
+  {
+   "id": "en059",
+   "lang": "en",
+   "cat": "geography",
+   "prompt": "Which city is nicknamed the Big Apple? Answer in a full sentence.",
+   "must_contain_any": [
+    "new york"
+   ]
+  },
+  {
+   "id": "en060",
+   "lang": "en",
+   "cat": "geography",
+   "prompt": "In which country are the pyramids of Giza? Answer in a full sentence.",
+   "must_contain_any": [
+    "egypt"
+   ]
+  },
+  {
+   "id": "en061",
+   "lang": "en",
+   "cat": "geography",
+   "prompt": "What is the smallest continent by area? Answer in a full sentence.",
+   "must_contain_any": [
+    "australia",
+    "oceania"
+   ]
+  },
+  {
+   "id": "en062",
+   "lang": "en",
+   "cat": "geography",
+   "prompt": "Which African country has the largest population? Answer in a full sentence.",
+   "must_contain_any": [
+    "nigeria"
+   ]
+  },
+  {
+   "id": "en063",
+   "lang": "en",
+   "cat": "geography",
+   "prompt": "Which mountain range is often taken as the border between Europe and Asia? Answer in a full sentence.",
+   "must_contain_any": [
+    "ural",
+    "urals"
+   ]
+  },
+  {
+   "id": "en064",
+   "lang": "en",
+   "cat": "geography",
+   "prompt": "What is the capital of the US state of California? Answer in a full sentence.",
+   "must_contain_any": [
+    "sacramento"
+   ]
+  },
+  {
+   "id": "en065",
+   "lang": "en",
+   "cat": "geography",
+   "prompt": "Which ocean lies between Europe and North America? Answer in a full sentence.",
+   "must_contain_any": [
+    "atlantic"
+   ]
+  },
+  {
+   "id": "en066",
+   "lang": "en",
+   "cat": "geography",
+   "prompt": "In which city is the Eiffel Tower? Answer in a full sentence.",
+   "must_contain_any": [
+    "paris"
+   ]
+  },
+  {
+   "id": "en067",
+   "lang": "en",
+   "cat": "geography",
+   "prompt": "Which European country is shaped like a boot? Answer in a full sentence.",
+   "must_contain_any": [
+    "italy"
+   ]
+  },
+  {
+   "id": "en068",
+   "lang": "en",
+   "cat": "geography",
+   "prompt": "What is the longest river in South America? Answer in a full sentence.",
+   "must_contain_any": [
+    "amazon"
+   ]
+  },
+  {
+   "id": "en069",
+   "lang": "en",
+   "cat": "geography",
+   "prompt": "In which country do kangaroos live in the wild? Answer in a full sentence.",
+   "must_contain_any": [
+    "australia"
+   ]
+  },
+  {
+   "id": "en070",
+   "lang": "en",
+   "cat": "geography",
+   "prompt": "On which continent is the Amazon rainforest? Answer in a full sentence.",
+   "must_contain_any": [
+    "south america"
+   ]
+  },
+  {
+   "id": "en071",
+   "lang": "en",
+   "cat": "science",
+   "prompt": "What is the chemical symbol for lead? Answer in a full sentence.",
+   "must_contain_any": [
+    "pb"
+   ]
+  },
+  {
+   "id": "en072",
+   "lang": "en",
+   "cat": "science",
+   "prompt": "What is the chemical symbol for copper? Answer in a full sentence.",
+   "must_contain_any": [
+    "cu"
+   ]
+  },
+  {
+   "id": "en073",
+   "lang": "en",
+   "cat": "science",
+   "prompt": "Which planet is the farthest from the Sun? Answer in a full sentence.",
+   "must_contain_any": [
+    "neptune"
+   ]
+  },
+  {
+   "id": "en074",
+   "lang": "en",
+   "cat": "science",
+   "prompt": "Which planet is often called the Morning Star or the Evening Star? Answer in a full sentence.",
+   "must_contain_any": [
+    "venus"
+   ]
+  },
+  {
+   "id": "en075",
+   "lang": "en",
+   "cat": "science",
+   "prompt": "What is the most abundant element in the Sun? Answer in a full sentence.",
+   "must_contain_any": [
+    "hydrogen"
+   ]
+  },
+  {
+   "id": "en076",
+   "lang": "en",
+   "cat": "science",
+   "prompt": "How many teeth does an adult human usually have? Answer in a full sentence.",
+   "must_contain_any": [
+    "32",
+    "thirty-two"
+   ]
+  },
+  {
+   "id": "en077",
+   "lang": "en",
+   "cat": "science",
+   "prompt": "What is the chemical formula for table salt? Answer in a full sentence.",
+   "must_contain_any": [
+    "nacl"
+   ]
+  },
+  {
+   "id": "en078",
+   "lang": "en",
+   "cat": "science",
+   "prompt": "What is absolute zero in degrees Celsius? Answer in a full sentence.",
+   "must_contain_any": [
+    "273",
+    "273.15"
+   ]
+  },
+  {
+   "id": "en079",
+   "lang": "en",
+   "cat": "science",
+   "prompt": "Which part of a plant or animal cell holds most of its DNA? Answer in a full sentence.",
+   "must_contain_any": [
+    "nucleus"
+   ]
+  },
+  {
+   "id": "en080",
+   "lang": "en",
+   "cat": "science",
+   "prompt": "Which organ produces insulin? Answer in a full sentence.",
+   "must_contain_any": [
+    "pancreas"
+   ]
+  },
+  {
+   "id": "en081",
+   "lang": "en",
+   "cat": "science",
+   "prompt": "What is the hardest natural substance? Answer in a full sentence.",
+   "must_contain_any": [
+    "diamond",
+    "diamonds"
+   ]
+  },
+  {
+   "id": "en082",
+   "lang": "en",
+   "cat": "science",
+   "prompt": "Which planet has the Great Red Spot? Answer in a full sentence.",
+   "must_contain_any": [
+    "jupiter"
+   ]
+  },
+  {
+   "id": "en083",
+   "lang": "en",
+   "cat": "science",
+   "prompt": "Which part of the cell is known as its powerhouse? Answer in a full sentence.",
+   "must_contain_any": [
+    "mitochondria",
+    "mitochondrion"
+   ]
+  },
+  {
+   "id": "en084",
+   "lang": "en",
+   "cat": "science",
+   "prompt": "What is the SI unit of energy? Answer in a full sentence.",
+   "must_contain_any": [
+    "joule",
+    "joules"
+   ]
+  },
+  {
+   "id": "en085",
+   "lang": "en",
+   "cat": "science",
+   "prompt": "What is the SI unit of electrical resistance? Answer in a full sentence.",
+   "must_contain_any": [
+    "ohm",
+    "ohms"
+   ]
+  },
+  {
+   "id": "en086",
+   "lang": "en",
+   "cat": "science",
+   "prompt": "Who discovered radium and polonium? Answer in a full sentence.",
+   "must_contain_any": [
+    "curie"
+   ]
+  },
+  {
+   "id": "en087",
+   "lang": "en",
+   "cat": "science",
+   "prompt": "Who described the three laws of planetary motion? Answer in a full sentence.",
+   "must_contain_any": [
+    "kepler"
+   ]
+  },
+  {
+   "id": "en088",
+   "lang": "en",
+   "cat": "science",
+   "prompt": "What is the name of the galaxy we live in? Answer in a full sentence.",
+   "must_contain_any": [
+    "milky way"
+   ]
+  },
+  {
+   "id": "en089",
+   "lang": "en",
+   "cat": "science",
+   "prompt": "What is the tallest living animal? Answer in a full sentence.",
+   "must_contain_any": [
+    "giraffe",
+    "giraffes"
+   ]
+  },
+  {
+   "id": "en090",
+   "lang": "en",
+   "cat": "science",
+   "prompt": "What is the largest living bird? Answer in a full sentence.",
+   "must_contain_any": [
+    "ostrich"
+   ]
+  },
+  {
+   "id": "en091",
+   "lang": "en",
+   "cat": "science",
+   "prompt": "How many hearts does an octopus have? Answer in a full sentence.",
+   "must_contain_any": [
+    "3",
+    "three"
+   ]
+  },
+  {
+   "id": "en092",
+   "lang": "en",
+   "cat": "science",
+   "prompt": "What is the longest bone in the human body? Answer in a full sentence.",
+   "must_contain_any": [
+    "femur"
+   ]
+  },
+  {
+   "id": "en093",
+   "lang": "en",
+   "cat": "science",
+   "prompt": "Who developed the first successful polio vaccine? Answer in a full sentence.",
+   "must_contain_any": [
+    "salk"
+   ]
+  },
+  {
+   "id": "en094",
+   "lang": "en",
+   "cat": "science",
+   "prompt": "Who proposed the heliocentric model of the solar system in the 16th century? Answer in a full sentence.",
+   "must_contain_any": [
+    "copernicus"
+   ]
+  },
+  {
+   "id": "en095",
+   "lang": "en",
+   "cat": "science",
+   "prompt": "What sweet food do bees make? Answer in a full sentence.",
+   "must_contain_any": [
+    "honey"
+   ]
+  },
+  {
+   "id": "en096",
+   "lang": "en",
+   "cat": "science",
+   "prompt": "What is the closest star to Earth? Answer in a full sentence.",
+   "must_contain_any": [
+    "sun"
+   ]
+  },
+  {
+   "id": "en097",
+   "lang": "en",
+   "cat": "science",
+   "prompt": "Which blood cells carry oxygen around the body? Answer in a full sentence.",
+   "must_contain_any": [
+    "red blood",
+    "red cells",
+    "erythrocytes"
+   ]
+  },
+  {
+   "id": "en098",
+   "lang": "en",
+   "cat": "science",
+   "prompt": "What force keeps us on the ground? Answer in a full sentence.",
+   "must_contain_any": [
+    "gravity",
+    "gravitational"
+   ]
+  },
+  {
+   "id": "en099",
+   "lang": "en",
+   "cat": "science",
+   "prompt": "Which gas do humans breathe out that plants take in? Answer in a full sentence.",
+   "must_contain_any": [
+    "carbon dioxide",
+    "co2"
+   ]
+  },
+  {
+   "id": "en100",
+   "lang": "en",
+   "cat": "science",
+   "prompt": "What is the boiling point of water at sea level in degrees Fahrenheit? Answer in a full sentence.",
+   "must_contain_any": [
+    "212"
+   ]
+  },
+  {
+   "id": "en101",
+   "lang": "en",
+   "cat": "history",
+   "prompt": "In what year was the Battle of Hastings? Answer in a full sentence.",
+   "must_contain_any": [
+    "1066"
+   ]
+  },
+  {
+   "id": "en102",
+   "lang": "en",
+   "cat": "history",
+   "prompt": "In what year did the American Civil War end? Answer in a full sentence.",
+   "must_contain_any": [
+    "1865"
+   ]
+  },
+  {
+   "id": "en103",
+   "lang": "en",
+   "cat": "history",
+   "prompt": "In what year did World War II begin? Answer in a full sentence.",
+   "must_contain_any": [
+    "1939"
+   ]
+  },
+  {
+   "id": "en104",
+   "lang": "en",
+   "cat": "history",
+   "prompt": "In what year was the Magna Carta sealed? Answer in a full sentence.",
+   "must_contain_any": [
+    "1215"
+   ]
+  },
+  {
+   "id": "en105",
+   "lang": "en",
+   "cat": "history",
+   "prompt": "Who became South Africa's first president elected in a fully democratic vote? Answer in a full sentence.",
+   "must_contain_any": [
+    "mandela"
+   ]
+  },
+  {
+   "id": "en106",
+   "lang": "en",
+   "cat": "history",
+   "prompt": "Who was the first person to walk on the Moon? Answer in a full sentence.",
+   "must_contain_any": [
+    "armstrong"
+   ]
+  },
+  {
+   "id": "en107",
+   "lang": "en",
+   "cat": "history",
+   "prompt": "Who was the British prime minister for most of World War II? Answer in a full sentence.",
+   "must_contain_any": [
+    "churchill"
+   ]
+  },
+  {
+   "id": "en108",
+   "lang": "en",
+   "cat": "history",
+   "prompt": "In what year did the United States declare independence? Answer in a full sentence.",
+   "must_contain_any": [
+    "1776"
+   ]
+  },
+  {
+   "id": "en109",
+   "lang": "en",
+   "cat": "history",
+   "prompt": "Which Macedonian king conquered the Persian Empire? Answer in a full sentence.",
+   "must_contain_any": [
+    "alexander"
+   ]
+  },
+  {
+   "id": "en110",
+   "lang": "en",
+   "cat": "history",
+   "prompt": "Who was the first woman to fly solo across the Atlantic? Answer in a full sentence.",
+   "must_contain_any": [
+    "earhart"
+   ]
+  },
+  {
+   "id": "en111",
+   "lang": "en",
+   "cat": "history",
+   "prompt": "Which civilization built Machu Picchu? Answer in a full sentence.",
+   "must_contain_any": [
+    "inca",
+    "incas"
+   ]
+  },
+  {
+   "id": "en112",
+   "lang": "en",
+   "cat": "history",
+   "prompt": "Who wrote The Communist Manifesto with Friedrich Engels? Answer in a full sentence.",
+   "must_contain_any": [
+    "marx"
+   ]
+  },
+  {
+   "id": "en113",
+   "lang": "en",
+   "cat": "history",
+   "prompt": "Who led India's non-violent independence movement? Answer in a full sentence.",
+   "must_contain_any": [
+    "gandhi"
+   ]
+  },
+  {
+   "id": "en114",
+   "lang": "en",
+   "cat": "history",
+   "prompt": "Who was the US president during the American Civil War? Answer in a full sentence.",
+   "must_contain_any": [
+    "lincoln"
+   ]
+  },
+  {
+   "id": "en115",
+   "lang": "en",
+   "cat": "history",
+   "prompt": "In what year did the Soviet Union dissolve? Answer in a full sentence.",
+   "must_contain_any": [
+    "1991"
+   ]
+  },
+  {
+   "id": "en116",
+   "lang": "en",
+   "cat": "history",
+   "prompt": "Who is usually credited with inventing the practical light bulb? Answer in a full sentence.",
+   "must_contain_any": [
+    "edison"
+   ]
+  },
+  {
+   "id": "en117",
+   "lang": "en",
+   "cat": "history",
+   "prompt": "Which French emperor was defeated at Waterloo? Answer in a full sentence.",
+   "must_contain_any": [
+    "napoleon"
+   ]
+  },
+  {
+   "id": "en118",
+   "lang": "en",
+   "cat": "history",
+   "prompt": "Who led the first expedition to reach the South Pole? Answer in a full sentence.",
+   "must_contain_any": [
+    "amundsen"
+   ]
+  },
+  {
+   "id": "en119",
+   "lang": "en",
+   "cat": "history",
+   "prompt": "Who gave the 'I Have a Dream' speech? Answer in a full sentence.",
+   "must_contain_any": [
+    "luther king",
+    "mlk"
+   ]
+  },
+  {
+   "id": "en120",
+   "lang": "en",
+   "cat": "history",
+   "prompt": "Which queen reigned over the United Kingdom from 1952 to 2022? Answer in a full sentence.",
+   "must_contain_any": [
+    "elizabeth"
+   ]
+  },
+  {
+   "id": "en121",
+   "lang": "en",
+   "cat": "history",
+   "prompt": "Who invented the World Wide Web? Answer in a full sentence.",
+   "must_contain_any": [
+    "berners"
+   ]
+  },
+  {
+   "id": "en122",
+   "lang": "en",
+   "cat": "history",
+   "prompt": "Which ancient wonder stood at the harbor of Alexandria? Answer in a full sentence.",
+   "must_contain_any": [
+    "lighthouse",
+    "pharos"
+   ]
+  },
+  {
+   "id": "en123",
+   "lang": "en",
+   "cat": "history",
+   "prompt": "Who was the first female prime minister of the United Kingdom? Answer in a full sentence.",
+   "must_contain_any": [
+    "thatcher"
+   ]
+  },
+  {
+   "id": "en124",
+   "lang": "en",
+   "cat": "history",
+   "prompt": "In what year did the Chernobyl disaster happen? Answer in a full sentence.",
+   "must_contain_any": [
+    "1986"
+   ]
+  },
+  {
+   "id": "en125",
+   "lang": "en",
+   "cat": "history",
+   "prompt": "Which country gave the Statue of Liberty to the United States? Answer in a full sentence.",
+   "must_contain_any": [
+    "france"
+   ]
+  },
+  {
+   "id": "en126",
+   "lang": "en",
+   "cat": "culture",
+   "prompt": "Who wrote Pride and Prejudice? Answer in a full sentence.",
+   "must_contain_any": [
+    "austen"
+   ]
+  },
+  {
+   "id": "en127",
+   "lang": "en",
+   "cat": "culture",
+   "prompt": "Who wrote the novel 1984? Answer in a full sentence.",
+   "must_contain_any": [
+    "orwell"
+   ]
+  },
+  {
+   "id": "en128",
+   "lang": "en",
+   "cat": "culture",
+   "prompt": "Who wrote Moby-Dick? Answer in a full sentence.",
+   "must_contain_any": [
+    "melville"
+   ]
+  },
+  {
+   "id": "en129",
+   "lang": "en",
+   "cat": "culture",
+   "prompt": "Who composed the opera The Magic Flute? Answer in a full sentence.",
+   "must_contain_any": [
+    "mozart"
+   ]
+  },
+  {
+   "id": "en130",
+   "lang": "en",
+   "cat": "culture",
+   "prompt": "Who wrote The Adventures of Tom Sawyer? Answer in a full sentence.",
+   "must_contain_any": [
+    "twain"
+   ]
+  },
+  {
+   "id": "en131",
+   "lang": "en",
+   "cat": "culture",
+   "prompt": "Who wrote A Christmas Carol? Answer in a full sentence.",
+   "must_contain_any": [
+    "dickens"
+   ]
+  },
+  {
+   "id": "en132",
+   "lang": "en",
+   "cat": "culture",
+   "prompt": "Who sculpted The Thinker? Answer in a full sentence.",
+   "must_contain_any": [
+    "rodin"
+   ]
+  },
+  {
+   "id": "en133",
+   "lang": "en",
+   "cat": "culture",
+   "prompt": "Who wrote The Old Man and the Sea? Answer in a full sentence.",
+   "must_contain_any": [
+    "hemingway"
+   ]
+  },
+  {
+   "id": "en134",
+   "lang": "en",
+   "cat": "culture",
+   "prompt": "Who wrote the novel Frankenstein? Answer in a full sentence.",
+   "must_contain_any": [
+    "shelley"
+   ]
+  },
+  {
+   "id": "en135",
+   "lang": "en",
+   "cat": "culture",
+   "prompt": "Who wrote The Great Gatsby? Answer in a full sentence.",
+   "must_contain_any": [
+    "fitzgerald"
+   ]
+  },
+  {
+   "id": "en136",
+   "lang": "en",
+   "cat": "culture",
+   "prompt": "Who composed the opera Carmen? Answer in a full sentence.",
+   "must_contain_any": [
+    "bizet"
+   ]
+  },
+  {
+   "id": "en137",
+   "lang": "en",
+   "cat": "culture",
+   "prompt": "Who painted The Persistence of Memory, with its melting clocks? Answer in a full sentence.",
+   "must_contain_any": [
+    "dali"
+   ]
+  },
+  {
+   "id": "en138",
+   "lang": "en",
+   "cat": "culture",
+   "prompt": "Who wrote Alice's Adventures in Wonderland? Answer in a full sentence.",
+   "must_contain_any": [
+    "carroll"
+   ]
+  },
+  {
+   "id": "en139",
+   "lang": "en",
+   "cat": "culture",
+   "prompt": "Who wrote The Lord of the Rings? Answer in a full sentence.",
+   "must_contain_any": [
+    "tolkien"
+   ]
+  },
+  {
+   "id": "en140",
+   "lang": "en",
+   "cat": "culture",
+   "prompt": "Which band recorded the song Hey Jude? Answer in a full sentence.",
+   "must_contain_any": [
+    "beatles"
+   ]
+  },
+  {
+   "id": "en141",
+   "lang": "en",
+   "cat": "culture",
+   "prompt": "Who wrote the poem The Raven? Answer in a full sentence.",
+   "must_contain_any": [
+    "poe"
+   ]
+  },
+  {
+   "id": "en142",
+   "lang": "en",
+   "cat": "culture",
+   "prompt": "Who wrote the novel Crime and Punishment? Answer in a full sentence.",
+   "must_contain_any": [
+    "dostoevsky",
+    "dostoyevsky"
+   ]
+  },
+  {
+   "id": "en143",
+   "lang": "en",
+   "cat": "culture",
+   "prompt": "Who painted The Scream? Answer in a full sentence.",
+   "must_contain_any": [
+    "munch"
+   ]
+  },
+  {
+   "id": "en144",
+   "lang": "en",
+   "cat": "culture",
+   "prompt": "Who wrote the novel Jane Eyre? Answer in a full sentence.",
+   "must_contain_any": [
+    "bronte"
+   ]
+  },
+  {
+   "id": "en145",
+   "lang": "en",
+   "cat": "culture",
+   "prompt": "Who composed the ballet The Nutcracker? Answer in a full sentence.",
+   "must_contain_any": [
+    "tchaikovsky"
+   ]
+  },
+  {
+   "id": "en146",
+   "lang": "en",
+   "cat": "culture",
+   "prompt": "Who wrote The Catcher in the Rye? Answer in a full sentence.",
+   "must_contain_any": [
+    "salinger"
+   ]
+  },
+  {
+   "id": "en147",
+   "lang": "en",
+   "cat": "culture",
+   "prompt": "Who painted Girl with a Pearl Earring? Answer in a full sentence.",
+   "must_contain_any": [
+    "vermeer"
+   ]
+  },
+  {
+   "id": "en148",
+   "lang": "en",
+   "cat": "culture",
+   "prompt": "Who wrote the novel Brave New World? Answer in a full sentence.",
+   "must_contain_any": [
+    "huxley"
+   ]
+  },
+  {
+   "id": "en149",
+   "lang": "en",
+   "cat": "culture",
+   "prompt": "Who wrote The Little Prince? Answer in a full sentence.",
+   "must_contain_any": [
+    "exupery"
+   ]
+  },
+  {
+   "id": "en150",
+   "lang": "en",
+   "cat": "culture",
+   "prompt": "Who composed The Rite of Spring? Answer in a full sentence.",
+   "must_contain_any": [
+    "stravinsky"
+   ]
+  },
+  {
+   "id": "en151",
+   "lang": "en",
+   "cat": "arithmetic",
+   "prompt": "What is 8 times 12? Answer in a full sentence.",
+   "must_contain_any": [
+    "96"
+   ]
+  },
+  {
+   "id": "en152",
+   "lang": "en",
+   "cat": "arithmetic",
+   "prompt": "What is 45 plus 38? Answer in a full sentence.",
+   "must_contain_any": [
+    "83"
+   ]
+  },
+  {
+   "id": "en153",
+   "lang": "en",
+   "cat": "arithmetic",
+   "prompt": "What is 156 divided by 12? Answer in a full sentence.",
+   "must_contain_any": [
+    "13",
+    "thirteen"
+   ]
+  },
+  {
+   "id": "en154",
+   "lang": "en",
+   "cat": "arithmetic",
+   "prompt": "What is 11 times 11? Answer in a full sentence.",
+   "must_contain_any": [
+    "121"
+   ]
+  },
+  {
+   "id": "en155",
+   "lang": "en",
+   "cat": "arithmetic",
+   "prompt": "What is 500 minus 125? Answer in a full sentence.",
+   "must_contain_any": [
+    "375"
+   ]
+  },
+  {
+   "id": "en156",
+   "lang": "en",
+   "cat": "arithmetic",
+   "prompt": "How many millimeters are in a centimeter? Answer in a full sentence.",
+   "must_contain_any": [
+    "10",
+    "ten"
+   ]
+  },
+  {
+   "id": "en157",
+   "lang": "en",
+   "cat": "arithmetic",
+   "prompt": "How many meters are in a kilometer? Answer in a full sentence.",
+   "must_contain_any": [
+    "1000",
+    "1,000",
+    "thousand"
+   ]
+  },
+  {
+   "id": "en158",
+   "lang": "en",
+   "cat": "arithmetic",
+   "prompt": "How many seconds are in an hour? Answer in a full sentence.",
+   "must_contain_any": [
+    "3600",
+    "3,600"
+   ]
+  },
+  {
+   "id": "en159",
+   "lang": "en",
+   "cat": "arithmetic",
+   "prompt": "How many days are in the month of April? Answer in a full sentence.",
+   "must_contain_any": [
+    "30",
+    "thirty"
+   ]
+  },
+  {
+   "id": "en160",
+   "lang": "en",
+   "cat": "arithmetic",
+   "prompt": "About how many weeks are in a year? Answer in a full sentence.",
+   "must_contain_any": [
+    "52",
+    "fifty-two"
+   ]
+  },
+  {
+   "id": "en161",
+   "lang": "en",
+   "cat": "arithmetic",
+   "prompt": "How many zeros are in the number one million? Answer in a full sentence.",
+   "must_contain_any": [
+    "6",
+    "six"
+   ]
+  },
+  {
+   "id": "en162",
+   "lang": "en",
+   "cat": "arithmetic",
+   "prompt": "What is the square root of 169? Answer in a full sentence.",
+   "must_contain_any": [
+    "13",
+    "thirteen"
+   ]
+  },
+  {
+   "id": "en163",
+   "lang": "en",
+   "cat": "arithmetic",
+   "prompt": "What is 2 to the power of 8? Answer in a full sentence.",
+   "must_contain_any": [
+    "256"
+   ]
+  },
+  {
+   "id": "en164",
+   "lang": "en",
+   "cat": "arithmetic",
+   "prompt": "How many sides does a decagon have? Answer in a full sentence.",
+   "must_contain_any": [
+    "10",
+    "ten"
+   ]
+  },
+  {
+   "id": "en165",
+   "lang": "en",
+   "cat": "arithmetic",
+   "prompt": "How many degrees are in a full circle? Answer in a full sentence.",
+   "must_contain_any": [
+    "360"
+   ]
+  },
+  {
+   "id": "en166",
+   "lang": "en",
+   "cat": "arithmetic",
+   "prompt": "What is 25 percent of 200? Answer in a full sentence.",
+   "must_contain_any": [
+    "50",
+    "fifty"
+   ]
+  },
+  {
+   "id": "en167",
+   "lang": "en",
+   "cat": "arithmetic",
+   "prompt": "What is 7 squared? Answer in a full sentence.",
+   "must_contain_any": [
+    "49",
+    "forty-nine"
+   ]
+  },
+  {
+   "id": "en168",
+   "lang": "en",
+   "cat": "arithmetic",
+   "prompt": "How many sides does a pentagon have? Answer in a full sentence.",
+   "must_contain_any": [
+    "5",
+    "five"
+   ]
+  },
+  {
+   "id": "en169",
+   "lang": "en",
+   "cat": "arithmetic",
+   "prompt": "What is 13 times 3? Answer in a full sentence.",
+   "must_contain_any": [
+    "39",
+    "thirty-nine"
+   ]
+  },
+  {
+   "id": "en170",
+   "lang": "en",
+   "cat": "arithmetic",
+   "prompt": "What is half of 90? Answer in a full sentence.",
+   "must_contain_any": [
+    "45",
+    "forty-five"
+   ]
+  },
+  {
+   "id": "en171",
+   "lang": "en",
+   "cat": "arithmetic",
+   "prompt": "How many years are in a decade? Answer in a full sentence.",
+   "must_contain_any": [
+    "10",
+    "ten"
+   ]
+  },
+  {
+   "id": "en172",
+   "lang": "en",
+   "cat": "arithmetic",
+   "prompt": "What is 1 plus 2 plus 3 plus 4? Answer in a full sentence.",
+   "must_contain_any": [
+    "10",
+    "ten"
+   ]
+  },
+  {
+   "id": "en173",
+   "lang": "en",
+   "cat": "arithmetic",
+   "prompt": "How many cards are in a standard deck without jokers? Answer in a full sentence.",
+   "must_contain_any": [
+    "52",
+    "fifty-two"
+   ]
+  },
+  {
+   "id": "en174",
+   "lang": "en",
+   "cat": "arithmetic",
+   "prompt": "How many players does a soccer team have on the field? Answer in a full sentence.",
+   "must_contain_any": [
+    "11",
+    "eleven"
+   ]
+  },
+  {
+   "id": "en175",
+   "lang": "en",
+   "cat": "arithmetic",
+   "prompt": "What is the next prime number after 7? Answer in a full sentence.",
+   "must_contain_any": [
+    "11",
+    "eleven"
+   ]
+  },
+  {
+   "id": "en176",
+   "lang": "en",
+   "cat": "words",
+   "prompt": "Translate the Italian word 'gatto' into English. Answer in a full sentence.",
+   "must_contain_any": [
+    "cat"
+   ]
+  },
+  {
+   "id": "en177",
+   "lang": "en",
+   "cat": "words",
+   "prompt": "Translate the Italian word 'sole' into English. Answer in a full sentence.",
+   "must_contain_any": [
+    "sun"
+   ]
+  },
+  {
+   "id": "en178",
+   "lang": "en",
+   "cat": "words",
+   "prompt": "Translate the Italian word 'mare' into English. Answer in a full sentence.",
+   "must_contain_any": [
+    "sea"
+   ]
+  },
+  {
+   "id": "en179",
+   "lang": "en",
+   "cat": "words",
+   "prompt": "Translate the Italian word 'cielo' into English. Answer in a full sentence.",
+   "must_contain_any": [
+    "sky"
+   ]
+  },
+  {
+   "id": "en180",
+   "lang": "en",
+   "cat": "words",
+   "prompt": "Translate the Italian word 'fiore' into English. Answer in a full sentence.",
+   "must_contain_any": [
+    "flower"
+   ]
+  },
+  {
+   "id": "en181",
+   "lang": "en",
+   "cat": "words",
+   "prompt": "Translate the Italian word 'cavallo' into English. Answer in a full sentence.",
+   "must_contain_any": [
+    "horse"
+   ]
+  },
+  {
+   "id": "en182",
+   "lang": "en",
+   "cat": "words",
+   "prompt": "Translate the Italian word 'chiave' into English. Answer in a full sentence.",
+   "must_contain_any": [
+    "key"
+   ]
+  },
+  {
+   "id": "en183",
+   "lang": "en",
+   "cat": "words",
+   "prompt": "Translate the Italian word 'uccello' into English. Answer in a full sentence.",
+   "must_contain_any": [
+    "bird"
+   ]
+  },
+  {
+   "id": "en184",
+   "lang": "en",
+   "cat": "words",
+   "prompt": "Translate the Italian word 'latte' into English. Answer in a full sentence.",
+   "must_contain_any": [
+    "milk"
+   ]
+  },
+  {
+   "id": "en185",
+   "lang": "en",
+   "cat": "words",
+   "prompt": "Translate the Italian word 'strada' into English. Answer in a full sentence.",
+   "must_contain_any": [
+    "road",
+    "street"
+   ]
+  },
+  {
+   "id": "en186",
+   "lang": "en",
+   "cat": "words",
+   "prompt": "What is the opposite of 'heavy'? Answer in a full sentence.",
+   "must_contain_any": [
+    "light"
+   ]
+  },
+  {
+   "id": "en187",
+   "lang": "en",
+   "cat": "words",
+   "prompt": "What is the opposite of 'rich'? Answer in a full sentence.",
+   "must_contain_any": [
+    "poor"
+   ]
+  },
+  {
+   "id": "en188",
+   "lang": "en",
+   "cat": "words",
+   "prompt": "What is the opposite of 'early'? Answer in a full sentence.",
+   "must_contain_any": [
+    "late"
+   ]
+  },
+  {
+   "id": "en189",
+   "lang": "en",
+   "cat": "words",
+   "prompt": "What is the opposite of 'cheap'? Answer in a full sentence.",
+   "must_contain_any": [
+    "expensive"
+   ]
+  },
+  {
+   "id": "en190",
+   "lang": "en",
+   "cat": "words",
+   "prompt": "What is the opposite of 'strong'? Answer in a full sentence.",
+   "must_contain_any": [
+    "weak"
+   ]
+  },
+  {
+   "id": "en191",
+   "lang": "en",
+   "cat": "words",
+   "prompt": "What is the opposite of 'wet'? Answer in a full sentence.",
+   "must_contain_any": [
+    "dry"
+   ]
+  },
+  {
+   "id": "en192",
+   "lang": "en",
+   "cat": "words",
+   "prompt": "What is the plural of 'mouse', the animal? Answer in a full sentence.",
+   "must_contain_any": [
+    "mice"
+   ]
+  },
+  {
+   "id": "en193",
+   "lang": "en",
+   "cat": "words",
+   "prompt": "What is the past tense of the verb 'go'? Answer in a full sentence.",
+   "must_contain_any": [
+    "went"
+   ]
+  },
+  {
+   "id": "en194",
+   "lang": "en",
+   "cat": "words",
+   "prompt": "What is a young cat called? Answer in a full sentence.",
+   "must_contain_any": [
+    "kitten"
+   ]
+  },
+  {
+   "id": "en195",
+   "lang": "en",
+   "cat": "words",
+   "prompt": "What is a young dog called? Answer in a full sentence.",
+   "must_contain_any": [
+    "puppy"
+   ]
+  },
+  {
+   "id": "en196",
+   "lang": "en",
+   "cat": "words",
+   "prompt": "What color do you get by mixing blue and yellow? Answer in a full sentence.",
+   "must_contain_any": [
+    "green"
+   ]
+  },
+  {
+   "id": "en197",
+   "lang": "en",
+   "cat": "words",
+   "prompt": "What color do you get by mixing red and white? Answer in a full sentence.",
+   "must_contain_any": [
+    "pink"
+   ]
+  },
+  {
+   "id": "en198",
+   "lang": "en",
+   "cat": "words",
+   "prompt": "Which season comes after summer? Answer in a full sentence.",
+   "must_contain_any": [
+    "autumn",
+    "fall"
+   ]
+  },
+  {
+   "id": "en199",
+   "lang": "en",
+   "cat": "words",
+   "prompt": "How many continents are there on Earth? Answer in a full sentence.",
+   "must_contain_any": [
+    "7",
+    "seven"
+   ]
+  },
+  {
+   "id": "en200",
+   "lang": "en",
+   "cat": "words",
+   "prompt": "What is the freezing point of water in degrees Fahrenheit? Answer in a full sentence.",
+   "must_contain_any": [
+    "32",
+    "thirty-two"
+   ]
+  }
+ ]
+}
