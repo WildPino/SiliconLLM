@@ -1,6 +1,7 @@
 # Test di meccanismo: quante attenzioni servono al nucleo per eseguire l'esplicita
 
-2026-12-11. **Stato: REGISTRATO** (commit con `REGISTERED = True`), dopo il revisore (§8). Fase 6, prima del
+2026-12-11. **Stato: run VOID** (rope non esegue, [ATTN_MECH_RESULT](ATTN_MECH_RESULT.md)); **emendamento 1 PROPOSTO**
+(§9), non registrato. Fase 6, prima del
 protocollo; domanda D-R (il nucleo sa eseguire una procedura scritta con funzioni uniche per nome?). Codice:
 `benchmarks/sparse_capacity/sc_attn_mech.py`, verdetto `sc_attn_mech_verdict.py`.
 
@@ -138,3 +139,42 @@ dt_rank 16, x_proj rango 26, SWA finestra 128, quantizzazione della fase 2).
 | 7 | Una sola posizione della chiamata in valutazione | Con 512 la chiamata sta oltre la finestra, nel regime della fase 6; altre posizioni non servono alla decisione |
 | 8 | Errore standard con letture correlate; contesto di una sola famiglia; il log non si taglia alla ripresa | Contesto misto; il log si taglia al checkpoint; l'errore standard indipendente e conservativo (margine piu largo) |
 | 9 | Il costo dell'attenzione va argomentato dal motore, non dal trainer | Accolta: §6 |
+
+## 9. Emendamento 1 (2026-12-12, dopo il run VOID)
+
+- **Perche:** nel run VOID le cifre della risposta stanno a ln 10 per 3.000 passi. Con a e b uniformi, y = a·x + b e
+  uniforme dato ogni sottoinsieme di (a, x, b) che non contiene insieme x e b. Il pezzo piu piccolo che informa e
+  l'interazione (x, b), e il pilota della sola somma non la impara. E la struttura delle parita (Barak et al. 2022;
+  Abbe et al. 2023). Diagnosi e piloti in [ATTN_MECH_RESULT](ATTN_MECH_RESULT.md).
+- **Cosa cambia:**
+  - **flusso a tre parti:** ogni riga e, a caso con 1/3 ciascuna, una regola nuova con b = 0, con a = 1, oppure piena.
+    Con b = 0, y = a·x dipende gia da x da solo: e il termine basso da cui parte il gradiente;
+  - **solo aff, in training e nelle letture**, come nel pilota. Con affperm al 50% le righe piene di aff sarebbero 1/6,
+    meta di quelle che il pilota ha validato. La decisione era gia su aff;
+  - le regole di test restano escluse in tutte e tre le parti (selftest 21/21, con i terzi entro 4 deviazioni
+    standard e le parti che tengono le a o le b della regola estratta);
+  - `result.json` registra le righe per parte; le letture aggiungono il controllo del nome sbagliato per cifra.
+- **Cosa non cambia:** il test (2.048 regole piene di aff mai viste), la soglia, i bracci, l'ordine, i passi, i tetti,
+  la regola. I risultati vanno in `results/sparse_capacity/attn_mech_em1/`.
+- **Token:** 24,6 M per braccio, tutti di aff; ~8,2 M di righe piene.
+- **Pilota (rope, non una misura):** aff piena 0,35 al passo 1.000, 0,93 al 1.250, 0,969 a fine su 512 coppie di
+  test. Agli ibridi restano ~2,2 volte quei passi prima del 2.700.
+- **Cosa si deduce se a1 esegue:** la caduta della taratura non veniva dal numero di attenzioni ma da cosa il flusso
+  rendeva imparabile. Un'attenzione in piu non risolverebbe da sola D-R.
+- **Cosa toglie al design:** il flusso vero non ha accanto a ogni regola le sue parti facili. Le operazioni a parametro
+  unico della fase 4 danno termini bassi (y_i = x_i + c), ma non per cifra. Predizione: senza parti per cifra nel
+  flusso, la taratura della fase 6 rischia di cadere per la stessa causa, qualunque sia l'architettura. Il protocollo
+  della fase 6 dovra mettere nel flusso le parti per cifra, oppure dire quale decisione cambia (regola 5).
+
+### Revisore dell'emendamento (2026-12-12)
+
+| # | Obiezione | Risposta |
+|---|---|---|
+| 1 | **Bloccante.** Il pilota era solo aff; con affperm al 50% le righe piene di aff sono la meta, e un ibrido lento legge "no" e fa scattare big1 | Accolta: solo aff in training e nelle letture |
+| 2 | La frase "indipendente da ogni sottoinsieme" e falsa: (x, b) da la parita di y | Accolta: corretta qui, nel risultato e nel codice |
+| 3 | Se a1 esegue, cosa si deduce; il flusso vero da termini bassi? | Accolta: due righe sopra, con la predizione per la fase 6 |
+| 4 | La porta resta un positivo noto; non serve che il successo sia proprio di RoPE | Nessuna modifica |
+| 5 | Nessuna perdita: ogni cifra dipende solo dalla sua (a, b, x), "regola mai vista" e una combinazione mai vista come prima | Aggiunto il controllo del nome sbagliato per cifra |
+| 6 | affperm mai provata nel pilota | Tolta dal run (obiezione 1) |
+| 7 | Controllo dei terzi debole, nessun conteggio per parte | Accolta: 4 deviazioni standard, tutte e due le famiglie, parti verificate; conteggi in `result.json` |
+| 8 | §3 non dice i token di righe piene | Accolta: riga "Token" sopra |

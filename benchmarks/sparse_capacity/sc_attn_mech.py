@@ -43,9 +43,13 @@ class RoPESWA(SWABlock):
         att = att.masked_fill(~mask, float("-inf")).softmax(-1)
         return s.o((att @ v).transpose(1, 2).reshape(B, L, D))
 
-REGISTERED = True
-RES = os.path.join(HERE, "..", "..", "results", "sparse_capacity", "attn_mech")
-CKPT_DIR = "E:/SiliconLLM_Artifacts/sparse_capacity/attn_mech"
+REGISTERED = False
+AMEND = 1                              # amendment 1, after the VOID run (results/sparse_capacity/attn_mech): lines in three parts
+PARTS = ("mul", "add", "full")         # per line, uniform: b = 0 | a = 1 | the full rule (the test is full rules only)
+FAMS = ("aff",)                        # amendment 1: aff only in training and readings, as in the pilot (affperm halved
+                                       # the full-aff exposure the pilot validated; the decision was on aff already)
+RES = os.path.join(HERE, "..", "..", "results", "sparse_capacity", "attn_mech_em1")
+CKPT_DIR = "E:/SiliconLLM_Artifacts/sparse_capacity/attn_mech/em1"
 ARMS = {                               # micro: sequences per micro-batch (memory only; the step is MB sequences)
     "rope": dict(D=256, L=8,  H=8, swa=tuple(range(8)), rope=True, micro=16),
     "attn": dict(D=256, L=8,  H=8, swa=tuple(range(8)), micro=16),
@@ -93,37 +97,55 @@ def lr_at(i, steps, peak=None):
     return peak * (1 - (1 - LR_FLOOR) * (i - DECAY_FROM + 1) / max(1, steps - DECAY_FROM))
 
 
-def stream_new_rules(fam, test_pairs, seed):
-    """sc_aff.stream without the held-out rules: no rule of the test set appears in training, with any input."""
+def part_rule(rule, part):
+    """Amendment 1. With a and b uniform, y = a x + b (mod 10) is uniform given any subset of (a, x, b) without both x
+    and b; the smallest informative piece is the (x, b) interaction, and the add pilot (a = 1) did not learn it alone.
+    The VOID run's answer loss sat at ln 10 for 3,000 steps. With b = 0, y = a x already depends on x alone (parity,
+    0 and 5 fixed): the low-order term the gradient can grow first (Barak et al. 2022; Abbe et al. 2023)."""
+    ab, pi = rule
+    if part == "mul":
+        ab = tuple((a, 0) for a, _ in ab)
+    elif part == "add":
+        ab = tuple((1, b) for _, b in ab)
+    return ab, pi
+
+
+def stream_new_rules(fam, test_pairs, seed, counts=None):
+    """sc_aff.stream without the held-out rules: no rule of the test set appears in training, with any input. Each line
+    is one of PARTS of a random rule (amendment 1)."""
     rules = {r for r, _ in test_pairs}; rng = random.Random(seed)
     while True:
         rule, x = A.random_rule(rng, fam), A.rand_digits(rng)
+        part = PARTS[rng.randrange(len(PARTS))]; rule = part_rule(rule, part)
         if rule not in rules:
+            if counts is not None:
+                counts[part] = counts.get(part, 0) + 1
             yield A.line(rule, fam, x)
 
 
 def mixed(gens, seed):
     rng = random.Random(seed)
     while True:
-        yield next(gens[A.FAMILIES[rng.random() < 0.5]])
+        yield next(gens[FAMS[rng.randrange(len(FAMS))]])
 
 
 class Data:
-    """Lines of the two families, 50/50 by a seeded draw, packed back to back; never a held-out pair."""
+    """Lines of the families in FAMS (amendment 1: aff only), packed back to back; never a held-out rule."""
     def __init__(s, data_dir, seed):
         s.d4 = S4.Data4(data_dir, seed=50); s.enc = s.d4.enc; s.V = s.d4.V
-        s.tests = {f: A.test_set(f) for f in A.FAMILIES}
+        s.tests = {f: A.test_set(f) for f in FAMS}
         s.seed = seed; s.reset(0)
 
     def reset(s, lines_done):
-        s.rng = random.Random(s.seed); s.gens = {f: stream_new_rules(f, s.tests[f][0], s.seed + 1 + j) for j, f in enumerate(A.FAMILIES)}
-        s.buf = []; s.lines = 0; s.counts = {f: 0 for f in A.FAMILIES}
+        s.parts = {}; s.rng = random.Random(s.seed)
+        s.gens = {f: stream_new_rules(f, s.tests[f][0], s.seed + 1 + j, s.parts) for j, f in enumerate(FAMS)}
+        s.buf = []; s.lines = 0; s.counts = {f: 0 for f in FAMS}
         while s.lines < lines_done:
             s._line()
         s.buf = []
 
     def _line(s):
-        f = A.FAMILIES[s.rng.random() < 0.5]; s.counts[f] += 1; s.lines += 1
+        f = FAMS[s.rng.randrange(len(FAMS))]; s.counts[f] += 1; s.lines += 1
         return s.enc(next(s.gens[f]))
 
     def batch(s, n):
@@ -140,7 +162,7 @@ def eval_family(m, data, dev, f, n):
     512-token row (past position 128: a full attention window); contexts of training-like lines of both families with
     a fixed seed. Control: another test rule's name in the call, scored against the true answer."""
     tests = data.tests[f][0][:n]; rng = random.Random(11)
-    fg = mixed({g: stream_new_rules(g, data.tests[g][0], A.FILL_SEED + j) for j, g in enumerate(A.FAMILIES)}, A.FILL_SEED)
+    fg = mixed({g: stream_new_rules(g, data.tests[g][0], A.FILL_SEED + j) for j, g in enumerate(FAMS)}, A.FILL_SEED)
     items, wrong = [], []
     for rule, x in tests:
         ans = data.enc(A.p_answer(A.apply_rule(rule, x))); ctx = []
@@ -170,13 +192,13 @@ def eval_family(m, data, dev, f, n):
                     exact.append(bool(ok.all())); digit.append([bool(ok[p]) for p in DIGIT_POS])
         m.train()
         return np.array(exact), np.array(digit)
-    ex, dg = score(items); exw, _ = score(wrong)
+    ex, dg = score(items); exw, dgw = score(wrong)
     return dict(acc=float(ex.mean()), n=len(ex), digit=[round(float(v), 4) for v in dg.mean(0)],
-                ctl_wrong_name=float(exw.mean()))
+                ctl_wrong_name=float(exw.mean()), ctl_wrong_name_digit=[round(float(v), 4) for v in dgw.mean(0)])
 
 
 def readings(m, data, dev, n):
-    return {f: eval_family(m, data, dev, f, n) for f in A.FAMILIES}
+    return {f: eval_family(m, data, dev, f, n) for f in FAMS}
 
 
 def src_key():
@@ -234,30 +256,42 @@ def selftest(data_dir):
         check(f"{arm}: mixers {''.join(k[0] for k in kinds)}", kinds == want)
         check(f"{arm}: width {ARMS[arm]['D']}, dense MLP hidden 4D", m.blocks[0].mlp.gate.out_features == 4 * ARMS[arm]["D"],
               f"{sum(p.numel() for p in m.parameters()) / 1e6:.1f} M")
-    held = {A.line(r, f, x) for f in A.FAMILIES for r, x in data.tests[f][0]}
+    held = {A.line(r, f, x) for f in FAMS for r, x in data.tests[f][0]}
     probe = Data(data_dir, 9); seen = 0
     for _ in range(40000):
-        f = A.FAMILIES[probe.rng.random() < 0.5]; seen += next(probe.gens[f]) in held
+        f = FAMS[probe.rng.randrange(len(FAMS))]; seen += next(probe.gens[f]) in held
     check("stream: no held-out line in 40,000 training lines", seen == 0, seen)
     data.batch(64)
-    check("stream: both families about half", abs(data.counts["aff"] / data.lines - 0.5) < 0.05, data.counts)
+    check("stream: aff only (amendment 1)", set(data.counts) == {"aff"} and data.counts["aff"] == data.lines, data.counts)
     data.reset(1234); b1 = data.batch(4); d2 = Data(data_dir, 5); d2.reset(1234)
     check("reset to a line count gives the same next batch", torch.equal(b1, d2.batch(4)))
     check("lr: WSD (warm-up, 3e-3 to step 2,700, linear to 0.1 x at the end)",
           abs(lr_at(WARMUP, STEPS) - LR) < 1e-12 and lr_at(DECAY_FROM - 1, STEPS) == LR and abs(lr_at(STEPS - 1, STEPS) - LR * LR_FLOOR) < 1e-12)
     import re
-    rules = {f: {r for r, _ in data.tests[f][0]} for f in A.FAMILIES}
-    names = {f: {A.e_name(r, f) for r in rules[f]} for f in A.FAMILIES}
+    rules = {f: {r for r, _ in data.tests[f][0]} for f in FAMS}
+    names = {f: {A.e_name(r, f) for r in rules[f]} for f in FAMS}
     def hits(gen_of):
         n = 0; rng = random.Random(3)
         for _ in range(20000):
-            f = A.FAMILIES[rng.random() < 0.5]
+            f = FAMS[rng.randrange(len(FAMS))]
             n += re.search(r"(lin_[0-9_]+?(?:__perm_[0-9_]+?)?)\(", next(gen_of[f])).group(1) in names[f]
         return n
-    probe = Data(data_dir, 9); old = {f: A.stream(f, data.tests[f][1], 9) for f in A.FAMILIES}
+    probe = Data(data_dir, 9); old = {f: A.stream(f, data.tests[f][1], 9) for f in FAMS}
     h_new, h_old = hits(probe.gens), hits(old)
     check("stream: no held-out rule in 20,000 lines; sc_aff.stream (pairs only excluded) does show some", h_new == 0 and h_old > 0,
           f"new {h_new}, sc_aff.stream {h_old}")
+    for f in A.FAMILIES:
+        cnt = {}; g = stream_new_rules(f, A.test_set(f)[0], 21, cnt)
+        for _ in range(6000):
+            next(g)
+        check(f"amendment 1, {f}: thirds within 4 SD (+-146 of 2,000)", all(abs(cnt.get(k, 0) - 2000) <= 146 for k in PARTS), cnt)
+    rng = random.Random(5); keep = True
+    for _ in range(2000):
+        r = A.random_rule(rng, "affperm"); mu, ad = part_rule(r, "mul"), part_rule(r, "add")
+        keep &= [a for a, _ in mu[0]] == [a for a, _ in r[0]] and all(b == 0 for _, b in mu[0]) and mu[1] == r[1]
+        keep &= [b for _, b in ad[0]] == [b for _, b in r[0]] and all(a == 1 for a, _ in ad[0]) and ad[1] == r[1]
+        keep &= part_rule(r, "full") == r
+    check("amendment 1: mul keeps the a's and pi (b = 0), add keeps the b's and pi (a = 1), full is the rule", keep)
     rp = RoPESWA(64, 4); x = torch.randn(1, 40, 64)
     check("RoPE block runs and is causal (output at t independent of tokens after t)",
           torch.allclose(rp(x)[0, :20], rp(torch.cat([x[:, :20], torch.randn(1, 20, 64)], 1))[0, :20], atol=1e-6))
@@ -293,9 +327,9 @@ def run_arm(arm, data_dir, resume, head, skey, peak=None, steps=STEPS, tag=None)
     else:
         open(log, "w").close()
         cfg = dict(arm=arm, tag=tag, core=ARMS[arm], mixers=kinds, params=sum(p.numel() for p in m.parameters()), seq=SEQ,
-                   tokens_per_step=SEQ * MB, micro=micro, steps=steps, tokens=steps * SEQ * MB, seed=SEED,
+                   families=FAMS, tokens_per_step=SEQ * MB, micro=micro, steps=steps, tokens=steps * SEQ * MB, seed=SEED,
                    lr=dict(peak=peak, warmup=WARMUP, decay_from=DECAY_FROM, floor=LR_FLOOR, wd=WD, betas=BETAS, clip=CLIP),
-                   cap_h=CAP_H[arm], git_head=head, src_key=skey, registered=REGISTERED)
+                   cap_h=CAP_H[arm], amend=AMEND, parts=PARTS, git_head=head, src_key=skey, registered=REGISTERED)
         json.dump(cfg, open(os.path.join(out, "config.json"), "w"), indent=1)
         for k, v in cfg.items():
             print("CONFIG", k, "=", v, flush=True)
@@ -317,7 +351,7 @@ def run_arm(arm, data_dir, resume, head, skey, peak=None, steps=STEPS, tag=None)
             logj(dict(kind="step", step=i + 1, loss=loss, gn=gn))
         if curves and ((i + 1) % CURVE_EVERY == 0 or i + 1 == DECAY_FROM):
             r = readings(m, data, dev, CURVE_N); logj(dict(kind="curve", step=i + 1, **r))
-            print(f"{tag} curve {i + 1}: " + "  ".join(f"{f} {r[f]['acc']:.3f} {r[f]['digit']}" for f in A.FAMILIES), flush=True)
+            print(f"{tag} curve {i + 1}: " + "  ".join(f"{f} {r[f]['acc']:.3f} {r[f]['digit']}" for f in FAMS), flush=True)
         if curves and i + 1 == DECAY_FROM:
             save(os.path.join(CKPT_DIR, f"{tag}_stable.pt"), i + 1)                   # an extension resumes here
         if time.time() - last_ck > CKPT_MIN * 60 or i + 1 == steps:
@@ -330,7 +364,7 @@ def run_arm(arm, data_dir, resume, head, skey, peak=None, steps=STEPS, tag=None)
         return res
     r = readings(m, data, dev, A.E_TEST)
     res = dict(arm=arm, tag=tag, peak=peak, steps=steps_done, capped=capped, wall_hours=(time.time() - t0) / 3600,
-               git_head=head, src_key=skey, registered=REGISTERED, lines=data.counts, **r)
+               git_head=head, src_key=skey, registered=REGISTERED, lines=data.counts, parts=dict(data.parts), **r)
     json.dump(res, open(os.path.join(out, "result.json"), "w"), indent=1)
     print("RESULT", json.dumps(res), flush=True)
     return res

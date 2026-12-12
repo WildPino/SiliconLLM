@@ -1,0 +1,54 @@
+{
+ "arm": "rope",
+ "tag": "rope",
+ "core": {
+  "D": 256,
+  "L": 8,
+  "H": 8,
+  "swa": [
+   0,
+   1,
+   2,
+   3,
+   4,
+   5,
+   6,
+   7
+  ],
+  "rope": true,
+  "micro": 16
+ },
+ "mixers": [
+  "rope",
+  "rope",
+  "rope",
+  "rope",
+  "rope",
+  "rope",
+  "rope",
+  "rope"
+ ],
+ "params": 9441536,
+ "seq": 512,
+ "tokens_per_step": 8192,
+ "micro": 16,
+ "steps": 3000,
+ "tokens": 24576000,
+ "seed": 0,
+ "lr": {
+  "peak": 0.003,
+  "warmup": 200,
+  "decay_from": 2700,
+  "floor": 0.1,
+  "wd": 0.1,
+  "betas": [
+   0.9,
+   0.95
+  ],
+  "clip": 1.0
+ },
+ "cap_h": 0.6,
+ "git_head": "aaefd1aaa8d1ca45f6ba5476fb2451b6f286706b",
+ "src_key": "79cfb2d92cb4c901c396d7e47035156e923fa645e2adb577d0a62be44722cc46",
+ "registered": true
+}

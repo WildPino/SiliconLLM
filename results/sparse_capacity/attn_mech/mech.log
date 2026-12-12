@@ -1,0 +1,91 @@
+CONFIG arm = rope
+CONFIG tag = rope
+CONFIG core = {'D': 256, 'L': 8, 'H': 8, 'swa': (0, 1, 2, 3, 4, 5, 6, 7), 'rope': True, 'micro': 16}
+CONFIG mixers = ['rope', 'rope', 'rope', 'rope', 'rope', 'rope', 'rope', 'rope']
+CONFIG params = 9441536
+CONFIG seq = 512
+CONFIG tokens_per_step = 8192
+CONFIG micro = 16
+CONFIG steps = 3000
+CONFIG tokens = 24576000
+CONFIG seed = 0
+CONFIG lr = {'peak': 0.003, 'warmup': 200, 'decay_from': 2700, 'floor': 0.1, 'wd': 0.1, 'betas': (0.9, 0.95), 'clip': 1.0}
+CONFIG cap_h = 0.6
+CONFIG git_head = aaefd1aaa8d1ca45f6ba5476fb2451b6f286706b
+CONFIG src_key = 79cfb2d92cb4c901c396d7e47035156e923fa645e2adb577d0a62be44722cc46
+CONFIG registered = True
+rope step    50/3000 loss 1.2460 gn 0.43 lr 7.50e-04 wall 0.01 h
+rope step   100/3000 loss 0.8104 gn 0.19 lr 1.50e-03 wall 0.01 h
+rope step   150/3000 loss 0.8050 gn 0.28 lr 2.25e-03 wall 0.01 h
+rope step   200/3000 loss 0.7869 gn 0.32 lr 3.00e-03 wall 0.02 h
+rope step   250/3000 loss 0.7809 gn 0.32 lr 3.00e-03 wall 0.02 h
+rope curve 250: affperm 0.000 [0.0859, 0.0898, 0.1523, 0.1016]  aff 0.000 [0.1055, 0.0742, 0.1133, 0.1016]
+rope step   300/3000 loss 0.7888 gn 0.24 lr 3.00e-03 wall 0.03 h
+rope step   350/3000 loss 0.7857 gn 0.37 lr 3.00e-03 wall 0.03 h
+rope step   400/3000 loss 0.7905 gn 0.35 lr 3.00e-03 wall 0.04 h
+rope step   450/3000 loss 0.8071 gn 0.75 lr 3.00e-03 wall 0.04 h
+rope step   500/3000 loss 0.7807 gn 0.12 lr 3.00e-03 wall 0.05 h
+rope curve 500: affperm 0.000 [0.1172, 0.1211, 0.0938, 0.0781]  aff 0.000 [0.0938, 0.082, 0.0938, 0.0977]
+rope step   550/3000 loss 0.7855 gn 0.17 lr 3.00e-03 wall 0.05 h
+rope step   600/3000 loss 0.7893 gn 0.27 lr 3.00e-03 wall 0.06 h
+rope step   650/3000 loss 0.9286 gn 1.10 lr 3.00e-03 wall 0.06 h
+rope step   700/3000 loss 0.7779 gn 0.15 lr 3.00e-03 wall 0.06 h
+rope step   750/3000 loss 0.7831 gn 0.14 lr 3.00e-03 wall 0.07 h
+rope curve 750: affperm 0.000 [0.0625, 0.1055, 0.1094, 0.1016]  aff 0.004 [0.1055, 0.1016, 0.082, 0.125]
+rope step   800/3000 loss 0.7810 gn 0.17 lr 3.00e-03 wall 0.07 h
+rope step   850/3000 loss 0.7758 gn 0.17 lr 3.00e-03 wall 0.08 h
+rope step   900/3000 loss 0.7787 gn 0.18 lr 3.00e-03 wall 0.08 h
+rope step   950/3000 loss 0.7818 gn 0.13 lr 3.00e-03 wall 0.09 h
+rope step  1000/3000 loss 0.7752 gn 0.13 lr 3.00e-03 wall 0.09 h
+rope curve 1000: affperm 0.000 [0.1172, 0.1211, 0.0938, 0.0781]  aff 0.000 [0.0938, 0.082, 0.0938, 0.0977]
+rope step  1050/3000 loss 0.7810 gn 0.11 lr 3.00e-03 wall 0.10 h
+rope step  1100/3000 loss 0.7765 gn 0.11 lr 3.00e-03 wall 0.10 h
+rope step  1150/3000 loss 0.7772 gn 0.09 lr 3.00e-03 wall 0.10 h
+rope step  1200/3000 loss 0.7849 gn 0.10 lr 3.00e-03 wall 0.11 h
+rope step  1250/3000 loss 0.7794 gn 0.08 lr 3.00e-03 wall 0.11 h
+rope curve 1250: affperm 0.000 [0.0859, 0.0938, 0.1523, 0.1016]  aff 0.000 [0.0859, 0.0742, 0.1133, 0.0977]
+rope step  1300/3000 loss 0.7769 gn 0.14 lr 3.00e-03 wall 0.12 h
+rope step  1350/3000 loss 0.7748 gn 0.09 lr 3.00e-03 wall 0.12 h
+rope step  1400/3000 loss 0.7771 gn 0.08 lr 3.00e-03 wall 0.13 h
+rope step  1450/3000 loss 0.7806 gn 0.06 lr 3.00e-03 wall 0.13 h
+rope step  1500/3000 loss 0.7774 gn 0.06 lr 3.00e-03 wall 0.14 h
+rope curve 1500: affperm 0.000 [0.1367, 0.1016, 0.082, 0.0859]  aff 0.000 [0.1133, 0.1328, 0.0977, 0.0781]
+rope step  1550/3000 loss 0.8222 gn 0.43 lr 3.00e-03 wall 0.14 h
+rope step  1600/3000 loss 0.7823 gn 0.11 lr 3.00e-03 wall 0.15 h
+rope step  1650/3000 loss 0.7764 gn 0.07 lr 3.00e-03 wall 0.15 h
+rope step  1700/3000 loss 0.7735 gn 0.13 lr 3.00e-03 wall 0.15 h
+rope step  1750/3000 loss 0.7703 gn 0.11 lr 3.00e-03 wall 0.16 h
+rope curve 1750: affperm 0.000 [0.0859, 0.1055, 0.1094, 0.1055]  aff 0.000 [0.0859, 0.1016, 0.082, 0.1133]
+rope step  1800/3000 loss 0.7804 gn 0.09 lr 3.00e-03 wall 0.16 h
+rope step  1850/3000 loss 0.7793 gn 0.06 lr 3.00e-03 wall 0.17 h
+rope step  1900/3000 loss 0.7770 gn 0.07 lr 3.00e-03 wall 0.17 h
+rope step  1950/3000 loss 0.7737 gn 0.10 lr 3.00e-03 wall 0.18 h
+rope step  2000/3000 loss 0.7754 gn 0.06 lr 3.00e-03 wall 0.18 h
+rope curve 2000: affperm 0.000 [0.0742, 0.1328, 0.0898, 0.0977]  aff 0.000 [0.1133, 0.1016, 0.1367, 0.1484]
+rope step  2050/3000 loss 0.7785 gn 0.09 lr 3.00e-03 wall 0.19 h
+rope step  2100/3000 loss 0.7636 gn 0.05 lr 3.00e-03 wall 0.19 h
+rope step  2150/3000 loss 0.7869 gn 0.08 lr 3.00e-03 wall 0.19 h
+rope step  2200/3000 loss 0.7734 gn 0.06 lr 3.00e-03 wall 0.20 h
+rope step  2250/3000 loss 0.7759 gn 0.07 lr 3.00e-03 wall 0.20 h
+rope curve 2250: affperm 0.000 [0.1055, 0.0664, 0.0938, 0.0898]  aff 0.000 [0.0703, 0.1055, 0.0859, 0.1211]
+rope step  2300/3000 loss 0.7781 gn 0.07 lr 3.00e-03 wall 0.21 h
+rope step  2350/3000 loss 0.7768 gn 0.06 lr 3.00e-03 wall 0.21 h
+rope step  2400/3000 loss 0.7712 gn 0.05 lr 3.00e-03 wall 0.22 h
+rope step  2450/3000 loss 0.7771 gn 0.05 lr 3.00e-03 wall 0.22 h
+rope step  2500/3000 loss 0.7810 gn 0.09 lr 3.00e-03 wall 0.23 h
+rope curve 2500: affperm 0.000 [0.1172, 0.1211, 0.0898, 0.0859]  aff 0.000 [0.0859, 0.1016, 0.0898, 0.0977]
+rope step  2550/3000 loss 0.7748 gn 0.06 lr 3.00e-03 wall 0.23 h
+rope step  2600/3000 loss 0.7775 gn 0.05 lr 3.00e-03 wall 0.24 h
+rope step  2650/3000 loss 0.7793 gn 0.05 lr 3.00e-03 wall 0.24 h
+rope step  2700/3000 loss 0.7777 gn 0.06 lr 3.00e-03 wall 0.24 h
+rope curve 2700: affperm 0.000 [0.1055, 0.0977, 0.0938, 0.1016]  aff 0.004 [0.0898, 0.1133, 0.1016, 0.082]
+rope step  2750/3000 loss 0.7787 gn 0.05 lr 2.55e-03 wall 0.25 h
+rope curve 2750: affperm 0.000 [0.1055, 0.1055, 0.1094, 0.1094]  aff 0.000 [0.0859, 0.1016, 0.082, 0.1133]
+rope step  2800/3000 loss 0.7848 gn 0.06 lr 2.10e-03 wall 0.26 h
+rope step  2850/3000 loss 0.7802 gn 0.04 lr 1.65e-03 wall 0.26 h
+rope step  2900/3000 loss 0.7672 gn 0.05 lr 1.20e-03 wall 0.26 h
+rope step  2950/3000 loss 0.7761 gn 0.04 lr 7.50e-04 wall 0.27 h
+rope step  3000/3000 loss 0.7705 gn 0.06 lr 3.00e-04 wall 0.27 h
+rope curve 3000: affperm 0.000 [0.0977, 0.0898, 0.1523, 0.1016]  aff 0.000 [0.1055, 0.0742, 0.1133, 0.1016]
+RESULT {"arm": "rope", "tag": "rope", "peak": 0.003, "steps": 3000, "capped": false, "wall_hours": 0.2866244775719113, "git_head": "aaefd1aaa8d1ca45f6ba5476fb2451b6f286706b", "src_key": "79cfb2d92cb4c901c396d7e47035156e923fa645e2adb577d0a62be44722cc46", "registered": true, "lines": {"affperm": 268287, "aff": 266863}, "affperm": {"acc": 0.0, "n": 2048, "digit": [0.105, 0.0962, 0.104, 0.1035], "ctl_wrong_name": 0.00048828125}, "aff": {"acc": 0.00048828125, "n": 2048, "digit": [0.105, 0.1021, 0.1055, 0.1069], "ctl_wrong_name": 0.00048828125}}
+STOP: the positive control does not execute aff (no)

@@ -6,6 +6,7 @@ in al massimo 300 caratteri. Il piano e in [`PLAN.md`](PLAN.md).
 | Data | Fase | Documento | Esito, contro le domande |
 |---|---|---|---|
 | 2026-11-17 | 0 | [`F0_QUANT_AUDIT.md`](F0_QUANT_AUDIT.md) | Per la fase 2: pesi ternari e scale per riga gia uguali al motore; mancano le attivazioni a 63 livelli (ingresso FFN e ingresso down, per esperto) e la scala fp32 dopo il prodotto. Il motore non ha un percorso per esperti sotto h32. |
+| 2026-12-12 | fase 6 | [`ATTN_MECH_RESULT.md`](ATTN_MECH_RESULT.md) | VOID: il controllo RoPE non esegue aff (esatte 0, cifre al caso, loss della risposta a ln 10). Causa: nessuna parte di a·x + b abbassa la loss da sola. Pilota con parti facili: 0,969. Proposto emendamento 1 (stesso test, flusso a tre parti). |
 | 2026-12-11 | fase 6 | [`ATTN_MECH_PROTOCOL.md`](ATTN_MECH_PROTOCOL.md) | Test di meccanismo: quante attenzioni servono al nucleo per eseguire l'esplicita (1, 2, 4; controllo RoPE; D512 solo se serve). ~7 h, +14 h se serve D512. |
 | 2026-12-11 | D-R | [`AFF_CALIB_RESULT.md`](AFF_CALIB_RESULT.md) | NON SA: esatte 0,007 (affperm e aff) contro 0,5, controllo 0,958, curve piatte. D-R a D256 chiusa. Il nucleo fa giusta solo l'ultima cifra (1,00), le altre ~0,21. |
 | 2026-12-10 | D-R | [`AFF_CALIB_PROTOCOL.md`](AFF_CALIB_PROTOCOL.md) | Taratura dell'esplicita a D256 (ultimo controllo prima di chiudere D-R qui): affperm e aff a pari quota, ripresa di e2k, soglia 0,5. Due piloti: senza replay dell'esplicita della fase 4 il controllo cadeva. |

@@ -1,6 +1,7 @@
 #!/usr/bin/env python3
 # Sparse Capacity, mechanism test before phase 6: the registered rule of ATTN_MECH_PROTOCOL.md section 4, read from
-# results/sparse_capacity/attn_mech/<arm>/result.json and train.jsonl. It chooses nothing: it applies the rule.
+# results/sparse_capacity/attn_mech_em1/<arm>/result.json and train.jsonl (amendment 1; the VOID run is in attn_mech/).
+# It chooses nothing: it applies the rule.
 #   python benchmarks/sparse_capacity/sc_attn_mech_verdict.py
 #   python benchmarks/sparse_capacity/sc_attn_mech_verdict.py --selftest
 import argparse, json, math, os
@@ -8,7 +9,7 @@ import argparse, json, math, os
 HERE = os.path.dirname(os.path.abspath(__file__))
 RES = os.path.join(HERE, "..", "..", "results", "sparse_capacity")
 PASS, M_FLOOR, CURVE_N, BACK, DECAY_FROM = 0.5, 0.03, 256, 700, 2700
-FAMS = ("aff", "affperm")
+FAMS = ("aff",)                                    # amendment 1: aff only
 
 
 def curves(d):
@@ -45,7 +46,7 @@ def arm_state(r, cv, f):
 def load():
     R, C = {}, {}
     for arm in ("rope", "attn", "a2", "a1", "a4", "big1"):
-        d = os.path.join(RES, "attn_mech", arm)
+        d = os.path.join(RES, "attn_mech_em1", arm)
         if os.path.exists(os.path.join(d, "result.json")):
             R[arm] = json.load(open(os.path.join(d, "result.json"))); C[arm] = curves(d)
     return R, C
@@ -70,7 +71,7 @@ def decide(R, C):
         for f in FAMS:
             s, d = arm_state(R[arm], C[arm], f)
             out.append(f"{arm:5s} {f:8s}: exact {R[arm][f]['acc']:.3f}, per digit {R[arm][f]['digit']}, wrong-name "
-                       f"{R[arm][f]['ctl_wrong_name']:.3f}, steps {R[arm]['steps']} (capped {R[arm]['capped']}) -> {s} {d}")
+                       f"{R[arm][f]['ctl_wrong_name']:.3f} {R[arm][f].get('ctl_wrong_name_digit', '')}, steps {R[arm]['steps']} (capped {R[arm]['capped']}) -> {s} {d}")
     st = states(R, C); g = lambda a: st.get((a, "aff"), "missing")
     if g("rope") != "executes":
         v = "VOID (the RoPE positive control does not execute aff: the recipe or the budget does not learn the task)" + \
@@ -132,7 +133,7 @@ def main():
     if a.selftest:
         raise SystemExit(0 if selftest() else 1)
     R, C = load(); out, _ = decide(R, C); txt = "\n".join(out); print(txt)
-    open(os.path.join(RES, "attn_mech_verdict.txt"), "w").write(txt + "\n")
+    open(os.path.join(RES, "attn_mech_em1_verdict.txt"), "w").write(txt + "\n")
 
 
 if __name__ == "__main__":
