@@ -27,8 +27,27 @@ same regime. The protocol's GPU hours were sized on that rate.
 ## The change
 
 - `GPU_MAX_GB = 21.5`, 15% over the largest measured peak (codes). It now catches a runaway, not the spill S2N already ran in.
+  This value was wrong too; see "Second stop" below.
 - `torch.cuda.empty_cache()` before the counter is reset, after the evaluation before training and after the mid-run
   evaluation at the pick's length, so the peak reads training only.
+
+## Second stop (19:21) and the faithful measurement
+
+Relaunched at 18:46 on e5bd3e3, the pick stopped again in `pick_m2v` at 23.25 GB over 21.5, about half an hour in. The first
+measurement had stubbed out the held-out evaluation, so it had not measured the real path. `benchmarks/stage3/s3g_memdiag_real.py`
+ran it with the evaluation on, 9 steps per arm, reading memory after the counter's reset and at every step
+(`results/s3g_memdiag_real.json`):
+
+| arm | s/step | after the evaluation, allocated | peak reserved, steps 2-9 | peak allocated |
+|---|---|---|---|---|
+| m2v | 36.3 | 0.66 GB | 16.44-16.45 GB | 12.44 GB |
+| codes | 41.9 | 2.13 GB | 17.60 GB | 14.62 GB |
+
+The evaluation leaves nothing behind, and nine steps stay flat. The 23.25 GB came from a later batch: the peak depends on
+the data (the packed sequences differ in their documents), and nine steps do not bound it. So the guard is now a cap on
+the spill, not a forecast of the peak: `GPU_MAX_GB = 30.0` keeps the shared memory the driver takes under 18 GB of the
+machine's 80 GB of RAM, and the chain's booking row says so. The stop message now names the step, and the trainer keeps
+logging the peak at every checkpoint (25 steps).
 
 ## Effect on the cost
 

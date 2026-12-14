@@ -440,7 +440,7 @@ def chain() -> None:
             book("in attesa della GPU", "no", "-", "-")
             print(B.stamp(), "waiting for the GPU:", gpu_busy()[0][:120], flush=True)
             time.sleep(900)
-        book("2 addestramento (GPU)", "si, 3060", "1 thread", "~20 GB")
+        book("2 addestramento (GPU)", "si, 3060", "1 thread", "~20 GB + fino a 18 GB di memoria GPU condivisa")
         TR.mkdir(parents=True, exist_ok=True)
         if not (R / "s3g_pick.json").exists():          # the pick, with m2v at the same length as its baseline
             X.step("benchmarks/stage3/s3g_train.py", "--pick", "--out", str(TR), "--json", str(R / "s3g_pick.json"))
