@@ -62,7 +62,7 @@ REENC_TOL = 2.0 ** -7 + 2.0 ** -14      # bf16(bf16(level) x m) against level x 
 PICK_POS, PLANT_POS, PLANT_SHARE, PLANT_OFF = 150_000, 300_000, 0.05, 0.05
 PLANT_LAYERS = range(5, 15)
 PLANT_RATIO, PLANT_MARGIN = 2.0, 0.10
-GPU_MAX_GB = 11.5
+GPU_MAX_GB = 21.5        # 15% over the largest peak measured on the 3060 after empty_cache (codes 18.65 GB reserved, m2v 16.46): past 12 GB the driver spills to shared memory, as S2N did at 33 s/step
 
 
 class Latent:
@@ -188,6 +188,7 @@ def train(arm: str, lc: float, positions: int, out_dir: Path, dev, log=print) ->
     if st["before"] is None and arm != "plant":
         st["before"] = {"pick": T.evaluate(model, ho_pick, dev), "acts": T.evaluate(model, ho_acts, dev)}
         log("held-out before", json.dumps(st["before"]))
+    torch.cuda.synchronize(); torch.cuda.empty_cache()             # the evaluation's cached blocks are not the step's
     torch.cuda.reset_peak_memory_stats()
     t0 = time.time() - st["seconds"]
     while st["cursor"] < len(seqs) and st["seen"] < positions:
@@ -213,6 +214,7 @@ def train(arm: str, lc: float, positions: int, out_dir: Path, dev, log=print) ->
         if positions > PICK_POS and arm != "plant" and st.get("mid") is None and st["seen"] >= PICK_POS:     # where the pick reads
             st["mid"] = {"step": st["step"], "seen": st["seen"], "pick": T.evaluate(model, ho_pick, dev), "acts": T.evaluate(model, ho_acts, dev)}
             log("held-out at the pick's length", json.dumps(st["mid"]))
+            torch.cuda.synchronize(); torch.cuda.empty_cache(); torch.cuda.reset_peak_memory_stats()
         if st["step"] % 25 == 0:
             st["seconds"] = time.time() - t0
             torch.save({"params": [q.detach() for q in params], "opt": opt.state_dict(), "st": st}, ck)
