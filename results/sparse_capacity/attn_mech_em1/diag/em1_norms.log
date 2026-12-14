@@ -1,0 +1,128 @@
+2026-12-14 18:25:37 start C:\Users\Giorgio\AppData\Local\Programs\Python\Python312\python.exe -u D:/_THINGS/Progetti/SiliconLLM_sparse/benchmarks/sparse_capacity/sc_attn_mech_em1_norms.py
+== a1 init  answer nll 7.850  emb norm 16.27
+  L0 SSMBloc resid   16.30  |mix|    0.64  |mlp|    0.69  dt_bias softplus mean 0.692
+  L1 SSMBloc resid   16.34  |mix|    0.66  |mlp|    0.67  dt_bias softplus mean 0.695
+  L2 SSMBloc resid   16.38  |mix|    0.70  |mlp|    0.62  dt_bias softplus mean 0.696
+  L3 SSMBloc resid   16.37  |mix|    0.70  |mlp|    0.63  dt_bias softplus mean 0.696
+  L4 SSMBloc resid   16.41  |mix|    0.67  |mlp|    0.64  dt_bias softplus mean 0.692
+  L5 SWABloc resid   16.52  |mix|    1.74  |mlp|    0.66  max-head weight on x_k 0.013 (uniform 1/128 = 0.008)  mean top weight 0.014
+  L6 SSMBloc resid   16.56  |mix|    0.68  |mlp|    0.64  dt_bias softplus mean 0.699
+  L7 SSMBloc resid   16.60  |mix|    0.74  |mlp|    0.69  dt_bias softplus mean 0.698
+== a1 end  answer nll 2.303  emb norm 7.26
+  L0 SSMBloc resid 32056.92  |mix| 32022.43  |mlp|   58.10  dt_bias softplus mean 0.653
+  L1 SSMBloc resid 37442.62  |mix| 5611.43  |mlp|  174.81  dt_bias softplus mean 0.659
+  L2 SSMBloc resid 60883.34  |mix| 25591.90  |mlp|   98.59  dt_bias softplus mean 0.668
+  L3 SSMBloc resid 164662.52  |mix| 110103.74  |mlp|   60.23  dt_bias softplus mean 0.664
+  L4 SSMBloc resid 1772181.88  |mix| 1664263.50  |mlp|   49.37  dt_bias softplus mean 0.663
+  L5 SWABloc resid 1772206.88  |mix|  312.54  |mlp|   13.47  max-head weight on x_k 0.045 (uniform 1/128 = 0.008)  mean top weight 0.226
+  L6 SSMBloc resid 5518668.00  |mix| 3796174.50  |mlp|   12.37  dt_bias softplus mean 0.679
+  L7 SSMBloc resid 78115720.00  |mix| 72973016.00  |mlp|   67.86  dt_bias softplus mean 0.673
+== a2 init  answer nll 7.857  emb norm 16.27
+  L0 SSMBloc resid   16.30  |mix|    0.64  |mlp|    0.69  dt_bias softplus mean 0.692
+  L1 SWABloc resid   16.43  |mix|    1.70  |mlp|    0.66  max-head weight on x_k 0.013 (uniform 1/128 = 0.008)  mean top weight 0.014
+  L2 SSMBloc resid   16.48  |mix|    0.70  |mlp|    0.62  dt_bias softplus mean 0.696
+  L3 SSMBloc resid   16.47  |mix|    0.70  |mlp|    0.63  dt_bias softplus mean 0.696
+  L4 SSMBloc resid   16.51  |mix|    0.67  |mlp|    0.64  dt_bias softplus mean 0.692
+  L5 SWABloc resid   16.68  |mix|    1.87  |mlp|    0.66  max-head weight on x_k 0.013 (uniform 1/128 = 0.008)  mean top weight 0.014
+  L6 SSMBloc resid   16.73  |mix|    0.67  |mlp|    0.65  dt_bias softplus mean 0.699
+  L7 SSMBloc resid   16.77  |mix|    0.74  |mlp|    0.69  dt_bias softplus mean 0.698
+== a2 end  answer nll 2.171  emb norm 7.26
+  L0 SSMBloc resid 54621.88  |mix| 53926.23  |mlp|  994.38  dt_bias softplus mean 0.650
+  L1 SWABloc resid 54741.07  |mix|  315.09  |mlp|  117.81  max-head weight on x_k 0.059 (uniform 1/128 = 0.008)  mean top weight 0.296
+  L2 SSMBloc resid 64392.16  |mix| 10736.59  |mlp|  132.29  dt_bias softplus mean 0.650
+  L3 SSMBloc resid 297751.56  |mix| 251196.25  |mlp|   12.58  dt_bias softplus mean 0.663
+  L4 SSMBloc resid 800549.75  |mix| 531545.69  |mlp|   69.17  dt_bias softplus mean 0.663
+  L5 SWABloc resid 800555.50  |mix|  134.77  |mlp|   37.34  max-head weight on x_k 0.032 (uniform 1/128 = 0.008)  mean top weight 0.179
+  L6 SSMBloc resid 1880366.75  |mix| 1160850.12  |mlp|  150.63  dt_bias softplus mean 0.675
+  L7 SSMBloc resid 304767424.00  |mix| 303974080.00  |mlp|   26.97  dt_bias softplus mean 0.677
+== a4 init  answer nll 7.855  emb norm 16.27
+  L0 SSMBloc resid   16.30  |mix|    0.64  |mlp|    0.69  dt_bias softplus mean 0.692
+  L1 SWABloc resid   16.43  |mix|    1.70  |mlp|    0.66  max-head weight on x_k 0.013 (uniform 1/128 = 0.008)  mean top weight 0.014
+  L2 SSMBloc resid   16.48  |mix|    0.70  |mlp|    0.62  dt_bias softplus mean 0.696
+  L3 SWABloc resid   16.64  |mix|    1.89  |mlp|    0.63  max-head weight on x_k 0.013 (uniform 1/128 = 0.008)  mean top weight 0.014
+  L4 SSMBloc resid   16.68  |mix|    0.67  |mlp|    0.64  dt_bias softplus mean 0.692
+  L5 SWABloc resid   16.81  |mix|    2.05  |mlp|    0.66  max-head weight on x_k 0.012 (uniform 1/128 = 0.008)  mean top weight 0.016
+  L6 SSMBloc resid   16.86  |mix|    0.66  |mlp|    0.65  dt_bias softplus mean 0.699
+  L7 SWABloc resid   16.96  |mix|    2.18  |mlp|    0.69  max-head weight on x_k 0.012 (uniform 1/128 = 0.008)  mean top weight 0.016
+== a4 end  answer nll 2.304  emb norm 7.24
+  L0 SSMBloc resid 7385.57  |mix| 7289.97  |mlp|  144.11  dt_bias softplus mean 0.638
+  L1 SWABloc resid 7458.69  |mix|   70.94  |mlp|  107.85  max-head weight on x_k 0.026 (uniform 1/128 = 0.008)  mean top weight 0.215
+  L2 SSMBloc resid 30263.35  |mix| 24225.41  |mlp|  296.72  dt_bias softplus mean 0.637
+  L3 SWABloc resid 30319.41  |mix|  348.27  |mlp|  164.47  max-head weight on x_k 0.099 (uniform 1/128 = 0.008)  mean top weight 0.307
+  L4 SSMBloc resid 195474.62  |mix| 174312.84  |mlp|   68.05  dt_bias softplus mean 0.646
+  L5 SWABloc resid 195531.22  |mix|  220.23  |mlp|   61.85  max-head weight on x_k 0.044 (uniform 1/128 = 0.008)  mean top weight 0.134
+  L6 SSMBloc resid 40152896.00  |mix| 40037008.00  |mlp|   79.72  dt_bias softplus mean 0.659
+  L7 SWABloc resid 40152912.00  |mix|   60.32  |mlp|   35.07  max-head weight on x_k 0.017 (uniform 1/128 = 0.008)  mean top weight 0.019
+== attn init  answer nll 7.871  emb norm 16.27
+  L0 SWABloc resid   16.39  |mix|    1.70  |mlp|    0.69  max-head weight on x_k 0.013 (uniform 1/128 = 0.008)  mean top weight 0.014
+  L1 SWABloc resid   16.58  |mix|    1.90  |mlp|    0.66  max-head weight on x_k 0.013 (uniform 1/128 = 0.008)  mean top weight 0.014
+  L2 SWABloc resid   16.72  |mix|    2.05  |mlp|    0.60  max-head weight on x_k 0.012 (uniform 1/128 = 0.008)  mean top weight 0.016
+  L3 SWABloc resid   16.81  |mix|    2.14  |mlp|    0.63  max-head weight on x_k 0.012 (uniform 1/128 = 0.008)  mean top weight 0.016
+  L4 SWABloc resid   17.02  |mix|    2.01  |mlp|    0.65  max-head weight on x_k 0.012 (uniform 1/128 = 0.008)  mean top weight 0.014
+  L5 SWABloc resid   17.16  |mix|    2.12  |mlp|    0.64  max-head weight on x_k 0.013 (uniform 1/128 = 0.008)  mean top weight 0.015
+  L6 SWABloc resid   17.38  |mix|    2.12  |mlp|    0.66  max-head weight on x_k 0.012 (uniform 1/128 = 0.008)  mean top weight 0.014
+  L7 SWABloc resid   17.56  |mix|    2.46  |mlp|    0.69  max-head weight on x_k 0.012 (uniform 1/128 = 0.008)  mean top weight 0.013
+== attn end  answer nll 1.500  emb norm 7.53
+  L0 SWABloc resid   67.05  |mix|   52.44  |mlp|   16.04  max-head weight on x_k 0.009 (uniform 1/128 = 0.008)  mean top weight 0.137
+  L1 SWABloc resid   78.03  |mix|   23.34  |mlp|    8.12  max-head weight on x_k 0.007 (uniform 1/128 = 0.008)  mean top weight 0.058
+  L2 SWABloc resid   87.57  |mix|   28.69  |mlp|    4.88  max-head weight on x_k 0.029 (uniform 1/128 = 0.008)  mean top weight 0.067
+  L3 SWABloc resid   95.63  |mix|   22.89  |mlp|    4.64  max-head weight on x_k 0.014 (uniform 1/128 = 0.008)  mean top weight 0.164
+  L4 SWABloc resid  104.16  |mix|   27.77  |mlp|    4.34  max-head weight on x_k 0.047 (uniform 1/128 = 0.008)  mean top weight 0.090
+  L5 SWABloc resid  107.80  |mix|   28.77  |mlp|   11.04  max-head weight on x_k 0.478 (uniform 1/128 = 0.008)  mean top weight 0.483
+  L6 SWABloc resid  122.35  |mix|   41.72  |mlp|   38.27  max-head weight on x_k 0.147 (uniform 1/128 = 0.008)  mean top weight 0.669
+  L7 SWABloc resid  510.60  |mix|   31.16  |mlp|  484.13  max-head weight on x_k 0.250 (uniform 1/128 = 0.008)  mean top weight 0.436
+== rope init  answer nll 7.878  emb norm 16.27
+  L0 RoPESWA resid   16.39  |mix|    1.69  |mlp|    0.69  max-head weight on x_k 0.013 (uniform 1/128 = 0.008)  mean top weight 0.017
+  L1 RoPESWA resid   16.57  |mix|    1.87  |mlp|    0.66  max-head weight on x_k 0.014 (uniform 1/128 = 0.008)  mean top weight 0.017
+  L2 RoPESWA resid   16.70  |mix|    2.04  |mlp|    0.60  max-head weight on x_k 0.012 (uniform 1/128 = 0.008)  mean top weight 0.016
+  L3 RoPESWA resid   16.78  |mix|    2.19  |mlp|    0.63  max-head weight on x_k 0.013 (uniform 1/128 = 0.008)  mean top weight 0.017
+  L4 RoPESWA resid   16.98  |mix|    1.99  |mlp|    0.65  max-head weight on x_k 0.013 (uniform 1/128 = 0.008)  mean top weight 0.016
+  L5 RoPESWA resid   17.12  |mix|    2.11  |mlp|    0.64  max-head weight on x_k 0.013 (uniform 1/128 = 0.008)  mean top weight 0.017
+  L6 RoPESWA resid   17.33  |mix|    2.11  |mlp|    0.65  max-head weight on x_k 0.012 (uniform 1/128 = 0.008)  mean top weight 0.016
+  L7 RoPESWA resid   17.51  |mix|    2.42  |mlp|    0.69  max-head weight on x_k 0.012 (uniform 1/128 = 0.008)  mean top weight 0.016
+== rope end  answer nll 0.000  emb norm 8.40
+  L0 RoPESWA resid  177.17  |mix|   15.03  |mlp|  163.24  max-head weight on x_k 0.021 (uniform 1/128 = 0.008)  mean top weight 0.214
+  L1 RoPESWA resid  275.79  |mix|   80.78  |mlp|   91.96  max-head weight on x_k 0.999 (uniform 1/128 = 0.008)  mean top weight 0.940
+  L2 RoPESWA resid  335.04  |mix|   54.61  |mlp|   73.32  max-head weight on x_k 0.000 (uniform 1/128 = 0.008)  mean top weight 0.908
+  L3 RoPESWA resid  388.03  |mix|   71.26  |mlp|   76.11  max-head weight on x_k 0.051 (uniform 1/128 = 0.008)  mean top weight 0.780
+  L4 RoPESWA resid  487.33  |mix|   54.78  |mlp|  128.35  max-head weight on x_k 0.017 (uniform 1/128 = 0.008)  mean top weight 0.340
+  L5 RoPESWA resid 1290.40  |mix|   18.97  |mlp|  854.02  max-head weight on x_k 0.028 (uniform 1/128 = 0.008)  mean top weight 0.254
+  L6 RoPESWA resid 1335.66  |mix|   72.31  |mlp|   59.64  max-head weight on x_k 0.072 (uniform 1/128 = 0.008)  mean top weight 0.556
+  L7 RoPESWA resid 2177.77  |mix|  101.56  |mlp| 1073.72  max-head weight on x_k 0.103 (uniform 1/128 = 0.008)  mean top weight 0.669
+== a1r init  answer nll 7.852  emb norm 16.27
+  L0 SSMBloc resid   16.30  |mix|    0.64  |mlp|    0.69  dt_bias softplus mean 0.692
+  L1 SSMBloc resid   16.34  |mix|    0.66  |mlp|    0.67  dt_bias softplus mean 0.695
+  L2 SSMBloc resid   16.38  |mix|    0.70  |mlp|    0.62  dt_bias softplus mean 0.696
+  L3 SSMBloc resid   16.37  |mix|    0.70  |mlp|    0.63  dt_bias softplus mean 0.696
+  L4 SSMBloc resid   16.41  |mix|    0.67  |mlp|    0.64  dt_bias softplus mean 0.692
+  L5 RoPESWA resid   16.53  |mix|    1.73  |mlp|    0.66  max-head weight on x_k 0.013 (uniform 1/128 = 0.008)  mean top weight 0.017
+  L6 SSMBloc resid   16.57  |mix|    0.68  |mlp|    0.64  dt_bias softplus mean 0.699
+  L7 SSMBloc resid   16.61  |mix|    0.74  |mlp|    0.69  dt_bias softplus mean 0.698
+== a1r end  answer nll 2.304  emb norm 10.97
+  L0 SSMBloc resid 7795.75  |mix| 7544.17  |mlp|  356.42  dt_bias softplus mean 0.664
+  L1 SSMBloc resid 19179.67  |mix| 11972.71  |mlp|  151.61  dt_bias softplus mean 0.671
+  L2 SSMBloc resid 62677.98  |mix| 46274.46  |mlp|  157.48  dt_bias softplus mean 0.668
+  L3 SSMBloc resid 158146.12  |mix| 98505.03  |mlp|  135.49  dt_bias softplus mean 0.667
+  L4 SSMBloc resid 752567.38  |mix| 611398.19  |mlp|  682.87  dt_bias softplus mean 0.669
+  L5 RoPESWA resid 753137.12  |mix| 4109.29  |mlp|   46.12  max-head weight on x_k 0.005 (uniform 1/128 = 0.008)  mean top weight 0.839
+  L6 SSMBloc resid 1691474.75  |mix| 969438.69  |mlp|   43.90  dt_bias softplus mean 0.676
+  L7 SSMBloc resid 254669792.00  |mix| 253391200.00  |mlp|  393.59  dt_bias softplus mean 0.668
+== a2r init  answer nll 7.864  emb norm 16.27
+  L0 SSMBloc resid   16.30  |mix|    0.64  |mlp|    0.69  dt_bias softplus mean 0.692
+  L1 RoPESWA resid   16.44  |mix|    1.69  |mlp|    0.66  max-head weight on x_k 0.013 (uniform 1/128 = 0.008)  mean top weight 0.017
+  L2 SSMBloc resid   16.48  |mix|    0.70  |mlp|    0.61  dt_bias softplus mean 0.696
+  L3 SSMBloc resid   16.47  |mix|    0.70  |mlp|    0.63  dt_bias softplus mean 0.696
+  L4 SSMBloc resid   16.51  |mix|    0.67  |mlp|    0.64  dt_bias softplus mean 0.692
+  L5 RoPESWA resid   16.67  |mix|    1.84  |mlp|    0.66  max-head weight on x_k 0.013 (uniform 1/128 = 0.008)  mean top weight 0.017
+  L6 SSMBloc resid   16.72  |mix|    0.67  |mlp|    0.65  dt_bias softplus mean 0.699
+  L7 SSMBloc resid   16.76  |mix|    0.74  |mlp|    0.69  dt_bias softplus mean 0.698
+== a2r end  answer nll 2.315  emb norm 11.09
+  L0 SSMBloc resid 9811.79  |mix| 9423.55  |mlp|  473.66  dt_bias softplus mean 0.658
+  L1 RoPESWA resid 9866.70  |mix|  286.59  |mlp|   76.89  max-head weight on x_k 0.062 (uniform 1/128 = 0.008)  mean top weight 0.822
+  L2 SSMBloc resid 10915.99  |mix| 1344.18  |mlp|   96.74  dt_bias softplus mean 0.663
+  L3 SSMBloc resid 20501.54  |mix| 10752.17  |mlp|  107.84  dt_bias softplus mean 0.667
+  L4 SSMBloc resid 127927.98  |mix| 113980.26  |mlp|  115.78  dt_bias softplus mean 0.662
+  L5 RoPESWA resid 128088.05  |mix| 1773.24  |mlp|   41.14  max-head weight on x_k 0.003 (uniform 1/128 = 0.008)  mean top weight 0.868
+  L6 SSMBloc resid 144602.45  |mix| 20230.24  |mlp|   52.85  dt_bias softplus mean 0.671
+  L7 SSMBloc resid 14262159.00  |mix| 14168262.00  |mlp|  560.96  dt_bias softplus mean 0.663
+2026-12-14 18:26:07 exit 0

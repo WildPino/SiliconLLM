@@ -1,0 +1,16 @@
+2026-12-14 15:55:24 start C:\Users\Giorgio\AppData\Local\Programs\Python\Python312\python.exe -u D:/_THINGS/Progetti/SiliconLLM_sparse/benchmarks/sparse_capacity/sc_scan_time.py
+== scan alone, fwd+bwd (median s, peak GiB, min, max)
+B16 Dn512: loop [20.21, 9.106, 20.199, 20.235]
+B16 Dn512: chunk T8 [2.925, 2.446, 2.921, 2.932]
+B16 Dn512: chunk T16 [3.899, 4.321, 3.885, 3.916]
+B16 Dn512: chunk T32 [236.826, 11.446, 236.817, 236.95]
+B4 Dn1024: loop [10.022, 4.613, 9.996, 10.031]
+B4 Dn1024: chunk T8 [1.533, 1.249, 1.531, 1.534]
+B4 Dn1024: chunk T16 [2.184, 2.187, 2.173, 2.225]
+B4 Dn1024: chunk T32 [4.086, 5.749, 4.069, 4.092]
+== a1 step, 16 x 512 tokens (median s, peak GiB, min, max)
+today (loop, block ckpt) [3.504, 9.406, 3.397, 3.692]
+chunk T16, block ckpt [33.819, 4.588, 33.816, 33.881]
+chunk T16, no block ckpt [281.54, 15.273, 281.517, 281.595]
+chunk T32, no block ckpt [717.988, 22.116, 717.966, 798.984]
+2026-12-14 18:25:37 exit 0

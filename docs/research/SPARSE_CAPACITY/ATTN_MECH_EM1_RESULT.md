@@ -1,6 +1,6 @@
-# Test di meccanismo, emendamento 1: gli ibridi non leggono l'ingresso (norme SSM esplose)
+# Test di meccanismo, emendamento 1: gli ibridi non leggono l'ingresso, anche con norme sane
 
-2026-12-14. Protocollo: [ATTN_MECH_PROTOCOL](ATTN_MECH_PROTOCOL.md) §9. Run del 2026-12-12 sul commit fe95df4.
+2026-12-14 (aggiornato a sera). Protocollo: [ATTN_MECH_PROTOCOL](ATTN_MECH_PROTOCOL.md) §9. Run del 2026-12-12 sul commit fe95df4.
 
 ## 1. Cosa dice il run
 
@@ -48,20 +48,32 @@
 - Mescolare testo rallenta l'esplosione ma non la toglie: l'ultimo SSM pesa gia 28 volte l'attenzione.
 - Con la norma, al passo 400 c'e un picco (norma del gradiente 7,8, loss 1,05): da guardare nel pilota lungo.
 
-## 3. Cosa resta aperto
+## 3. Pilota con la norma e tempi dello scan (14-12, `diag/norm_pilot.log`, `diag/scan_time.log`)
 
-- Il test non ha misurato quante attenzioni servono: ha misurato un'instabilita delle uscite SSM su un flusso di sole
-  righe sintetiche. La regola D-R registrata stampa "chiusura confermata", ma a1 non ha provato il nucleo.
-- **Pilota decisivo, in coda dietro un'altra catena GPU:** a1 con la norma, 1.500 passi
-  (`sc_attn_mech_em1_norm_pilot.py`). Un primo lancio e stato fermato al passo 500: il forward con la norma indicizzava
-  lo scan per passo e il backward era ~40 volte piu lento. Al passo 500 nessun segnale, come rope prima del passo 750.
-- La raccomandazione si scrive dopo il pilota:
-  - se a1 con la norma esegue, la norma entra nel nucleo e il test si ripete sugli ibridi (emendamento 2);
-  - se non esegue, il limite e nel nucleo ibrido, e la fase 6 va ripensata intorno all'attenzione.
+- **a1 con RMSNorm prima di out_proj, 1.500 passi:** esatte 0,000 su 2.048 coppie, cifre 0,094-0,100, nome sbagliato
+  uguale. La norma toglie l'esplosione ma non il fallimento: l'ibrido non legge l'ingresso nemmeno con norme sane.
+  Un primo lancio era stato fermato al passo 500 (forward con indicizzazione per passo, backward ~40 volte piu lento).
+- **Quadro:** da zero, a questo budget, eseguono solo i nuclei di sola attenzione (rope 1,000, attn 0,27 per cifra);
+  ogni ibrido con SSM resta al caso, con o senza RoPE e norma. rope fa 3.000 passi in 0,27 h, a1 in 2,78 h.
+- La regola D-R registrata stampa "chiusura confermata"; a1 non ha imparato nemmeno a copiare, quindi la riga dice
+  che l'ibrido non impara da zero qui, non quanto vale il nucleo dopo la fase 4.
+- **Scan a blocchi con ricalcolo (forma con somma segmentata T x T):**
+
+| Misura (mediana di 5) | Ciclo di oggi | Blocchi T 8 | Blocchi T 16 |
+|---|---|---|---|
+| Passo a1 completo, 16 x 512 token | 3,50 s, 9,4 GiB | | 33,8 s, 4,6 GiB |
+| Scan da solo B16 Dn512 (ciclo con indicizzazione) | 20,2 s, 9,1 GiB | 2,9 s, 2,4 GiB | 3,9 s, 4,3 GiB |
+
+  - Nel passo completo la forma a blocchi e ~10 volte piu lenta: il peso T x T per canale e stato (B, T, T, Dn, N)
+    non diventa un prodotto di matrici, perche in Mamba-1 il decadimento e per canale. Mamba-2 lo rende scalare per
+    testa, e per questo la sua forma a blocchi usa le matmul.
+  - Il ciclo da solo e lento per lo stesso difetto di indicizzazione: non e il riferimento; lo e il passo completo.
+  - Le righe senza checkpoint di blocco (15 e 22 GiB) traboccano nella memoria condivisa: non valgono.
+  - Non provata: il ciclo sequenziale di oggi con ricalcolo per blocco (stessa memoria ridotta, tempo atteso ~uguale).
 
 ## 4. File
 
 - Run: `results/sparse_capacity/attn_mech_em1/` (bracci, `mech.log`) e `attn_mech_em1_verdict.txt`.
 - Diagnosi: gli script `sc_attn_mech_em1_*.py` e `sc_attn_mech_core_norms.py`, con i log in `attn_mech_em1/diag/`.
-- Leva dello scan (prototipo, tempi in coda): `sc_scan_chunk.py` (uguale al ciclo entro 1,4e-6 relativo, uscite e
+- Leva dello scan (prototipo): `sc_scan_chunk.py` (uguale al ciclo entro 1,4e-6 relativo, uscite e
   gradienti) e `sc_scan_time.py`.
