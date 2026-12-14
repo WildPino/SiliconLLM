@@ -80,6 +80,46 @@
    ],
    "stderr_tail": "load: special_eos_id is not in special_eog_ids - the tokenizer config may be incorrect\n.................................................................\n",
    "status": "COMPLETE"
+  },
+  "ref/chatwA": {
+   "cmd": [
+    "D:\\_THINGS\\Progetti\\SiliconLLM\\benchmarks\\stage1\\bin\\s1_llama_generate_avx2.exe",
+    "--model",
+    "E:\\SiliconLLM_Artifacts\\campaigns\\chatbot50_20261016\\gguf\\ling-mini-2.0-a810f64-q4_k_m.gguf",
+    "--prompts",
+    "E:\\SiliconLLM_Artifacts\\stage3\\s3g\\chatw\\inputs\\chatwA.tsv",
+    "--out",
+    "E:\\SiliconLLM_Artifacts\\stage3\\s3g\\chatw\\work\\ref\\chatwA",
+    "--threads",
+    "6",
+    "--ubatch",
+    "512",
+    "--max-projected-s",
+    "86400",
+    "--max-new",
+    "256",
+    "--moe-mode",
+    "none",
+    "--stop",
+    "156892,156895"
+   ],
+   "exe_sha256": "29664c03cd00fe18acf19847679fcf533e4d76092a133eb3d8084f1c942c7069",
+   "returncode": 0,
+   "wall_s": 2565.0,
+   "config": [
+    "CONFIG model=E:\\SiliconLLM_Artifacts\\campaigns\\chatbot50_20261016\\gguf\\ling-mini-2.0-a810f64-q4_k_m.gguf n_vocab=157184 items=1909 prompt_tokens=78776 max_new=256 stop=156892,156895 greedy=lowest_id_ties threads=6 ubatch=512 ctx=4096 flash_attn=disabled kv=f16 hook=1 moe_mode=none moe_k=0 moe_p=0.0000 moe_seed=0 moe_mass=0 decode_only=0 override_experts=0 max_projected_s=86400 system_info=[CPU : SSE3 = 1 | SSSE3 = 1 | AVX = 1 | AVX2 = 1 | F16C = 1 | FMA = 1 | BMI2 = 1 | LLAMAFILE = 1 | OPENMP = 1 | REPACK = 1 | ]"
+   ],
+   "moe": [
+    "MOE mode=none k=0 p=0.0000 seed=0 decode_only=0 n_expert_used=8 layers=19 input_tokens=114261 tensors=710486 slots=16752736 kept=16752736 mean_kept=8.0000 decode_slots=5393720 decode_mean_kept=8.0000 misordered=1547729 tokens_seen=2094092"
+   ],
+   "mix": [],
+   "stdout_tail": [
+    "FIRST_ITEM generated=13 wall_s=1.2 projected_s=2257",
+    "MOE mode=none k=0 p=0.0000 seed=0 decode_only=0 n_expert_used=8 layers=19 input_tokens=114261 tensors=710486 slots=16752736 kept=16752736 mean_kept=8.0000 decode_slots=5393720 decode_mean_kept=8.0000 misordered=1547729 tokens_seen=2094092",
+    "DONE items=1909 generated=37394 wall_s=2556.7"
+   ],
+   "stderr_tail": "load: special_eos_id is not in special_eog_ids - the tokenizer config may be incorrect\n.................................................................\n",
+   "status": "COMPLETE"
   }
  }
 }
