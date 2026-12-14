@@ -1,0 +1,8 @@
+rope  aff     : exact 1.000, per digit [1.0, 1.0, 1.0, 1.0], wrong-name 0.000 [0.1162, 0.1143, 0.1074, 0.1021], steps 3000 (capped False) -> executes {'end': 1.0}
+attn  aff     : exact 0.007, per digit [0.271, 0.2788, 0.2788, 0.2749], wrong-name 0.000 [0.0957, 0.105, 0.0991, 0.0962], steps 3000 (capped False) -> not yet {'end': 0.00732421875, 'steps': (2000, 2700), 'exact': (0.0, 0.00390625, 0.03), 'digits13': (0.121, 0.191, 0.055)}
+a2    aff     : exact 0.000, per digit [0.105, 0.1035, 0.1064, 0.2358], wrong-name 0.000 [0.0996, 0.1035, 0.103, 0.0923], steps 3000 (capped False) -> no {'end': 0.0, 'steps': (2000, 2700), 'exact': (0.0, 0.0, 0.03), 'digits13': (0.117, 0.091, 0.047)}
+a1    aff     : exact 0.000, per digit [0.0942, 0.1045, 0.1094, 0.1177], wrong-name 0.000 [0.0942, 0.1045, 0.1094, 0.1177], steps 3000 (capped False) -> no {'end': 0.00048828125, 'steps': (2000, 2700), 'exact': (0.0, 0.0, 0.03), 'digits13': (0.118, 0.09, 0.047)}
+a4    aff     : exact 0.000, per digit [0.0942, 0.1045, 0.1084, 0.1177], wrong-name 0.000 [0.0942, 0.1045, 0.1074, 0.1177], steps 3000 (capped False) -> no {'end': 0.00048828125, 'steps': (2000, 2700), 'exact': (0.0, 0.0, 0.03), 'digits13': (0.117, 0.09, 0.047)}
+big1: not run
+VERDICT: INCOMPLETE (big1 required by the rule and not run)
+D-R AT D256: closure stands (a1 does not execute aff even with the three-part stream)

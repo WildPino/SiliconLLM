@@ -1,0 +1,582 @@
+CONFIG arm = rope
+CONFIG tag = rope
+CONFIG core = {'D': 256, 'L': 8, 'H': 8, 'swa': (0, 1, 2, 3, 4, 5, 6, 7), 'rope': True, 'micro': 16}
+CONFIG mixers = ['rope', 'rope', 'rope', 'rope', 'rope', 'rope', 'rope', 'rope']
+CONFIG params = 9441536
+CONFIG seq = 512
+CONFIG families = ('aff',)
+CONFIG tokens_per_step = 8192
+CONFIG micro = 16
+CONFIG steps = 3000
+CONFIG tokens = 24576000
+CONFIG seed = 0
+CONFIG lr = {'peak': 0.003, 'warmup': 200, 'decay_from': 2700, 'floor': 0.1, 'wd': 0.1, 'betas': (0.9, 0.95), 'clip': 1.0}
+CONFIG cap_h = 0.6
+CONFIG amend = 1
+CONFIG parts = ('mul', 'add', 'full')
+CONFIG git_head = fe95df4acfdaeb082029a4f4a318e4b9fd8c39a1
+CONFIG src_key = 45350b47c1a6072c78ab6c7dcc57141ffc7293e1c0de629ba3ff743f0f9cc836
+CONFIG registered = True
+rope step    50/3000 loss 1.0734 gn 0.53 lr 7.50e-04 wall 0.01 h
+rope step   100/3000 loss 0.7371 gn 0.29 lr 1.50e-03 wall 0.01 h
+rope step   150/3000 loss 0.6988 gn 0.33 lr 2.25e-03 wall 0.01 h
+rope step   200/3000 loss 0.6754 gn 0.31 lr 3.00e-03 wall 0.02 h
+rope step   250/3000 loss 0.6458 gn 0.18 lr 3.00e-03 wall 0.02 h
+rope curve 250: aff 0.000 [0.2617, 0.207, 0.2305, 0.2188]
+rope step   300/3000 loss 0.6426 gn 0.17 lr 3.00e-03 wall 0.03 h
+rope step   350/3000 loss 0.6388 gn 0.17 lr 3.00e-03 wall 0.03 h
+rope step   400/3000 loss 0.6406 gn 0.13 lr 3.00e-03 wall 0.04 h
+rope step   450/3000 loss 0.6206 gn 0.16 lr 3.00e-03 wall 0.04 h
+rope step   500/3000 loss 0.6221 gn 0.19 lr 3.00e-03 wall 0.04 h
+rope curve 500: aff 0.012 [0.3438, 0.3516, 0.3711, 0.3477]
+rope step   550/3000 loss 0.6225 gn 0.14 lr 3.00e-03 wall 0.05 h
+rope step   600/3000 loss 0.5889 gn 0.19 lr 3.00e-03 wall 0.05 h
+rope step   650/3000 loss 0.5623 gn 0.19 lr 3.00e-03 wall 0.06 h
+rope step   700/3000 loss 0.5379 gn 0.22 lr 3.00e-03 wall 0.06 h
+rope step   750/3000 loss 0.5415 gn 0.67 lr 3.00e-03 wall 0.07 h
+rope curve 750: aff 0.195 [0.6836, 0.6484, 0.5703, 0.6289]
+rope step   800/3000 loss 0.5602 gn 1.09 lr 3.00e-03 wall 0.07 h
+rope step   850/3000 loss 0.5391 gn 0.14 lr 3.00e-03 wall 0.08 h
+rope step   900/3000 loss 0.5210 gn 0.14 lr 3.00e-03 wall 0.08 h
+rope step   950/3000 loss 0.5244 gn 0.62 lr 3.00e-03 wall 0.08 h
+rope step  1000/3000 loss 0.5091 gn 0.13 lr 3.00e-03 wall 0.09 h
+rope curve 1000: aff 0.633 [0.8984, 0.8984, 0.8906, 0.8867]
+rope step  1050/3000 loss 0.5088 gn 0.12 lr 3.00e-03 wall 0.09 h
+rope step  1100/3000 loss 0.5108 gn 0.36 lr 3.00e-03 wall 0.10 h
+rope step  1150/3000 loss 0.5097 gn 0.10 lr 3.00e-03 wall 0.10 h
+rope step  1200/3000 loss 0.5244 gn 0.16 lr 3.00e-03 wall 0.11 h
+rope step  1250/3000 loss 0.5123 gn 0.12 lr 3.00e-03 wall 0.11 h
+rope curve 1250: aff 0.922 [0.9648, 0.9922, 0.9805, 0.9844]
+rope step  1300/3000 loss 0.5157 gn 0.12 lr 3.00e-03 wall 0.11 h
+rope step  1350/3000 loss 0.5176 gn 0.11 lr 3.00e-03 wall 0.12 h
+rope step  1400/3000 loss 0.5022 gn 0.10 lr 3.00e-03 wall 0.12 h
+rope step  1450/3000 loss 0.5147 gn 0.10 lr 3.00e-03 wall 0.13 h
+rope step  1500/3000 loss 0.5183 gn 0.08 lr 3.00e-03 wall 0.13 h
+rope curve 1500: aff 0.977 [0.9922, 0.9961, 0.9961, 0.9922]
+rope step  1550/3000 loss 0.5093 gn 0.08 lr 3.00e-03 wall 0.14 h
+rope step  1600/3000 loss 0.5118 gn 0.06 lr 3.00e-03 wall 0.14 h
+rope step  1650/3000 loss 0.5176 gn 0.05 lr 3.00e-03 wall 0.14 h
+rope step  1700/3000 loss 0.5209 gn 0.09 lr 3.00e-03 wall 0.15 h
+rope step  1750/3000 loss 0.5157 gn 0.11 lr 3.00e-03 wall 0.15 h
+rope curve 1750: aff 0.984 [1.0, 0.9883, 1.0, 0.9961]
+rope step  1800/3000 loss 0.5027 gn 0.10 lr 3.00e-03 wall 0.16 h
+rope step  1850/3000 loss 0.5135 gn 0.09 lr 3.00e-03 wall 0.16 h
+rope step  1900/3000 loss 0.5174 gn 0.06 lr 3.00e-03 wall 0.17 h
+rope step  1950/3000 loss 0.5125 gn 0.07 lr 3.00e-03 wall 0.17 h
+rope step  2000/3000 loss 0.5036 gn 0.06 lr 3.00e-03 wall 0.18 h
+rope curve 2000: aff 0.988 [1.0, 0.9883, 1.0, 1.0]
+rope step  2050/3000 loss 0.4957 gn 0.07 lr 3.00e-03 wall 0.18 h
+rope step  2100/3000 loss 0.5100 gn 0.06 lr 3.00e-03 wall 0.18 h
+rope step  2150/3000 loss 0.5011 gn 0.04 lr 3.00e-03 wall 0.19 h
+rope step  2200/3000 loss 0.5134 gn 0.05 lr 3.00e-03 wall 0.19 h
+rope step  2250/3000 loss 0.5011 gn 0.07 lr 3.00e-03 wall 0.20 h
+rope curve 2250: aff 0.945 [0.9883, 0.9922, 1.0, 0.9648]
+rope step  2300/3000 loss 0.5104 gn 0.05 lr 3.00e-03 wall 0.20 h
+rope step  2350/3000 loss 0.5052 gn 0.04 lr 3.00e-03 wall 0.21 h
+rope step  2400/3000 loss 0.5163 gn 0.05 lr 3.00e-03 wall 0.21 h
+rope step  2450/3000 loss 0.5120 gn 0.03 lr 3.00e-03 wall 0.21 h
+rope step  2500/3000 loss 0.4996 gn 0.04 lr 3.00e-03 wall 0.22 h
+rope curve 2500: aff 0.973 [1.0, 0.9883, 0.9883, 0.9961]
+rope step  2550/3000 loss 0.4994 gn 0.06 lr 3.00e-03 wall 0.22 h
+rope step  2600/3000 loss 0.5090 gn 0.05 lr 3.00e-03 wall 0.23 h
+rope step  2650/3000 loss 0.5028 gn 0.05 lr 3.00e-03 wall 0.23 h
+rope step  2700/3000 loss 0.5047 gn 0.04 lr 3.00e-03 wall 0.24 h
+rope curve 2700: aff 0.941 [0.9609, 0.9961, 1.0, 0.9844]
+rope step  2750/3000 loss 0.4980 gn 0.03 lr 2.55e-03 wall 0.24 h
+rope curve 2750: aff 1.000 [1.0, 1.0, 1.0, 1.0]
+rope step  2800/3000 loss 0.5182 gn 0.05 lr 2.10e-03 wall 0.25 h
+rope step  2850/3000 loss 0.5066 gn 0.04 lr 1.65e-03 wall 0.25 h
+rope step  2900/3000 loss 0.4987 gn 0.02 lr 1.20e-03 wall 0.25 h
+rope step  2950/3000 loss 0.5047 gn 0.03 lr 7.50e-04 wall 0.26 h
+rope step  3000/3000 loss 0.5104 gn 0.03 lr 3.00e-04 wall 0.26 h
+rope curve 3000: aff 1.000 [1.0, 1.0, 1.0, 1.0]
+RESULT {"arm": "rope", "tag": "rope", "peak": 0.003, "steps": 3000, "capped": false, "wall_hours": 0.27070253637101915, "git_head": "fe95df4acfdaeb082029a4f4a318e4b9fd8c39a1", "src_key": "45350b47c1a6072c78ab6c7dcc57141ffc7293e1c0de629ba3ff743f0f9cc836", "registered": true, "lines": {"aff": 600586}, "parts": {"full": 200218, "mul": 199549, "add": 200819}, "aff": {"acc": 1.0, "n": 2048, "digit": [1.0, 1.0, 1.0, 1.0], "ctl_wrong_name": 0.00048828125, "ctl_wrong_name_digit": [0.1162, 0.1143, 0.1074, 0.1021]}}
+CONFIG arm = attn
+CONFIG tag = attn
+CONFIG core = {'D': 256, 'L': 8, 'H': 8, 'swa': (0, 1, 2, 3, 4, 5, 6, 7), 'micro': 16}
+CONFIG mixers = ['attn', 'attn', 'attn', 'attn', 'attn', 'attn', 'attn', 'attn']
+CONFIG params = 9441536
+CONFIG seq = 512
+CONFIG families = ('aff',)
+CONFIG tokens_per_step = 8192
+CONFIG micro = 16
+CONFIG steps = 3000
+CONFIG tokens = 24576000
+CONFIG seed = 0
+CONFIG lr = {'peak': 0.003, 'warmup': 200, 'decay_from': 2700, 'floor': 0.1, 'wd': 0.1, 'betas': (0.9, 0.95), 'clip': 1.0}
+CONFIG cap_h = 0.6
+CONFIG amend = 1
+CONFIG parts = ('mul', 'add', 'full')
+CONFIG git_head = fe95df4acfdaeb082029a4f4a318e4b9fd8c39a1
+CONFIG src_key = 45350b47c1a6072c78ab6c7dcc57141ffc7293e1c0de629ba3ff743f0f9cc836
+CONFIG registered = True
+attn step    50/3000 loss 1.5794 gn 0.75 lr 7.50e-04 wall 0.00 h
+attn step   100/3000 loss 1.5529 gn 2.55 lr 1.50e-03 wall 0.01 h
+attn step   150/3000 loss 1.2187 gn 1.10 lr 2.25e-03 wall 0.01 h
+attn step   200/3000 loss 1.1478 gn 1.89 lr 3.00e-03 wall 0.02 h
+attn step   250/3000 loss 1.0957 gn 1.94 lr 3.00e-03 wall 0.02 h
+attn curve 250: aff 0.000 [0.0977, 0.0859, 0.0938, 0.0]
+attn step   300/3000 loss 1.0892 gn 2.18 lr 3.00e-03 wall 0.03 h
+attn step   350/3000 loss 0.9596 gn 0.39 lr 3.00e-03 wall 0.03 h
+attn step   400/3000 loss 1.0365 gn 0.65 lr 3.00e-03 wall 0.03 h
+attn step   450/3000 loss 0.8927 gn 0.49 lr 3.00e-03 wall 0.04 h
+attn step   500/3000 loss 0.8510 gn 0.32 lr 3.00e-03 wall 0.04 h
+attn curve 500: aff 0.000 [0.0898, 0.082, 0.0938, 0.1055]
+attn step   550/3000 loss 0.8829 gn 0.53 lr 3.00e-03 wall 0.05 h
+attn step   600/3000 loss 0.8292 gn 0.26 lr 3.00e-03 wall 0.05 h
+attn step   650/3000 loss 0.8116 gn 0.40 lr 3.00e-03 wall 0.05 h
+attn step   700/3000 loss 0.8328 gn 0.45 lr 3.00e-03 wall 0.06 h
+attn step   750/3000 loss 0.8789 gn 1.38 lr 3.00e-03 wall 0.06 h
+attn curve 750: aff 0.000 [0.0898, 0.1016, 0.1367, 0.1523]
+attn step   800/3000 loss 0.7543 gn 0.28 lr 3.00e-03 wall 0.07 h
+attn step   850/3000 loss 0.7520 gn 0.16 lr 3.00e-03 wall 0.07 h
+attn step   900/3000 loss 0.7475 gn 0.16 lr 3.00e-03 wall 0.07 h
+attn step   950/3000 loss 0.7399 gn 0.25 lr 3.00e-03 wall 0.08 h
+attn step  1000/3000 loss 0.7528 gn 0.43 lr 3.00e-03 wall 0.08 h
+attn curve 1000: aff 0.000 [0.1133, 0.1016, 0.1367, 0.1484]
+attn step  1050/3000 loss 0.7355 gn 0.33 lr 3.00e-03 wall 0.09 h
+attn step  1100/3000 loss 0.7889 gn 1.15 lr 3.00e-03 wall 0.09 h
+attn step  1150/3000 loss 0.7323 gn 0.19 lr 3.00e-03 wall 0.09 h
+attn step  1200/3000 loss 0.7620 gn 0.27 lr 3.00e-03 wall 0.10 h
+attn step  1250/3000 loss 0.7358 gn 0.18 lr 3.00e-03 wall 0.10 h
+attn curve 1250: aff 0.000 [0.0781, 0.0938, 0.0859, 0.1133]
+attn step  1300/3000 loss 0.7449 gn 0.21 lr 3.00e-03 wall 0.11 h
+attn step  1350/3000 loss 0.8066 gn 2.35 lr 3.00e-03 wall 0.11 h
+attn step  1400/3000 loss 0.7187 gn 0.12 lr 3.00e-03 wall 0.11 h
+attn step  1450/3000 loss 0.7295 gn 0.11 lr 3.00e-03 wall 0.12 h
+attn step  1500/3000 loss 0.7492 gn 0.16 lr 3.00e-03 wall 0.12 h
+attn curve 1500: aff 0.000 [0.1133, 0.1016, 0.1367, 0.1484]
+attn step  1550/3000 loss 0.7290 gn 0.11 lr 3.00e-03 wall 0.13 h
+attn step  1600/3000 loss 0.7311 gn 0.08 lr 3.00e-03 wall 0.13 h
+attn step  1650/3000 loss 0.7423 gn 0.14 lr 3.00e-03 wall 0.13 h
+attn step  1700/3000 loss 0.7393 gn 0.14 lr 3.00e-03 wall 0.14 h
+attn step  1750/3000 loss 0.7309 gn 0.14 lr 3.00e-03 wall 0.14 h
+attn curve 1750: aff 0.000 [0.1172, 0.0938, 0.1367, 0.1289]
+attn step  1800/3000 loss 0.7183 gn 0.12 lr 3.00e-03 wall 0.15 h
+attn step  1850/3000 loss 0.7482 gn 0.24 lr 3.00e-03 wall 0.15 h
+attn step  1900/3000 loss 0.7425 gn 0.09 lr 3.00e-03 wall 0.15 h
+attn step  1950/3000 loss 0.7376 gn 0.14 lr 3.00e-03 wall 0.16 h
+attn step  2000/3000 loss 0.7212 gn 0.10 lr 3.00e-03 wall 0.16 h
+attn curve 2000: aff 0.000 [0.125, 0.1367, 0.1016, 0.1055]
+attn step  2050/3000 loss 0.7342 gn 0.26 lr 3.00e-03 wall 0.17 h
+attn step  2100/3000 loss 0.7222 gn 0.07 lr 3.00e-03 wall 0.17 h
+attn step  2150/3000 loss 0.7150 gn 0.07 lr 3.00e-03 wall 0.17 h
+attn step  2200/3000 loss 0.7285 gn 0.06 lr 3.00e-03 wall 0.18 h
+attn step  2250/3000 loss 0.7140 gn 0.08 lr 3.00e-03 wall 0.18 h
+attn curve 2250: aff 0.000 [0.0938, 0.0859, 0.125, 0.1719]
+attn step  2300/3000 loss 0.7196 gn 0.09 lr 3.00e-03 wall 0.19 h
+attn step  2350/3000 loss 0.7100 gn 0.08 lr 3.00e-03 wall 0.19 h
+attn step  2400/3000 loss 0.7202 gn 0.09 lr 3.00e-03 wall 0.20 h
+attn step  2450/3000 loss 0.7076 gn 0.06 lr 3.00e-03 wall 0.20 h
+attn step  2500/3000 loss 0.6900 gn 0.13 lr 3.00e-03 wall 0.20 h
+attn curve 2500: aff 0.000 [0.1289, 0.1016, 0.1133, 0.125]
+attn step  2550/3000 loss 0.6845 gn 0.08 lr 3.00e-03 wall 0.21 h
+attn step  2600/3000 loss 0.6872 gn 0.12 lr 3.00e-03 wall 0.21 h
+attn step  2650/3000 loss 0.6723 gn 0.12 lr 3.00e-03 wall 0.22 h
+attn step  2700/3000 loss 0.6559 gn 0.11 lr 3.00e-03 wall 0.22 h
+attn curve 2700: aff 0.004 [0.2422, 0.1094, 0.2227, 0.2734]
+attn step  2750/3000 loss 0.6499 gn 0.39 lr 2.55e-03 wall 0.22 h
+attn curve 2750: aff 0.000 [0.2109, 0.1562, 0.1992, 0.1953]
+attn step  2800/3000 loss 0.6538 gn 0.06 lr 2.10e-03 wall 0.23 h
+attn step  2850/3000 loss 0.6389 gn 0.08 lr 1.65e-03 wall 0.23 h
+attn step  2900/3000 loss 0.6309 gn 0.05 lr 1.20e-03 wall 0.24 h
+attn step  2950/3000 loss 0.6348 gn 0.05 lr 7.50e-04 wall 0.24 h
+attn step  3000/3000 loss 0.6356 gn 0.05 lr 3.00e-04 wall 0.24 h
+attn curve 3000: aff 0.004 [0.2461, 0.3281, 0.2617, 0.2773]
+RESULT {"arm": "attn", "tag": "attn", "peak": 0.003, "steps": 3000, "capped": false, "wall_hours": 0.25188752783669366, "git_head": "fe95df4acfdaeb082029a4f4a318e4b9fd8c39a1", "src_key": "45350b47c1a6072c78ab6c7dcc57141ffc7293e1c0de629ba3ff743f0f9cc836", "registered": true, "lines": {"aff": 600586}, "parts": {"full": 200218, "mul": 199549, "add": 200819}, "aff": {"acc": 0.00732421875, "n": 2048, "digit": [0.271, 0.2788, 0.2788, 0.2749], "ctl_wrong_name": 0.0, "ctl_wrong_name_digit": [0.0957, 0.105, 0.0991, 0.0962]}}
+CONFIG arm = a2
+CONFIG tag = a2
+CONFIG core = {'D': 256, 'L': 8, 'H': 8, 'swa': (1, 5), 'micro': 16}
+CONFIG mixers = ['ssm', 'attn', 'ssm', 'ssm', 'ssm', 'attn', 'ssm', 'ssm']
+CONFIG params = 10705856
+CONFIG seq = 512
+CONFIG families = ('aff',)
+CONFIG tokens_per_step = 8192
+CONFIG micro = 16
+CONFIG steps = 3000
+CONFIG tokens = 24576000
+CONFIG seed = 0
+CONFIG lr = {'peak': 0.003, 'warmup': 200, 'decay_from': 2700, 'floor': 0.1, 'wd': 0.1, 'betas': (0.9, 0.95), 'clip': 1.0}
+CONFIG cap_h = 3.5
+CONFIG amend = 1
+CONFIG parts = ('mul', 'add', 'full')
+CONFIG git_head = fe95df4acfdaeb082029a4f4a318e4b9fd8c39a1
+CONFIG src_key = 45350b47c1a6072c78ab6c7dcc57141ffc7293e1c0de629ba3ff743f0f9cc836
+CONFIG registered = True
+a2 step    50/3000 loss 0.8222 gn 0.38 lr 7.50e-04 wall 0.05 h
+a2 step   100/3000 loss 0.7300 gn 0.31 lr 1.50e-03 wall 0.10 h
+a2 step   150/3000 loss 0.7269 gn 0.19 lr 2.25e-03 wall 0.14 h
+a2 step   200/3000 loss 0.8041 gn 0.85 lr 3.00e-03 wall 0.18 h
+a2 step   250/3000 loss 0.7297 gn 0.27 lr 3.00e-03 wall 0.23 h
+a2 curve 250: aff 0.000 [0.1133, 0.1016, 0.1367, 0.1602]
+a2 step   300/3000 loss 0.7228 gn 0.24 lr 3.00e-03 wall 0.28 h
+a2 step   350/3000 loss 0.7218 gn 0.17 lr 3.00e-03 wall 0.33 h
+a2 step   400/3000 loss 0.7279 gn 0.23 lr 3.00e-03 wall 0.37 h
+a2 step   450/3000 loss 0.7164 gn 0.34 lr 3.00e-03 wall 0.41 h
+a2 step   500/3000 loss 0.7183 gn 0.15 lr 3.00e-03 wall 0.46 h
+a2 curve 500: aff 0.000 [0.0898, 0.0938, 0.0742, 0.0547]
+a2 step   550/3000 loss 0.7250 gn 0.12 lr 3.00e-03 wall 0.51 h
+a2 step   600/3000 loss 0.7208 gn 0.18 lr 3.00e-03 wall 0.55 h
+a2 step   650/3000 loss 0.7195 gn 0.19 lr 3.00e-03 wall 0.60 h
+a2 step   700/3000 loss 0.7187 gn 0.13 lr 3.00e-03 wall 0.64 h
+a2 step   750/3000 loss 0.7111 gn 0.08 lr 3.00e-03 wall 0.69 h
+a2 curve 750: aff 0.000 [0.0898, 0.0938, 0.0742, 0.0547]
+a2 step   800/3000 loss 0.7167 gn 0.12 lr 3.00e-03 wall 0.75 h
+a2 step   850/3000 loss 0.7272 gn 0.09 lr 3.00e-03 wall 0.79 h
+a2 step   900/3000 loss 0.7204 gn 0.13 lr 3.00e-03 wall 0.84 h
+a2 step   950/3000 loss 0.7157 gn 0.15 lr 3.00e-03 wall 0.88 h
+a2 step  1000/3000 loss 0.7146 gn 0.09 lr 3.00e-03 wall 0.93 h
+a2 curve 1000: aff 0.000 [0.1133, 0.1016, 0.1367, 0.1484]
+a2 step  1050/3000 loss 0.7124 gn 0.11 lr 3.00e-03 wall 0.98 h
+a2 step  1100/3000 loss 0.7146 gn 0.07 lr 3.00e-03 wall 1.02 h
+a2 step  1150/3000 loss 0.7186 gn 0.08 lr 3.00e-03 wall 1.07 h
+a2 step  1200/3000 loss 0.7269 gn 0.12 lr 3.00e-03 wall 1.11 h
+a2 step  1250/3000 loss 0.7203 gn 0.09 lr 3.00e-03 wall 1.15 h
+a2 curve 1250: aff 0.000 [0.1055, 0.0742, 0.1133, 0.1016]
+a2 step  1300/3000 loss 0.7244 gn 0.13 lr 3.00e-03 wall 1.21 h
+a2 step  1350/3000 loss 0.7275 gn 0.09 lr 3.00e-03 wall 1.25 h
+a2 step  1400/3000 loss 0.7118 gn 0.10 lr 3.00e-03 wall 1.29 h
+a2 step  1450/3000 loss 0.7263 gn 0.08 lr 3.00e-03 wall 1.33 h
+a2 step  1500/3000 loss 0.7298 gn 0.08 lr 3.00e-03 wall 1.37 h
+a2 curve 1500: aff 0.000 [0.0742, 0.1016, 0.0859, 0.1211]
+a2 step  1550/3000 loss 0.7221 gn 0.14 lr 3.00e-03 wall 1.41 h
+a2 step  1600/3000 loss 0.7250 gn 0.07 lr 3.00e-03 wall 1.45 h
+a2 step  1650/3000 loss 0.7307 gn 0.06 lr 3.00e-03 wall 1.49 h
+a2 step  1700/3000 loss 0.7323 gn 0.08 lr 3.00e-03 wall 1.53 h
+a2 step  1750/3000 loss 0.7257 gn 0.09 lr 3.00e-03 wall 1.57 h
+a2 curve 1750: aff 0.000 [0.1133, 0.1016, 0.1367, 0.1484]
+a2 step  1800/3000 loss 0.7137 gn 0.09 lr 3.00e-03 wall 1.62 h
+a2 step  1850/3000 loss 0.7250 gn 0.08 lr 3.00e-03 wall 1.66 h
+a2 step  1900/3000 loss 0.7292 gn 0.06 lr 3.00e-03 wall 1.69 h
+a2 step  1950/3000 loss 0.7294 gn 0.10 lr 3.00e-03 wall 1.73 h
+a2 step  2000/3000 loss 0.7157 gn 0.06 lr 3.00e-03 wall 1.77 h
+a2 curve 2000: aff 0.000 [0.1133, 0.1016, 0.1367, 0.1484]
+a2 step  2050/3000 loss 0.7089 gn 0.07 lr 3.00e-03 wall 1.82 h
+a2 step  2100/3000 loss 0.7217 gn 0.07 lr 3.00e-03 wall 1.86 h
+a2 step  2150/3000 loss 0.7167 gn 0.07 lr 3.00e-03 wall 1.90 h
+a2 step  2200/3000 loss 0.7261 gn 0.06 lr 3.00e-03 wall 1.94 h
+a2 step  2250/3000 loss 0.7136 gn 0.05 lr 3.00e-03 wall 1.98 h
+a2 curve 2250: aff 0.000 [0.0938, 0.1289, 0.0938, 0.0977]
+a2 step  2300/3000 loss 0.7236 gn 0.07 lr 3.00e-03 wall 2.02 h
+a2 step  2350/3000 loss 0.7178 gn 0.05 lr 3.00e-03 wall 2.06 h
+a2 step  2400/3000 loss 0.7295 gn 0.08 lr 3.00e-03 wall 2.10 h
+a2 step  2450/3000 loss 0.7193 gn 0.07 lr 3.00e-03 wall 2.14 h
+a2 step  2500/3000 loss 0.7102 gn 0.10 lr 3.00e-03 wall 2.18 h
+a2 curve 2500: aff 0.000 [0.0859, 0.1016, 0.082, 0.1523]
+a2 step  2550/3000 loss 0.7004 gn 0.06 lr 3.00e-03 wall 2.22 h
+a2 step  2600/3000 loss 0.7096 gn 0.05 lr 3.00e-03 wall 2.26 h
+a2 step  2650/3000 loss 0.7089 gn 0.08 lr 3.00e-03 wall 2.30 h
+a2 step  2700/3000 loss 0.7026 gn 0.04 lr 3.00e-03 wall 2.34 h
+a2 curve 2700: aff 0.000 [0.0859, 0.1055, 0.082, 0.1797]
+a2 step  2750/3000 loss 0.7007 gn 0.04 lr 2.55e-03 wall 2.38 h
+a2 curve 2750: aff 0.000 [0.082, 0.0938, 0.082, 0.1484]
+a2 step  2800/3000 loss 0.7186 gn 0.08 lr 2.10e-03 wall 2.42 h
+a2 step  2850/3000 loss 0.7028 gn 0.06 lr 1.65e-03 wall 2.46 h
+a2 step  2900/3000 loss 0.6873 gn 0.04 lr 1.20e-03 wall 2.50 h
+a2 step  2950/3000 loss 0.6960 gn 0.05 lr 7.50e-04 wall 2.54 h
+a2 step  3000/3000 loss 0.6965 gn 0.06 lr 3.00e-04 wall 2.58 h
+a2 curve 3000: aff 0.000 [0.1211, 0.1016, 0.0938, 0.25]
+RESULT {"arm": "a2", "tag": "a2", "peak": 0.003, "steps": 3000, "capped": false, "wall_hours": 2.62160922533936, "git_head": "fe95df4acfdaeb082029a4f4a318e4b9fd8c39a1", "src_key": "45350b47c1a6072c78ab6c7dcc57141ffc7293e1c0de629ba3ff743f0f9cc836", "registered": true, "lines": {"aff": 600586}, "parts": {"full": 200218, "mul": 199549, "add": 200819}, "aff": {"acc": 0.0, "n": 2048, "digit": [0.105, 0.1035, 0.1064, 0.2358], "ctl_wrong_name": 0.0, "ctl_wrong_name_digit": [0.0996, 0.1035, 0.103, 0.0923]}}
+CONFIG arm = a1
+CONFIG tag = a1
+CONFIG core = {'D': 256, 'L': 8, 'H': 8, 'swa': (5,), 'micro': 16}
+CONFIG mixers = ['ssm', 'ssm', 'ssm', 'ssm', 'ssm', 'attn', 'ssm', 'ssm']
+CONFIG params = 10916576
+CONFIG seq = 512
+CONFIG families = ('aff',)
+CONFIG tokens_per_step = 8192
+CONFIG micro = 16
+CONFIG steps = 3000
+CONFIG tokens = 24576000
+CONFIG seed = 0
+CONFIG lr = {'peak': 0.003, 'warmup': 200, 'decay_from': 2700, 'floor': 0.1, 'wd': 0.1, 'betas': (0.9, 0.95), 'clip': 1.0}
+CONFIG cap_h = 4.0
+CONFIG amend = 1
+CONFIG parts = ('mul', 'add', 'full')
+CONFIG git_head = fe95df4acfdaeb082029a4f4a318e4b9fd8c39a1
+CONFIG src_key = 45350b47c1a6072c78ab6c7dcc57141ffc7293e1c0de629ba3ff743f0f9cc836
+CONFIG registered = True
+a1 step    50/3000 loss 0.8279 gn 0.34 lr 7.50e-04 wall 0.05 h
+a1 step   100/3000 loss 0.7312 gn 0.32 lr 1.50e-03 wall 0.09 h
+a1 step   150/3000 loss 0.7326 gn 0.30 lr 2.25e-03 wall 0.14 h
+a1 step   200/3000 loss 0.7433 gn 1.86 lr 3.00e-03 wall 0.18 h
+a1 step   250/3000 loss 0.7287 gn 0.25 lr 3.00e-03 wall 0.23 h
+a1 curve 250: aff 0.000 [0.1133, 0.0742, 0.1211, 0.1055]
+a1 step   300/3000 loss 0.7229 gn 0.26 lr 3.00e-03 wall 0.28 h
+a1 step   350/3000 loss 0.7221 gn 0.20 lr 3.00e-03 wall 0.32 h
+a1 step   400/3000 loss 0.7285 gn 0.21 lr 3.00e-03 wall 0.36 h
+a1 step   450/3000 loss 0.7161 gn 0.26 lr 3.00e-03 wall 0.41 h
+a1 step   500/3000 loss 0.7190 gn 0.16 lr 3.00e-03 wall 0.45 h
+a1 curve 500: aff 0.000 [0.0898, 0.0938, 0.0742, 0.0547]
+a1 step   550/3000 loss 0.7254 gn 0.13 lr 3.00e-03 wall 0.50 h
+a1 step   600/3000 loss 0.7218 gn 0.18 lr 3.00e-03 wall 0.55 h
+a1 step   650/3000 loss 0.7176 gn 0.17 lr 3.00e-03 wall 0.59 h
+a1 step   700/3000 loss 0.7185 gn 0.11 lr 3.00e-03 wall 0.63 h
+a1 step   750/3000 loss 0.7110 gn 0.10 lr 3.00e-03 wall 0.68 h
+a1 curve 750: aff 0.000 [0.0898, 0.0938, 0.0742, 0.0547]
+a1 step   800/3000 loss 0.7165 gn 0.11 lr 3.00e-03 wall 0.73 h
+a1 step   850/3000 loss 0.7268 gn 0.10 lr 3.00e-03 wall 0.77 h
+a1 step   900/3000 loss 0.7200 gn 0.13 lr 3.00e-03 wall 0.81 h
+a1 step   950/3000 loss 0.7160 gn 0.14 lr 3.00e-03 wall 0.86 h
+a1 step  1000/3000 loss 0.7137 gn 0.09 lr 3.00e-03 wall 0.91 h
+a1 curve 1000: aff 0.000 [0.1094, 0.0859, 0.1406, 0.1016]
+a1 step  1050/3000 loss 0.7118 gn 0.10 lr 3.00e-03 wall 0.96 h
+a1 step  1100/3000 loss 0.7138 gn 0.06 lr 3.00e-03 wall 1.01 h
+a1 step  1150/3000 loss 0.7188 gn 0.07 lr 3.00e-03 wall 1.05 h
+a1 step  1200/3000 loss 0.7271 gn 0.09 lr 3.00e-03 wall 1.10 h
+a1 step  1250/3000 loss 0.7198 gn 0.08 lr 3.00e-03 wall 1.14 h
+a1 curve 1250: aff 0.000 [0.0859, 0.1016, 0.082, 0.1133]
+a1 step  1300/3000 loss 0.7245 gn 0.12 lr 3.00e-03 wall 1.19 h
+a1 step  1350/3000 loss 0.7273 gn 0.08 lr 3.00e-03 wall 1.24 h
+a1 step  1400/3000 loss 0.7120 gn 0.10 lr 3.00e-03 wall 1.28 h
+a1 step  1450/3000 loss 0.7232 gn 0.08 lr 3.00e-03 wall 1.33 h
+a1 step  1500/3000 loss 0.7301 gn 0.07 lr 3.00e-03 wall 1.37 h
+a1 curve 1500: aff 0.000 [0.1211, 0.1055, 0.1055, 0.1211]
+a1 step  1550/3000 loss 0.7203 gn 0.10 lr 3.00e-03 wall 1.42 h
+a1 step  1600/3000 loss 0.7242 gn 0.06 lr 3.00e-03 wall 1.46 h
+a1 step  1650/3000 loss 0.7291 gn 0.06 lr 3.00e-03 wall 1.51 h
+a1 step  1700/3000 loss 0.7322 gn 0.07 lr 3.00e-03 wall 1.55 h
+a1 step  1750/3000 loss 0.7256 gn 0.08 lr 3.00e-03 wall 1.60 h
+a1 curve 1750: aff 0.000 [0.1133, 0.1016, 0.1367, 0.1484]
+a1 step  1800/3000 loss 0.7133 gn 0.08 lr 3.00e-03 wall 1.65 h
+a1 step  1850/3000 loss 0.7251 gn 0.07 lr 3.00e-03 wall 1.69 h
+a1 step  1900/3000 loss 0.7285 gn 0.06 lr 3.00e-03 wall 1.73 h
+a1 step  1950/3000 loss 0.7257 gn 0.07 lr 3.00e-03 wall 1.78 h
+a1 step  2000/3000 loss 0.7155 gn 0.06 lr 3.00e-03 wall 1.82 h
+a1 curve 2000: aff 0.000 [0.0898, 0.1289, 0.1367, 0.1484]
+a1 step  2050/3000 loss 0.7087 gn 0.06 lr 3.00e-03 wall 1.87 h
+a1 step  2100/3000 loss 0.7217 gn 0.07 lr 3.00e-03 wall 1.91 h
+a1 step  2150/3000 loss 0.7180 gn 0.06 lr 3.00e-03 wall 1.96 h
+a1 step  2200/3000 loss 0.7259 gn 0.06 lr 3.00e-03 wall 2.00 h
+a1 step  2250/3000 loss 0.7135 gn 0.04 lr 3.00e-03 wall 2.05 h
+a1 curve 2250: aff 0.000 [0.0938, 0.082, 0.0938, 0.0977]
+a1 step  2300/3000 loss 0.7257 gn 0.08 lr 3.00e-03 wall 2.10 h
+a1 step  2350/3000 loss 0.7193 gn 0.06 lr 3.00e-03 wall 2.14 h
+a1 step  2400/3000 loss 0.7275 gn 0.06 lr 3.00e-03 wall 2.18 h
+a1 step  2450/3000 loss 0.7254 gn 0.06 lr 3.00e-03 wall 2.23 h
+a1 step  2500/3000 loss 0.7106 gn 0.04 lr 3.00e-03 wall 2.27 h
+a1 curve 2500: aff 0.000 [0.0859, 0.1016, 0.082, 0.1133]
+a1 step  2550/3000 loss 0.7124 gn 0.06 lr 3.00e-03 wall 2.32 h
+a1 step  2600/3000 loss 0.7210 gn 0.05 lr 3.00e-03 wall 2.37 h
+a1 step  2650/3000 loss 0.7192 gn 0.07 lr 3.00e-03 wall 2.41 h
+a1 step  2700/3000 loss 0.7157 gn 0.04 lr 3.00e-03 wall 2.45 h
+a1 curve 2700: aff 0.000 [0.0859, 0.1016, 0.082, 0.1133]
+a1 step  2750/3000 loss 0.7135 gn 0.10 lr 2.55e-03 wall 2.50 h
+a1 curve 2750: aff 0.000 [0.1211, 0.1055, 0.1055, 0.0898]
+a1 step  2800/3000 loss 0.7294 gn 0.06 lr 2.10e-03 wall 2.55 h
+a1 step  2850/3000 loss 0.7206 gn 0.06 lr 1.65e-03 wall 2.60 h
+a1 step  2900/3000 loss 0.7120 gn 0.04 lr 1.20e-03 wall 2.64 h
+a1 step  2950/3000 loss 0.7208 gn 0.05 lr 7.50e-04 wall 2.69 h
+a1 step  3000/3000 loss 0.7236 gn 0.05 lr 3.00e-04 wall 2.73 h
+a1 curve 3000: aff 0.000 [0.0859, 0.1016, 0.082, 0.1133]
+RESULT {"arm": "a1", "tag": "a1", "peak": 0.003, "steps": 3000, "capped": false, "wall_hours": 2.7817092529932657, "git_head": "fe95df4acfdaeb082029a4f4a318e4b9fd8c39a1", "src_key": "45350b47c1a6072c78ab6c7dcc57141ffc7293e1c0de629ba3ff743f0f9cc836", "registered": true, "lines": {"aff": 600586}, "parts": {"full": 200218, "mul": 199549, "add": 200819}, "aff": {"acc": 0.00048828125, "n": 2048, "digit": [0.0942, 0.1045, 0.1094, 0.1177], "ctl_wrong_name": 0.00048828125, "ctl_wrong_name_digit": [0.0942, 0.1045, 0.1094, 0.1177]}}
+CONFIG arm = a4
+CONFIG tag = a4
+CONFIG core = {'D': 256, 'L': 8, 'H': 8, 'swa': (1, 3, 5, 7), 'micro': 16}
+CONFIG mixers = ['ssm', 'attn', 'ssm', 'attn', 'ssm', 'attn', 'ssm', 'attn']
+CONFIG params = 10284416
+CONFIG seq = 512
+CONFIG families = ('aff',)
+CONFIG tokens_per_step = 8192
+CONFIG micro = 16
+CONFIG steps = 3000
+CONFIG tokens = 24576000
+CONFIG seed = 0
+CONFIG lr = {'peak': 0.003, 'warmup': 200, 'decay_from': 2700, 'floor': 0.1, 'wd': 0.1, 'betas': (0.9, 0.95), 'clip': 1.0}
+CONFIG cap_h = 2.5
+CONFIG amend = 1
+CONFIG parts = ('mul', 'add', 'full')
+CONFIG git_head = fe95df4acfdaeb082029a4f4a318e4b9fd8c39a1
+CONFIG src_key = 45350b47c1a6072c78ab6c7dcc57141ffc7293e1c0de629ba3ff743f0f9cc836
+CONFIG registered = True
+a4 step    50/3000 loss 0.8446 gn 0.20 lr 7.50e-04 wall 0.03 h
+a4 step   100/3000 loss 0.7312 gn 0.28 lr 1.50e-03 wall 0.06 h
+a4 step   150/3000 loss 0.7320 gn 0.33 lr 2.25e-03 wall 0.09 h
+a4 step   200/3000 loss 0.7277 gn 0.17 lr 3.00e-03 wall 0.11 h
+a4 step   250/3000 loss 0.7433 gn 0.39 lr 3.00e-03 wall 0.14 h
+a4 curve 250: aff 0.000 [0.0938, 0.082, 0.0938, 0.0977]
+a4 step   300/3000 loss 0.7246 gn 0.23 lr 3.00e-03 wall 0.17 h
+a4 step   350/3000 loss 0.7228 gn 0.19 lr 3.00e-03 wall 0.19 h
+a4 step   400/3000 loss 0.7274 gn 0.19 lr 3.00e-03 wall 0.23 h
+a4 step   450/3000 loss 0.7181 gn 0.23 lr 3.00e-03 wall 0.27 h
+a4 step   500/3000 loss 0.7175 gn 0.13 lr 3.00e-03 wall 0.30 h
+a4 curve 500: aff 0.000 [0.0898, 0.0938, 0.0742, 0.0547]
+a4 step   550/3000 loss 0.7270 gn 0.12 lr 3.00e-03 wall 0.34 h
+a4 step   600/3000 loss 0.7210 gn 0.15 lr 3.00e-03 wall 0.37 h
+a4 step   650/3000 loss 0.7191 gn 0.17 lr 3.00e-03 wall 0.41 h
+a4 step   700/3000 loss 0.7188 gn 0.13 lr 3.00e-03 wall 0.44 h
+a4 step   750/3000 loss 0.7110 gn 0.10 lr 3.00e-03 wall 0.47 h
+a4 curve 750: aff 0.000 [0.0938, 0.0938, 0.0977, 0.0977]
+a4 step   800/3000 loss 0.7155 gn 0.09 lr 3.00e-03 wall 0.51 h
+a4 step   850/3000 loss 0.7275 gn 0.11 lr 3.00e-03 wall 0.55 h
+a4 step   900/3000 loss 0.7198 gn 0.13 lr 3.00e-03 wall 0.57 h
+a4 step   950/3000 loss 0.7151 gn 0.14 lr 3.00e-03 wall 0.60 h
+a4 step  1000/3000 loss 0.7154 gn 0.09 lr 3.00e-03 wall 0.63 h
+a4 curve 1000: aff 0.000 [0.1211, 0.1055, 0.1055, 0.0898]
+a4 step  1050/3000 loss 0.7119 gn 0.08 lr 3.00e-03 wall 0.66 h
+a4 step  1100/3000 loss 0.7136 gn 0.06 lr 3.00e-03 wall 0.68 h
+a4 step  1150/3000 loss 0.7182 gn 0.07 lr 3.00e-03 wall 0.71 h
+a4 step  1200/3000 loss 0.7272 gn 0.09 lr 3.00e-03 wall 0.74 h
+a4 step  1250/3000 loss 0.7199 gn 0.08 lr 3.00e-03 wall 0.77 h
+a4 curve 1250: aff 0.000 [0.1055, 0.1016, 0.082, 0.1133]
+a4 step  1300/3000 loss 0.7247 gn 0.12 lr 3.00e-03 wall 0.80 h
+a4 step  1350/3000 loss 0.7277 gn 0.08 lr 3.00e-03 wall 0.82 h
+a4 step  1400/3000 loss 0.7119 gn 0.09 lr 3.00e-03 wall 0.85 h
+a4 step  1450/3000 loss 0.7228 gn 0.07 lr 3.00e-03 wall 0.88 h
+a4 step  1500/3000 loss 0.7299 gn 0.07 lr 3.00e-03 wall 0.90 h
+a4 curve 1500: aff 0.000 [0.0742, 0.1016, 0.0859, 0.1211]
+a4 step  1550/3000 loss 0.7200 gn 0.09 lr 3.00e-03 wall 0.93 h
+a4 step  1600/3000 loss 0.7242 gn 0.06 lr 3.00e-03 wall 0.96 h
+a4 step  1650/3000 loss 0.7290 gn 0.05 lr 3.00e-03 wall 0.99 h
+a4 step  1700/3000 loss 0.7319 gn 0.07 lr 3.00e-03 wall 1.01 h
+a4 step  1750/3000 loss 0.7254 gn 0.08 lr 3.00e-03 wall 1.04 h
+a4 curve 1750: aff 0.000 [0.1133, 0.1016, 0.1367, 0.1484]
+a4 step  1800/3000 loss 0.7126 gn 0.09 lr 3.00e-03 wall 1.07 h
+a4 step  1850/3000 loss 0.7255 gn 0.07 lr 3.00e-03 wall 1.10 h
+a4 step  1900/3000 loss 0.7288 gn 0.06 lr 3.00e-03 wall 1.12 h
+a4 step  1950/3000 loss 0.7245 gn 0.04 lr 3.00e-03 wall 1.15 h
+a4 step  2000/3000 loss 0.7156 gn 0.05 lr 3.00e-03 wall 1.18 h
+a4 curve 2000: aff 0.000 [0.1133, 0.1016, 0.1367, 0.1484]
+a4 step  2050/3000 loss 0.7088 gn 0.06 lr 3.00e-03 wall 1.21 h
+a4 step  2100/3000 loss 0.7217 gn 0.06 lr 3.00e-03 wall 1.23 h
+a4 step  2150/3000 loss 0.7168 gn 0.06 lr 3.00e-03 wall 1.26 h
+a4 step  2200/3000 loss 0.7266 gn 0.05 lr 3.00e-03 wall 1.29 h
+a4 step  2250/3000 loss 0.7136 gn 0.04 lr 3.00e-03 wall 1.31 h
+a4 curve 2250: aff 0.000 [0.0938, 0.082, 0.0938, 0.0977]
+a4 step  2300/3000 loss 0.7237 gn 0.05 lr 3.00e-03 wall 1.34 h
+a4 step  2350/3000 loss 0.7193 gn 0.05 lr 3.00e-03 wall 1.37 h
+a4 step  2400/3000 loss 0.7274 gn 0.05 lr 3.00e-03 wall 1.40 h
+a4 step  2450/3000 loss 0.7252 gn 0.06 lr 3.00e-03 wall 1.42 h
+a4 step  2500/3000 loss 0.7104 gn 0.04 lr 3.00e-03 wall 1.45 h
+a4 curve 2500: aff 0.000 [0.0859, 0.1016, 0.082, 0.1133]
+a4 step  2550/3000 loss 0.7124 gn 0.06 lr 3.00e-03 wall 1.48 h
+a4 step  2600/3000 loss 0.7208 gn 0.05 lr 3.00e-03 wall 1.51 h
+a4 step  2650/3000 loss 0.7186 gn 0.06 lr 3.00e-03 wall 1.54 h
+a4 step  2700/3000 loss 0.7155 gn 0.04 lr 3.00e-03 wall 1.56 h
+a4 curve 2700: aff 0.000 [0.0859, 0.1016, 0.082, 0.1133]
+a4 step  2750/3000 loss 0.7129 gn 0.04 lr 2.55e-03 wall 1.59 h
+a4 curve 2750: aff 0.000 [0.1211, 0.1055, 0.1055, 0.0898]
+a4 step  2800/3000 loss 0.7294 gn 0.06 lr 2.10e-03 wall 1.62 h
+a4 step  2850/3000 loss 0.7208 gn 0.05 lr 1.65e-03 wall 1.65 h
+a4 step  2900/3000 loss 0.7121 gn 0.04 lr 1.20e-03 wall 1.68 h
+a4 step  2950/3000 loss 0.7207 gn 0.05 lr 7.50e-04 wall 1.70 h
+a4 step  3000/3000 loss 0.7237 gn 0.05 lr 3.00e-04 wall 1.73 h
+a4 curve 3000: aff 0.000 [0.0859, 0.1016, 0.0859, 0.1133]
+RESULT {"arm": "a4", "tag": "a4", "peak": 0.003, "steps": 3000, "capped": false, "wall_hours": 1.7631654136710697, "git_head": "fe95df4acfdaeb082029a4f4a318e4b9fd8c39a1", "src_key": "45350b47c1a6072c78ab6c7dcc57141ffc7293e1c0de629ba3ff743f0f9cc836", "registered": true, "lines": {"aff": 600586}, "parts": {"full": 200218, "mul": 199549, "add": 200819}, "aff": {"acc": 0.00048828125, "n": 2048, "digit": [0.0942, 0.1045, 0.1084, 0.1177], "ctl_wrong_name": 0.00048828125, "ctl_wrong_name_digit": [0.0942, 0.1045, 0.1074, 0.1177]}}
+CONFIG arm = big1
+CONFIG tag = big1_lr0.003
+CONFIG core = {'D': 512, 'L': 12, 'H': 8, 'swa': (7,), 'micro': 4}
+CONFIG mixers = ['ssm', 'ssm', 'ssm', 'ssm', 'ssm', 'ssm', 'ssm', 'attn', 'ssm', 'ssm', 'ssm', 'ssm']
+CONFIG params = 59901536
+CONFIG seq = 512
+CONFIG families = ('aff',)
+CONFIG tokens_per_step = 8192
+CONFIG micro = 4
+CONFIG steps = 300
+CONFIG tokens = 2457600
+CONFIG seed = 0
+CONFIG lr = {'peak': 0.003, 'warmup': 200, 'decay_from': 2700, 'floor': 0.1, 'wd': 0.1, 'betas': (0.9, 0.95), 'clip': 1.0}
+CONFIG cap_h = 18.0
+CONFIG amend = 1
+CONFIG parts = ('mul', 'add', 'full')
+CONFIG git_head = fe95df4acfdaeb082029a4f4a318e4b9fd8c39a1
+CONFIG src_key = 45350b47c1a6072c78ab6c7dcc57141ffc7293e1c0de629ba3ff743f0f9cc836
+CONFIG registered = True
+big1_lr0.003 step    50/300 loss 0.7387 gn 0.30 lr 7.50e-04 wall 0.22 h
+big1_lr0.003 step   100/300 loss 0.7285 gn 0.37 lr 1.50e-03 wall 0.45 h
+big1_lr0.003 step   150/300 loss 0.7595 gn 0.71 lr 2.25e-03 wall 0.67 h
+big1_lr0.003 step   200/300 loss 0.7320 gn 0.32 lr 3.00e-03 wall 0.89 h
+big1_lr0.003 step   250/300 loss 0.7308 gn 0.40 lr 3.00e-03 wall 1.11 h
+big1_lr0.003 step   300/300 loss 0.7223 gn 0.15 lr 3.00e-03 wall 1.30 h
+PILOT {"arm": "big1", "tag": "big1_lr0.003", "peak": 0.003, "steps": 300, "loss_last50": 0.7275285086035729, "git_head": "fe95df4acfdaeb082029a4f4a318e4b9fd8c39a1"}
+CONFIG arm = big1
+CONFIG tag = big1_lr0.0015
+CONFIG core = {'D': 512, 'L': 12, 'H': 8, 'swa': (7,), 'micro': 4}
+CONFIG mixers = ['ssm', 'ssm', 'ssm', 'ssm', 'ssm', 'ssm', 'ssm', 'attn', 'ssm', 'ssm', 'ssm', 'ssm']
+CONFIG params = 59901536
+CONFIG seq = 512
+CONFIG families = ('aff',)
+CONFIG tokens_per_step = 8192
+CONFIG micro = 4
+CONFIG steps = 300
+CONFIG tokens = 2457600
+CONFIG seed = 0
+CONFIG lr = {'peak': 0.0015, 'warmup': 200, 'decay_from': 2700, 'floor': 0.1, 'wd': 0.1, 'betas': (0.9, 0.95), 'clip': 1.0}
+CONFIG cap_h = 18.0
+CONFIG amend = 1
+CONFIG parts = ('mul', 'add', 'full')
+CONFIG git_head = fe95df4acfdaeb082029a4f4a318e4b9fd8c39a1
+CONFIG src_key = 45350b47c1a6072c78ab6c7dcc57141ffc7293e1c0de629ba3ff743f0f9cc836
+CONFIG registered = True
+big1_lr0.0015 step    50/300 loss 0.7874 gn 0.39 lr 3.75e-04 wall 0.18 h
+big1_lr0.0015 step   100/300 loss 0.7315 gn 0.44 lr 7.50e-04 wall 0.37 h
+big1_lr0.0015 step   150/300 loss 0.7315 gn 0.43 lr 1.13e-03 wall 0.55 h
+big1_lr0.0015 step   200/300 loss 0.7269 gn 0.28 lr 1.50e-03 wall 0.74 h
+big1_lr0.0015 step   250/300 loss 0.7286 gn 0.34 lr 1.50e-03 wall 0.92 h
+big1_lr0.0015 step   300/300 loss 0.7238 gn 0.39 lr 1.50e-03 wall 1.11 h
+PILOT {"arm": "big1", "tag": "big1_lr0.0015", "peak": 0.0015, "steps": 300, "loss_last50": 0.7247895708680153, "git_head": "fe95df4acfdaeb082029a4f4a318e4b9fd8c39a1"}
+BIG1 LR 0.0015
+CONFIG arm = big1
+CONFIG tag = big1
+CONFIG core = {'D': 512, 'L': 12, 'H': 8, 'swa': (7,), 'micro': 4}
+CONFIG mixers = ['ssm', 'ssm', 'ssm', 'ssm', 'ssm', 'ssm', 'ssm', 'attn', 'ssm', 'ssm', 'ssm', 'ssm']
+CONFIG params = 59901536
+CONFIG seq = 512
+CONFIG families = ('aff',)
+CONFIG tokens_per_step = 8192
+CONFIG micro = 4
+CONFIG steps = 3000
+CONFIG tokens = 24576000
+CONFIG seed = 0
+CONFIG lr = {'peak': 0.0015, 'warmup': 200, 'decay_from': 2700, 'floor': 0.1, 'wd': 0.1, 'betas': (0.9, 0.95), 'clip': 1.0}
+CONFIG cap_h = 18.0
+CONFIG amend = 1
+CONFIG parts = ('mul', 'add', 'full')
+CONFIG git_head = fe95df4acfdaeb082029a4f4a318e4b9fd8c39a1
+CONFIG src_key = 45350b47c1a6072c78ab6c7dcc57141ffc7293e1c0de629ba3ff743f0f9cc836
+CONFIG registered = True
+Traceback (most recent call last):
+  File "D:\_THINGS\Progetti\SiliconLLM_sparse\benchmarks\sparse_capacity\sc_attn_mech.py", line 418, in <module>
+    main()
+  File "D:\_THINGS\Progetti\SiliconLLM_sparse\benchmarks\sparse_capacity\sc_attn_mech.py", line 412, in main
+    run_arm("big1", a.data_dir, a.resume, head, skey, peak=best)
+  File "D:\_THINGS\Progetti\SiliconLLM_sparse\benchmarks\sparse_capacity\sc_attn_mech.py", line 345, in run_arm
+    r = readings(m, data, dev, CURVE_N); logj(dict(kind="curve", step=0, **r))
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\_THINGS\Progetti\SiliconLLM_sparse\benchmarks\sparse_capacity\sc_attn_mech.py", line 201, in readings
+    return {f: eval_family(m, data, dev, f, n) for f in FAMS}
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\_THINGS\Progetti\SiliconLLM_sparse\benchmarks\sparse_capacity\sc_attn_mech.py", line 195, in eval_family
+    ex, dg = score(items); exw, dgw = score(wrong)
+             ^^^^^^^^^^^^
+  File "D:\_THINGS\Progetti\SiliconLLM_sparse\benchmarks\sparse_capacity\sc_attn_mech.py", line 188, in score
+    lg, _ = m(xy[:, :-1])
+            ^^^^^^^^^^^^^
+  File "C:\Users\Giorgio\AppData\Local\Programs\Python\Python312\Lib\site-packages\torch\nn\modules\module.py", line 1779, in _wrapped_call_impl
+    return self._call_impl(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\Giorgio\AppData\Local\Programs\Python\Python312\Lib\site-packages\torch\nn\modules\module.py", line 1790, in _call_impl
+    return forward_call(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\_THINGS\Progetti\SiliconLLM_sparse\benchmarks\sparse_capacity\sc2_model.py", line 180, in forward
+    x = ckpt.checkpoint(b, x, use_reentrant=False) if (s.training and s.use_ckpt) else b(x)
+                                                                                       ^^^^
+  File "C:\Users\Giorgio\AppData\Local\Programs\Python\Python312\Lib\site-packages\torch\nn\modules\module.py", line 1779, in _wrapped_call_impl
+    return self._call_impl(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\Giorgio\AppData\Local\Programs\Python\Python312\Lib\site-packages\torch\nn\modules\module.py", line 1790, in _call_impl
+    return forward_call(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\_THINGS\Progetti\SiliconLLM_sparse\benchmarks\phase55\phase55_ssm.py", line 110, in forward
+    x=x+s.mix(s.norm(x))
+        ^^^^^^^^^^^^^^^^
+  File "C:\Users\Giorgio\AppData\Local\Programs\Python\Python312\Lib\site-packages\torch\nn\modules\module.py", line 1779, in _wrapped_call_impl
+    return self._call_impl(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\Giorgio\AppData\Local\Programs\Python\Python312\Lib\site-packages\torch\nn\modules\module.py", line 1790, in _call_impl
+    return forward_call(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\_THINGS\Progetti\SiliconLLM_sparse\benchmarks\phase55\phase55_ssm.py", line 70, in forward
+    dBx=dt.float().unsqueeze(-1)*Bm.float().unsqueeze(2)*xx.float().unsqueeze(-1)
+        ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^~~~~~~~~~~~~~~~~~~~~~~~~
+torch.OutOfMemoryError: CUDA out of memory. Tried to allocate 3.00 GiB. GPU 0 has a total capacity of 12.00 GiB of which 1.49 GiB is free. 11.64 GiB allowed; Of the allocated memory 6.44 GiB is allocated by PyTorch, and 2.99 GiB is reserved by PyTorch but unallocated. If reserved but unallocated memory is large try setting PYTORCH_CUDA_ALLOC_CONF=expandable_segments:True to avoid fragmentation.  See documentation for Memory Management  (https://docs.pytorch.org/docs/stable/notes/cuda.html#optimizing-memory-usage-with-pytorch-cuda-alloc-conf)

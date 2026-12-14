@@ -1,0 +1,58 @@
+{
+ "arm": "a4",
+ "tag": "a4",
+ "core": {
+  "D": 256,
+  "L": 8,
+  "H": 8,
+  "swa": [
+   1,
+   3,
+   5,
+   7
+  ],
+  "micro": 16
+ },
+ "mixers": [
+  "ssm",
+  "attn",
+  "ssm",
+  "attn",
+  "ssm",
+  "attn",
+  "ssm",
+  "attn"
+ ],
+ "params": 10284416,
+ "seq": 512,
+ "families": [
+  "aff"
+ ],
+ "tokens_per_step": 8192,
+ "micro": 16,
+ "steps": 3000,
+ "tokens": 24576000,
+ "seed": 0,
+ "lr": {
+  "peak": 0.003,
+  "warmup": 200,
+  "decay_from": 2700,
+  "floor": 0.1,
+  "wd": 0.1,
+  "betas": [
+   0.9,
+   0.95
+  ],
+  "clip": 1.0
+ },
+ "cap_h": 2.5,
+ "amend": 1,
+ "parts": [
+  "mul",
+  "add",
+  "full"
+ ],
+ "git_head": "fe95df4acfdaeb082029a4f4a318e4b9fd8c39a1",
+ "src_key": "45350b47c1a6072c78ab6c7dcc57141ffc7293e1c0de629ba3ff743f0f9cc836",
+ "registered": true
+}
