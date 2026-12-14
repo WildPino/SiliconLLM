@@ -2,14 +2,16 @@
 m2v2 (m2v's second data order) runs the recall panels only.
 
 Panels per arm: stage 1's six (nq, tqa, gsm8k, arc, mmlu, chat) with chat and gsm8k widened as S3F (chat 400, gsm8k 500), and the new chat panel
-(chatm: Mintaka's judging half in the tuned cells, s3g_chat.py).  ref's and sxa_v's stage-1 and S3F outputs are reused (same binaries, settings
-and files); m2v and codes run them all; every hooked arm runs chatm with sx3's slot from S3A's IQ3_KS copy (s2n_exact's command).
-Three chat panels: wide (S3F's 400), new (chatm), both (the two together).  Every other panel is the same in the three readings.
+(amendment 1: chatw, generated in stage 1's form and tuned on popularity, s3g_chatw.py; Mintaka's chatm came out VOID and stays on record only).
+ref's and sxa_v's stage-1 and S3F outputs are reused (same binaries, settings and files); m2v and codes run them all; every hooked arm runs chatw
+with sx3's slot from S3A's IQ3_KS copy (s2n_exact's command).
+Three chat panels: wide (S3F's 400), new (chatw), both (the two together).  Every other panel is the same in the three readings.
 
 verdict  numbers and labels, chosen by nothing else (paired bootstrap, stage 1's seed and draws; every panel resampled by item):
     per arm (sxa_v, m2v, codes) and chat panel: stage 1's label, the chat gate as a share (rate >= ref's - 10 points; degenerate share of chat and
         gsm8k outputs <= ref's + 3/140, on that panel's own outputs), the point the label needs, and beside it the error ratio (arm's failures /
-        ref's failures on that chat panel, CI95) and the chat loss at T = 70% ((ratio - 1) x 30 points); on new also a CI resampled by fine cell.
+        ref's failures on that chat panel, CI95) and the chat loss at T = 70% ((ratio - 1) x 30 points); on new also a CI resampled by
+        language and template.
         An arm's stage-1 label is the lowest of its three readings; it is declared only if the new panel is valid.
     codes on recall: codes - m2v on the mean of nq and tqa: BUYS RECALL (lower > 0 and the difference > |m2v2 - m2v| on recall) / COSTS RECALL
         (upper < 0 and the difference < -that spread) / NOT SHOWN; held-out top-1 and KL of every trained arm and all panels beside.
@@ -42,7 +44,8 @@ ROOT = HERE.parents[1]
 for p in (HERE.parent / "chatbot50", HERE.parent / "stage1", HERE.parent / "stage2", HERE):
     sys.path.insert(0, str(p))
 import s3f_panels as F  # noqa: E402
-import s3g_chat as M  # noqa: E402
+import s3g_chat as MK  # noqa: E402
+import s3g_chatw as M  # noqa: E402
 
 X, S1, A4, B = F.X, F.S1, F.A4, F.B
 R = HERE / "results"
@@ -56,7 +59,7 @@ ARMS = ("sxa_v", "m2v", "codes")
 CHATS = ("wide", "new", "both")
 ORDER = ("OVER BUDGET", "UNDECIDED", "WITHIN BUDGET", "WITHIN SHARE")
 TAG = "S3G"
-ROW = ("| {pid} | SiliconLLM, tappa 3 S3G: codici degli organi su sx3+V e chat nuova (s3g_cell.py chain), fase {phase} | {gpu} | {cpu} | {ram} | no "
+ROW = ("| {pid} | SiliconLLM, tappa 3 S3G em. 1: codici degli organi su sx3+V e chat generata (s3g_cell.py chain), fase {phase} | {gpu} | {cpu} | {ram} | no "
        "| {start} | ~30-40 h in tutto | qualita, non tempi; log C:/SiliconLLM_fast/s3g.out.log |")
 
 
@@ -74,7 +77,7 @@ def run(arm: str, family: str) -> int:
     if family == "x":
         X.INPUTS, X.WORK, X.PANELS = {"x": F.INP}, F.WORK, F.PANELS_X
     elif family == "m":
-        X.INPUTS, X.WORK, X.PANELS = {"m": M.INP}, M.WORK, [("chatm", "m", "generate", ["--max-new", "256"])]
+        X.INPUTS, X.WORK, X.PANELS = {"m": M.INP}, M.WORK, [(M.PANEL, "m", "generate", ["--max-new", "256"])]
     elif family == "recall":                             # m2v2: the recall panels only, for the data-order spread
         X.PANELS = [y for y in X.PANELS if y[0] in X.RECALL]
     return X.run(NAME[arm], RUNS[family])
@@ -104,7 +107,7 @@ def score(arm: str) -> None:
         X.step("benchmarks/chatbot50/c50_s2_checks.py", "--a4-inputs", X.A4, "--s2-inputs", X.S2, "--arm-a4", str(X.WORK / n),
                "--arm-s2", str(X.WORK / n), "--out", str(X.SCORES / f"{n}.json"))
         F.score(n)
-    M.score(n, "chatm")
+    M.score(n, M.PANEL)
 
 
 # ---------------------------------------------------------------- judging
@@ -116,27 +119,27 @@ def vectors(arm: str) -> dict[str, np.ndarray]:
     new = json.loads((F.SC / f"{n}.json").read_text(encoding="utf-8"))
     v["chat"] = np.concatenate([v["chat"], [bool(i["correct"]) for i in new["chatx"]["items"]]])
     v["gsm8k"] = np.concatenate([v["gsm8k"], [bool(i["correct"]) for i in new["gsm8kx"]["items"]]])
-    if (M.SC / f"{n}_chatm.json").exists():
-        m = json.loads((M.SC / f"{n}_chatm.json").read_text(encoding="utf-8"))
-        v["chatm"] = np.array([bool(i["correct"]) for i in sorted(m["items"], key=lambda i: i["item"])])
+    if (M.SC / f"{n}_{M.PANEL}.json").exists():
+        m = json.loads((M.SC / f"{n}_{M.PANEL}.json").read_text(encoding="utf-8"))
+        v["chatn"] = np.array([bool(i["correct"]) for i in sorted(m["items"], key=lambda i: i["item"])])
     return v
 
 
 def degenerate_share(arm: str) -> dict[str, float]:
-    """Per chat panel: wide = stage 1's chat and gsm8k outputs plus S3F's; new = chatm's outputs; both = all of them."""
+    """Per chat panel: wide = stage 1's chat and gsm8k outputs plus S3F's; new = chatw's outputs; both = all of them."""
     n = NAME[arm]
     new = json.loads((F.SC / f"{n}.json").read_text(encoding="utf-8"))
     d, o = X.degenerate_count(X.WORK / n) + new["degenerate"], 140 + new["outputs"]
     out = {"wide": d / o}
-    if (M.SC / f"{n}_chatm.json").exists():
-        m = json.loads((M.SC / f"{n}_chatm.json").read_text(encoding="utf-8"))
+    if (M.SC / f"{n}_{M.PANEL}.json").exists():
+        m = json.loads((M.SC / f"{n}_{M.PANEL}.json").read_text(encoding="utf-8"))
         out["new"] = m["degenerate"] / m["n"]
         out["both"] = (d + m["degenerate"]) / (o + m["n"])
     return out
 
 
 def clusters(arm: str = "ref") -> np.ndarray | None:
-    p = M.SC / f"{NAME[arm]}_chatm.json"
+    p = M.SC / f"{NAME[arm]}_{M.PANEL}.json"
     if not p.exists():
         return None
     m = json.loads(p.read_text(encoding="utf-8"))
@@ -145,7 +148,7 @@ def clusters(arm: str = "ref") -> np.ndarray | None:
 
 def panels_for(v: dict, chat: str) -> dict:
     out = {p: v[p] for p in X.JUDGED}
-    out["chat"] = v["chat"] if chat == "wide" else v["chatm"] if chat == "new" else np.concatenate([v["chat"], v["chatm"]])
+    out["chat"] = v["chat"] if chat == "wide" else v["chatn"] if chat == "new" else np.concatenate([v["chat"], v["chatn"]])
     return out
 
 
@@ -154,7 +157,7 @@ def lowest(labels: list[str]) -> str:
 
 
 def judge(vec: dict, deg: dict, valid: bool, new_valid: bool, spread: float | None = None, cl: np.ndarray | None = None) -> dict:
-    """spread: |recall(m2v2) - recall(m2v)|, the data-order spread that codes - m2v must pass.  cl: chatm's fine cells, for a cluster CI."""
+    """spread: |recall(m2v2) - recall(m2v)|, the data-order spread that codes - m2v must pass.  cl: chatw's language/template groups, for a cluster CI."""
     names = [x for x in ARMS if x in vec]
     chats = CHATS if new_valid else ("wide",)
     sets = {c: {x: panels_for(vec[x], c) for x in ["ref"] + names} for c in chats}
@@ -178,9 +181,9 @@ def judge(vec: dict, deg: dict, valid: bool, new_valid: bool, spread: float | No
         base = {p: rng.integers(0, n["wide"][p], n["wide"][p]) for p in X.JUDGED}
         idx = {"wide": base}
         if new_valid:
-            im = rng.integers(0, len(vec["ref"]["chatm"]), len(vec["ref"]["chatm"]))
+            im = rng.integers(0, len(vec["ref"]["chatn"]), len(vec["ref"]["chatn"]))
             idx |= {"new": dict(base, chat=im), "both": dict(base, chat=np.concatenate([base["chat"], n["wide"]["chat"] + im]))}
-            if groups is not None:                       # the new panel resampled by fine cell (the tuning chose cells, not items)
+            if groups is not None:                       # the new panel resampled by language and template (items share a template's form)
                 pick = rng.integers(0, len(groups), len(groups))
                 icl = dict(base, chat=np.concatenate([groups[k] for k in pick]))
                 r0 = X.points(sets["new"]["ref"], icl)
@@ -265,7 +268,7 @@ def validity(arms: list[str]) -> tuple[bool, bool, dict]:
         chk = R / f"s3g_export_check_{arm}.json"
         why[f"export_check_{arm}"] = chk.exists() and bool(json.loads(chk.read_text(encoding="utf-8"))["ok"])
     fams = (("old", [y[0] for y in X.PANELS], ("m2v", "codes")), ("x", [y[0] for y in F.PANELS_X], ("m2v", "codes")),
-            ("m", ["chatm"], ("sxa_v", "m2v", "codes")), ("recall", list(X.RECALL), ("m2v2",)))
+            ("m", [M.PANEL], ("sxa_v", "m2v", "codes")), ("recall", list(X.RECALL), ("m2v2",)))
     for fam, panels, who in fams:
         ru = json.loads(RUNS[fam].read_text(encoding="utf-8"))["arms"] if RUNS[fam].exists() else {}
         for arm in who:
@@ -286,6 +289,30 @@ def validity(arms: list[str]) -> tuple[bool, bool, dict]:
     return all(v for k, v in why.items() if k != "new_panel"), new_valid, why
 
 
+def new_split(names: list[str], vec: dict) -> dict:
+    """Amendment 1 (reviewer's objection 1): chatw reaches 70% through less popular facts, so its error ratio is read split.  knowledge =
+    the five Wikidata categories, rest = arithmetic and words; each arm's error ratio to ref on each, per category, and the arm's failure
+    ratio on recall (nq and tqa) beside: a chat-gap reading of r uses the rest, or r against the recall ratio."""
+    sc = {}
+    for x in names:
+        p = M.SC / f"{NAME[x]}_{M.PANEL}.json"
+        if not p.exists():
+            return {}
+        sc[x] = json.loads(p.read_text(encoding="utf-8"))["items"]
+    def rate(x, keep):
+        its = [i for i in sc[x] if keep(i["cell"])]
+        return sum(bool(i["correct"]) for i in its) / max(1, len(its))
+    groups = {"knowledge": lambda c: c not in ("arithmetic", "words"), "rest": lambda c: c in ("arithmetic", "words")}
+    groups |= {c: (lambda c0: lambda c: c == c0)(c) for c in M.QUOTA}
+    rr = {x: float(np.mean([vec[x][p].mean() for p in X.RECALL])) for x in names}
+    out = {}
+    for x in names:
+        o = {g: {"rate": rate(x, k), "error_ratio": (1 - rate(x, k)) / max(1 - rate("ref", k), 1e-9)} for g, k in groups.items()}
+        o["recall_failure_ratio"] = (1 - rr[x]) / max(1 - rr["ref"], 1e-9)
+        out[x] = o
+    return out
+
+
 def verdict() -> dict:
     tr = trained("x")
     names = ["ref", "sxa_v", "m2v"] + (["codes"] if "codes" in tr else [])
@@ -295,6 +322,10 @@ def verdict() -> dict:
     spread = abs(recall_of(NAME["m2v2"]) - float(np.mean([100.0 * vec["m2v"][p].mean() for p in X.RECALL])))
     out = judge(vec, deg, valid, new_valid, spread, clusters("ref"))
     out["why"] = why
+    out["new_split"] = new_split(names, vec)
+    mk = json.loads(MK.CAL.read_text(encoding="utf-8")) if MK.CAL.exists() else {}
+    out["mintaka_panel"] = {"outcome": mk.get("outcome"), "valid": bool(mk.get("check_B", {}).get("valid")),
+                            "ref_rate_B": mk.get("check_B", {}).get("ref_rate_B"), "line": "VOID (amendment 1: replaced by chatw)"}
     out["recall_m2v2"] = recall_of(NAME["m2v2"])
     pick = json.loads((R / "s3g_pick.json").read_text(encoding="utf-8")) if (R / "s3g_pick.json").exists() else {}
     plant = json.loads((R / "s3g_plant.json").read_text(encoding="utf-8")) if (R / "s3g_plant.json").exists() else {}
@@ -316,7 +347,7 @@ def selftest() -> int:
     def arm(p_old, p_m, n=None):
         n = n or {"nq": 600, "tqa": 600, "gsm8k": 500, "arc": 600, "mmlu": 570, "chat": 400}
         v = {p: rng.random(n[p]) < p_old for p in n}
-        v["chatm"] = rng.random(500) < p_m
+        v["chatn"] = rng.random(500) < p_m
         return v
     ref = arm(0.6, 0.7)
     same = {p: v.copy() for p, v in ref.items()}
@@ -330,10 +361,10 @@ def selftest() -> int:
     ok.append(j["arms"]["codes"]["wide"]["error_ratio"] > 1.3)
     # a loss on the new chat panel alone lowers the stage-1 label to the new reading
     only_m = {p: v.copy() for p, v in ref.items()}
-    only_m["chatm"] = ref["chatm"] & (rng.random(500) > 0.6)
+    only_m["chatn"] = ref["chatn"] & (rng.random(500) > 0.6)
     j = judge({"ref": ref, "sxa_v": only_m}, {"ref": z, "sxa_v": z}, True, True, cl=np.array([f"c{i % 8}" for i in range(500)]))
     ok.append(j["arms"]["sxa_v"]["wide"]["label"] == "WITHIN SHARE" and j["arms"]["sxa_v"]["stage1_label"] == j["arms"]["sxa_v"]["new"]["label"] != "WITHIN SHARE")
-    ok.append(not j["arms"]["sxa_v"]["new"]["chat_ok"])                                   # 40% of chatm passes lost: the gate fails there
+    ok.append(not j["arms"]["sxa_v"]["new"]["chat_ok"])                                   # 40% of the new panel's passes lost: the gate fails there
     # the new panel invalid: no stage-1 label, the wide reading stands
     ok.append("ci95_cluster" in j["arms"]["sxa_v"]["new"] and j["arms"]["sxa_v"]["new"]["chat_loss_at_T"] > 0)
     # a codes - m2v gap inside the data-order spread is NOT SHOWN even with a CI past zero
@@ -387,18 +418,18 @@ def new_panel_valid() -> bool:
 def chain() -> None:
     outcome = "finita con errore, macchina libera"
     try:
-        # 1. the new chat panel: ref on A, the tuning, ref on B, then sx3+V on it (CPU)
-        book("1 chat nuova (solo ref, poi sx3+V)", "no", "6 thread", "~12 GB")
-        X.step("benchmarks/stage3/s3g_chat.py", "selftest")
+        # 1. the new chat panel (amendment 1, chatw): ref on A, the tuning, ref on B, then sx3+V on it (CPU)
+        book("1 chat generata (solo ref, poi sx3+V)", "no", "6 thread", "~12 GB")
+        X.step("benchmarks/stage3/s3g_chatw.py", "selftest")
         X.step("benchmarks/stage3/s3g_cell.py", "selftest")
         if not M.CAL.exists():
-            X.step("benchmarks/stage3/s3g_chat.py", "run-ref", "--half", "A")
-            soft("benchmarks/stage3/s3g_chat.py", "calibrate")
+            X.step("benchmarks/stage3/s3g_chatw.py", "run-ref", "--half", "A")
+            soft("benchmarks/stage3/s3g_chatw.py", "calibrate")
         cal = json.loads(M.CAL.read_text(encoding="utf-8"))
         if cal["outcome"] == "PANEL WRITTEN" and "check_B" not in cal:
-            X.step("benchmarks/stage3/s3g_chat.py", "run-ref", "--half", "B")
-            soft("benchmarks/stage3/s3g_chat.py", "check-b")
-        if new_panel_valid() and not (M.SC / "sxa_v_chatm.json").exists():
+            X.step("benchmarks/stage3/s3g_chatw.py", "run-ref", "--half", "B")
+            soft("benchmarks/stage3/s3g_chatw.py", "check-b")
+        if new_panel_valid() and not (M.SC / f"sxa_v_{M.PANEL}.json").exists():
             X.step("benchmarks/stage3/s3g_cell.py", "run", "--arm", "sxa_v", "--family", "m")
             X.step("benchmarks/stage3/s3g_cell.py", "score", "--arm", "sxa_v")
         # 2. the GPU: planted control, pick, both trainings, exports and their checks
@@ -447,7 +478,7 @@ def chain() -> None:
         a, b = B.section(lines, b"OCCUPATO")
         lines = lines[:a] + [x for x in lines[a:b] if TAG.encode() not in x] + lines[b:]
         a, _ = B.section(lines, b"Storico (ultime righe)")
-        lines.insert(a, f"| {time.strftime('%d-%m')} | {os.getpid()} | SiliconLLM, tappa 3 S3G (s3g_cell.py chain) | {outcome} |".encode("utf-8"))
+        lines.insert(a, f"| {time.strftime('%d-%m')} | {os.getpid()} | SiliconLLM, tappa 3 S3G em. 1 (s3g_cell.py chain) | {outcome} |".encode("utf-8"))
         B.write(lines, nl)
         print(B.stamp(), "S3G DONE", outcome, flush=True)
 
