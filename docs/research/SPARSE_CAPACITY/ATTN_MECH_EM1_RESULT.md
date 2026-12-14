@@ -2,6 +2,10 @@
 
 2026-12-14 (aggiornato a sera). Protocollo: [ATTN_MECH_PROTOCOL](ATTN_MECH_PROTOCOL.md) §9. Run del 2026-12-12 sul commit fe95df4.
 
+**Registrato INCOMPLETO** (2026-12-14): il test non separa una o due attenzioni e non cambia il nucleo della pista.
+Prima viene la taratura AFF v2 ([AFF_CALIB2_PROTOCOL](AFF_CALIB2_PROTOCOL.md)). Il confronto dei nuclei sul testo si fa
+alla scelta del nucleo della fase 6, dopo la v2: ibrido di oggi, sola attenzione e un SSM in stile Mamba-2.
+
 ## 1. Cosa dice il run
 
 | Braccio | Esatte aff (2.048 coppie) | Per cifra | Ore | Stato |

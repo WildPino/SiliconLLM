@@ -1,7 +1,8 @@
 # Test di meccanismo: quante attenzioni servono al nucleo per eseguire l'esplicita
 
 2026-12-11. **Stato:** run VOID (rope non esegue, [ATTN_MECH_RESULT](ATTN_MECH_RESULT.md)); **emendamento 1 REGISTRATO**
-(§9, 2026-12-12, con il via). Fase 6, prima del
+(§9, 2026-12-12, con il via); emendamento 1 **INCOMPLETO** (2026-12-14, [ATTN_MECH_EM1_RESULT](ATTN_MECH_EM1_RESULT.md)):
+non separa una o due attenzioni, e non cambia il nucleo. Fase 6, prima del
 protocollo; domanda D-R (il nucleo sa eseguire una procedura scritta con funzioni uniche per nome?). Codice:
 `benchmarks/sparse_capacity/sc_attn_mech.py`, verdetto `sc_attn_mech_verdict.py`.
 
