@@ -49,6 +49,15 @@ the spill, not a forecast of the peak: `GPU_MAX_GB = 30.0` keeps the shared memo
 machine's 80 GB of RAM, and the chain's booking row says so. The stop message now names the step, and the trainer keeps
 logging the peak at every checkpoint (25 steps).
 
+## Third stop (2026-12-15 17:15): the guard is removed
+
+On 3c6ff81 the pick, the planted control, m2v and its export ran through, with peaks of 23.3-25.5 GB reserved. m2v2, the
+second data order, reached 30.36 GB at step 40 and stopped on the 30 GB cap. Each data order meets its own batches, so no
+fixed number set ahead bounds the peak, and every number set so far was crossed. The guard was never part of the
+protocol, so it is removed (`GPU_MAX_GB = None`): the driver's own limit on shared memory (half the RAM) stays, the peak is
+logged at every checkpoint and kept in each result, and the booking row states what has been seen. m2v2 resumes from its
+step-25 checkpoint.
+
 ## Effect on the cost
 
 At 3,162 positions per step: the pick about 2.0 h (m2v 47 steps at 33 s, three codes runs at 41 s), the planted control

@@ -62,7 +62,7 @@ REENC_TOL = 2.0 ** -7 + 2.0 ** -14      # bf16(bf16(level) x m) against level x 
 PICK_POS, PLANT_POS, PLANT_SHARE, PLANT_OFF = 150_000, 300_000, 0.05, 0.05
 PLANT_LAYERS = range(5, 15)
 PLANT_RATIO, PLANT_MARGIN = 2.0, 0.10
-GPU_MAX_GB = 30.0        # a cap on the spill, not a forecast of the peak: past the 3060's 12 GB the driver takes shared system memory (S2N ran there at 33 s/step); the peak depends on the batch (16.4-17.6 GB on 9 steps, 23.25 GB once in the pick), and 30 keeps the spill under 18 GB of the machine's RAM
+GPU_MAX_GB = None        # no stop: the peak reserved depends on the batch and the data order (23.3-30.4 GB seen on the 3060, 12 GB of it on the card, the rest the driver's shared memory, capped by the driver at half the RAM); it is logged at every checkpoint and kept in each result
 
 
 class Latent:
@@ -209,7 +209,7 @@ def train(arm: str, lc: float, positions: int, out_dir: Path, dev, log=print) ->
         st["step"] += 1
         st["curve"].append({"step": st["step"], "seen": st["seen"], "kl": acc_kl / total, "top1": acc_agree / total})
         peak = torch.cuda.max_memory_reserved() / 2 ** 30
-        if peak > GPU_MAX_GB:
+        if GPU_MAX_GB is not None and peak > GPU_MAX_GB:
             raise SystemExit(f"GPU peak reserved {peak:.2f} GB over {GPU_MAX_GB} at step {st['step']}")
         if positions > PICK_POS and arm != "plant" and st.get("mid") is None and st["seen"] >= PICK_POS:     # where the pick reads
             st["mid"] = {"step": st["step"], "seen": st["seen"], "pick": T.evaluate(model, ho_pick, dev), "acts": T.evaluate(model, ho_acts, dev)}
