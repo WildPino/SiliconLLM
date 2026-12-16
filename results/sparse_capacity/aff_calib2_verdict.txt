@@ -1,0 +1,6 @@
+steps 5500 (capped: False), wall 9.56 h
+control: phase-4 explicit 0.956 (must be > 0.7)
+aff     : exact 0.566 on 2048 held-out pairs (>= 0.5), tokens 0.950, wrong-name control 0.000, test pairs with y == x 0.000
+          per digit [0.9917, 0.7563, 0.7559, 0.9922], wrong-name per digit [0.1143, 0.1079, 0.1035, 0.1035]; exact on the 1914 test pairs whose rule never appeared 0.5684430512016719 (readings)
+VERDICT: EXECUTES (aff)
+D-R AT D256: closed by the stream, not by the core -> propose a cheap D-R test from phase 4's e2k and e32k checkpoints with the easy parts in the stream, with the hours (no run without the go)
