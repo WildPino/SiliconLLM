@@ -14,6 +14,11 @@
 #   python benchmarks/sparse_capacity/sc_aff_calib2.py --selftest --data-dir <m0>
 #   python benchmarks/sparse_capacity/sc_aff_calib2.py --dry --data-dir <m0>
 #   python benchmarks/sparse_capacity/sc_aff_calib2.py --run --data-dir <m0> [--resume]
+#
+# DR2_PROTOCOL.md, stage 1 (2026-12-16): --arm e32k runs the same recipe from phase 4's e32k s0 (bank on the host,
+# sc4_host), tag dr2_t1_e32k, cap 24 h; --steps 8000 --resume is the one extension of the NOT YET rule (cap 34 h of
+# wall time in all), with its result in result_8000.json. The host bank's AdamW step continues from phase 4's 29,296.
+# --arm e2k (the default) is the run of AFF_CALIB2_PROTOCOL.md, unchanged.
 import argparse, hashlib, json, math, os, platform, random, sys, time
 import numpy as np
 import torch
@@ -28,7 +33,13 @@ import sc_aff as A          # noqa: E402
 ROOT = T.ROOT
 F4_CKPT = "E:/SiliconLLM_Artifacts/sparse_capacity/f4/f4_e2k_s0/last.pt"
 CKPT_DIR = "E:/SiliconLLM_Artifacts/sparse_capacity/aff_calib2"
-REGISTERED = True             # set to True only in the commit that registers the run
+ARM_RUN = {"e2k": dict(f4=F4_CKPT, ckpt_dir=CKPT_DIR, tag="aff_calib2", cap={5500: 11.0}, ckpt_min=60),
+           "e32k": dict(f4="E:/SiliconLLM_Artifacts/sparse_capacity/f4/f4_e32k_s0/last.pt",
+                        ckpt_dir="E:/SiliconLLM_Artifacts/sparse_capacity/dr2", tag="dr2_t1_e32k",
+                        cap={5500: 24.0, 8000: 34.0}, ckpt_min=180)}
+REGISTERED = True             # set to True only in the commit that registers the run (e2k: AFF_CALIB2_PROTOCOL)
+REGISTERED_E32K = True        # DR2_PROTOCOL stage 1: set to True only in the commit that registers DR2
+F4_STEPS = 29296
 SEQ, MB = S4.SEQ, S4.MB
 STEPS, CAP_H = 5500, 11.0
 FAMS = ("aff",)
@@ -209,26 +220,35 @@ def main():
     g = ap.add_mutually_exclusive_group(required=True)
     g.add_argument("--selftest", action="store_true"); g.add_argument("--dry", action="store_true"); g.add_argument("--run", action="store_true")
     ap.add_argument("--data-dir", required=True); ap.add_argument("--resume", action="store_true"); ap.add_argument("--dry-steps", type=int, default=20)
+    ap.add_argument("--arm", choices=list(ARM_RUN), default="e2k"); ap.add_argument("--steps", type=int, choices=(5500, 8000), default=STEPS)
     a = ap.parse_args()
+    run_cfg = ARM_RUN[a.arm]
+    if a.steps not in run_cfg["cap"]:
+        sys.exit(f"REFUSED: {a.steps} steps are not registered for {a.arm}")
+    if a.steps != STEPS and not (a.run and a.resume):
+        sys.exit("REFUSED: the extension only resumes a finished 5,500-step run")
+    n_steps, cap_h = a.steps, run_cfg["cap"][a.steps]
     if a.selftest:
         sys.exit(0 if selftest(a.data_dir) else 1)
-    if a.run and not REGISTERED:
+    if a.run and not (REGISTERED_E32K if a.arm == "e32k" else REGISTERED):
         sys.exit("REFUSED: the run is not registered yet")
     dev = torch.device("cuda")
     torch.backends.cuda.matmul.allow_tf32 = False; torch.backends.cudnn.allow_tf32 = False
     torch.backends.cuda.matmul.allow_bf16_reduced_precision_reduction = False
     S4.lr_at = lr_calib                                                       # sc4_train.train_step reads S4.lr_at
-    tag = "aff_calib2" + ("_dry" if a.dry else "")
-    run_dir = os.path.join(ROOT, "results", "sparse_capacity", tag); os.makedirs(run_dir, exist_ok=True); os.makedirs(CKPT_DIR, exist_ok=True)
-    ckpt_path = os.path.join(CKPT_DIR, tag + ".pt")
+    tag = run_cfg["tag"] + ("_dry" if a.dry else "")
+    run_dir = os.path.join(ROOT, "results", "sparse_capacity", tag); os.makedirs(run_dir, exist_ok=True); os.makedirs(run_cfg["ckpt_dir"], exist_ok=True)
+    ckpt_path = os.path.join(run_cfg["ckpt_dir"], tag + ".pt")
     head, upstream = T.git("rev-parse", "HEAD"), T.git("rev-parse", "@{u}")
     dirty = T.git("status", "--porcelain", "--", *[os.path.join("benchmarks", "sparse_capacity", f) for f in SRCS])
-    skey = src_key(); data = DataA(a.data_dir); arm = S4.ARMS["e2k"]
+    skey = src_key(); data = DataA(a.data_dir); arm = S4.ARMS[a.arm]
     m, opt, hws = S4.build_arm(arm, data.d4.V, 0, dev)
     resumed = a.resume and os.path.exists(ckpt_path) and not a.dry
-    cfg = dict(mode="DRY (not a measurement)" if a.dry else "RUN", start_from=F4_CKPT, git_head=head, pushed=(head == upstream),
-               dirty_sources=dirty.splitlines(), src_key=skey, registered=REGISTERED, steps=STEPS, tokens=STEPS * SEQ * MB,
-               cap_hours=CAP_H, shares=dict(SHARE, replay=1 - sum(SHARE.values())), replay_shares_within=dict(k=S4.S_K, p=S4.S_P, e=S4.S_E),
+    if a.steps != STEPS and not resumed:
+        sys.exit("REFUSED: no 5,500-step checkpoint to extend")
+    cfg = dict(mode="DRY (not a measurement)" if a.dry else "RUN", arm=a.arm, bank_on_host=arm["host"], start_from=run_cfg["f4"], git_head=head, pushed=(head == upstream),
+               dirty_sources=dirty.splitlines(), src_key=skey, registered=(REGISTERED_E32K if a.arm == "e32k" else REGISTERED), steps=n_steps, tokens=n_steps * SEQ * MB,
+               cap_hours=cap_h, shares=dict(SHARE, replay=1 - sum(SHARE.values())), replay_shares_within=dict(k=S4.S_K, p=S4.S_P, e=S4.S_E),
                lr=dict(constant=LR0), families=FAMS, parts=PARTS, digit_pos=DIGIT_POS,
                test_pairs=A.E_TEST, curve_every=CURVE_EVERY, curve_n=CURVE_N, gpu=torch.cuda.get_device_name(0),
                torch=torch.__version__, python=sys.version.split()[0], cpu=platform.processor())
@@ -238,6 +258,7 @@ def main():
     if dirty and not a.dry: refuse.append("uncommitted changes in the training sources")
     if not resumed and head != upstream and not a.dry: refuse.append("HEAD is not pushed")
     if A.check_tokens(data.d4.enc): refuse.append("digits are not one token each with this BPE")
+    if a.arm == "e32k" and "3060" not in cfg["gpu"]: refuse.append("not the RTX 3060")
     if refuse:
         sys.exit("REFUSED: " + "; ".join(refuse))
     json.dump(cfg, open(os.path.join(run_dir, "config.json" if not resumed else f"config_resume_{int(time.time())}.json"), "w"), indent=1)
@@ -247,44 +268,52 @@ def main():
         if ck["key"] != key:
             sys.exit(f"REFUSED: checkpoint is {ck['key']}")
         start, prev_sec = ck["step"], ck["wall_sec"]
+        if a.steps != STEPS and not STEPS <= start <= a.steps:
+            sys.exit(f"REFUSED: the extension resumes between steps {STEPS} and {a.steps}, the checkpoint is at {start}")
     else:
-        ck = torch.load(F4_CKPT, map_location="cpu", weights_only=False, mmap=True)
-        assert ck["step"] == 29296 and ck["cfg_key"][0] == "e2k", (ck["step"], ck["cfg_key"])
+        ck = torch.load(run_cfg["f4"], map_location="cpu", weights_only=False, mmap=True)
+        assert ck["step"] == 29296 and ck["cfg_key"][0] == a.arm, (ck["step"], ck["cfg_key"])
         start, prev_sec = 0, 0.0
     m.load_state_dict({k: v.to(dev) for k, v in ck["model"].items()}); opt.load_state_dict(ck["opt"])
+    assert len(ck.get("host", [])) == len(hws), (len(ck.get("host", [])), len(hws))
+    for hw, hs in zip(hws, ck.get("host", [])):
+        hw.load_state(hs)
     if resumed:
         data.restore(ck["data"]); torch.set_rng_state(ck["torch_rng"]); torch.cuda.set_rng_state(ck["cuda_rng"])
         print(f"RESUMED at step {start}", flush=True)
     else:
         torch.manual_seed(9100)
     del ck
-    def save(i):
+    def save(i, path=ckpt_path):
+        m.updater.wait()
         st = dict(model=m.state_dict(), opt=opt.state_dict(), step=i, key=key, data=data.state(), wall_sec=wall(),
-                  torch_rng=torch.get_rng_state(), cuda_rng=torch.cuda.get_rng_state())
-        torch.save(st, ckpt_path + ".tmp"); os.replace(ckpt_path + ".tmp", ckpt_path)
+                  torch_rng=torch.get_rng_state(), cuda_rng=torch.cuda.get_rng_state(), host=[hw.state() for hw in hws])
+        torch.save(st, path + ".tmp"); os.replace(path + ".tmp", path)
+        return
+
     log = open(os.path.join(run_dir, "train.jsonl"), "a")
     t0 = time.time(); wall = lambda: prev_sec + (time.time() - t0)
     T.emit(log, dict(kind="start", step=start, time=time.time(), resumed=resumed, git_head=head))
     if start == 0 and not a.dry:
         T.emit(log, dict(kind="curve", step=0, **readings(m, data, dev, arm["mb"], False)))
-    steps_run = a.dry_steps if a.dry else STEPS; t_ck = time.time(); m.train(); torch.cuda.reset_peak_memory_stats()
-    capped = False; i = start
+    steps_run = a.dry_steps if a.dry else n_steps; t_ck = time.time(); m.train(); torch.cuda.reset_peak_memory_stats()
+    capped = False; i = start - 1                                             # a resume of a finished run keeps its step (B2)
     for i in range(start, steps_run):
         xy = data.batch(MB).to(dev, non_blocking=True)
-        tot, gn, tm = S4.train_step(m, opt, [], xy, data.d4.V, i, STEPS, i % 50 == 0 or a.dry, mb=arm["mb"])
+        tot, gn, tm = S4.train_step(m, opt, hws, xy, data.d4.V, i + (F4_STEPS if hws else 0), n_steps, i % 50 == 0 or a.dry, mb=arm["mb"])
         if not (math.isfinite(tot) and math.isfinite(gn)):
             T.emit(log, dict(kind="stop", why="nonfinite", step=i)); sys.exit(f"STOP: non-finite at step {i}")
         if i % 50 == 0 or a.dry:
-            T.emit(log, dict(kind="step", step=i, loss=tot, gnorm=gn, lr=lr_calib(i, STEPS), times=tm, counts=dict(data.counts),
+            T.emit(log, dict(kind="step", step=i, loss=tot, gnorm=gn, lr=lr_calib(i, n_steps), times=tm, counts=dict(data.counts),
                              wall_h=wall() / 3600, peak_gb=torch.cuda.max_memory_allocated() / 2**30))
-            print(f"step {i:5d}/{STEPS} loss {tot:.4f} gn {gn:.2f} lr {lr_calib(i, STEPS):.2e} wall {wall() / 3600:.2f} h", flush=True)
-        if not a.dry and (i + 1) % CURVE_EVERY == 0 and i + 1 < STEPS:
+            print(f"step {i:5d}/{n_steps} loss {tot:.4f} gn {gn:.2f} lr {lr_calib(i, n_steps):.2e} wall {wall() / 3600:.2f} h", flush=True)
+        if not a.dry and (i + 1) % CURVE_EVERY == 0 and i + 1 < n_steps:
             te = time.time(); rd = readings(m, data, dev, arm["mb"], False)
             T.emit(log, dict(kind="curve", step=i + 1, curve_s=time.time() - te, **rd))
             print(f"curve {i + 1}: " + " ".join(f"{f} {rd[f]['acc']:.3f}" for f in FAMS) + f" e4 {rd['e_phase4']['acc']:.3f}", flush=True)
-        if not a.dry and time.time() - t_ck > CKPT_MIN * 60:
+        if not a.dry and time.time() - t_ck > run_cfg["ckpt_min"] * 60:
             save(i + 1); t_ck = time.time()
-        if not a.dry and wall() > CAP_H * 3600:
+        if not a.dry and wall() > cap_h * 3600:
             capped = True; T.emit(log, dict(kind="cap", step=i + 1, wall_h=wall() / 3600)); break
     done_steps = i + 1
     if a.dry:
@@ -292,14 +321,23 @@ def main():
         rec = dict(kind="dry_done", steps=steps_run, curve_s=time.time() - t1, curve={f: rd[f]["acc"] for f in FAMS}, digit={f: rd[f]["digit"] for f in FAMS},
                    e4=rd["e_phase4"]["acc"], peak_gpu_gb=torch.cuda.max_memory_allocated() / 2**30)
         t1 = time.time(); rd = readings(m, data, dev, arm["mb"], True); rec["final_readings_s"] = time.time() - t1
+        if hws:                                                              # DR2 stage 1: the host checkpoint round trip
+            tmp = ckpt_path + ".dry"; t1 = time.time(); save(steps_run, tmp); rec["ckpt_save_s"] = time.time() - t1
+            before = [getattr(hw, d)[w].clone() for hw in hws for d in ("p", "m", "v") for w in ("Wg", "Wu", "Wd")]
+            ck2 = torch.load(tmp, map_location="cpu", weights_only=False, mmap=True)
+            for hw, hs in zip(hws, ck2["host"]):
+                hw.load_state(hs)
+            after = [getattr(hw, d)[w] for hw in hws for d in ("p", "m", "v") for w in ("Wg", "Wu", "Wd")]
+            rec["ckpt_roundtrip_maxabs"] = max(float((u - v).abs().max()) for u, v in zip(before, after))
+            del ck2; os.remove(tmp)
         T.emit(log, rec); print("DRY DONE", json.dumps(rec)); return
     save(done_steps)
-    res = dict(git_head=head, src_key=skey, registered=REGISTERED, steps=done_steps, capped=capped, wall_hours=wall() / 3600,
+    res = dict(git_head=head, src_key=skey, registered=(REGISTERED_E32K if a.arm == "e32k" else REGISTERED), steps=done_steps, capped=capped, wall_hours=wall() / 3600,
                counts=dict(data.counts), lines=dict(data.lines), parts=dict(data.parts))
     res.update(readings(m, data, dev, arm["mb"], True))
     val = data.d4.ids[data.d4.ntr:data.d4.ntr + T.VAL_TOK + 1]
     res["val"] = T.eval_stream(m, val, data.d4.el, dev, arm["mb"])
-    json.dump(res, open(os.path.join(run_dir, "result.json"), "w"), indent=1)
+    json.dump(res, open(os.path.join(run_dir, "result.json" if n_steps == STEPS else f"result_{n_steps}.json"), "w"), indent=1)
     T.emit(log, dict(kind="done", time=time.time()))
     print("RESULT", json.dumps({k: v for k, v in res.items() if k != "k"})); print(f"DONE -> {run_dir}")
 
