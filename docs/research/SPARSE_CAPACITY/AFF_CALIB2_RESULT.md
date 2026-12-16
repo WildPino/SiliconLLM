@@ -1,7 +1,7 @@
 # D-R a D256: la taratura dell'esplicita v2 (flusso a tre parti), il risultato
 
 2026-12-16. Domanda **D-R** del [piano](PLAN.md). Protocollo: [AFF_CALIB2_PROTOCOL.md](AFF_CALIB2_PROTOCOL.md)
-(registrato `64124d3`). Numeri: `results/sparse_capacity/aff_calib2/` (`result.json`, `train.jsonl`, `logs/`), dry in
+(registrato `64124d3`). Numeri: `results/sparse_capacity/aff_calib2/` (`result.json`, `train.jsonl`, `chain_logs/`), dry in
 `aff_calib2_dry/`, verdetto in `results/sparse_capacity/aff_calib2_verdict.txt`.
 
 ## 1. Verdetto: ESEGUE, D-R a D256 chiusa per il flusso, non per il nucleo
