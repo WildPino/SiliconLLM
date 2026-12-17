@@ -1,0 +1,161 @@
+{
+ "time": "2026-12-17 15:40:42",
+ "note": "not a benchmark: the user's PC may be in use; CPU load recorded",
+ "rows": [
+  {
+   "core": "attn",
+   "D": 256,
+   "L": 8,
+   "H": 8,
+   "E": 2048,
+   "bank_on_host": false,
+   "lever": false,
+   "lever_T": null,
+   "mixers": [
+    "ropew",
+    "ropew",
+    "ropew",
+    "ropew",
+    "ropew",
+    "ropew",
+    "ropew",
+    "ropew"
+   ],
+   "mixer_params": 3407872,
+   "params": {
+    "bank": 100663296,
+    "router": 312064,
+    "core_and_router": 4772864,
+    "total": 105436160,
+    "active": 11064320,
+    "E": 2048
+   },
+   "cpu_load_before": 6,
+   "mb16": {
+    "step_s_median": 1.8082218499985174,
+    "step_s_min": 1.7757343999983277,
+    "step_s_max": 1.8336970999953337,
+    "tok_s": 4530.417548049602,
+    "accum": 1,
+    "gpu_peak_gb": 3.62914816,
+    "gpu_reserved_gb": 4.332716032
+   },
+   "best_mb": 16,
+   "host_mem_after": {
+    "private_gb": 8.213856256,
+    "ws_gb": 2.3159808,
+    "peak_ws_gb": 2.3159808,
+    "peak_private_gb": 8.213856256,
+    "threads": 26
+   },
+   "cpu_load_after": 6,
+   "wall_s": 34.14104390144348
+  },
+  {
+   "core": "attn",
+   "D": 512,
+   "L": 12,
+   "H": 8,
+   "E": 2048,
+   "bank_on_host": true,
+   "lever": false,
+   "lever_T": null,
+   "mixers": [
+    "ropew",
+    "ropew",
+    "ropew",
+    "ropew",
+    "ropew",
+    "ropew",
+    "ropew",
+    "ropew",
+    "ropew",
+    "ropew",
+    "ropew",
+    "ropew"
+   ],
+   "mixer_params": 20447232,
+   "params": {
+    "bank": 301989888,
+    "router": 861312,
+    "core_and_router": 23418496,
+    "total": 325408384,
+    "active": 61167232,
+    "E": 2048
+   },
+   "cpu_load_before": 5,
+   "mb16": {
+    "step_s_median": 8.796504750003805,
+    "step_s_min": 8.716100599995116,
+    "step_s_max": 8.982715000005555,
+    "tok_s": 931.2789832798596,
+    "accum": 1,
+    "gpu_peak_gb": 4.039620096,
+    "gpu_reserved_gb": 6.38582784
+   },
+   "best_mb": 16,
+   "host_mem_after": {
+    "private_gb": 18.186842112,
+    "ws_gb": 6.978719744,
+    "peak_ws_gb": 7.013433344,
+    "peak_private_gb": 18.222125056,
+    "threads": 37
+   },
+   "cpu_load_after": 3,
+   "wall_s": 141.825679063797
+  },
+  {
+   "core": "attn",
+   "D": 512,
+   "L": 12,
+   "H": 8,
+   "E": 16384,
+   "bank_on_host": true,
+   "lever": false,
+   "lever_T": null,
+   "mixers": [
+    "ropew",
+    "ropew",
+    "ropew",
+    "ropew",
+    "ropew",
+    "ropew",
+    "ropew",
+    "ropew",
+    "ropew",
+    "ropew",
+    "ropew",
+    "ropew"
+   ],
+   "mixer_params": 20447232,
+   "params": {
+    "bank": 2415919104,
+    "router": 986112,
+    "core_and_router": 23543296,
+    "total": 2439462400,
+    "active": 61292032,
+    "E": 16384
+   },
+   "cpu_load_before": 3,
+   "mb16": {
+    "step_s_median": 21.6175910499951,
+    "step_s_min": 21.331123399999342,
+    "step_s_max": 21.961578300004476,
+    "tok_s": 378.9506416813199,
+    "accum": 1,
+    "gpu_peak_gb": 6.787493888,
+    "gpu_reserved_gb": 10.5906176
+   },
+   "best_mb": 16,
+   "host_mem_after": {
+    "private_gb": 57.073451008,
+    "ws_gb": 41.737039872,
+    "peak_ws_gb": 41.76328704,
+    "peak_private_gb": 57.073606656,
+    "threads": 38
+   },
+   "cpu_load_after": 6,
+   "wall_s": 347.82677578926086
+  }
+ ]
+}

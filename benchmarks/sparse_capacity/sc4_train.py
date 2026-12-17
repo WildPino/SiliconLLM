@@ -28,6 +28,7 @@ import sc4_host as H4       # noqa: E402
 import sc4_adamw as KA      # noqa: E402
 import sc_proc as PP        # noqa: E402
 import sc_rt_train as RT    # noqa: E402
+import sc6_cores as C6      # noqa: E402  (phase 6 core choice: --core; the hybrid is phase 4 unchanged)
 
 ROOT = T.ROOT
 CKPT_ROOT = "E:/SiliconLLM_Artifacts/sparse_capacity/f4"
@@ -47,6 +48,7 @@ S_K, S_P, S_E = 0.04, 0.12, 0.04
 P_BOOKS = (64, 512)           # named books in the stream (the 4,096 book of sc_proc is not used)
 CURVE_EVERY = 2000            # ~16 M tokens
 TIME_EVERY = 50
+PILOT_STEPS = 1000           # phase 6 (F6_CORES_PROTOCOL section 2): the lr pilots
 CKPT_MIN = {False: 60, True: 180}
 NTHR = 6
 
@@ -441,6 +443,10 @@ def main():
     ap.add_argument("--pace-n", type=int, default=200, help="measured steps of the pace cell (official only at 200)")
     ap.add_argument("--out", default=os.path.join(ROOT, "results", "sparse_capacity"))
     ap.add_argument("--resume", action="store_true")
+    ap.add_argument("--core", choices=C6.CORES, default=None, help="phase 6 core choice (F6_CORES_PROTOCOL.md): e2k, the f6 recipe")
+    ap.add_argument("--lr", type=float, default=None, help="phase 6: the peak lr (from the pilots)")
+    ap.add_argument("--fallback", action="store_true", help="phase 6: the one rerun at the other pilot lr after a spike (tag _fb)")
+    ap.add_argument("--pilot", action="store_true", help="phase 6: the lr pilot, PILOT_STEPS steps of the run's schedule at --lr")
     a = ap.parse_args()
     dev = torch.device("cuda")
     torch.backends.cuda.matmul.allow_tf32 = False; torch.backends.cudnn.allow_tf32 = False
@@ -458,26 +464,52 @@ def main():
     if a.arm in PACE_REF:
         sys.exit("REFUSED: m1 is the pace cell's reference only")
     arm = ARMS[a.arm]
+    if a.pilot and not a.core:
+        sys.exit("REFUSED: --pilot is for the phase-6 cores")
+    if a.core:
+        if a.arm != "e2k" or a.lr is None:
+            sys.exit("REFUSED: the core choice runs e2k with an explicit --lr")
+        arm = dict(arm, mb=C6.MB_CORE[a.core]); T.LR = a.lr                # lr_at reads T.LR
     steps = TOKENS // (SEQ * MB)
-    tag = f"f4_{a.arm}_s{a.seed}" + ("_dry" if a.dry else "")
-    run_dir = os.path.join(a.out, tag); ckpt_dir = os.path.join(CKPT_ROOT, tag)
+    if not a.core:
+        tag = f"f4_{a.arm}_s{a.seed}" + ("_dry" if a.dry else "")
+    else:
+        tag = (f"f6c_pilot_{a.core}_lr{a.lr:g}" if a.pilot else f"f6c_{a.core}_{a.arm}_s{a.seed}" + ("_fb" if a.fallback else "")) + ("_dry" if a.dry else "")
+    run_dir = os.path.join(a.out, tag); ckpt_dir = os.path.join(C6.CKPT_ROOT if a.core else CKPT_ROOT, tag)
+    if (a.run or a.pilot) and os.path.exists(os.path.join(run_dir, "result.json")):
+        sys.exit(f"REFUSED: {tag} is finished (result.json exists)")
+    if (a.run or a.pilot) and a.core and not C6.REGISTERED:
+        sys.exit("REFUSED: the core choice is not registered yet")
     os.makedirs(run_dir, exist_ok=True); os.makedirs(ckpt_dir, exist_ok=True)
     ckpt_path = os.path.join(ckpt_dir, "last.pt")
     head, upstream = T.git("rev-parse", "HEAD"), T.git("rev-parse", "@{u}")
-    dirty = T.git("status", "--porcelain", "--", "benchmarks/sparse_capacity", "docs/research/SPARSE_CAPACITY")
-    srcs = {f: T.sha256(os.path.join(HERE, f)) for f in ("sc2_model.py", "sc2_train.py", "sc4_model.py", "sc4_host.py",
-                                                          "sc4_adamw.py", "sc4_train.py", "sc_proc.py", "sc_rt_train.py",
-                                                          os.path.join("csrc", "adamw_tern.c"))}
+    src_files = ("sc2_model.py", "sc2_train.py", "sc4_model.py", "sc4_host.py", "sc4_adamw.py", "sc4_train.py", "sc_proc.py",
+                 "sc_rt_train.py", os.path.join("csrc", "adamw_tern.c"), "sc6_cores.py", "sc_attn_mech.py",
+                 os.path.join("..", "phase55", "phase55_ssm.py"))
+    if a.core:                                                               # phase 6: only the hashed sources (reviewer 2, M1)
+        dirty = T.git("status", "--porcelain", "--", *[os.path.normpath(os.path.join("benchmarks", "sparse_capacity", f)) for f in src_files])
+    else:
+        dirty = T.git("status", "--porcelain", "--", "benchmarks/sparse_capacity", "docs/research/SPARSE_CAPACITY")
+    srcs = {f: T.sha256(os.path.join(HERE, f)) for f in src_files}
+    reg_flag = C6.REGISTERED if a.core else REGISTERED
     data = Data4(a.data_dir, a.seed)
     m, opt, hws = build_arm(arm, data.V, a.seed, dev)
+    if a.core:
+        opt, kinds = C6.apply_core(m, hws, a.core, a.seed, dev, a.lr)
+    else:
+        kinds = [C6.kind(b.mix) for b in m.blocks]
+    key = [a.arm, a.seed, head] if not a.core else [a.arm, a.seed, head, a.core, a.lr]
     cnt = M4.counts(m)
     cfg = dict(mode="DRY (not a measurement)" if a.dry else "RUN", arm=a.arm, seed=a.seed, git_head=head,
-               pushed=(head == upstream), dirty_files=dirty.splitlines(), src_sha256=srcs, registered=REGISTERED,
+               core=a.core, recipe="f6 (mamba_ssm no-decay grouping, lever for the hybrid)" if a.core else "phase 4",
+               pilot=a.pilot, mixers=kinds, mixer_params=C6.mixer_params(m),
+               pushed=(head == upstream), dirty_files=dirty.splitlines(), src_sha256=srcs, registered=reg_flag,
                python=sys.version.split()[0], torch=torch.__version__, gpu=torch.cuda.get_device_name(0),
                cpu=platform.processor(), E=arm["E"], bank_on_host=arm["host"], params=cnt,
                host_bytes=sum(hw.nbytes()["host"] for hw in hws), gpu_bank_bytes=sum(hw.nbytes()["gpu"] for hw in hws),
                router="product keys, dk 128, n1 x n2 = %d x %d" % M4.pk_shape(arm["E"]), k=SM.ACTIVE // SM.H_EXP,
                micro_batch=arm["mb"], accum=MB // arm["mb"], tokens=steps * SEQ * MB, steps=steps, lr=T.LR, warmup=T.WARMUP,
+               opt_groups=[dict(n=len(g["params"]), weight_decay=g["weight_decay"]) for g in opt.param_groups],
                lr_floor=T.LR_FLOOR, schedule="phase 2 (linear warmup, cosine to the floor)", wd=T.WD, betas=T.BETAS,
                eps=KA.EPS, clip=T.CLIP, shares=dict(k=S_K, p=S_P, e=S_E), p_books=P_BOOKS, p_digits_spaced=True,
                tokens_per_expert=steps * SEQ * MB * (SM.ACTIVE // SM.H_EXP) / arm["E"],
@@ -495,20 +527,22 @@ def main():
     json.dump(cfg, open(os.path.join(run_dir, "config.json"), "w"), indent=1, default=str)
     if a.dry:
         steps_run = a.dry_steps
+    elif a.pilot:
+        steps_run = PILOT_STEPS
     else:
         steps_run = min(steps, arm.get("stop", steps))                      # e2k-h: the first 4,000 steps of e2k's schedule
     start, prev_sec, blocks, blk = 0, 0.0, [], []                            # spike rule: 500-step block means
     torch.manual_seed(9000 + a.seed)
     if a.resume and os.path.exists(ckpt_path):
         ck = load_ckpt(ckpt_path, m, opt, hws, data, dev)
-        if ck["cfg_key"] != [a.arm, a.seed, head]:
+        if ck["cfg_key"] != key:
             sys.exit(f"REFUSED: checkpoint is {ck['cfg_key']}")
         start, prev_sec = ck["step"], ck["train_sec"]; print(f"RESUMED at step {start}")
         blocks, blk = list(ck["extra"].get("blocks", [])), list(ck["extra"].get("blk", []))
     log = open(os.path.join(run_dir, "train.jsonl"), "a")
     T.emit(log, dict(kind="start", step=start, time=time.time(), resumed=bool(start)))
     val = data.ids[data.ntr:data.ntr + T.VAL_TOK + 1]; curve_val = val[:T.VAL_CURVE_TOK + 1]
-    if start == 0 and not a.dry:
+    if start == 0 and not a.dry and not a.pilot:
         T.emit(log, dict(kind="curve", step=0, bpb=T.eval_stream(m, curve_val, data.el, dev, arm["mb"])["bpb"], **readings(m, data, dev, False, arm["mb"])))
     t0 = time.time(); t_ck = time.time(); train_sec = lambda: prev_sec + (time.time() - t0)
     t_win, i_win, eval_win = time.time(), start, 0.0
@@ -516,7 +550,7 @@ def main():
     m.train()
     for i in range(start, steps_run):
         xy = data.batch(MB).to(dev, non_blocking=True)
-        timed = (i % TIME_EVERY == 0) or a.dry
+        timed = (i % TIME_EVERY == 0) or a.dry or a.pilot
         tot, gn, tm = train_step(m, opt, hws, xy, data.V, i, steps, timed, mb=arm["mb"])
         if not (math.isfinite(tot) and math.isfinite(gn)):
             T.emit(log, dict(kind="stop", why="nonfinite", step=i, loss=tot, gnorm=gn)); sys.exit(f"STOP: non-finite at step {i}")
@@ -537,7 +571,7 @@ def main():
                              window=win, counts=dict(data.counts), used_min=min(us), peak_gb=torch.cuda.max_memory_allocated() / 2**30))
             print(f"step {i:6d}/{steps} loss {tot:.4f} gn {gn:.2f} " + " ".join(f"{k} {v:.3f}" for k, v in {**tm, **m.updater.last}.items())
                   + (f" tok/s {win['tok_s']:.0f}" if win else ""), flush=True)
-        if not a.dry and ((i + 1) % CURVE_EVERY == 0 or i == steps - 1):
+        if not a.dry and not a.pilot and ((i + 1) % CURVE_EVERY == 0 or i == steps - 1):
             te = time.time()
             us_ = T.expert_usage(m, val, dev, arm["mb"], EFF_TOK)
             T.emit(log, dict(kind="curve", step=i + 1, bpb=T.eval_stream(m, curve_val, data.el, dev, arm["mb"])["bpb"],
@@ -547,14 +581,14 @@ def main():
             if i + 1 >= SPIKE_FROM and us_["eff_min"] < EFF_MIN:
                 T.emit(log, dict(kind="stop", why="dead_bank", step=i + 1, eff_min=us_["eff_min"]))
                 sys.exit(f"STOP (VOID): expert usage eff_min {us_['eff_min']:.3f} < {EFF_MIN} at step {i + 1}")
-        if not a.dry and (time.time() - t_ck > CKPT_MIN[arm["host"]] * 60 or i == steps - 1):
-            te = time.time(); save_ckpt(ckpt_path, m, opt, hws, i + 1, data, [a.arm, a.seed, head], train_sec(),
+        if not a.dry and not a.pilot and (time.time() - t_ck > CKPT_MIN[arm["host"]] * 60 or i == steps - 1):
+            te = time.time(); save_ckpt(ckpt_path, m, opt, hws, i + 1, data, key, train_sec(),
                                         dict(blocks=blocks, blk=blk))
             t_ck = time.time(); eval_win += t_ck - te
     if a.dry:                                                                # one curve, one checkpoint round trip
         t1 = time.time(); bpb = T.eval_stream(m, curve_val, data.el, dev, arm["mb"])["bpb"]; rd = readings(m, data, dev, False, arm["mb"])
         t_curve = time.time() - t1
-        t1 = time.time(); save_ckpt(ckpt_path, m, opt, hws, steps_run, data, [a.arm, a.seed, head], train_sec()); t_save = time.time() - t1
+        t1 = time.time(); save_ckpt(ckpt_path, m, opt, hws, steps_run, data, key, train_sec()); t_save = time.time() - t1
         m.updater.wait()
         before = [p.detach().clone() for p in m.parameters()] + [getattr(hw, d)["Wd"].clone() for hw in hws for d in ("p", "m", "v")]
         t1 = time.time(); load_ckpt(ckpt_path, m, opt, hws, data, dev); t_load = time.time() - t1
@@ -563,11 +597,15 @@ def main():
         rec = dict(kind="dry_done", peak_gb=torch.cuda.max_memory_allocated() / 2**30, curve_s=t_curve, ckpt_save_s=t_save,
                    ckpt_load_s=t_load, ckpt_gb=os.path.getsize(ckpt_path) / 2**30, ckpt_roundtrip_maxabs=same, curve_bpb=bpb, readings=rd)
         T.emit(log, rec); print("DRY DONE", json.dumps({k: v for k, v in rec.items() if k != "readings"})); os.remove(ckpt_path); return
+    if a.pilot:                                                              # phase 6: the lr pilot (sc6_verdict --pilot)
+        losses = [json.loads(l)["loss"] for l in open(os.path.join(run_dir, "train.jsonl")) if '"kind": "step"' in l]
+        rec = dict(core=a.core, lr=a.lr, steps=steps_run, mean_loss_last100=float(np.mean(losses[-100:])), git_head=head, registered=C6.REGISTERED)
+        json.dump(rec, open(os.path.join(run_dir, "result.json"), "w"), indent=1); print("PILOT DONE", json.dumps(rec)); return
     if steps_run < steps:                                                    # e2k-h: the equivalence arm stops here
-        json.dump(dict(arm=a.arm, seed=a.seed, git_head=head, steps=steps_run, registered=REGISTERED,
+        json.dump(dict(arm=a.arm, seed=a.seed, git_head=head, steps=steps_run, registered=reg_flag,
                        train_hours=train_sec() / 3600), open(os.path.join(run_dir, "result.json"), "w"), indent=1)
         T.emit(log, dict(kind="done", time=time.time())); print(f"DONE (equivalence arm, {steps_run} steps) -> {run_dir}"); return
-    res = dict(arm=a.arm, seed=a.seed, git_head=head, steps=steps, registered=REGISTERED, train_hours=train_sec() / 3600,
+    res = dict(arm=a.arm, core=a.core, lr=a.lr, seed=a.seed, git_head=head, steps=steps, registered=reg_flag, train_hours=train_sec() / 3600,
                counts=dict(data.counts))
     mb = arm["mb"]
     res["val"] = T.eval_stream(m, val, data.el, dev, mb, temps=T.TEMPS)

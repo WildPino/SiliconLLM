@@ -19,6 +19,8 @@
 # sc4_host), tag dr2_t1_e32k, cap 24 h; --steps 8000 --resume is the one extension of the NOT YET rule (cap 34 h of
 # wall time in all), with its result in result_8000.json. The host bank's AdamW step continues from phase 4's 29,296.
 # --arm e2k (the default) is the run of AFF_CALIB2_PROTOCOL.md, unchanged.
+# F6_CORES_PROTOCOL.md (phase 6 core choice): --arm f6_hybrid | f6_attn | f6_m2h runs the same recipe from that core's
+# text run (f6c_<core>_e2k_s0, sc4_train --core), e2k on the GPU, the f6 optimizer grouping, tag f6c_t1_<core>.
 import argparse, hashlib, json, math, os, platform, random, sys, time
 import numpy as np
 import torch
@@ -29,6 +31,7 @@ import sc2_train as T       # noqa: E402
 import sc4_train as S4      # noqa: E402
 import sc_rt_train as RT    # noqa: E402
 import sc_aff as A          # noqa: E402
+import sc6_cores as C6      # noqa: E402
 
 ROOT = T.ROOT
 F4_CKPT = "E:/SiliconLLM_Artifacts/sparse_capacity/f4/f4_e2k_s0/last.pt"
@@ -36,9 +39,12 @@ CKPT_DIR = "E:/SiliconLLM_Artifacts/sparse_capacity/aff_calib2"
 ARM_RUN = {"e2k": dict(f4=F4_CKPT, ckpt_dir=CKPT_DIR, tag="aff_calib2", cap={5500: 11.0}, ckpt_min=60),
            "e32k": dict(f4="E:/SiliconLLM_Artifacts/sparse_capacity/f4/f4_e32k_s0/last.pt",
                         ckpt_dir="E:/SiliconLLM_Artifacts/sparse_capacity/dr2", tag="dr2_t1_e32k",
-                        cap={5500: 24.0, 8000: 34.0}, ckpt_min=180)}
+                        cap={5500: 24.0, 8000: 34.0}, ckpt_min=180),
+           **{f"f6_{c}": dict(f4=f"{C6.CKPT_ROOT}/f6c_{c}_e2k_s0/last.pt", ckpt_dir=C6.CKPT_ROOT, tag=f"f6c_t1_{c}",
+                              cap={5500: 12.0 if c == "hybrid" else 6.0}, ckpt_min=60, core=c) for c in C6.CORES}}
 REGISTERED = True             # set to True only in the commit that registers the run (e2k: AFF_CALIB2_PROTOCOL)
 REGISTERED_E32K = True        # DR2_PROTOCOL stage 1: set to True only in the commit that registers DR2
+REGISTERED_F6C = True         # F6_CORES_PROTOCOL registered
 F4_STEPS = 29296
 SEQ, MB = S4.SEQ, S4.MB
 STEPS, CAP_H = 5500, 11.0
@@ -49,7 +55,7 @@ DIGIT_POS = (1, 3, 5, 7)          # answer tokens: '"' d ' ' d ' ' d ' ' d '"' '
 LR0 = 3e-4                    # constant: phase 4's final value (the two pilots, AFF_CALIB_PROTOCOL.md section 2)
 CURVE_EVERY, CURVE_N, CKPT_MIN = 500, 256, 60
 SRCS = ("sc2_model.py", "sc2_train.py", "sc4_model.py", "sc4_host.py", "sc4_adamw.py", "sc4_train.py", "sc_proc.py",
-        "sc_rt_train.py", "sc_aff.py", "sc_aff_calib2.py")
+        "sc_rt_train.py", "sc_aff.py", "sc_aff_calib2.py", "sc6_cores.py", "sc_attn_mech.py", "../phase55/phase55_ssm.py")
 
 
 def lr_calib(i, steps):
@@ -223,6 +229,10 @@ def main():
     ap.add_argument("--arm", choices=list(ARM_RUN), default="e2k"); ap.add_argument("--steps", type=int, choices=(5500, 8000), default=STEPS)
     a = ap.parse_args()
     run_cfg = ARM_RUN[a.arm]
+    if run_cfg.get("core"):                                                  # the text run after a spike fallback (tag _fb)
+        fb = run_cfg["f4"].replace("_e2k_s0/", "_e2k_s0_fb/")
+        if os.path.exists(fb):
+            run_cfg = dict(run_cfg, f4=fb)
     if a.steps not in run_cfg["cap"]:
         sys.exit(f"REFUSED: {a.steps} steps are not registered for {a.arm}")
     if a.steps != STEPS and not (a.run and a.resume):
@@ -230,7 +240,9 @@ def main():
     n_steps, cap_h = a.steps, run_cfg["cap"][a.steps]
     if a.selftest:
         sys.exit(0 if selftest(a.data_dir) else 1)
-    if a.run and not (REGISTERED_E32K if a.arm == "e32k" else REGISTERED):
+    core = run_cfg.get("core")                                                # None: phase 4's core and recipe (e2k, e32k)
+    reg = REGISTERED_F6C if core else (REGISTERED_E32K if a.arm == "e32k" else REGISTERED)
+    if a.run and not reg:
         sys.exit("REFUSED: the run is not registered yet")
     dev = torch.device("cuda")
     torch.backends.cuda.matmul.allow_tf32 = False; torch.backends.cudnn.allow_tf32 = False
@@ -240,14 +252,19 @@ def main():
     run_dir = os.path.join(ROOT, "results", "sparse_capacity", tag); os.makedirs(run_dir, exist_ok=True); os.makedirs(run_cfg["ckpt_dir"], exist_ok=True)
     ckpt_path = os.path.join(run_cfg["ckpt_dir"], tag + ".pt")
     head, upstream = T.git("rev-parse", "HEAD"), T.git("rev-parse", "@{u}")
-    dirty = T.git("status", "--porcelain", "--", *[os.path.join("benchmarks", "sparse_capacity", f) for f in SRCS])
-    skey = src_key(); data = DataA(a.data_dir); arm = S4.ARMS[a.arm]
+    dirty = T.git("status", "--porcelain", "--", *[os.path.normpath(os.path.join("benchmarks", "sparse_capacity", f)) for f in SRCS])
+    skey = src_key(); data = DataA(a.data_dir)
+    arm = S4.ARMS[a.arm] if not core else dict(S4.ARMS["e2k"], mb=C6.MB_CORE[core])
     m, opt, hws = S4.build_arm(arm, data.d4.V, 0, dev)
+    if core:
+        opt, kinds = C6.apply_core(m, hws, core, 0, dev, LR0)
+    else:
+        kinds = [C6.kind(b.mix) for b in m.blocks]
     resumed = a.resume and os.path.exists(ckpt_path) and not a.dry
     if a.steps != STEPS and not resumed:
         sys.exit("REFUSED: no 5,500-step checkpoint to extend")
-    cfg = dict(mode="DRY (not a measurement)" if a.dry else "RUN", arm=a.arm, bank_on_host=arm["host"], start_from=run_cfg["f4"], git_head=head, pushed=(head == upstream),
-               dirty_sources=dirty.splitlines(), src_key=skey, registered=(REGISTERED_E32K if a.arm == "e32k" else REGISTERED), steps=n_steps, tokens=n_steps * SEQ * MB,
+    cfg = dict(mode="DRY (not a measurement)" if a.dry else "RUN", arm=a.arm, core=core, mixers=kinds, micro_batch=arm["mb"], bank_on_host=arm["host"], start_from=run_cfg["f4"], git_head=head, pushed=(head == upstream),
+               dirty_sources=dirty.splitlines(), src_key=skey, registered=reg, steps=n_steps, tokens=n_steps * SEQ * MB,
                cap_hours=cap_h, shares=dict(SHARE, replay=1 - sum(SHARE.values())), replay_shares_within=dict(k=S4.S_K, p=S4.S_P, e=S4.S_E),
                lr=dict(constant=LR0), families=FAMS, parts=PARTS, digit_pos=DIGIT_POS,
                test_pairs=A.E_TEST, curve_every=CURVE_EVERY, curve_n=CURVE_N, gpu=torch.cuda.get_device_name(0),
@@ -258,7 +275,7 @@ def main():
     if dirty and not a.dry: refuse.append("uncommitted changes in the training sources")
     if not resumed and head != upstream and not a.dry: refuse.append("HEAD is not pushed")
     if A.check_tokens(data.d4.enc): refuse.append("digits are not one token each with this BPE")
-    if a.arm == "e32k" and "3060" not in cfg["gpu"]: refuse.append("not the RTX 3060")
+    if (a.arm == "e32k" or core) and "3060" not in cfg["gpu"]: refuse.append("not the RTX 3060")
     if refuse:
         sys.exit("REFUSED: " + "; ".join(refuse))
     json.dump(cfg, open(os.path.join(run_dir, "config.json" if not resumed else f"config_resume_{int(time.time())}.json"), "w"), indent=1)
@@ -272,7 +289,7 @@ def main():
             sys.exit(f"REFUSED: the extension resumes between steps {STEPS} and {a.steps}, the checkpoint is at {start}")
     else:
         ck = torch.load(run_cfg["f4"], map_location="cpu", weights_only=False, mmap=True)
-        assert ck["step"] == 29296 and ck["cfg_key"][0] == a.arm, (ck["step"], ck["cfg_key"])
+        assert ck["step"] == 29296 and ck["cfg_key"][0] == (a.arm if not core else "e2k") and (not core or ck["cfg_key"][3] == core), (ck["step"], ck["cfg_key"])
         start, prev_sec = 0, 0.0
     m.load_state_dict({k: v.to(dev) for k, v in ck["model"].items()}); opt.load_state_dict(ck["opt"])
     assert len(ck.get("host", [])) == len(hws), (len(ck.get("host", [])), len(hws))
@@ -332,7 +349,7 @@ def main():
             del ck2; os.remove(tmp)
         T.emit(log, rec); print("DRY DONE", json.dumps(rec)); return
     save(done_steps)
-    res = dict(git_head=head, src_key=skey, registered=(REGISTERED_E32K if a.arm == "e32k" else REGISTERED), steps=done_steps, capped=capped, wall_hours=wall() / 3600,
+    res = dict(git_head=head, core=core, src_key=skey, registered=reg, steps=done_steps, capped=capped, wall_hours=wall() / 3600,
                counts=dict(data.counts), lines=dict(data.lines), parts=dict(data.parts))
     res.update(readings(m, data, dev, arm["mb"], True))
     val = data.d4.ids[data.d4.ntr:data.d4.ntr + T.VAL_TOK + 1]
