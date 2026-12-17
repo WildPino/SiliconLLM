@@ -1,0 +1,334 @@
+2026-12-16 22:15:15 start C:\Users\Giorgio\AppData\Local\Programs\Python\Python312\python.exe -u D:\_THINGS\Progetti\SiliconLLM_sparse\benchmarks\sparse_capacity\sc_dr2_named.py --dry --arm e2k --dry-steps 300 --data-dir E:/SiliconLLM_Artifacts/workspace/kaggle_rung1/main_run/data
+CONFIG mode = DRY (not a measurement)
+CONFIG arm = e2k
+CONFIG seed = 0
+CONFIG bank_on_host = False
+CONFIG start_from = E:/SiliconLLM_Artifacts/sparse_capacity/aff_calib2/aff_calib2.pt
+CONFIG git_head = 5ee98d052eac222c2ccb92aa5956b1da78a4f57c
+CONFIG pushed = True
+CONFIG dirty_sources = []
+CONFIG src_key = 2f5b71c5f4abbcf3d00cbb1ce54c01a32dd4a00ecc5a8ee02ecdf4cc409d57d2
+CONFIG registered = True
+CONFIG steps = 5500
+CONFIG tokens = 45056000
+CONFIG cap_hours = 16.0
+CONFIG kinds_per_8 = ['aff', 'aff', 'named', 'named', 'e4', 'replay', 'replay', 'replay']
+CONFIG lr = {'constant': 0.0003}
+CONFIG books = [256, 1024, 2048, 4096]
+CONFIG unseen = 1024
+CONFIG pool = 16
+CONFIG test_per_fn = 4
+CONFIG share_pos = 0.125
+CONFIG eval_fn = 1024
+CONFIG curve_every = 1000
+CONFIG curve_fn = 128
+CONFIG curve_aff = 256
+CONFIG explicit_test_pairs = 2048
+CONFIG digit_pos = (1, 3, 5, 7)
+CONFIG gpu = NVIDIA GeForce RTX 3060
+CONFIG torch = 2.11.0+cu128
+CONFIG python = 3.12.10
+CONFIG cpu = AMD64 Family 23 Model 113 Stepping 0, AuthenticAMD
+START FROM {'path': 'E:/SiliconLLM_Artifacts/sparse_capacity/aff_calib2/aff_calib2.pt', 'key': ['aff_calib2', '0ca0890045f5a5955ebdb5d9986809d0f80ef01ca6a2237814bf857a284fd162'], 'step': 5500, 'host_steps': 34796}
+step     0/5500 loss 1.4847 gn 1.34 wall 0.00 h
+step     1/5500 loss 1.3857 gn 1.36 wall 0.00 h
+step     2/5500 loss 1.2486 gn 1.03 wall 0.01 h
+step     3/5500 loss 1.0873 gn 0.65 wall 0.01 h
+step     4/5500 loss 1.1260 gn 0.52 wall 0.01 h
+step     5/5500 loss 1.2052 gn 0.50 wall 0.01 h
+step     6/5500 loss 1.1003 gn 0.59 wall 0.01 h
+step     7/5500 loss 1.1858 gn 0.57 wall 0.01 h
+step     8/5500 loss 1.1571 gn 0.52 wall 0.02 h
+step     9/5500 loss 1.0621 gn 0.42 wall 0.02 h
+step    10/5500 loss 1.0026 gn 0.48 wall 0.02 h
+step    11/5500 loss 1.1579 gn 0.42 wall 0.02 h
+step    12/5500 loss 1.1689 gn 0.42 wall 0.02 h
+step    13/5500 loss 0.9672 gn 0.41 wall 0.02 h
+step    14/5500 loss 1.0345 gn 0.37 wall 0.03 h
+step    15/5500 loss 1.0307 gn 0.42 wall 0.03 h
+step    16/5500 loss 0.9495 gn 0.37 wall 0.03 h
+step    17/5500 loss 1.0989 gn 0.37 wall 0.03 h
+step    18/5500 loss 1.1269 gn 0.36 wall 0.03 h
+step    19/5500 loss 0.8804 gn 0.44 wall 0.03 h
+step    20/5500 loss 1.0850 gn 0.35 wall 0.04 h
+step    21/5500 loss 1.1213 gn 0.43 wall 0.04 h
+step    22/5500 loss 1.0009 gn 0.36 wall 0.04 h
+step    23/5500 loss 1.0182 gn 0.38 wall 0.04 h
+step    24/5500 loss 1.1248 gn 0.34 wall 0.04 h
+step    25/5500 loss 0.9519 gn 0.32 wall 0.04 h
+step    26/5500 loss 0.8606 gn 0.31 wall 0.04 h
+step    27/5500 loss 1.1739 gn 0.38 wall 0.05 h
+step    28/5500 loss 1.0530 gn 0.34 wall 0.05 h
+step    29/5500 loss 1.1099 gn 0.39 wall 0.05 h
+step    30/5500 loss 1.1502 gn 0.32 wall 0.05 h
+step    31/5500 loss 1.0745 gn 0.34 wall 0.05 h
+step    32/5500 loss 1.0331 gn 0.32 wall 0.05 h
+step    33/5500 loss 1.1915 gn 0.38 wall 0.06 h
+step    34/5500 loss 1.0946 gn 0.34 wall 0.06 h
+step    35/5500 loss 0.8901 gn 0.40 wall 0.06 h
+step    36/5500 loss 1.0230 gn 0.33 wall 0.06 h
+step    37/5500 loss 1.1806 gn 0.37 wall 0.06 h
+step    38/5500 loss 0.9375 gn 0.41 wall 0.06 h
+step    39/5500 loss 0.9896 gn 0.30 wall 0.07 h
+step    40/5500 loss 1.1202 gn 0.37 wall 0.07 h
+step    41/5500 loss 1.0664 gn 0.38 wall 0.07 h
+step    42/5500 loss 1.0691 gn 0.37 wall 0.07 h
+step    43/5500 loss 1.1631 gn 0.53 wall 0.07 h
+step    44/5500 loss 1.1198 gn 0.38 wall 0.07 h
+step    45/5500 loss 1.1617 gn 0.38 wall 0.08 h
+step    46/5500 loss 1.1862 gn 0.31 wall 0.08 h
+step    47/5500 loss 1.1963 gn 0.33 wall 0.08 h
+step    48/5500 loss 1.0242 gn 0.34 wall 0.08 h
+step    49/5500 loss 1.2359 gn 0.37 wall 0.08 h
+step    50/5500 loss 1.0075 gn 0.34 wall 0.08 h
+step    51/5500 loss 1.0205 gn 0.37 wall 0.09 h
+step    52/5500 loss 1.0635 gn 0.32 wall 0.09 h
+step    53/5500 loss 0.8785 gn 0.31 wall 0.09 h
+step    54/5500 loss 0.8999 gn 0.39 wall 0.09 h
+step    55/5500 loss 0.9155 gn 0.29 wall 0.09 h
+step    56/5500 loss 1.0673 gn 0.35 wall 0.09 h
+step    57/5500 loss 1.0779 gn 0.36 wall 0.10 h
+step    58/5500 loss 0.9686 gn 0.36 wall 0.10 h
+step    59/5500 loss 1.0063 gn 0.33 wall 0.10 h
+step    60/5500 loss 1.1529 gn 0.37 wall 0.10 h
+step    61/5500 loss 1.0264 gn 0.29 wall 0.10 h
+step    62/5500 loss 1.1050 gn 0.35 wall 0.10 h
+step    63/5500 loss 1.0808 gn 0.36 wall 0.10 h
+step    64/5500 loss 1.0524 gn 0.34 wall 0.11 h
+step    65/5500 loss 1.1596 gn 0.34 wall 0.11 h
+step    66/5500 loss 0.8938 gn 0.32 wall 0.11 h
+step    67/5500 loss 1.0893 gn 0.33 wall 0.11 h
+step    68/5500 loss 0.8142 gn 0.40 wall 0.11 h
+step    69/5500 loss 1.0131 gn 0.32 wall 0.11 h
+step    70/5500 loss 1.0913 gn 0.34 wall 0.12 h
+step    71/5500 loss 1.1370 gn 0.36 wall 0.12 h
+step    72/5500 loss 1.1185 gn 0.35 wall 0.12 h
+step    73/5500 loss 1.0158 gn 0.32 wall 0.12 h
+step    74/5500 loss 0.8959 gn 0.31 wall 0.12 h
+step    75/5500 loss 1.1488 gn 0.39 wall 0.12 h
+step    76/5500 loss 1.1629 gn 0.31 wall 0.13 h
+step    77/5500 loss 0.9385 gn 0.35 wall 0.13 h
+step    78/5500 loss 1.0742 gn 0.34 wall 0.13 h
+step    79/5500 loss 1.3287 gn 0.35 wall 0.13 h
+step    80/5500 loss 1.1258 gn 0.34 wall 0.13 h
+step    81/5500 loss 1.0154 gn 0.34 wall 0.13 h
+step    82/5500 loss 1.1464 gn 0.32 wall 0.14 h
+step    83/5500 loss 1.1685 gn 0.40 wall 0.14 h
+step    84/5500 loss 1.0632 gn 0.36 wall 0.14 h
+step    85/5500 loss 1.0572 gn 0.34 wall 0.14 h
+step    86/5500 loss 1.1418 gn 0.32 wall 0.14 h
+step    87/5500 loss 0.9261 gn 0.32 wall 0.14 h
+step    88/5500 loss 1.0544 gn 0.36 wall 0.15 h
+step    89/5500 loss 1.0715 gn 0.33 wall 0.15 h
+step    90/5500 loss 1.0930 gn 0.34 wall 0.15 h
+step    91/5500 loss 1.1725 gn 0.38 wall 0.15 h
+step    92/5500 loss 0.9569 gn 0.30 wall 0.15 h
+step    93/5500 loss 1.1238 gn 0.36 wall 0.15 h
+step    94/5500 loss 1.0108 gn 0.39 wall 0.16 h
+step    95/5500 loss 1.0843 gn 0.36 wall 0.16 h
+step    96/5500 loss 1.0031 gn 0.32 wall 0.16 h
+step    97/5500 loss 1.0114 gn 0.36 wall 0.16 h
+step    98/5500 loss 0.9778 gn 0.33 wall 0.16 h
+step    99/5500 loss 1.0104 gn 0.33 wall 0.16 h
+step   100/5500 loss 0.9464 gn 0.39 wall 0.17 h
+step   101/5500 loss 0.9952 gn 0.33 wall 0.17 h
+step   102/5500 loss 1.1322 gn 0.36 wall 0.17 h
+step   103/5500 loss 1.1657 gn 0.33 wall 0.17 h
+step   104/5500 loss 1.1146 gn 0.38 wall 0.17 h
+step   105/5500 loss 0.8891 gn 0.30 wall 0.17 h
+step   106/5500 loss 1.0603 gn 0.38 wall 0.17 h
+step   107/5500 loss 0.8823 gn 0.38 wall 0.18 h
+step   108/5500 loss 0.9985 gn 0.31 wall 0.18 h
+step   109/5500 loss 1.3156 gn 0.38 wall 0.18 h
+step   110/5500 loss 0.9252 gn 0.31 wall 0.18 h
+step   111/5500 loss 1.0997 gn 0.29 wall 0.18 h
+step   112/5500 loss 0.9692 gn 0.33 wall 0.18 h
+step   113/5500 loss 0.9986 gn 0.34 wall 0.19 h
+step   114/5500 loss 1.0957 gn 0.38 wall 0.19 h
+step   115/5500 loss 1.0786 gn 0.34 wall 0.19 h
+step   116/5500 loss 1.0126 gn 0.29 wall 0.19 h
+step   117/5500 loss 1.0332 gn 0.28 wall 0.19 h
+step   118/5500 loss 1.0356 gn 0.31 wall 0.19 h
+step   119/5500 loss 1.1050 gn 0.44 wall 0.20 h
+step   120/5500 loss 1.0377 gn 0.33 wall 0.20 h
+step   121/5500 loss 0.9684 gn 0.35 wall 0.20 h
+step   122/5500 loss 1.0592 gn 0.35 wall 0.20 h
+step   123/5500 loss 1.0147 gn 0.30 wall 0.20 h
+step   124/5500 loss 1.1477 gn 0.43 wall 0.20 h
+step   125/5500 loss 1.1239 gn 0.31 wall 0.21 h
+step   126/5500 loss 1.1665 gn 0.35 wall 0.21 h
+step   127/5500 loss 1.0793 gn 0.30 wall 0.21 h
+step   128/5500 loss 1.0275 gn 0.33 wall 0.21 h
+step   129/5500 loss 0.9807 gn 0.31 wall 0.21 h
+step   130/5500 loss 1.0786 gn 0.29 wall 0.21 h
+step   131/5500 loss 1.0834 gn 0.34 wall 0.22 h
+step   132/5500 loss 1.0302 gn 0.31 wall 0.22 h
+step   133/5500 loss 1.0398 gn 0.34 wall 0.22 h
+step   134/5500 loss 1.1371 gn 0.32 wall 0.22 h
+step   135/5500 loss 1.1016 gn 0.33 wall 0.22 h
+step   136/5500 loss 1.1228 gn 0.34 wall 0.22 h
+step   137/5500 loss 1.1102 gn 0.35 wall 0.22 h
+step   138/5500 loss 1.1659 gn 0.41 wall 0.23 h
+step   139/5500 loss 1.0019 gn 0.37 wall 0.23 h
+step   140/5500 loss 1.0661 gn 0.34 wall 0.23 h
+step   141/5500 loss 0.9033 gn 0.28 wall 0.23 h
+step   142/5500 loss 1.0339 gn 0.33 wall 0.23 h
+step   143/5500 loss 1.0876 gn 0.31 wall 0.23 h
+step   144/5500 loss 0.8746 gn 0.34 wall 0.24 h
+step   145/5500 loss 1.2119 gn 0.37 wall 0.24 h
+step   146/5500 loss 1.0691 gn 0.35 wall 0.24 h
+step   147/5500 loss 0.9895 gn 0.34 wall 0.24 h
+step   148/5500 loss 1.0285 gn 0.40 wall 0.24 h
+step   149/5500 loss 0.9118 gn 0.32 wall 0.24 h
+step   150/5500 loss 0.9394 gn 0.31 wall 0.25 h
+step   151/5500 loss 1.0810 gn 0.33 wall 0.25 h
+step   152/5500 loss 1.1634 gn 0.44 wall 0.25 h
+step   153/5500 loss 1.0403 gn 0.32 wall 0.25 h
+step   154/5500 loss 1.0782 gn 0.41 wall 0.25 h
+step   155/5500 loss 1.0495 gn 0.32 wall 0.25 h
+step   156/5500 loss 0.9968 gn 0.29 wall 0.26 h
+step   157/5500 loss 0.8739 gn 0.34 wall 0.26 h
+step   158/5500 loss 1.0798 gn 0.36 wall 0.26 h
+step   159/5500 loss 1.1708 gn 0.40 wall 0.26 h
+step   160/5500 loss 0.8399 gn 0.34 wall 0.26 h
+step   161/5500 loss 1.0868 gn 0.38 wall 0.26 h
+step   162/5500 loss 1.0189 gn 0.34 wall 0.27 h
+step   163/5500 loss 0.9204 gn 0.33 wall 0.27 h
+step   164/5500 loss 0.9938 gn 0.34 wall 0.27 h
+step   165/5500 loss 1.1423 gn 0.38 wall 0.27 h
+step   166/5500 loss 1.0388 gn 0.40 wall 0.27 h
+step   167/5500 loss 1.0659 gn 0.35 wall 0.27 h
+step   168/5500 loss 1.1130 gn 0.38 wall 0.27 h
+step   169/5500 loss 1.0278 gn 0.35 wall 0.28 h
+step   170/5500 loss 0.8829 gn 0.32 wall 0.28 h
+step   171/5500 loss 1.0453 gn 0.38 wall 0.28 h
+step   172/5500 loss 1.0845 gn 0.32 wall 0.28 h
+step   173/5500 loss 1.1521 gn 0.33 wall 0.28 h
+step   174/5500 loss 1.2028 gn 0.40 wall 0.28 h
+step   175/5500 loss 1.0715 gn 0.34 wall 0.29 h
+step   176/5500 loss 1.0229 gn 0.32 wall 0.29 h
+step   177/5500 loss 1.0369 gn 0.34 wall 0.29 h
+step   178/5500 loss 1.0155 gn 0.30 wall 0.29 h
+step   179/5500 loss 1.1267 gn 0.34 wall 0.29 h
+step   180/5500 loss 1.0940 gn 0.34 wall 0.29 h
+step   181/5500 loss 1.0391 gn 0.38 wall 0.30 h
+step   182/5500 loss 0.9912 gn 0.43 wall 0.30 h
+step   183/5500 loss 1.1413 gn 0.35 wall 0.30 h
+step   184/5500 loss 1.0257 gn 0.35 wall 0.30 h
+step   185/5500 loss 1.0431 gn 0.33 wall 0.30 h
+step   186/5500 loss 1.0967 gn 0.35 wall 0.30 h
+step   187/5500 loss 1.0171 gn 0.30 wall 0.31 h
+step   188/5500 loss 1.0718 gn 0.35 wall 0.31 h
+step   189/5500 loss 0.9507 gn 0.30 wall 0.31 h
+step   190/5500 loss 0.9485 gn 0.33 wall 0.31 h
+step   191/5500 loss 0.9040 gn 0.27 wall 0.31 h
+step   192/5500 loss 1.0654 gn 0.36 wall 0.31 h
+step   193/5500 loss 0.9674 gn 0.33 wall 0.32 h
+step   194/5500 loss 1.0923 gn 0.43 wall 0.32 h
+step   195/5500 loss 1.0079 gn 0.35 wall 0.32 h
+step   196/5500 loss 1.1418 gn 0.35 wall 0.32 h
+step   197/5500 loss 1.1237 gn 0.37 wall 0.32 h
+step   198/5500 loss 1.1519 gn 0.36 wall 0.32 h
+step   199/5500 loss 1.0432 gn 0.34 wall 0.33 h
+step   200/5500 loss 1.0417 gn 0.38 wall 0.33 h
+step   201/5500 loss 1.0515 gn 0.32 wall 0.33 h
+step   202/5500 loss 0.9510 gn 0.31 wall 0.33 h
+step   203/5500 loss 0.8352 gn 0.29 wall 0.33 h
+step   204/5500 loss 1.0616 gn 0.35 wall 0.33 h
+step   205/5500 loss 1.0498 gn 0.39 wall 0.33 h
+step   206/5500 loss 0.9206 gn 0.31 wall 0.34 h
+step   207/5500 loss 1.1550 gn 0.39 wall 0.34 h
+step   208/5500 loss 0.9472 gn 0.39 wall 0.34 h
+step   209/5500 loss 1.0346 gn 0.35 wall 0.34 h
+step   210/5500 loss 1.0415 gn 0.34 wall 0.34 h
+step   211/5500 loss 0.9309 gn 0.36 wall 0.34 h
+step   212/5500 loss 0.8818 gn 0.31 wall 0.35 h
+step   213/5500 loss 0.9806 gn 0.36 wall 0.35 h
+step   214/5500 loss 1.0513 gn 0.32 wall 0.35 h
+step   215/5500 loss 0.9622 gn 0.32 wall 0.35 h
+step   216/5500 loss 0.8557 gn 0.31 wall 0.35 h
+step   217/5500 loss 1.0158 gn 0.34 wall 0.35 h
+step   218/5500 loss 0.9861 gn 0.35 wall 0.36 h
+step   219/5500 loss 1.1674 gn 0.37 wall 0.36 h
+step   220/5500 loss 0.9974 gn 0.35 wall 0.36 h
+step   221/5500 loss 1.0201 gn 0.32 wall 0.36 h
+step   222/5500 loss 1.0129 gn 0.32 wall 0.36 h
+step   223/5500 loss 1.1718 gn 0.34 wall 0.36 h
+step   224/5500 loss 1.0380 gn 0.36 wall 0.37 h
+step   225/5500 loss 0.9086 gn 0.30 wall 0.37 h
+step   226/5500 loss 0.9363 gn 0.36 wall 0.37 h
+step   227/5500 loss 1.1326 gn 0.41 wall 0.37 h
+step   228/5500 loss 1.0792 gn 0.35 wall 0.37 h
+step   229/5500 loss 1.0015 gn 0.29 wall 0.37 h
+step   230/5500 loss 1.0284 gn 0.35 wall 0.38 h
+step   231/5500 loss 1.2721 gn 0.40 wall 0.38 h
+step   232/5500 loss 1.1120 gn 0.41 wall 0.38 h
+step   233/5500 loss 1.1530 gn 0.37 wall 0.38 h
+step   234/5500 loss 1.1505 gn 0.31 wall 0.38 h
+step   235/5500 loss 1.1379 gn 0.36 wall 0.38 h
+step   236/5500 loss 0.9397 gn 0.34 wall 0.38 h
+step   237/5500 loss 1.0701 gn 0.35 wall 0.39 h
+step   238/5500 loss 1.0317 gn 0.34 wall 0.39 h
+step   239/5500 loss 1.1259 gn 0.32 wall 0.39 h
+step   240/5500 loss 1.1367 gn 0.43 wall 0.39 h
+step   241/5500 loss 0.9751 gn 0.31 wall 0.39 h
+step   242/5500 loss 0.9781 gn 0.33 wall 0.39 h
+step   243/5500 loss 1.2545 gn 0.37 wall 0.40 h
+step   244/5500 loss 1.0908 gn 0.34 wall 0.40 h
+step   245/5500 loss 1.1156 gn 0.37 wall 0.40 h
+step   246/5500 loss 1.0342 gn 0.37 wall 0.40 h
+step   247/5500 loss 1.0162 gn 0.33 wall 0.40 h
+step   248/5500 loss 1.0480 gn 0.36 wall 0.40 h
+step   249/5500 loss 0.8857 gn 0.31 wall 0.41 h
+step   250/5500 loss 1.0728 gn 0.33 wall 0.41 h
+step   251/5500 loss 0.8537 gn 0.30 wall 0.41 h
+step   252/5500 loss 1.1442 gn 0.35 wall 0.41 h
+step   253/5500 loss 1.0319 gn 0.33 wall 0.41 h
+step   254/5500 loss 1.0521 gn 0.35 wall 0.41 h
+step   255/5500 loss 1.0483 gn 0.32 wall 0.42 h
+step   256/5500 loss 1.0665 gn 0.40 wall 0.42 h
+step   257/5500 loss 1.0337 gn 0.34 wall 0.42 h
+step   258/5500 loss 0.9988 gn 0.36 wall 0.42 h
+step   259/5500 loss 0.9417 gn 0.39 wall 0.42 h
+step   260/5500 loss 0.9111 gn 0.37 wall 0.42 h
+step   261/5500 loss 0.9730 gn 0.32 wall 0.43 h
+step   262/5500 loss 1.0954 gn 0.33 wall 0.43 h
+step   263/5500 loss 1.0249 gn 0.34 wall 0.43 h
+step   264/5500 loss 1.0351 gn 0.35 wall 0.43 h
+step   265/5500 loss 0.7450 gn 0.31 wall 0.43 h
+step   266/5500 loss 0.9712 gn 0.35 wall 0.43 h
+step   267/5500 loss 0.9498 gn 0.28 wall 0.43 h
+step   268/5500 loss 1.0175 gn 0.33 wall 0.44 h
+step   269/5500 loss 1.1545 gn 0.39 wall 0.44 h
+step   270/5500 loss 1.1643 gn 0.40 wall 0.44 h
+step   271/5500 loss 1.0172 gn 0.34 wall 0.44 h
+step   272/5500 loss 1.2346 gn 0.35 wall 0.44 h
+step   273/5500 loss 1.1575 gn 0.43 wall 0.44 h
+step   274/5500 loss 1.0248 gn 0.32 wall 0.45 h
+step   275/5500 loss 1.0520 gn 0.37 wall 0.45 h
+step   276/5500 loss 0.9038 gn 0.30 wall 0.45 h
+step   277/5500 loss 1.1269 gn 0.39 wall 0.45 h
+step   278/5500 loss 1.0556 gn 0.33 wall 0.45 h
+step   279/5500 loss 0.8614 gn 0.29 wall 0.45 h
+step   280/5500 loss 0.9006 gn 0.30 wall 0.46 h
+step   281/5500 loss 1.0667 gn 0.37 wall 0.46 h
+step   282/5500 loss 0.9680 gn 0.34 wall 0.46 h
+step   283/5500 loss 1.0259 gn 0.35 wall 0.46 h
+step   284/5500 loss 1.0153 gn 0.34 wall 0.46 h
+step   285/5500 loss 1.0749 gn 0.34 wall 0.46 h
+step   286/5500 loss 0.9868 gn 0.33 wall 0.47 h
+step   287/5500 loss 0.9763 gn 0.35 wall 0.47 h
+step   288/5500 loss 0.9240 gn 0.31 wall 0.47 h
+step   289/5500 loss 1.1052 gn 0.34 wall 0.47 h
+step   290/5500 loss 1.0459 gn 0.35 wall 0.47 h
+step   291/5500 loss 0.9280 gn 0.35 wall 0.47 h
+step   292/5500 loss 1.0500 gn 0.35 wall 0.48 h
+step   293/5500 loss 1.0628 gn 0.32 wall 0.48 h
+step   294/5500 loss 1.0639 gn 0.36 wall 0.48 h
+step   295/5500 loss 0.9022 gn 0.31 wall 0.48 h
+step   296/5500 loss 1.0428 gn 0.36 wall 0.48 h
+step   297/5500 loss 1.0668 gn 0.37 wall 0.48 h
+step   298/5500 loss 1.0605 gn 0.34 wall 0.49 h
+step   299/5500 loss 0.9674 gn 0.39 wall 0.49 h
+DRY DONE {"kind": "dry_done", "steps": 300, "aff_full": 0.52587890625, "aff_digit": [0.958, 0.7407, 0.7412, 0.9956], "e4": 0.958984375, "curve_p_held": {"256": 0.0, "1024": 0.0, "2048": 0.001953125, "4096": 0.0}, "aff_full_s": 708.4978954792023, "curve_s": 371.32585096359253, "final_smoke_s": 1583.5225150585175, "final_smoke_k": 0.534423828125, "oracle_ceiling": {"256": 0.984375, "1024": 0.83984375, "2048": 0.460693359375, "4096": 0.184814453125}, "plog_lines": 19388, "smoke_seen_output_share": {"256": 0.3671875, "1024": 0.328125, "2048": 0.265625, "4096": 0.140625}, "ctl_excl_par": {"256": [0.3331, 0.329, 0.3344, 0.3352], "1024": [0.2998, 0.2969, 0.297, 0.2964], "2048": [0.2476, 0.2476, 0.2484, 0.2483], "4096": [0.2034, 0.202, 0.203, 0.201]}, "peak_gpu_gb": 10.960841655731201, "wall_h": 1.2269521578815248}
+2026-12-16 23:28:59 exit 0

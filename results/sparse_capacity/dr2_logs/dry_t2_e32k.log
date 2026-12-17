@@ -1,0 +1,54 @@
+2026-12-17 00:19:27 start C:\Users\Giorgio\AppData\Local\Programs\Python\Python312\python.exe -u D:\_THINGS\Progetti\SiliconLLM_sparse\benchmarks\sparse_capacity\sc_dr2_named.py --dry --arm e32k --dry-steps 20 --src E:/SiliconLLM_Artifacts/sparse_capacity/f4/f4_e32k_s0/last.pt --data-dir E:/SiliconLLM_Artifacts/workspace/kaggle_rung1/main_run/data
+CONFIG mode = DRY (not a measurement)
+CONFIG arm = e32k
+CONFIG seed = 0
+CONFIG bank_on_host = True
+CONFIG start_from = E:/SiliconLLM_Artifacts/sparse_capacity/f4/f4_e32k_s0/last.pt
+CONFIG git_head = 5ee98d052eac222c2ccb92aa5956b1da78a4f57c
+CONFIG pushed = True
+CONFIG dirty_sources = []
+CONFIG src_key = 2f5b71c5f4abbcf3d00cbb1ce54c01a32dd4a00ecc5a8ee02ecdf4cc409d57d2
+CONFIG registered = True
+CONFIG steps = 5500
+CONFIG tokens = 45056000
+CONFIG cap_hours = 24.0
+CONFIG kinds_per_8 = ['aff', 'aff', 'named', 'named', 'e4', 'replay', 'replay', 'replay']
+CONFIG lr = {'constant': 0.0003}
+CONFIG books = [256, 1024, 2048, 4096]
+CONFIG unseen = 1024
+CONFIG pool = 16
+CONFIG test_per_fn = 4
+CONFIG share_pos = 0.125
+CONFIG eval_fn = 1024
+CONFIG curve_every = 1000
+CONFIG curve_fn = 128
+CONFIG curve_aff = 256
+CONFIG explicit_test_pairs = 2048
+CONFIG digit_pos = (1, 3, 5, 7)
+CONFIG gpu = NVIDIA GeForce RTX 3060
+CONFIG torch = 2.11.0+cu128
+CONFIG python = 3.12.10
+CONFIG cpu = AMD64 Family 23 Model 113 Stepping 0, AuthenticAMD
+START FROM {'path': 'E:/SiliconLLM_Artifacts/sparse_capacity/f4/f4_e32k_s0/last.pt', 'key': ['e32k', 0, '4325d823b77021a64d09eaee26df0badc1cdfde3'], 'step': 29296, 'host_steps': 29296}
+step     0/5500 loss 1.7860 gn 3.86 wall 0.00 h
+step     1/5500 loss 1.6393 gn 2.62 wall 0.01 h
+step     2/5500 loss 1.4259 gn 1.82 wall 0.01 h
+step     3/5500 loss 1.2297 gn 1.31 wall 0.01 h
+step     4/5500 loss 1.2624 gn 0.71 wall 0.01 h
+step     5/5500 loss 1.3496 gn 1.18 wall 0.02 h
+step     6/5500 loss 1.2235 gn 0.77 wall 0.02 h
+step     7/5500 loss 1.3123 gn 0.61 wall 0.02 h
+step     8/5500 loss 1.2832 gn 0.71 wall 0.02 h
+step     9/5500 loss 1.1734 gn 0.41 wall 0.03 h
+step    10/5500 loss 1.1136 gn 0.48 wall 0.03 h
+step    11/5500 loss 1.2421 gn 0.45 wall 0.03 h
+step    12/5500 loss 1.2522 gn 0.44 wall 0.03 h
+step    13/5500 loss 1.0306 gn 0.43 wall 0.04 h
+step    14/5500 loss 1.0995 gn 0.39 wall 0.04 h
+step    15/5500 loss 1.1076 gn 0.47 wall 0.04 h
+step    16/5500 loss 1.0166 gn 0.40 wall 0.04 h
+step    17/5500 loss 1.1576 gn 0.37 wall 0.05 h
+step    18/5500 loss 1.1906 gn 0.38 wall 0.05 h
+step    19/5500 loss 0.9800 gn 0.48 wall 0.05 h
+DRY DONE {"kind": "dry_done", "steps": 20, "aff_full": 0.0, "aff_digit": [0.1021, 0.1094, 0.0977, 0.1006], "e4": 0.712890625, "curve_p_held": {"256": 0.0, "1024": 0.0, "2048": 0.0, "4096": 0.0}, "aff_full_s": 950.6877920627594, "curve_s": 510.9837415218353, "final_smoke_s": 2179.3316214084625, "final_smoke_k": 0.6653645833333334, "oracle_ceiling": {"256": 0.0595703125, "1024": 0.014404296875, "2048": 0.00390625, "4096": 0.000732421875}, "plog_lines": 1293, "smoke_seen_output_share": {"256": 0.078125, "1024": 0.0, "2048": 0.0234375, "4096": 0.0}, "ctl_excl_par": {"256": [0.1615, 0.1629, 0.164, 0.1619], "1024": [0.1392, 0.1384, 0.1388, 0.1392], "2048": [0.1202, 0.1206, 0.1202, 0.1207], "4096": [0.1111, 0.111, 0.1111, 0.1108]}, "peak_gpu_gb": 10.151025772094727, "wall_h": 1.0637272480461333, "ckpt_roundtrip_maxabs": 0.0}
+2026-12-17 01:29:39 exit 0

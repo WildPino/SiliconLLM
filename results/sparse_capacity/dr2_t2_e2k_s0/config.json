@@ -1,0 +1,53 @@
+{
+ "mode": "RUN",
+ "arm": "e2k",
+ "seed": 0,
+ "bank_on_host": false,
+ "start_from": "E:/SiliconLLM_Artifacts/sparse_capacity/aff_calib2/aff_calib2.pt",
+ "git_head": "5ee98d052eac222c2ccb92aa5956b1da78a4f57c",
+ "pushed": true,
+ "dirty_sources": [],
+ "src_key": "2f5b71c5f4abbcf3d00cbb1ce54c01a32dd4a00ecc5a8ee02ecdf4cc409d57d2",
+ "registered": true,
+ "steps": 5500,
+ "tokens": 45056000,
+ "cap_hours": 16.0,
+ "kinds_per_8": [
+  "aff",
+  "aff",
+  "named",
+  "named",
+  "e4",
+  "replay",
+  "replay",
+  "replay"
+ ],
+ "lr": {
+  "constant": 0.0003
+ },
+ "books": [
+  256,
+  1024,
+  2048,
+  4096
+ ],
+ "unseen": 1024,
+ "pool": 16,
+ "test_per_fn": 4,
+ "share_pos": 0.125,
+ "eval_fn": 1024,
+ "curve_every": 1000,
+ "curve_fn": 128,
+ "curve_aff": 256,
+ "explicit_test_pairs": 2048,
+ "digit_pos": [
+  1,
+  3,
+  5,
+  7
+ ],
+ "gpu": "NVIDIA GeForce RTX 3060",
+ "torch": "2.11.0+cu128",
+ "python": "3.12.10",
+ "cpu": "AMD64 Family 23 Model 113 Stepping 0, AuthenticAMD"
+}

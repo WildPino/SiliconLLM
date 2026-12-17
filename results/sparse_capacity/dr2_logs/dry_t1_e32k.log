@@ -1,0 +1,48 @@
+2026-12-16 23:28:59 start C:\Users\Giorgio\AppData\Local\Programs\Python\Python312\python.exe -u D:\_THINGS\Progetti\SiliconLLM_sparse\benchmarks\sparse_capacity\sc_aff_calib2.py --dry --arm e32k --dry-steps 20 --data-dir E:/SiliconLLM_Artifacts/workspace/kaggle_rung1/main_run/data
+CONFIG mode = DRY (not a measurement)
+CONFIG arm = e32k
+CONFIG bank_on_host = True
+CONFIG start_from = E:/SiliconLLM_Artifacts/sparse_capacity/f4/f4_e32k_s0/last.pt
+CONFIG git_head = 5ee98d052eac222c2ccb92aa5956b1da78a4f57c
+CONFIG pushed = True
+CONFIG dirty_sources = []
+CONFIG src_key = 152937e1b90790276b8d0f99399530e404f7594c0db33af2174e090b015e7459
+CONFIG registered = True
+CONFIG steps = 5500
+CONFIG tokens = 45056000
+CONFIG cap_hours = 24.0
+CONFIG shares = {'aff': 0.5, 'e4': 0.125, 'replay': 0.375}
+CONFIG replay_shares_within = {'k': 0.04, 'p': 0.12, 'e': 0.04}
+CONFIG lr = {'constant': 0.0003}
+CONFIG families = ('aff',)
+CONFIG parts = ('mul', 'add', 'full')
+CONFIG digit_pos = (1, 3, 5, 7)
+CONFIG test_pairs = 2048
+CONFIG curve_every = 500
+CONFIG curve_n = 256
+CONFIG gpu = NVIDIA GeForce RTX 3060
+CONFIG torch = 2.11.0+cu128
+CONFIG python = 3.12.10
+CONFIG cpu = AMD64 Family 23 Model 113 Stepping 0, AuthenticAMD
+step     0/5500 loss 1.7357 gn 7.19 lr 3.00e-04 wall 0.00 h
+step     1/5500 loss 1.3965 gn 3.80 lr 3.00e-04 wall 0.01 h
+step     2/5500 loss 1.2349 gn 2.78 lr 3.00e-04 wall 0.01 h
+step     3/5500 loss 1.2064 gn 1.15 lr 3.00e-04 wall 0.01 h
+step     4/5500 loss 1.0684 gn 0.97 lr 3.00e-04 wall 0.01 h
+step     5/5500 loss 1.2234 gn 1.04 lr 3.00e-04 wall 0.02 h
+step     6/5500 loss 1.1111 gn 0.64 lr 3.00e-04 wall 0.02 h
+step     7/5500 loss 0.8967 gn 0.80 lr 3.00e-04 wall 0.02 h
+step     8/5500 loss 1.0124 gn 0.51 lr 3.00e-04 wall 0.02 h
+step     9/5500 loss 0.9863 gn 0.52 lr 3.00e-04 wall 0.03 h
+step    10/5500 loss 1.0145 gn 0.46 lr 3.00e-04 wall 0.03 h
+step    11/5500 loss 0.9942 gn 0.49 lr 3.00e-04 wall 0.03 h
+step    12/5500 loss 1.3648 gn 0.50 lr 3.00e-04 wall 0.03 h
+step    13/5500 loss 0.9649 gn 0.39 lr 3.00e-04 wall 0.04 h
+step    14/5500 loss 1.0131 gn 0.33 lr 3.00e-04 wall 0.04 h
+step    15/5500 loss 0.9573 gn 0.32 lr 3.00e-04 wall 0.04 h
+step    16/5500 loss 0.9766 gn 0.33 lr 3.00e-04 wall 0.04 h
+step    17/5500 loss 0.9823 gn 0.30 lr 3.00e-04 wall 0.05 h
+step    18/5500 loss 0.7729 gn 0.31 lr 3.00e-04 wall 0.05 h
+step    19/5500 loss 0.9706 gn 0.37 lr 3.00e-04 wall 0.05 h
+DRY DONE {"kind": "dry_done", "steps": 20, "curve_s": 262.3601109981537, "curve": {"aff": 0.0}, "digit": {"aff": [0.0977, 0.082, 0.082, 0.082]}, "e4": 0.78125, "peak_gpu_gb": 10.150564193725586, "final_readings_s": 2145.3590755462646, "ckpt_save_s": 113.9106228351593, "ckpt_roundtrip_maxabs": 0.0}
+2026-12-17 00:19:27 exit 0

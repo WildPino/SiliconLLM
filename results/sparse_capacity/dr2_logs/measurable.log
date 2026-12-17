@@ -1,0 +1,10 @@
+2026-12-17 12:13:22 start C:\Users\Giorgio\AppData\Local\Programs\Python\Python312\python.exe -u D:\_THINGS\Progetti\SiliconLLM_sparse\benchmarks\sparse_capacity\sc_dr2_verdict.py --measurable
+e2k s0 explicit aff at the end of stage 2 (execution ceiling): 0.929, per digit [0.9907, 0.9702, 0.9736, 0.9922] (floor 0.5)
+named positive (256) in e2k s0: 0.001 against control 0.023: margin -0.022 (-22.6 SE) -> FAIL
+band on held-out exact: [0.05, 0.465] (upper = 0.5 x the execution ceiling), target 0.232, oracle ceiling >= 0.8
+  book  1024: e2k s0 held-out 0.003, oracle ceiling 1.000 -> out
+  book  2048: e2k s0 held-out 0.003, oracle ceiling 1.000 -> out
+  book  4096: e2k s0 held-out 0.001, oracle ceiling 1.000 -> out
+deciding book: NONE (no large book meets both conditions)
+D-R MEASURABLE AFTER e2k s0: NO (POSITIVE)
+2026-12-17 12:13:22 exit 0

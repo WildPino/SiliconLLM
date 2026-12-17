@@ -1,0 +1,48 @@
+{
+ "mode": "DRY (not a measurement)",
+ "arm": "e32k",
+ "bank_on_host": true,
+ "start_from": "E:/SiliconLLM_Artifacts/sparse_capacity/f4/f4_e32k_s0/last.pt",
+ "git_head": "5ee98d052eac222c2ccb92aa5956b1da78a4f57c",
+ "pushed": true,
+ "dirty_sources": [],
+ "src_key": "152937e1b90790276b8d0f99399530e404f7594c0db33af2174e090b015e7459",
+ "registered": true,
+ "steps": 5500,
+ "tokens": 45056000,
+ "cap_hours": 24.0,
+ "shares": {
+  "aff": 0.5,
+  "e4": 0.125,
+  "replay": 0.375
+ },
+ "replay_shares_within": {
+  "k": 0.04,
+  "p": 0.12,
+  "e": 0.04
+ },
+ "lr": {
+  "constant": 0.0003
+ },
+ "families": [
+  "aff"
+ ],
+ "parts": [
+  "mul",
+  "add",
+  "full"
+ ],
+ "digit_pos": [
+  1,
+  3,
+  5,
+  7
+ ],
+ "test_pairs": 2048,
+ "curve_every": 500,
+ "curve_n": 256,
+ "gpu": "NVIDIA GeForce RTX 3060",
+ "torch": "2.11.0+cu128",
+ "python": "3.12.10",
+ "cpu": "AMD64 Family 23 Model 113 Stepping 0, AuthenticAMD"
+}
