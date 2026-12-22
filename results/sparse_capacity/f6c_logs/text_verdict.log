@@ -1,0 +1,7 @@
+2026-12-20 23:00:00 start C:\Users\Giorgio\AppData\Local\Programs\Python\Python312\python.exe -u D:\_THINGS\Progetti\SiliconLLM_sparse\benchmarks\sparse_capacity\sc6_verdict.py --text
+  hybrid: BPB 0.9215 (fitted temperature, half B: 0.9423497310962914), top-1 0.6449; K256 1.0, K2048 0.9228515625, K16384 0.00634765625; explicit 0.86767578125; state per token 409,600; phase-6 hours (D512, 3 arms) 535
+  attn: BPB 0.9462 (fitted temperature, half B: 0.9680270201419313), top-1 0.6400; K256 1.0, K2048 0.93798828125, K16384 0.0048828125; explicit 0.94873046875; state per token 851,968; phase-6 hours (D512, 3 arms) 319
+  m2h: BPB 0.9154 (fitted temperature, half B: 0.9358818155746701), top-1 0.6455; K256 0.99609375, K2048 0.95458984375, K16384 0.010986328125; explicit 0.88671875; state per token 409,600; phase-6 hours (D512, 3 arms) 327
+CORE CHOICE: m2h (tie within 0.01 BPB among ['hybrid', 'm2h']: the fewest phase-6 hours ({'hybrid': 535, 'm2h': 327}))
+ENGINE WORK FOR m2h: the Mamba-2-style decode step in the engine (per-head state 64 x 96, scalar decay, conv 4 on xBC, gated RMSNorm before out_proj) beside the window attention, and logit parity as in phase 5
+2026-12-20 23:00:00 exit 0

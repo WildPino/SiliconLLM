@@ -1,0 +1,57 @@
+2026-12-21 08:04:24 start C:\Users\Giorgio\AppData\Local\Programs\Python\Python312\python.exe -u D:\_THINGS\Progetti\SiliconLLM_sparse\benchmarks\sparse_capacity\sc_dr3_named.py --dry --core hybrid --dry-steps 20 --data-dir E:/SiliconLLM_Artifacts/workspace/kaggle_rung1/main_run/data
+CONFIG mode = DRY (not a measurement)
+CONFIG core = hybrid
+CONFIG mixers = ['m1', 'm1', 'm1', 'm1', 'm1', 'swa', 'm1', 'm1']
+CONFIG arm = e2k
+CONFIG seed = 0
+CONFIG micro_batch = 16
+CONFIG start_from = E:/SiliconLLM_Artifacts/sparse_capacity/f6c/f6c_t1_hybrid.pt
+CONFIG git_head = a4dc0f91ee44aa81e10f1c6bda694d0fe2f08727
+CONFIG pushed = True
+CONFIG dirty_sources = []
+CONFIG src_key = dd854c07ca416e5f3fb35e390dbcfbac9c4cb99705afa12b8b361696c4bc50db
+CONFIG registered = True
+CONFIG steps = 5500
+CONFIG tokens = 45056000
+CONFIG cap_hours = 14.0
+CONFIG kinds_per_8 = ['aff', 'aff', 'use', 'def', 'e4', 'replay', 'replay', 'replay']
+CONFIG lr = {'constant': 0.0003}
+CONFIG books = {'ex': 256, 'demo': 256, 'undemo': 256}
+CONFIG unseen = 1024
+CONFIG templates = 16
+CONFIG use_share_ex = 0.5
+CONFIG test_undemo = 8
+CONFIG pool = 16
+CONFIG test_per_fn = 4
+CONFIG curve_every = 1000
+CONFIG curve_fn = 64
+CONFIG curve_aff = 256
+CONFIG explicit_test_pairs = 2048
+CONFIG digit_pos = (1, 3, 5, 7)
+CONFIG gpu = NVIDIA GeForce RTX 3060
+CONFIG torch = 2.11.0+cu128
+CONFIG python = 3.12.10
+CONFIG cpu = AMD64 Family 23 Model 113 Stepping 0, AuthenticAMD
+START FROM {'path': 'E:/SiliconLLM_Artifacts/sparse_capacity/f6c/f6c_t1_hybrid.pt', 'key': ['f6c_t1_hybrid', 'c4885958f993b7c3ad87011a84fd364b4fb636feea5d432161e8a057ff681f7d'], 'step': 5500}
+step     0/5500 loss 1.4703 gn 0.79 wall 0.00 h
+step     1/5500 loss 1.4094 gn 0.85 wall 0.00 h
+step     2/5500 loss 1.3526 gn 0.77 wall 0.00 h
+step     3/5500 loss 1.2705 gn 0.65 wall 0.01 h
+step     4/5500 loss 1.1612 gn 0.47 wall 0.01 h
+step     5/5500 loss 1.1911 gn 0.46 wall 0.01 h
+step     6/5500 loss 1.2378 gn 0.47 wall 0.01 h
+step     7/5500 loss 1.1313 gn 0.55 wall 0.01 h
+step     8/5500 loss 1.2391 gn 0.45 wall 0.01 h
+step     9/5500 loss 1.0922 gn 0.46 wall 0.01 h
+step    10/5500 loss 1.0661 gn 0.43 wall 0.02 h
+step    11/5500 loss 1.1197 gn 0.42 wall 0.02 h
+step    12/5500 loss 1.1833 gn 0.36 wall 0.02 h
+step    13/5500 loss 0.9851 gn 0.35 wall 0.02 h
+step    14/5500 loss 0.9550 gn 0.38 wall 0.02 h
+step    15/5500 loss 0.9653 gn 0.35 wall 0.02 h
+step    16/5500 loss 1.0418 gn 0.39 wall 0.02 h
+step    17/5500 loss 1.2053 gn 0.37 wall 0.02 h
+step    18/5500 loss 1.1543 gn 0.40 wall 0.03 h
+step    19/5500 loss 0.9930 gn 0.39 wall 0.03 h
+DRY DONE {"kind": "dry_done", "steps": 20, "core": "hybrid", "aff_full": 0.9248046875, "aff_digit": [0.9727, 0.981, 0.9717, 0.9966], "e4": 0.94140625, "curve": {"ex": {"apply": 0.0, "explicit": 0.99609375}, "demo": {"apply": 0.0, "explicit": 0.99609375, "recall": 0.0, "cot": 0.0}, "undemo": {"apply": 0.0, "explicit": 0.990234375, "recall": 0.0, "cot": 0.0}}, "aff_full_s": 683.4183104038239, "curve_s": 438.03614258766174, "final_smoke_s": 1552.7971591949463, "final_smoke_k": 0.5293782552083334, "oracle_ceiling": {"ex": 0.166015625, "demo": 0.146484375}, "plog_lines": 648, "smoke_seen_output_share": {"ex": 0.125, "demo": 0.140625}, "smoke_final_keys": ["apply", "cot", "ctl_blind", "ctl_blind_digit", "ctl_copy", "explicit", "fn", "incontext", "incontext_w", "n_fn", "names", "recall", "recall_d"], "dlog_lines": 567, "peak_gpu_gb": 3.3048624992370605, "wall_h": 0.7702756359842089}
+2026-12-21 08:50:45 exit 0

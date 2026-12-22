@@ -1,0 +1,1128 @@
+2026-12-17 19:07:57 start C:\Users\Giorgio\AppData\Local\Programs\Python\Python312\python.exe -u D:\_THINGS\Progetti\SiliconLLM_sparse\benchmarks\sparse_capacity\sc4_train.py --run --pilot --arm e2k --core attn --lr 0.0015 --data-dir E:/SiliconLLM_Artifacts/workspace/kaggle_rung1/main_run/data
+CONFIG mode = RUN
+CONFIG arm = e2k
+CONFIG seed = 0
+CONFIG git_head = a4dc0f91ee44aa81e10f1c6bda694d0fe2f08727
+CONFIG core = attn
+CONFIG recipe = f6 (mamba_ssm no-decay grouping, lever for the hybrid)
+CONFIG pilot = True
+CONFIG mixers = ['ropew', 'ropew', 'ropew', 'ropew', 'ropew', 'ropew', 'ropew', 'ropew']
+CONFIG mixer_params = 3407872
+CONFIG pushed = True
+CONFIG dirty_files = []
+CONFIG src_sha256 = {'sc2_model.py': 'a1f8f577a4c3d96a0a97950f57feddc337703e09e79f7fb4aaa7cde77e15f72d', 'sc2_train.py': 'b3dc22f938af62f42c92da1e28f7c02c8b5a3b9dafee706abcdd856c6532c513', 'sc4_model.py': '46e82ab6e45366419ff776e57ef7e7d6ae916f92a65b8505fb17cb3aa8fe27d9', 'sc4_host.py': 'cefbdf1c13bee5a9d7500e63a9927f143d4c9017570bf22b0725350ec0c6ab06', 'sc4_adamw.py': '9997531b914716633f804556a0b3ea53dd9bbd4cec130cb5d448c41d7a8398d6', 'sc4_train.py': '061f563b6abc928a19aa09aa8e428ed43dab1bd61f810df776d740211d7b33a7', 'sc_proc.py': '22e6c8dc607adc8c9bf57e3f3ddb7f84f55dd2cf0a1d6ebaa47ed3e261b0d8c0', 'sc_rt_train.py': 'c996d01902090f2cab9136c05ddf04b3dd2e891ef5ca460a08ff4cb21ad72620', 'csrc\\adamw_tern.c': 'acb6e8c26e65fd90a529a456b24587a83668af0e01df4d580cda6853a71a016b', 'sc6_cores.py': 'f426687178f0446b7a6f89e66953ede71dbaa02b1861b1685faa7bc6756b3361', 'sc_attn_mech.py': '0f618279e7fbe134692bbde2090b022226b7392f50415bc4fe9131e6115b35f1', '..\\phase55\\phase55_ssm.py': '6b309fce85857cb6cdbc9547baed58713017af1982a63cd4cef0eb4995bd7742'}
+CONFIG registered = True
+CONFIG python = 3.12.10
+CONFIG torch = 2.11.0+cu128
+CONFIG gpu = NVIDIA GeForce RTX 3060
+CONFIG cpu = AMD64 Family 23 Model 113 Stepping 0, AuthenticAMD
+CONFIG E = 2048
+CONFIG bank_on_host = False
+CONFIG params = {'bank': 100663296, 'router': 312064, 'core_and_router': 4772864, 'total': 105436160, 'active': 11064320, 'E': 2048}
+CONFIG host_bytes = 0
+CONFIG gpu_bank_bytes = 0
+CONFIG router = product keys, dk 128, n1 x n2 = 64 x 32
+CONFIG k = 128
+CONFIG micro_batch = 16
+CONFIG accum = 1
+CONFIG tokens = 239992832
+CONFIG steps = 29296
+CONFIG lr = 0.0015
+CONFIG warmup = 200
+CONFIG opt_groups = [{'n': 99, 'weight_decay': 0.1}, {'n': 0, 'weight_decay': 0.0}]
+CONFIG lr_floor = 0.1
+CONFIG schedule = phase 2 (linear warmup, cosine to the floor)
+CONFIG wd = 0.1
+CONFIG betas = (0.9, 0.95)
+CONFIG eps = 1e-08
+CONFIG clip = 1.0
+CONFIG shares = {'k': 0.04, 'p': 0.12, 'e': 0.04}
+CONFIG p_books = (64, 512)
+CONFIG p_digits_spaced = True
+CONFIG tokens_per_expert = 14999552.0
+CONFIG data_dir = E:/SiliconLLM_Artifacts/workspace/kaggle_rung1/main_run/data
+CONFIG ts_sha256_first256MiB = ab2b0e8dd533d0f40a38af0f9e3ab380e66b30f825d7788014adf06d2cdec8f2
+CONFIG threads = 6
+  ok   E=128: product-key top-k equals the brute-force top-k (fraction of tokens differing) 0.000e+00  (tol 0e+00)
+D:\_THINGS\Progetti\SiliconLLM_sparse\benchmarks\sparse_capacity\sc4_model.py:326: UserWarning: Converting a tensor with requires_grad=True to a scalar may lead to unexpected behavior.
+Consider using tensor.detach() first. (Triggered internally at C:\actions-runner\_work\pytorch\pytorch\pytorch\torch\csrc\autograd\generated\python_variable_methods.cpp:837.)
+  check(f"E={E}: weights = phase 2's renormalized top-k of the full softmax (max rel)", float(((topw - w2).abs() / w2).max()), 1e-4)
+  ok   E=128: weights = phase 2's renormalized top-k of the full softmax (max rel)      3.087e-07  (tol 1e-04)
+  ok   E=128: load loss = phase 2's on the full softmax (rel)                           0.000e+00  (tol 1e-05)
+  ok   E=2048: product-key top-k equals the brute-force top-k (fraction of tokens differing) 0.000e+00  (tol 0e+00)
+  ok   E=2048: weights = phase 2's renormalized top-k of the full softmax (max rel)     2.983e-07  (tol 1e-04)
+  ok   E=2048: load loss = phase 2's on the full softmax (rel)                          0.000e+00  (tol 1e-05)
+  ok   router: two backward passes bitwise equal (max abs over every gradient)          0.000e+00  (tol 0e+00)
+  ok   E=32768: product-key top-k equals the brute-force top-k (fraction of tokens differing) 0.000e+00  (tol 0e+00)
+  ok   E=32768: weights = phase 2's renormalized top-k of the full softmax (max rel)    2.885e-07  (tol 1e-04)
+  ok   E=32768: load loss = phase 2's on the full softmax (rel)                         0.000e+00  (tol 1e-05)
+  ok   E=256: sparse forward vs phase 2 (max abs / max)                                 3.525e-07  (tol 1e-06)
+  ok   E=256: gradient of x vs phase 2 (max abs / max)                                  2.012e-07  (tol 1e-05)
+  ok   E=256: gradient of topw vs phase 2 (max abs / max)                               0.000e+00  (tol 1e-05)
+  ok   E=256: gradient of Wg vs phase 2 (max abs / max)                                 0.000e+00  (tol 1e-05)
+  ok   E=256: gradient of Wu vs phase 2 (max abs / max)                                 0.000e+00  (tol 1e-05)
+  ok   E=256: gradient of Wd vs phase 2 (max abs / max)                                 0.000e+00  (tol 1e-05)
+  ok   E=256: gate integer sums bitwise equal to phase 2's dense product (max abs)      0.000e+00  (tol 0e+00)
+  ok   E=256: experts never selected have exactly zero gradient (max abs)               0.000e+00  (tol 0e+00)
+  ok   E=256: two runs bitwise equal (forward and gradients, max abs)                   0.000e+00  (tol 0e+00)
+  ok   E=2048: sparse forward vs phase 2 (max abs / max)                                3.293e-07  (tol 1e-06)
+  ok   E=2048: gradient of x vs phase 2 (max abs / max)                                 3.366e-07  (tol 1e-05)
+  ok   E=2048: gradient of topw vs phase 2 (max abs / max)                              0.000e+00  (tol 1e-05)
+  ok   E=2048: gradient of Wg vs phase 2 (max abs / max)                                1.324e-07  (tol 1e-05)
+  ok   E=2048: gradient of Wu vs phase 2 (max abs / max)                                1.557e-07  (tol 1e-05)
+  ok   E=2048: gradient of Wd vs phase 2 (max abs / max)                                9.558e-08  (tol 1e-05)
+  ok   E=2048: gate integer sums bitwise equal to phase 2's dense product (max abs)     0.000e+00  (tol 0e+00)
+  ok   E=2048: experts never selected have exactly zero gradient (max abs)              0.000e+00  (tol 0e+00)
+  ok   E=2048: two runs bitwise equal (forward and gradients, max abs)                  0.000e+00  (tol 0e+00)
+  ok   chunks 5 vs 1: forward (max abs / max)                                           1.101e-07  (tol 1e-06)
+  ok   chunks 5 vs 1: x grad (max abs / max)                                            2.986e-07  (tol 1e-06)
+  ok   chunks 5 vs 1: topw grad (max abs / max)                                         3.442e-07  (tol 1e-06)
+  ok   chunks 5 vs 1: Wg grad (max abs / max)                                           4.945e-07  (tol 1e-06)
+  ok   chunks 5 vs 1: Wu grad (max abs / max)                                           3.780e-07  (tol 1e-06)
+  ok   chunks 5 vs 1: Wd grad (max abs / max)                                           1.421e-07  (tol 1e-06)
+  ok   chunks 5: two runs bitwise equal (max abs)                                       0.000e+00  (tol 0e+00)
+  ok   n_chunks at D512, 16 x 512 tokens, k = 256 (expected 8)                          0.000e+00  (tol 0e+00)
+  ok   whole model: finite loss and a gradient on every parameter (missing count)       0.000e+00  (tol 0e+00)
+SELFTEST (phase 4 bank) PASS (37/37)
+  ok   512x8x256: weights after 5 steps vs torch fused AdamW (max abs, bitwise = 0) 0.000e+00  (tol 0e+00)
+  ok   512x8x256: first moment (max abs)                                            0.000e+00  (tol 0e+00)
+  ok   512x8x256: second moment (max abs)                                           0.000e+00  (tol 0e+00)
+  ok   512x8x256: scale vs w_q on cpu (max relative)                                2.390e-07  (tol 1e-06)
+  ok   512x8x256: ternary flips vs w_q on cpu away from the 0.5 boundary (count)    0.000e+00  (tol 0e+00)
+       (0 flips in all, of 1048576)
+  ok   512x8x256: scale vs w_q on cuda (max relative)                               2.371e-07  (tol 1e-06)
+  ok   512x8x256: ternary flips vs w_q on cuda away from the 0.5 boundary (count)   0.000e+00  (tol 0e+00)
+       (0 flips in all, of 1048576)
+  ok   512x256x8: weights after 5 steps vs torch fused AdamW (max abs, bitwise = 0) 0.000e+00  (tol 0e+00)
+  ok   512x256x8: first moment (max abs)                                            0.000e+00  (tol 0e+00)
+  ok   512x256x8: second moment (max abs)                                           0.000e+00  (tol 0e+00)
+  ok   512x256x8: scale vs w_q on cpu (max relative)                                2.653e-07  (tol 1e-06)
+  ok   512x256x8: ternary flips vs w_q on cpu away from the 0.5 boundary (count)    0.000e+00  (tol 0e+00)
+       (0 flips in all, of 1048576)
+  ok   512x256x8: scale vs w_q on cuda (max relative)                               2.375e-07  (tol 1e-06)
+  ok   512x256x8: ternary flips vs w_q on cuda away from the 0.5 boundary (count)   0.000e+00  (tol 0e+00)
+       (0 flips in all, of 1048576)
+  ok   clip coefficient in the kernel vs clip then torch fused AdamW (max abs, bitwise = 0) 0.000e+00  (tol 0e+00)
+  ok   the kernel leaves g unchanged (max abs)                                      0.000e+00  (tol 0e+00)
+  ok   planted negative: beta2 0.999 instead of 0.95 is seen (1e-9 / diff)          1.342e-01  (tol 1e+00)
+  ok   planted negative: no weight decay is seen (1e-12 / diff)                     4.048e-08  (tol 1e+00)
+  ok   zero row and a hand row: packed trits equal w_q (count of differences)       0.000e+00  (tol 0e+00)
+  ok   zero row: scale clamped to 1e-5 as w_q does (abs diff from w_q's scale)      0.000e+00  (tol 0e+00)
+SELFTEST (fused AdamW + ternary) PASS (20/20)
+  ok   operations: 36 (9 add, comp, rev, 3 rot, 3 mul, 19 perm)                 36
+  ok   every operation is a bijection on the 10^4 strings                       
+  ok   book sizes                                                               [64, 512, 4096]
+  ok   names unique across books and the unseen controls                        
+  ok   named stream never uses a held-out input of its function (200k lines)    0
+  ok   explicit stream never generates a held-out (rule, input) pair (100k lines) 0
+  ok   explicit name and rule agree: rot_1__add_3 on 3812 gives 1456 (8123 + 3) 1456
+  ok   rule-key collisions are true equalities (200 pairs, 271 inputs each)     
+  ok   book 64: most common rule share below 0.10 (the name-blind control)      0.0781
+  ok   book 512: most common rule share below 0.10 (the name-blind control)     0.0352
+  ok   book 4096: most common rule share below 0.10 (the name-blind control)    0.0269
+  example: assert f_izpje("3 8 1 2") == "2 3 8 1"   rule: (('rot', 3),)
+  example: assert rot_3("3 8 1 2") == "2 3 8 1"
+SELFTEST (probe P) PASS (11/11)
+SELFTEST (phase 4) PASS
+step      0/29296 loss 7.8230 gn 2.18 fwd_bwd 2.304 update_issue 0.021
+step      1/29296 loss 7.7904 gn 1.19 fwd_bwd 1.790 update_issue 0.009 tok/s 4570
+step      2/29296 loss 7.7664 gn 1.21 fwd_bwd 1.880 update_issue 0.009 tok/s 4293
+step      3/29296 loss 7.7321 gn 1.29 fwd_bwd 1.910 update_issue 0.009 tok/s 4260
+step      4/29296 loss 7.6933 gn 1.75 fwd_bwd 1.926 update_issue 0.010 tok/s 4225
+step      5/29296 loss 7.6616 gn 1.31 fwd_bwd 1.896 update_issue 0.009 tok/s 4290
+step      6/29296 loss 7.6027 gn 1.49 fwd_bwd 1.889 update_issue 0.009 tok/s 4338
+step      7/29296 loss 7.5828 gn 1.35 fwd_bwd 1.783 update_issue 0.009 tok/s 4547
+step      8/29296 loss 7.4436 gn 1.63 fwd_bwd 1.811 update_issue 0.009 tok/s 4510
+step      9/29296 loss 7.4022 gn 1.59 fwd_bwd 1.801 update_issue 0.009 tok/s 4509
+step     10/29296 loss 7.2638 gn 1.81 fwd_bwd 1.803 update_issue 0.009 tok/s 4512
+step     11/29296 loss 7.3323 gn 1.43 fwd_bwd 1.788 update_issue 0.009 tok/s 4553
+step     12/29296 loss 7.2245 gn 1.55 fwd_bwd 1.861 update_issue 0.009 tok/s 4357
+step     13/29296 loss 7.1194 gn 1.62 fwd_bwd 1.922 update_issue 0.009 tok/s 4253
+step     14/29296 loss 6.6145 gn 2.58 fwd_bwd 1.924 update_issue 0.009 tok/s 4203
+step     15/29296 loss 6.9950 gn 1.61 fwd_bwd 2.023 update_issue 0.009 tok/s 4022
+step     16/29296 loss 6.7850 gn 1.68 fwd_bwd 1.998 update_issue 0.009 tok/s 4104
+step     17/29296 loss 6.8673 gn 1.40 fwd_bwd 1.863 update_issue 0.009 tok/s 4359
+step     18/29296 loss 6.6238 gn 1.44 fwd_bwd 2.015 update_issue 0.009 tok/s 4028
+step     19/29296 loss 6.6847 gn 1.00 fwd_bwd 1.909 update_issue 0.009 tok/s 4291
+step     20/29296 loss 6.6540 gn 0.89 fwd_bwd 2.086 update_issue 0.009 tok/s 3880
+step     21/29296 loss 6.5834 gn 0.91 fwd_bwd 2.086 update_issue 0.009 tok/s 3905
+step     22/29296 loss 6.2707 gn 0.93 fwd_bwd 1.940 update_issue 0.009 tok/s 4222
+step     23/29296 loss 6.5293 gn 0.96 fwd_bwd 1.901 update_issue 0.009 tok/s 4288
+step     24/29296 loss 6.2446 gn 0.80 fwd_bwd 1.927 update_issue 0.009 tok/s 4218
+step     25/29296 loss 6.1023 gn 1.01 fwd_bwd 2.128 update_issue 0.009 tok/s 3807
+step     26/29296 loss 6.2195 gn 0.96 fwd_bwd 2.061 update_issue 0.009 tok/s 3976
+step     27/29296 loss 6.0347 gn 1.29 fwd_bwd 1.990 update_issue 0.009 tok/s 4087
+step     28/29296 loss 6.0285 gn 1.58 fwd_bwd 1.929 update_issue 0.009 tok/s 4218
+step     29/29296 loss 6.1386 gn 1.27 fwd_bwd 1.909 update_issue 0.009 tok/s 4256
+step     30/29296 loss 6.1684 gn 1.23 fwd_bwd 1.899 update_issue 0.009 tok/s 4286
+step     31/29296 loss 5.9622 gn 1.27 fwd_bwd 1.893 update_issue 0.009 tok/s 4284
+step     32/29296 loss 5.7606 gn 1.45 fwd_bwd 1.908 update_issue 0.009 tok/s 4286
+step     33/29296 loss 6.2471 gn 0.76 fwd_bwd 1.889 update_issue 0.009 tok/s 4290
+step     34/29296 loss 5.6905 gn 0.97 fwd_bwd 1.913 update_issue 0.009 tok/s 4282
+step     35/29296 loss 5.7164 gn 0.83 fwd_bwd 1.889 update_issue 0.009 tok/s 4284
+step     36/29296 loss 5.5765 gn 0.99 fwd_bwd 1.966 update_issue 0.009 tok/s 4131
+step     37/29296 loss 5.7567 gn 0.77 fwd_bwd 2.026 update_issue 0.009 tok/s 4039
+step     38/29296 loss 5.6124 gn 0.88 fwd_bwd 1.872 update_issue 0.009 tok/s 4321
+step     39/29296 loss 5.6847 gn 0.73 fwd_bwd 1.868 update_issue 0.009 tok/s 4359
+step     40/29296 loss 5.3731 gn 1.15 fwd_bwd 1.865 update_issue 0.009 tok/s 4352
+step     41/29296 loss 5.8000 gn 0.65 fwd_bwd 2.069 update_issue 0.009 tok/s 3938
+step     42/29296 loss 5.6496 gn 0.58 fwd_bwd 2.073 update_issue 0.009 tok/s 3928
+step     43/29296 loss 5.8103 gn 0.67 fwd_bwd 2.017 update_issue 0.009 tok/s 4053
+step     44/29296 loss 5.5598 gn 0.54 fwd_bwd 1.876 update_issue 0.009 tok/s 4322
+step     45/29296 loss 5.8775 gn 0.59 fwd_bwd 1.891 update_issue 0.009 tok/s 4321
+step     46/29296 loss 5.7076 gn 0.52 fwd_bwd 2.056 update_issue 0.009 tok/s 3964
+step     47/29296 loss 5.3227 gn 0.70 fwd_bwd 1.889 update_issue 0.009 tok/s 4327
+step     48/29296 loss 5.5257 gn 0.59 fwd_bwd 1.883 update_issue 0.009 tok/s 4324
+step     49/29296 loss 5.3946 gn 0.56 fwd_bwd 1.880 update_issue 0.009 tok/s 4324
+step     50/29296 loss 5.2977 gn 0.50 fwd_bwd 2.053 update_issue 0.009 tok/s 3944
+step     51/29296 loss 5.6005 gn 0.83 fwd_bwd 2.071 update_issue 0.009 tok/s 3932
+step     52/29296 loss 5.6273 gn 0.51 fwd_bwd 2.064 update_issue 0.009 tok/s 3949
+step     53/29296 loss 4.8813 gn 0.71 fwd_bwd 2.069 update_issue 0.009 tok/s 3949
+step     54/29296 loss 5.4473 gn 0.43 fwd_bwd 1.870 update_issue 0.009 tok/s 4354
+step     55/29296 loss 5.3472 gn 0.48 fwd_bwd 1.864 update_issue 0.009 tok/s 4358
+step     56/29296 loss 5.1509 gn 0.77 fwd_bwd 2.025 update_issue 0.009 tok/s 4026
+step     57/29296 loss 5.2822 gn 0.54 fwd_bwd 1.859 update_issue 0.009 tok/s 4359
+step     58/29296 loss 5.1353 gn 0.67 fwd_bwd 1.865 update_issue 0.009 tok/s 4361
+step     59/29296 loss 5.3202 gn 0.49 fwd_bwd 1.848 update_issue 0.009 tok/s 4431
+step     60/29296 loss 4.8426 gn 0.57 fwd_bwd 1.972 update_issue 0.009 tok/s 4120
+step     61/29296 loss 5.2172 gn 0.47 fwd_bwd 1.854 update_issue 0.009 tok/s 4399
+step     62/29296 loss 5.1062 gn 0.44 fwd_bwd 1.854 update_issue 0.009 tok/s 4397
+step     63/29296 loss 4.9779 gn 0.52 fwd_bwd 1.863 update_issue 0.009 tok/s 4362
+step     64/29296 loss 4.7753 gn 0.52 fwd_bwd 1.858 update_issue 0.009 tok/s 4360
+step     65/29296 loss 5.1039 gn 0.46 fwd_bwd 1.860 update_issue 0.009 tok/s 4379
+step     66/29296 loss 5.0368 gn 0.43 fwd_bwd 1.849 update_issue 0.009 tok/s 4397
+step     67/29296 loss 5.1654 gn 0.47 fwd_bwd 1.870 update_issue 0.009 tok/s 4350
+step     68/29296 loss 5.5740 gn 0.46 fwd_bwd 2.012 update_issue 0.009 tok/s 4067
+step     69/29296 loss 4.7909 gn 0.63 fwd_bwd 1.854 update_issue 0.009 tok/s 4392
+step     70/29296 loss 5.1039 gn 0.66 fwd_bwd 1.847 update_issue 0.009 tok/s 4398
+step     71/29296 loss 4.8598 gn 0.92 fwd_bwd 1.883 update_issue 0.009 tok/s 4322
+step     72/29296 loss 4.8589 gn 0.47 fwd_bwd 1.861 update_issue 0.009 tok/s 4365
+step     73/29296 loss 4.5017 gn 0.47 fwd_bwd 1.867 update_issue 0.009 tok/s 4358
+step     74/29296 loss 4.9032 gn 0.47 fwd_bwd 1.850 update_issue 0.009 tok/s 4388
+step     75/29296 loss 5.0885 gn 0.56 fwd_bwd 2.007 update_issue 0.009 tok/s 4061
+step     76/29296 loss 5.1163 gn 0.47 fwd_bwd 2.004 update_issue 0.009 tok/s 4063
+step     77/29296 loss 4.6303 gn 0.50 fwd_bwd 1.842 update_issue 0.009 tok/s 4418
+step     78/29296 loss 4.4868 gn 0.52 fwd_bwd 1.848 update_issue 0.009 tok/s 4399
+step     79/29296 loss 5.1901 gn 0.43 fwd_bwd 1.831 update_issue 0.009 tok/s 4472
+step     80/29296 loss 5.0804 gn 0.56 fwd_bwd 1.836 update_issue 0.009 tok/s 4433
+step     81/29296 loss 4.0188 gn 0.52 fwd_bwd 1.848 update_issue 0.009 tok/s 4390
+step     82/29296 loss 4.8513 gn 0.61 fwd_bwd 1.824 update_issue 0.010 tok/s 4450
+step     83/29296 loss 4.9022 gn 0.40 fwd_bwd 1.967 update_issue 0.009 tok/s 4138
+step     84/29296 loss 4.7220 gn 0.48 fwd_bwd 1.834 update_issue 0.009 tok/s 4458
+step     85/29296 loss 4.4125 gn 0.42 fwd_bwd 1.839 update_issue 0.009 tok/s 4401
+step     86/29296 loss 4.9101 gn 0.64 fwd_bwd 1.831 update_issue 0.009 tok/s 4445
+step     87/29296 loss 4.6975 gn 0.56 fwd_bwd 1.838 update_issue 0.009 tok/s 4433
+step     88/29296 loss 4.2335 gn 0.53 fwd_bwd 1.844 update_issue 0.009 tok/s 4433
+step     89/29296 loss 4.3699 gn 0.42 fwd_bwd 1.850 update_issue 0.009 tok/s 4395
+step     90/29296 loss 4.5057 gn 0.62 fwd_bwd 1.848 update_issue 0.009 tok/s 4398
+step     91/29296 loss 3.3928 gn 0.47 fwd_bwd 1.877 update_issue 0.009 tok/s 4330
+step     92/29296 loss 4.3677 gn 0.54 fwd_bwd 1.839 update_issue 0.009 tok/s 4431
+step     93/29296 loss 4.4213 gn 0.46 fwd_bwd 1.845 update_issue 0.009 tok/s 4401
+step     94/29296 loss 4.4341 gn 0.47 fwd_bwd 1.860 update_issue 0.009 tok/s 4360
+step     95/29296 loss 5.1337 gn 0.58 fwd_bwd 1.970 update_issue 0.009 tok/s 4150
+step     96/29296 loss 3.8810 gn 0.54 fwd_bwd 1.864 update_issue 0.009 tok/s 4363
+step     97/29296 loss 4.8163 gn 0.49 fwd_bwd 1.842 update_issue 0.009 tok/s 4422
+step     98/29296 loss 4.4358 gn 0.42 fwd_bwd 1.853 update_issue 0.009 tok/s 4399
+step     99/29296 loss 4.2844 gn 0.41 fwd_bwd 1.846 update_issue 0.009 tok/s 4394
+step    100/29296 loss 4.6849 gn 0.48 fwd_bwd 1.844 update_issue 0.009 tok/s 4427
+step    101/29296 loss 4.1550 gn 0.42 fwd_bwd 1.844 update_issue 0.009 tok/s 4387
+step    102/29296 loss 3.9156 gn 0.43 fwd_bwd 1.825 update_issue 0.009 tok/s 4477
+step    103/29296 loss 4.5240 gn 0.44 fwd_bwd 1.860 update_issue 0.010 tok/s 4356
+step    104/29296 loss 4.3793 gn 0.56 fwd_bwd 1.930 update_issue 0.009 tok/s 4218
+step    105/29296 loss 4.9338 gn 0.44 fwd_bwd 1.832 update_issue 0.009 tok/s 4444
+step    106/29296 loss 3.8813 gn 0.62 fwd_bwd 1.986 update_issue 0.009 tok/s 4099
+step    107/29296 loss 4.3058 gn 0.48 fwd_bwd 1.833 update_issue 0.009 tok/s 4441
+step    108/29296 loss 4.5504 gn 0.48 fwd_bwd 1.837 update_issue 0.009 tok/s 4431
+step    109/29296 loss 4.5170 gn 0.45 fwd_bwd 1.951 update_issue 0.009 tok/s 4181
+step    110/29296 loss 3.9252 gn 0.61 fwd_bwd 1.917 update_issue 0.009 tok/s 4235
+step    111/29296 loss 4.6229 gn 0.42 fwd_bwd 1.966 update_issue 0.009 tok/s 4174
+step    112/29296 loss 4.0644 gn 0.46 fwd_bwd 1.914 update_issue 0.009 tok/s 4216
+step    113/29296 loss 4.1134 gn 0.49 fwd_bwd 1.896 update_issue 0.010 tok/s 4327
+step    114/29296 loss 4.1318 gn 0.55 fwd_bwd 1.957 update_issue 0.009 tok/s 4127
+step    115/29296 loss 3.8064 gn 0.39 fwd_bwd 1.938 update_issue 0.009 tok/s 4227
+step    116/29296 loss 4.4653 gn 0.45 fwd_bwd 1.902 update_issue 0.009 tok/s 4251
+step    117/29296 loss 4.2594 gn 0.50 fwd_bwd 1.814 update_issue 0.009 tok/s 4500
+step    118/29296 loss 4.4221 gn 0.40 fwd_bwd 1.827 update_issue 0.009 tok/s 4468
+step    119/29296 loss 4.3069 gn 0.49 fwd_bwd 1.886 update_issue 0.009 tok/s 4320
+step    120/29296 loss 3.9908 gn 0.40 fwd_bwd 1.900 update_issue 0.009 tok/s 4251
+step    121/29296 loss 4.5093 gn 0.49 fwd_bwd 1.916 update_issue 0.009 tok/s 4252
+step    122/29296 loss 4.4493 gn 0.48 fwd_bwd 1.851 update_issue 0.009 tok/s 4401
+step    123/29296 loss 4.0206 gn 0.48 fwd_bwd 1.814 update_issue 0.009 tok/s 4511
+step    124/29296 loss 3.8389 gn 0.47 fwd_bwd 1.831 update_issue 0.009 tok/s 4431
+step    125/29296 loss 3.7079 gn 0.38 fwd_bwd 1.835 update_issue 0.009 tok/s 4428
+step    126/29296 loss 4.4320 gn 0.43 fwd_bwd 1.820 update_issue 0.009 tok/s 4478
+step    127/29296 loss 4.4885 gn 0.47 fwd_bwd 1.809 update_issue 0.009 tok/s 4502
+step    128/29296 loss 4.5411 gn 0.47 fwd_bwd 1.832 update_issue 0.009 tok/s 4436
+step    129/29296 loss 4.0903 gn 0.42 fwd_bwd 1.797 update_issue 0.009 tok/s 4545
+step    130/29296 loss 3.6694 gn 0.39 fwd_bwd 1.819 update_issue 0.009 tok/s 4470
+step    131/29296 loss 4.1448 gn 0.52 fwd_bwd 1.827 update_issue 0.009 tok/s 4428
+step    132/29296 loss 4.1713 gn 0.46 fwd_bwd 1.921 update_issue 0.009 tok/s 4253
+step    133/29296 loss 4.1163 gn 0.55 fwd_bwd 1.815 update_issue 0.009 tok/s 4475
+step    134/29296 loss 3.6313 gn 0.57 fwd_bwd 1.924 update_issue 0.009 tok/s 4221
+step    135/29296 loss 4.3125 gn 0.61 fwd_bwd 1.812 update_issue 0.009 tok/s 4513
+step    136/29296 loss 4.1336 gn 0.40 fwd_bwd 1.819 update_issue 0.009 tok/s 4477
+step    137/29296 loss 3.7188 gn 0.47 fwd_bwd 1.814 update_issue 0.009 tok/s 4472
+step    138/29296 loss 4.1969 gn 0.42 fwd_bwd 1.808 update_issue 0.009 tok/s 4513
+step    139/29296 loss 3.9541 gn 0.44 fwd_bwd 1.813 update_issue 0.009 tok/s 4477
+step    140/29296 loss 3.7686 gn 0.40 fwd_bwd 1.813 update_issue 0.009 tok/s 4477
+step    141/29296 loss 4.1727 gn 0.50 fwd_bwd 1.812 update_issue 0.009 tok/s 4508
+step    142/29296 loss 4.2493 gn 0.43 fwd_bwd 1.810 update_issue 0.009 tok/s 4504
+step    143/29296 loss 3.3762 gn 0.43 fwd_bwd 1.827 update_issue 0.009 tok/s 4437
+step    144/29296 loss 4.1818 gn 0.42 fwd_bwd 1.820 update_issue 0.009 tok/s 4478
+step    145/29296 loss 4.4280 gn 0.73 fwd_bwd 1.949 update_issue 0.009 tok/s 4191
+step    146/29296 loss 4.7114 gn 0.55 fwd_bwd 1.972 update_issue 0.009 tok/s 4121
+step    147/29296 loss 4.0845 gn 0.44 fwd_bwd 1.940 update_issue 0.009 tok/s 4181
+step    148/29296 loss 4.1730 gn 0.68 fwd_bwd 1.976 update_issue 0.009 tok/s 4121
+step    149/29296 loss 3.3357 gn 0.43 fwd_bwd 1.925 update_issue 0.009 tok/s 4254
+step    150/29296 loss 3.5848 gn 0.48 fwd_bwd 1.819 update_issue 0.009 tok/s 4464
+step    151/29296 loss 3.6292 gn 0.48 fwd_bwd 1.820 update_issue 0.009 tok/s 4470
+step    152/29296 loss 4.1433 gn 1.35 fwd_bwd 1.821 update_issue 0.009 tok/s 4464
+step    153/29296 loss 2.8040 gn 0.43 fwd_bwd 1.829 update_issue 0.009 tok/s 4439
+step    154/29296 loss 3.5390 gn 0.46 fwd_bwd 1.930 update_issue 0.009 tok/s 4222
+step    155/29296 loss 3.2640 gn 0.55 fwd_bwd 1.903 update_issue 0.009 tok/s 4255
+step    156/29296 loss 3.6650 gn 0.48 fwd_bwd 1.834 update_issue 0.009 tok/s 4436
+step    157/29296 loss 3.8620 gn 0.47 fwd_bwd 1.804 update_issue 0.009 tok/s 4543
+step    158/29296 loss 3.9202 gn 0.47 fwd_bwd 1.817 update_issue 0.009 tok/s 4465
+step    159/29296 loss 4.3694 gn 0.62 fwd_bwd 1.806 update_issue 0.010 tok/s 4494
+step    160/29296 loss 3.6524 gn 0.44 fwd_bwd 1.811 update_issue 0.009 tok/s 4490
+step    161/29296 loss 4.0719 gn 0.47 fwd_bwd 1.811 update_issue 0.009 tok/s 4507
+step    162/29296 loss 2.9088 gn 0.41 fwd_bwd 1.942 update_issue 0.009 tok/s 4191
+step    163/29296 loss 3.6316 gn 0.49 fwd_bwd 1.835 update_issue 0.009 tok/s 4436
+step    164/29296 loss 3.4448 gn 0.43 fwd_bwd 1.806 update_issue 0.009 tok/s 4476
+step    165/29296 loss 3.5937 gn 0.38 fwd_bwd 1.835 update_issue 0.009 tok/s 4463
+step    166/29296 loss 4.1784 gn 0.56 fwd_bwd 1.978 update_issue 0.009 tok/s 4123
+step    167/29296 loss 4.0638 gn 0.52 fwd_bwd 1.871 update_issue 0.009 tok/s 4314
+step    168/29296 loss 3.9484 gn 0.44 fwd_bwd 1.934 update_issue 0.009 tok/s 4211
+step    169/29296 loss 3.8672 gn 0.53 fwd_bwd 1.909 update_issue 0.009 tok/s 4264
+step    170/29296 loss 4.0896 gn 0.54 fwd_bwd 1.893 update_issue 0.009 tok/s 4325
+step    171/29296 loss 4.1076 gn 0.52 fwd_bwd 1.813 update_issue 0.009 tok/s 4468
+step    172/29296 loss 3.6135 gn 0.56 fwd_bwd 1.811 update_issue 0.009 tok/s 4517
+step    173/29296 loss 3.4353 gn 0.37 fwd_bwd 1.848 update_issue 0.009 tok/s 4403
+step    174/29296 loss 4.0471 gn 0.47 fwd_bwd 1.926 update_issue 0.009 tok/s 4228
+step    175/29296 loss 3.8246 gn 0.43 fwd_bwd 1.902 update_issue 0.009 tok/s 4259
+step    176/29296 loss 3.9447 gn 0.47 fwd_bwd 1.932 update_issue 0.009 tok/s 4224
+step    177/29296 loss 3.3373 gn 0.42 fwd_bwd 1.928 update_issue 0.009 tok/s 4221
+step    178/29296 loss 3.4299 gn 0.41 fwd_bwd 1.823 update_issue 0.009 tok/s 4468
+step    179/29296 loss 3.1537 gn 0.38 fwd_bwd 1.829 update_issue 0.009 tok/s 4426
+step    180/29296 loss 4.0943 gn 0.47 fwd_bwd 1.861 update_issue 0.009 tok/s 4397
+step    181/29296 loss 3.9877 gn 0.44 fwd_bwd 1.897 update_issue 0.009 tok/s 4292
+step    182/29296 loss 3.8211 gn 0.47 fwd_bwd 1.810 update_issue 0.009 tok/s 4474
+step    183/29296 loss 3.3652 gn 0.41 fwd_bwd 1.801 update_issue 0.009 tok/s 4508
+step    184/29296 loss 4.2722 gn 0.50 fwd_bwd 1.811 update_issue 0.009 tok/s 4512
+step    185/29296 loss 3.7971 gn 0.68 fwd_bwd 1.810 update_issue 0.009 tok/s 4474
+step    186/29296 loss 3.8143 gn 0.46 fwd_bwd 1.805 update_issue 0.009 tok/s 4545
+step    187/29296 loss 2.7990 gn 0.42 fwd_bwd 1.998 update_issue 0.009 tok/s 4039
+step    188/29296 loss 3.8422 gn 0.43 fwd_bwd 1.859 update_issue 0.009 tok/s 4413
+step    189/29296 loss 3.0148 gn 0.49 fwd_bwd 1.926 update_issue 0.009 tok/s 4217
+step    190/29296 loss 3.6995 gn 0.45 fwd_bwd 1.808 update_issue 0.009 tok/s 4475
+step    191/29296 loss 3.4861 gn 0.49 fwd_bwd 1.800 update_issue 0.009 tok/s 4522
+step    192/29296 loss 3.1937 gn 0.52 fwd_bwd 1.818 update_issue 0.009 tok/s 4495
+step    193/29296 loss 3.7691 gn 0.40 fwd_bwd 1.870 update_issue 0.009 tok/s 4350
+step    194/29296 loss 3.5786 gn 0.47 fwd_bwd 1.811 update_issue 0.009 tok/s 4481
+step    195/29296 loss 3.5196 gn 0.48 fwd_bwd 1.816 update_issue 0.009 tok/s 4470
+step    196/29296 loss 3.9799 gn 0.68 fwd_bwd 1.917 update_issue 0.009 tok/s 4237
+step    197/29296 loss 4.0533 gn 0.51 fwd_bwd 1.966 update_issue 0.009 tok/s 4142
+step    198/29296 loss 3.7192 gn 0.45 fwd_bwd 1.940 update_issue 0.009 tok/s 4198
+step    199/29296 loss 3.8032 gn 0.47 fwd_bwd 1.940 update_issue 0.009 tok/s 4196
+step    200/29296 loss 4.0604 gn 0.55 fwd_bwd 1.815 update_issue 0.009 tok/s 4493
+step    201/29296 loss 3.7695 gn 0.63 fwd_bwd 1.808 update_issue 0.009 tok/s 4527
+step    202/29296 loss 3.7884 gn 0.48 fwd_bwd 1.816 update_issue 0.010 tok/s 4450
+step    203/29296 loss 3.6423 gn 0.45 fwd_bwd 1.932 update_issue 0.009 tok/s 4213
+step    204/29296 loss 3.7046 gn 0.55 fwd_bwd 1.932 update_issue 0.009 tok/s 4215
+step    205/29296 loss 3.7152 gn 0.49 fwd_bwd 1.886 update_issue 0.009 tok/s 4334
+step    206/29296 loss 3.9854 gn 0.55 fwd_bwd 1.808 update_issue 0.009 tok/s 4503
+step    207/29296 loss 3.5140 gn 0.52 fwd_bwd 1.799 update_issue 0.009 tok/s 4513
+step    208/29296 loss 4.1501 gn 0.51 fwd_bwd 1.843 update_issue 0.009 tok/s 4439
+step    209/29296 loss 3.5864 gn 0.58 fwd_bwd 1.956 update_issue 0.009 tok/s 4155
+step    210/29296 loss 3.8229 gn 0.76 fwd_bwd 1.879 update_issue 0.009 tok/s 4326
+step    211/29296 loss 3.7103 gn 0.58 fwd_bwd 1.935 update_issue 0.009 tok/s 4191
+step    212/29296 loss 3.9055 gn 0.46 fwd_bwd 1.942 update_issue 0.009 tok/s 4223
+step    213/29296 loss 3.3371 gn 0.60 fwd_bwd 1.836 update_issue 0.009 tok/s 4397
+step    214/29296 loss 3.4378 gn 0.40 fwd_bwd 1.822 update_issue 0.009 tok/s 4466
+step    215/29296 loss 3.7412 gn 0.51 fwd_bwd 1.829 update_issue 0.009 tok/s 4471
+step    216/29296 loss 3.2412 gn 0.49 fwd_bwd 1.833 update_issue 0.009 tok/s 4432
+step    217/29296 loss 3.9396 gn 0.46 fwd_bwd 1.822 update_issue 0.009 tok/s 4472
+step    218/29296 loss 3.8863 gn 0.67 fwd_bwd 1.822 update_issue 0.009 tok/s 4471
+step    219/29296 loss 3.6839 gn 0.61 fwd_bwd 1.815 update_issue 0.009 tok/s 4475
+step    220/29296 loss 3.5504 gn 0.60 fwd_bwd 1.846 update_issue 0.009 tok/s 4391
+step    221/29296 loss 3.7790 gn 0.45 fwd_bwd 1.825 update_issue 0.009 tok/s 4473
+step    222/29296 loss 3.6756 gn 0.51 fwd_bwd 1.817 update_issue 0.009 tok/s 4472
+step    223/29296 loss 3.2124 gn 0.50 fwd_bwd 1.826 update_issue 0.009 tok/s 4472
+step    224/29296 loss 3.7782 gn 0.55 fwd_bwd 1.822 update_issue 0.009 tok/s 4471
+step    225/29296 loss 3.3692 gn 0.59 fwd_bwd 1.811 update_issue 0.009 tok/s 4471
+step    226/29296 loss 3.7040 gn 0.43 fwd_bwd 1.932 update_issue 0.009 tok/s 4207
+step    227/29296 loss 3.3343 gn 0.45 fwd_bwd 1.960 update_issue 0.009 tok/s 4148
+step    228/29296 loss 3.3290 gn 0.62 fwd_bwd 1.843 update_issue 0.009 tok/s 4417
+step    229/29296 loss 3.7634 gn 0.48 fwd_bwd 1.904 update_issue 0.009 tok/s 4277
+step    230/29296 loss 3.6448 gn 0.75 fwd_bwd 1.955 update_issue 0.009 tok/s 4188
+step    231/29296 loss 3.6474 gn 0.59 fwd_bwd 1.796 update_issue 0.009 tok/s 4510
+step    232/29296 loss 2.9255 gn 0.47 fwd_bwd 1.829 update_issue 0.009 tok/s 4471
+step    233/29296 loss 3.0894 gn 0.77 fwd_bwd 1.831 update_issue 0.009 tok/s 4428
+step    234/29296 loss 3.4505 gn 0.44 fwd_bwd 1.813 update_issue 0.009 tok/s 4473
+step    235/29296 loss 3.3403 gn 0.57 fwd_bwd 1.811 update_issue 0.009 tok/s 4510
+step    236/29296 loss 2.8570 gn 0.41 fwd_bwd 1.821 update_issue 0.009 tok/s 4438
+step    237/29296 loss 3.8596 gn 0.55 fwd_bwd 1.797 update_issue 0.009 tok/s 4539
+step    238/29296 loss 3.5738 gn 0.50 fwd_bwd 1.935 update_issue 0.009 tok/s 4223
+step    239/29296 loss 4.0431 gn 0.55 fwd_bwd 1.803 update_issue 0.009 tok/s 4507
+step    240/29296 loss 3.2312 gn 0.40 fwd_bwd 1.801 update_issue 0.009 tok/s 4508
+step    241/29296 loss 3.3838 gn 0.43 fwd_bwd 1.815 update_issue 0.009 tok/s 4478
+step    242/29296 loss 3.4446 gn 0.41 fwd_bwd 1.808 update_issue 0.009 tok/s 4504
+step    243/29296 loss 2.7215 gn 0.41 fwd_bwd 1.827 update_issue 0.009 tok/s 4470
+step    244/29296 loss 3.4088 gn 0.45 fwd_bwd 1.807 update_issue 0.009 tok/s 4471
+step    245/29296 loss 3.5470 gn 0.46 fwd_bwd 1.804 update_issue 0.009 tok/s 4516
+step    246/29296 loss 3.6239 gn 0.51 fwd_bwd 1.802 update_issue 0.009 tok/s 4506
+step    247/29296 loss 4.0416 gn 0.47 fwd_bwd 1.818 update_issue 0.009 tok/s 4481
+step    248/29296 loss 3.5150 gn 0.52 fwd_bwd 1.911 update_issue 0.009 tok/s 4283
+step    249/29296 loss 3.2162 gn 0.48 fwd_bwd 1.808 update_issue 0.009 tok/s 4474
+step    250/29296 loss 3.4384 gn 0.43 fwd_bwd 1.819 update_issue 0.009 tok/s 4473
+step    251/29296 loss 3.3465 gn 0.46 fwd_bwd 1.800 update_issue 0.009 tok/s 4546
+step    252/29296 loss 3.5257 gn 0.48 fwd_bwd 1.788 update_issue 0.009 tok/s 4550
+step    253/29296 loss 3.4612 gn 0.45 fwd_bwd 1.858 update_issue 0.009 tok/s 4358
+step    254/29296 loss 3.3001 gn 0.50 fwd_bwd 1.903 update_issue 0.009 tok/s 4272
+step    255/29296 loss 3.7648 gn 0.52 fwd_bwd 1.821 update_issue 0.009 tok/s 4486
+step    256/29296 loss 3.7414 gn 0.45 fwd_bwd 1.798 update_issue 0.009 tok/s 4541
+step    257/29296 loss 3.4030 gn 0.47 fwd_bwd 1.798 update_issue 0.009 tok/s 4508
+step    258/29296 loss 3.4721 gn 0.51 fwd_bwd 1.802 update_issue 0.009 tok/s 4516
+step    259/29296 loss 3.1009 gn 0.49 fwd_bwd 1.811 update_issue 0.009 tok/s 4505
+step    260/29296 loss 2.9944 gn 0.45 fwd_bwd 1.826 update_issue 0.009 tok/s 4432
+step    261/29296 loss 3.3749 gn 0.45 fwd_bwd 1.918 update_issue 0.009 tok/s 4239
+step    262/29296 loss 3.7208 gn 0.44 fwd_bwd 1.928 update_issue 0.009 tok/s 4227
+step    263/29296 loss 2.8543 gn 0.44 fwd_bwd 1.813 update_issue 0.010 tok/s 4506
+step    264/29296 loss 3.4887 gn 0.60 fwd_bwd 1.807 update_issue 0.009 tok/s 4511
+step    265/29296 loss 3.8480 gn 0.50 fwd_bwd 1.808 update_issue 0.009 tok/s 4503
+step    266/29296 loss 2.9289 gn 0.45 fwd_bwd 1.827 update_issue 0.009 tok/s 4424
+step    267/29296 loss 3.2620 gn 0.47 fwd_bwd 1.800 update_issue 0.009 tok/s 4523
+step    268/29296 loss 3.2529 gn 0.43 fwd_bwd 1.801 update_issue 0.010 tok/s 4517
+step    269/29296 loss 3.0171 gn 0.43 fwd_bwd 1.815 update_issue 0.009 tok/s 4463
+step    270/29296 loss 3.8299 gn 0.50 fwd_bwd 1.955 update_issue 0.009 tok/s 4164
+step    271/29296 loss 3.7797 gn 0.46 fwd_bwd 1.911 update_issue 0.009 tok/s 4285
+step    272/29296 loss 3.1199 gn 0.46 fwd_bwd 1.792 update_issue 0.009 tok/s 4513
+step    273/29296 loss 3.1970 gn 0.47 fwd_bwd 1.813 update_issue 0.009 tok/s 4514
+step    274/29296 loss 3.5392 gn 0.49 fwd_bwd 1.812 update_issue 0.009 tok/s 4478
+step    275/29296 loss 3.1699 gn 0.49 fwd_bwd 1.816 update_issue 0.009 tok/s 4470
+step    276/29296 loss 3.0873 gn 0.41 fwd_bwd 1.820 update_issue 0.009 tok/s 4466
+step    277/29296 loss 3.0745 gn 0.43 fwd_bwd 1.817 update_issue 0.009 tok/s 4508
+step    278/29296 loss 3.1316 gn 0.46 fwd_bwd 1.793 update_issue 0.009 tok/s 4507
+step    279/29296 loss 3.4576 gn 0.42 fwd_bwd 1.839 update_issue 0.009 tok/s 4433
+step    280/29296 loss 3.1897 gn 0.39 fwd_bwd 1.869 update_issue 0.009 tok/s 4338
+step    281/29296 loss 3.1289 gn 0.45 fwd_bwd 1.953 update_issue 0.009 tok/s 4191
+step    282/29296 loss 3.8717 gn 0.45 fwd_bwd 1.807 update_issue 0.009 tok/s 4510
+step    283/29296 loss 3.5379 gn 0.45 fwd_bwd 1.803 update_issue 0.009 tok/s 4513
+step    284/29296 loss 3.2151 gn 0.46 fwd_bwd 1.820 update_issue 0.009 tok/s 4471
+step    285/29296 loss 3.3719 gn 0.47 fwd_bwd 1.794 update_issue 0.009 tok/s 4507
+step    286/29296 loss 3.7533 gn 0.49 fwd_bwd 1.793 update_issue 0.009 tok/s 4556
+step    287/29296 loss 3.5258 gn 0.43 fwd_bwd 1.790 update_issue 0.009 tok/s 4550
+step    288/29296 loss 3.7499 gn 0.46 fwd_bwd 1.797 update_issue 0.009 tok/s 4545
+step    289/29296 loss 2.8083 gn 0.46 fwd_bwd 1.809 update_issue 0.009 tok/s 4455
+step    290/29296 loss 3.1130 gn 0.47 fwd_bwd 1.893 update_issue 0.009 tok/s 4299
+step    291/29296 loss 3.8322 gn 0.44 fwd_bwd 1.906 update_issue 0.009 tok/s 4288
+step    292/29296 loss 3.1302 gn 0.50 fwd_bwd 1.929 update_issue 0.009 tok/s 4200
+step    293/29296 loss 3.0432 gn 0.56 fwd_bwd 1.968 update_issue 0.009 tok/s 4133
+step    294/29296 loss 3.4060 gn 0.48 fwd_bwd 1.901 update_issue 0.009 tok/s 4285
+step    295/29296 loss 3.5424 gn 0.40 fwd_bwd 1.815 update_issue 0.009 tok/s 4504
+step    296/29296 loss 3.3386 gn 0.44 fwd_bwd 1.798 update_issue 0.009 tok/s 4504
+step    297/29296 loss 3.6078 gn 0.53 fwd_bwd 1.806 update_issue 0.009 tok/s 4513
+step    298/29296 loss 3.4680 gn 0.39 fwd_bwd 1.785 update_issue 0.009 tok/s 4551
+step    299/29296 loss 3.1398 gn 0.45 fwd_bwd 1.787 update_issue 0.009 tok/s 4547
+step    300/29296 loss 3.3798 gn 0.40 fwd_bwd 1.784 update_issue 0.009 tok/s 4585
+step    301/29296 loss 3.8215 gn 0.53 fwd_bwd 1.804 update_issue 0.009 tok/s 4514
+step    302/29296 loss 3.0517 gn 0.48 fwd_bwd 1.803 update_issue 0.009 tok/s 4486
+step    303/29296 loss 3.5993 gn 0.48 fwd_bwd 1.916 update_issue 0.009 tok/s 4250
+step    304/29296 loss 3.6240 gn 0.56 fwd_bwd 1.936 update_issue 0.010 tok/s 4207
+step    305/29296 loss 3.4045 gn 0.44 fwd_bwd 1.980 update_issue 0.009 tok/s 4127
+step    306/29296 loss 3.6963 gn 0.50 fwd_bwd 1.787 update_issue 0.009 tok/s 4546
+step    307/29296 loss 3.3765 gn 0.49 fwd_bwd 1.809 update_issue 0.009 tok/s 4507
+step    308/29296 loss 3.1556 gn 0.46 fwd_bwd 1.798 update_issue 0.009 tok/s 4510
+step    309/29296 loss 3.3636 gn 0.53 fwd_bwd 1.804 update_issue 0.009 tok/s 4510
+step    310/29296 loss 3.0359 gn 0.40 fwd_bwd 1.795 update_issue 0.009 tok/s 4538
+step    311/29296 loss 3.3196 gn 0.57 fwd_bwd 1.805 update_issue 0.009 tok/s 4512
+step    312/29296 loss 3.5342 gn 0.48 fwd_bwd 1.794 update_issue 0.009 tok/s 4553
+step    313/29296 loss 3.7894 gn 0.51 fwd_bwd 1.809 update_issue 0.009 tok/s 4474
+step    314/29296 loss 3.4229 gn 0.52 fwd_bwd 1.837 update_issue 0.009 tok/s 4428
+step    315/29296 loss 3.2206 gn 0.42 fwd_bwd 1.788 update_issue 0.009 tok/s 4589
+step    316/29296 loss 3.3775 gn 0.52 fwd_bwd 1.789 update_issue 0.009 tok/s 4546
+step    317/29296 loss 3.4933 gn 0.53 fwd_bwd 1.808 update_issue 0.009 tok/s 4475
+step    318/29296 loss 2.8842 gn 0.46 fwd_bwd 1.911 update_issue 0.009 tok/s 4254
+step    319/29296 loss 3.2187 gn 0.43 fwd_bwd 1.883 update_issue 0.009 tok/s 4321
+step    320/29296 loss 3.4412 gn 0.45 fwd_bwd 1.787 update_issue 0.009 tok/s 4585
+step    321/29296 loss 2.9240 gn 0.49 fwd_bwd 1.796 update_issue 0.009 tok/s 4512
+step    322/29296 loss 3.5679 gn 0.64 fwd_bwd 1.797 update_issue 0.009 tok/s 4541
+step    323/29296 loss 3.3594 gn 0.50 fwd_bwd 1.795 update_issue 0.009 tok/s 4508
+step    324/29296 loss 3.2263 gn 0.54 fwd_bwd 1.783 update_issue 0.009 tok/s 4592
+step    325/29296 loss 3.2115 gn 0.46 fwd_bwd 1.795 update_issue 0.011 tok/s 4504
+step    326/29296 loss 3.3299 gn 0.52 fwd_bwd 1.884 update_issue 0.009 tok/s 4325
+step    327/29296 loss 3.1606 gn 0.64 fwd_bwd 1.805 update_issue 0.009 tok/s 4493
+step    328/29296 loss 3.2940 gn 0.45 fwd_bwd 1.914 update_issue 0.009 tok/s 4268
+step    329/29296 loss 3.4958 gn 0.50 fwd_bwd 1.943 update_issue 0.009 tok/s 4189
+step    330/29296 loss 3.8425 gn 0.49 fwd_bwd 1.931 update_issue 0.009 tok/s 4218
+step    331/29296 loss 3.0093 gn 0.43 fwd_bwd 1.792 update_issue 0.009 tok/s 4553
+step    332/29296 loss 3.2979 gn 0.55 fwd_bwd 1.806 update_issue 0.009 tok/s 4476
+step    333/29296 loss 3.4297 gn 0.44 fwd_bwd 1.808 update_issue 0.009 tok/s 4508
+step    334/29296 loss 3.2266 gn 0.50 fwd_bwd 1.840 update_issue 0.009 tok/s 4430
+step    335/29296 loss 3.6113 gn 0.49 fwd_bwd 1.821 update_issue 0.009 tok/s 4472
+step    336/29296 loss 3.1935 gn 0.42 fwd_bwd 1.805 update_issue 0.009 tok/s 4510
+step    337/29296 loss 3.0947 gn 0.49 fwd_bwd 1.805 update_issue 0.009 tok/s 4504
+step    338/29296 loss 3.7057 gn 0.48 fwd_bwd 1.878 update_issue 0.009 tok/s 4325
+step    339/29296 loss 3.3407 gn 0.43 fwd_bwd 1.804 update_issue 0.009 tok/s 4514
+step    340/29296 loss 3.5979 gn 0.47 fwd_bwd 1.809 update_issue 0.009 tok/s 4500
+step    341/29296 loss 3.5178 gn 0.46 fwd_bwd 1.801 update_issue 0.009 tok/s 4549
+step    342/29296 loss 3.7868 gn 0.52 fwd_bwd 1.798 update_issue 0.009 tok/s 4514
+step    343/29296 loss 3.6351 gn 0.50 fwd_bwd 1.830 update_issue 0.009 tok/s 4439
+step    344/29296 loss 3.0397 gn 0.41 fwd_bwd 1.813 update_issue 0.009 tok/s 4506
+step    345/29296 loss 3.2915 gn 0.40 fwd_bwd 1.802 update_issue 0.009 tok/s 4506
+step    346/29296 loss 3.0037 gn 0.43 fwd_bwd 1.795 update_issue 0.009 tok/s 4517
+step    347/29296 loss 3.0412 gn 0.38 fwd_bwd 1.810 update_issue 0.009 tok/s 4511
+step    348/29296 loss 3.1656 gn 0.39 fwd_bwd 1.869 update_issue 0.009 tok/s 4326
+step    349/29296 loss 3.0891 gn 0.42 fwd_bwd 1.802 update_issue 0.009 tok/s 4512
+step    350/29296 loss 3.5082 gn 0.55 fwd_bwd 1.877 update_issue 0.009 tok/s 4359
+step    351/29296 loss 3.6318 gn 0.59 fwd_bwd 1.814 update_issue 0.009 tok/s 4464
+step    352/29296 loss 3.3034 gn 0.45 fwd_bwd 1.850 update_issue 0.009 tok/s 4396
+step    353/29296 loss 3.2714 gn 0.50 fwd_bwd 1.906 update_issue 0.009 tok/s 4285
+step    354/29296 loss 3.4967 gn 0.46 fwd_bwd 1.791 update_issue 0.009 tok/s 4546
+step    355/29296 loss 3.4853 gn 0.43 fwd_bwd 1.826 update_issue 0.009 tok/s 4464
+step    356/29296 loss 3.2368 gn 0.52 fwd_bwd 1.788 update_issue 0.009 tok/s 4532
+step    357/29296 loss 3.2391 gn 0.39 fwd_bwd 1.889 update_issue 0.009 tok/s 4337
+step    358/29296 loss 3.1593 gn 0.44 fwd_bwd 1.927 update_issue 0.009 tok/s 4213
+step    359/29296 loss 3.4203 gn 0.63 fwd_bwd 1.884 update_issue 0.009 tok/s 4304
+step    360/29296 loss 3.2347 gn 0.48 fwd_bwd 1.789 update_issue 0.009 tok/s 4581
+step    361/29296 loss 3.3670 gn 0.81 fwd_bwd 1.862 update_issue 0.009 tok/s 4361
+step    362/29296 loss 3.0153 gn 0.50 fwd_bwd 1.878 update_issue 0.009 tok/s 4320
+step    363/29296 loss 2.8757 gn 0.45 fwd_bwd 1.915 update_issue 0.009 tok/s 4247
+step    364/29296 loss 3.9027 gn 0.53 fwd_bwd 1.799 update_issue 0.009 tok/s 4524
+step    365/29296 loss 3.5014 gn 0.48 fwd_bwd 1.916 update_issue 0.009 tok/s 4269
+step    366/29296 loss 3.2437 gn 0.47 fwd_bwd 1.792 update_issue 0.009 tok/s 4548
+step    367/29296 loss 3.6892 gn 0.43 fwd_bwd 1.812 update_issue 0.010 tok/s 4462
+step    368/29296 loss 3.1700 gn 0.41 fwd_bwd 1.912 update_issue 0.009 tok/s 4254
+step    369/29296 loss 3.5029 gn 0.46 fwd_bwd 1.808 update_issue 0.009 tok/s 4509
+step    370/29296 loss 3.4469 gn 0.49 fwd_bwd 1.814 update_issue 0.009 tok/s 4516
+step    371/29296 loss 2.7183 gn 0.41 fwd_bwd 1.800 update_issue 0.009 tok/s 4483
+step    372/29296 loss 3.2384 gn 0.42 fwd_bwd 1.794 update_issue 0.009 tok/s 4566
+step    373/29296 loss 2.8734 gn 0.34 fwd_bwd 1.795 update_issue 0.009 tok/s 4507
+step    374/29296 loss 3.2118 gn 0.71 fwd_bwd 1.802 update_issue 0.009 tok/s 4547
+step    375/29296 loss 2.8990 gn 0.38 fwd_bwd 1.789 update_issue 0.009 tok/s 4543
+step    376/29296 loss 3.4279 gn 0.52 fwd_bwd 1.799 update_issue 0.009 tok/s 4506
+step    377/29296 loss 3.5944 gn 0.52 fwd_bwd 1.810 update_issue 0.009 tok/s 4507
+step    378/29296 loss 3.8766 gn 0.49 fwd_bwd 1.815 update_issue 0.009 tok/s 4469
+step    379/29296 loss 3.3786 gn 0.48 fwd_bwd 1.899 update_issue 0.009 tok/s 4284
+step    380/29296 loss 2.9948 gn 0.43 fwd_bwd 1.809 update_issue 0.009 tok/s 4511
+step    381/29296 loss 3.4399 gn 0.44 fwd_bwd 1.797 update_issue 0.009 tok/s 4552
+step    382/29296 loss 3.3481 gn 0.56 fwd_bwd 1.881 update_issue 0.009 tok/s 4295
+step    383/29296 loss 2.5411 gn 0.37 fwd_bwd 1.851 update_issue 0.009 tok/s 4388
+step    384/29296 loss 3.8491 gn 0.78 fwd_bwd 1.810 update_issue 0.009 tok/s 4510
+step    385/29296 loss 3.1234 gn 0.52 fwd_bwd 1.901 update_issue 0.009 tok/s 4289
+step    386/29296 loss 3.0898 gn 0.40 fwd_bwd 1.815 update_issue 0.009 tok/s 4473
+step    387/29296 loss 2.7313 gn 0.40 fwd_bwd 1.816 update_issue 0.009 tok/s 4473
+step    388/29296 loss 3.5391 gn 0.48 fwd_bwd 1.867 update_issue 0.009 tok/s 4359
+step    389/29296 loss 3.4110 gn 0.51 fwd_bwd 1.821 update_issue 0.009 tok/s 4475
+step    390/29296 loss 3.2580 gn 0.52 fwd_bwd 1.901 update_issue 0.009 tok/s 4288
+step    391/29296 loss 3.3577 gn 0.52 fwd_bwd 1.794 update_issue 0.009 tok/s 4550
+step    392/29296 loss 3.3128 gn 0.60 fwd_bwd 1.803 update_issue 0.009 tok/s 4496
+step    393/29296 loss 3.3461 gn 0.39 fwd_bwd 1.786 update_issue 0.009 tok/s 4554
+step    394/29296 loss 2.7604 gn 0.43 fwd_bwd 1.794 update_issue 0.009 tok/s 4548
+step    395/29296 loss 3.2015 gn 0.41 fwd_bwd 1.785 update_issue 0.009 tok/s 4553
+step    396/29296 loss 2.9738 gn 0.44 fwd_bwd 1.789 update_issue 0.009 tok/s 4549
+step    397/29296 loss 3.2307 gn 0.54 fwd_bwd 1.791 update_issue 0.009 tok/s 4553
+step    398/29296 loss 3.4157 gn 0.59 fwd_bwd 1.795 update_issue 0.009 tok/s 4508
+step    399/29296 loss 2.7368 gn 0.40 fwd_bwd 1.806 update_issue 0.009 tok/s 4505
+step    400/29296 loss 2.8437 gn 0.39 fwd_bwd 1.794 update_issue 0.009 tok/s 4539
+step    401/29296 loss 3.4365 gn 0.56 fwd_bwd 1.861 update_issue 0.009 tok/s 4395
+step    402/29296 loss 2.9347 gn 0.42 fwd_bwd 1.786 update_issue 0.009 tok/s 4550
+step    403/29296 loss 2.6908 gn 0.40 fwd_bwd 1.799 update_issue 0.009 tok/s 4506
+step    404/29296 loss 3.0284 gn 0.47 fwd_bwd 1.795 update_issue 0.009 tok/s 4543
+step    405/29296 loss 2.9345 gn 0.48 fwd_bwd 1.796 update_issue 0.009 tok/s 4510
+step    406/29296 loss 2.9665 gn 0.44 fwd_bwd 1.783 update_issue 0.009 tok/s 4549
+step    407/29296 loss 3.1882 gn 0.43 fwd_bwd 1.786 update_issue 0.009 tok/s 4565
+step    408/29296 loss 2.7986 gn 0.39 fwd_bwd 1.800 update_issue 0.009 tok/s 4535
+step    409/29296 loss 3.5010 gn 0.47 fwd_bwd 1.799 update_issue 0.009 tok/s 4506
+step    410/29296 loss 3.1735 gn 0.56 fwd_bwd 1.846 update_issue 0.009 tok/s 4401
+step    411/29296 loss 3.5813 gn 0.51 fwd_bwd 1.830 update_issue 0.009 tok/s 4450
+step    412/29296 loss 3.4564 gn 0.47 fwd_bwd 1.849 update_issue 0.009 tok/s 4417
+step    413/29296 loss 3.4375 gn 0.49 fwd_bwd 1.796 update_issue 0.009 tok/s 4550
+step    414/29296 loss 3.2271 gn 0.57 fwd_bwd 1.799 update_issue 0.009 tok/s 4516
+step    415/29296 loss 2.8604 gn 0.41 fwd_bwd 1.821 update_issue 0.009 tok/s 4471
+step    416/29296 loss 3.4854 gn 0.44 fwd_bwd 1.809 update_issue 0.009 tok/s 4511
+step    417/29296 loss 3.4103 gn 0.46 fwd_bwd 1.832 update_issue 0.009 tok/s 4434
+step    418/29296 loss 3.1999 gn 0.50 fwd_bwd 1.901 update_issue 0.009 tok/s 4283
+step    419/29296 loss 3.2983 gn 0.40 fwd_bwd 1.834 update_issue 0.009 tok/s 4433
+step    420/29296 loss 3.4255 gn 0.46 fwd_bwd 1.838 update_issue 0.009 tok/s 4431
+step    421/29296 loss 2.9228 gn 0.45 fwd_bwd 1.793 update_issue 0.009 tok/s 4546
+step    422/29296 loss 3.5190 gn 0.49 fwd_bwd 1.786 update_issue 0.009 tok/s 4547
+step    423/29296 loss 3.4433 gn 0.47 fwd_bwd 1.791 update_issue 0.009 tok/s 4548
+step    424/29296 loss 3.3969 gn 0.43 fwd_bwd 1.805 update_issue 0.009 tok/s 4512
+step    425/29296 loss 3.1331 gn 0.39 fwd_bwd 1.798 update_issue 0.009 tok/s 4511
+step    426/29296 loss 2.6263 gn 0.42 fwd_bwd 1.786 update_issue 0.009 tok/s 4546
+step    427/29296 loss 3.6313 gn 0.46 fwd_bwd 1.815 update_issue 0.010 tok/s 4472
+step    428/29296 loss 3.3350 gn 0.57 fwd_bwd 1.830 update_issue 0.009 tok/s 4473
+step    429/29296 loss 2.4122 gn 0.46 fwd_bwd 1.943 update_issue 0.009 tok/s 4185
+step    430/29296 loss 2.8194 gn 0.44 fwd_bwd 1.845 update_issue 0.009 tok/s 4380
+step    431/29296 loss 2.6852 gn 0.71 fwd_bwd 1.841 update_issue 0.009 tok/s 4445
+step    432/29296 loss 3.3986 gn 0.41 fwd_bwd 1.785 update_issue 0.009 tok/s 4548
+step    433/29296 loss 3.1963 gn 0.44 fwd_bwd 1.786 update_issue 0.009 tok/s 4542
+step    434/29296 loss 3.0270 gn 0.87 fwd_bwd 1.816 update_issue 0.009 tok/s 4472
+step    435/29296 loss 3.3342 gn 0.51 fwd_bwd 1.872 update_issue 0.009 tok/s 4362
+step    436/29296 loss 3.0982 gn 0.49 fwd_bwd 1.802 update_issue 0.009 tok/s 4508
+step    437/29296 loss 3.1925 gn 0.42 fwd_bwd 1.787 update_issue 0.009 tok/s 4550
+step    438/29296 loss 3.1765 gn 0.43 fwd_bwd 1.802 update_issue 0.009 tok/s 4546
+step    439/29296 loss 3.2943 gn 0.48 fwd_bwd 1.791 update_issue 0.009 tok/s 4516
+step    440/29296 loss 3.2784 gn 0.54 fwd_bwd 1.913 update_issue 0.009 tok/s 4285
+step    441/29296 loss 3.1839 gn 0.40 fwd_bwd 1.803 update_issue 0.009 tok/s 4478
+step    442/29296 loss 2.7618 gn 0.38 fwd_bwd 1.936 update_issue 0.009 tok/s 4204
+step    443/29296 loss 3.6844 gn 0.45 fwd_bwd 1.900 update_issue 0.009 tok/s 4296
+step    444/29296 loss 2.9791 gn 0.44 fwd_bwd 1.801 update_issue 0.009 tok/s 4507
+step    445/29296 loss 3.1135 gn 0.41 fwd_bwd 1.900 update_issue 0.009 tok/s 4288
+step    446/29296 loss 2.9706 gn 0.43 fwd_bwd 1.787 update_issue 0.009 tok/s 4549
+step    447/29296 loss 3.5414 gn 0.50 fwd_bwd 1.911 update_issue 0.009 tok/s 4262
+step    448/29296 loss 3.4400 gn 0.47 fwd_bwd 1.914 update_issue 0.009 tok/s 4280
+step    449/29296 loss 3.1090 gn 0.51 fwd_bwd 1.792 update_issue 0.009 tok/s 4548
+step    450/29296 loss 3.7003 gn 0.50 fwd_bwd 1.808 update_issue 0.009 tok/s 4469
+step    451/29296 loss 3.0569 gn 0.45 fwd_bwd 1.786 update_issue 0.009 tok/s 4554
+step    452/29296 loss 2.5074 gn 0.36 fwd_bwd 1.794 update_issue 0.009 tok/s 4549
+step    453/29296 loss 3.2687 gn 0.43 fwd_bwd 1.801 update_issue 0.009 tok/s 4501
+step    454/29296 loss 3.4248 gn 0.44 fwd_bwd 1.795 update_issue 0.009 tok/s 4545
+step    455/29296 loss 2.8975 gn 0.43 fwd_bwd 1.785 update_issue 0.009 tok/s 4547
+step    456/29296 loss 2.6889 gn 0.47 fwd_bwd 1.886 update_issue 0.009 tok/s 4329
+step    457/29296 loss 3.3884 gn 0.49 fwd_bwd 1.827 update_issue 0.009 tok/s 4467
+step    458/29296 loss 3.4273 gn 0.56 fwd_bwd 1.804 update_issue 0.009 tok/s 4509
+step    459/29296 loss 3.0907 gn 0.46 fwd_bwd 1.792 update_issue 0.009 tok/s 4545
+step    460/29296 loss 3.2559 gn 0.51 fwd_bwd 1.784 update_issue 0.009 tok/s 4546
+step    461/29296 loss 3.6116 gn 0.50 fwd_bwd 1.799 update_issue 0.009 tok/s 4507
+step    462/29296 loss 3.0480 gn 0.46 fwd_bwd 1.963 update_issue 0.009 tok/s 4149
+step    463/29296 loss 2.8125 gn 0.39 fwd_bwd 1.871 update_issue 0.009 tok/s 4370
+step    464/29296 loss 3.1528 gn 0.47 fwd_bwd 1.780 update_issue 0.009 tok/s 4542
+step    465/29296 loss 3.1221 gn 0.39 fwd_bwd 1.837 update_issue 0.009 tok/s 4434
+step    466/29296 loss 3.0555 gn 0.43 fwd_bwd 1.787 update_issue 0.009 tok/s 4583
+step    467/29296 loss 3.3083 gn 0.47 fwd_bwd 1.785 update_issue 0.009 tok/s 4544
+step    468/29296 loss 3.3417 gn 0.51 fwd_bwd 1.829 update_issue 0.009 tok/s 4436
+step    469/29296 loss 2.8368 gn 0.51 fwd_bwd 1.860 update_issue 0.009 tok/s 4396
+step    470/29296 loss 3.0472 gn 0.47 fwd_bwd 1.799 update_issue 0.009 tok/s 4510
+step    471/29296 loss 3.3128 gn 0.41 fwd_bwd 1.789 update_issue 0.009 tok/s 4543
+step    472/29296 loss 2.8234 gn 0.39 fwd_bwd 1.889 update_issue 0.009 tok/s 4326
+step    473/29296 loss 2.5429 gn 0.46 fwd_bwd 1.831 update_issue 0.009 tok/s 4429
+step    474/29296 loss 3.3146 gn 0.49 fwd_bwd 1.775 update_issue 0.009 tok/s 4583
+step    475/29296 loss 2.8539 gn 0.35 fwd_bwd 1.785 update_issue 0.009 tok/s 4552
+step    476/29296 loss 3.5425 gn 0.45 fwd_bwd 1.809 update_issue 0.009 tok/s 4507
+step    477/29296 loss 3.1926 gn 0.48 fwd_bwd 1.904 update_issue 0.009 tok/s 4288
+step    478/29296 loss 3.6452 gn 0.49 fwd_bwd 1.878 update_issue 0.009 tok/s 4328
+step    479/29296 loss 3.2701 gn 0.52 fwd_bwd 1.882 update_issue 0.009 tok/s 4328
+step    480/29296 loss 3.3653 gn 0.44 fwd_bwd 1.891 update_issue 0.009 tok/s 4286
+step    481/29296 loss 3.2211 gn 0.45 fwd_bwd 1.907 update_issue 0.009 tok/s 4274
+step    482/29296 loss 2.5082 gn 0.62 fwd_bwd 1.889 update_issue 0.009 tok/s 4312
+step    483/29296 loss 3.7591 gn 0.48 fwd_bwd 1.940 update_issue 0.009 tok/s 4222
+step    484/29296 loss 3.0698 gn 0.44 fwd_bwd 1.816 update_issue 0.009 tok/s 4466
+step    485/29296 loss 3.1486 gn 0.41 fwd_bwd 1.802 update_issue 0.009 tok/s 4513
+step    486/29296 loss 3.4062 gn 0.44 fwd_bwd 1.788 update_issue 0.009 tok/s 4549
+step    487/29296 loss 3.3964 gn 0.54 fwd_bwd 1.815 update_issue 0.009 tok/s 4471
+step    488/29296 loss 2.7845 gn 0.44 fwd_bwd 1.924 update_issue 0.009 tok/s 4257
+step    489/29296 loss 3.0661 gn 0.43 fwd_bwd 1.911 update_issue 0.009 tok/s 4254
+step    490/29296 loss 3.1355 gn 0.41 fwd_bwd 1.785 update_issue 0.009 tok/s 4550
+step    491/29296 loss 3.4050 gn 0.45 fwd_bwd 1.794 update_issue 0.009 tok/s 4551
+step    492/29296 loss 3.3843 gn 0.48 fwd_bwd 1.871 update_issue 0.009 tok/s 4321
+step    493/29296 loss 3.2720 gn 0.44 fwd_bwd 1.798 update_issue 0.009 tok/s 4551
+step    494/29296 loss 2.9186 gn 0.42 fwd_bwd 1.792 update_issue 0.009 tok/s 4546
+step    495/29296 loss 2.9666 gn 0.53 fwd_bwd 1.791 update_issue 0.009 tok/s 4544
+step    496/29296 loss 3.3291 gn 0.46 fwd_bwd 1.812 update_issue 0.009 tok/s 4464
+step    497/29296 loss 3.2597 gn 0.41 fwd_bwd 1.806 update_issue 0.009 tok/s 4503
+step    498/29296 loss 3.2853 gn 0.49 fwd_bwd 1.790 update_issue 0.009 tok/s 4548
+step    499/29296 loss 3.0487 gn 0.56 fwd_bwd 1.810 update_issue 0.009 tok/s 4512
+step    500/29296 loss 3.2478 gn 0.50 fwd_bwd 1.788 update_issue 0.009 tok/s 4546
+step    501/29296 loss 2.8517 gn 0.43 fwd_bwd 1.797 update_issue 0.009 tok/s 4508
+step    502/29296 loss 3.6817 gn 0.56 fwd_bwd 1.831 update_issue 0.009 tok/s 4442
+step    503/29296 loss 3.0005 gn 0.41 fwd_bwd 1.812 update_issue 0.009 tok/s 4494
+step    504/29296 loss 3.1869 gn 0.53 fwd_bwd 1.917 update_issue 0.009 tok/s 4244
+step    505/29296 loss 3.2111 gn 0.44 fwd_bwd 1.905 update_issue 0.009 tok/s 4274
+step    506/29296 loss 2.9333 gn 0.62 fwd_bwd 1.906 update_issue 0.009 tok/s 4277
+step    507/29296 loss 3.1979 gn 0.42 fwd_bwd 1.898 update_issue 0.009 tok/s 4281
+step    508/29296 loss 2.7460 gn 0.46 fwd_bwd 1.937 update_issue 0.009 tok/s 4202
+step    509/29296 loss 2.8921 gn 0.49 fwd_bwd 1.879 update_issue 0.009 tok/s 4348
+step    510/29296 loss 2.8780 gn 0.37 fwd_bwd 1.808 update_issue 0.009 tok/s 4503
+step    511/29296 loss 3.5181 gn 0.53 fwd_bwd 1.943 update_issue 0.009 tok/s 4187
+step    512/29296 loss 2.7691 gn 0.40 fwd_bwd 1.796 update_issue 0.009 tok/s 4546
+step    513/29296 loss 2.7235 gn 0.51 fwd_bwd 1.796 update_issue 0.009 tok/s 4509
+step    514/29296 loss 3.2104 gn 0.54 fwd_bwd 1.796 update_issue 0.009 tok/s 4549
+step    515/29296 loss 2.9578 gn 0.38 fwd_bwd 1.816 update_issue 0.010 tok/s 4445
+step    516/29296 loss 2.6435 gn 0.39 fwd_bwd 1.901 update_issue 0.009 tok/s 4304
+step    517/29296 loss 2.8900 gn 0.42 fwd_bwd 1.782 update_issue 0.009 tok/s 4542
+step    518/29296 loss 2.8333 gn 0.40 fwd_bwd 1.832 update_issue 0.009 tok/s 4440
+step    519/29296 loss 3.1209 gn 0.43 fwd_bwd 1.787 update_issue 0.009 tok/s 4545
+step    520/29296 loss 3.1573 gn 0.42 fwd_bwd 1.802 update_issue 0.009 tok/s 4546
+step    521/29296 loss 3.3447 gn 0.45 fwd_bwd 1.790 update_issue 0.009 tok/s 4542
+step    522/29296 loss 3.2751 gn 0.56 fwd_bwd 1.791 update_issue 0.009 tok/s 4548
+step    523/29296 loss 3.1847 gn 0.41 fwd_bwd 1.789 update_issue 0.009 tok/s 4546
+step    524/29296 loss 3.2080 gn 0.42 fwd_bwd 1.785 update_issue 0.009 tok/s 4551
+step    525/29296 loss 3.2139 gn 0.43 fwd_bwd 1.792 update_issue 0.009 tok/s 4543
+step    526/29296 loss 2.9903 gn 0.40 fwd_bwd 1.796 update_issue 0.009 tok/s 4544
+step    527/29296 loss 3.2365 gn 0.49 fwd_bwd 1.799 update_issue 0.009 tok/s 4510
+step    528/29296 loss 2.9150 gn 0.40 fwd_bwd 1.779 update_issue 0.009 tok/s 4558
+step    529/29296 loss 3.1344 gn 0.44 fwd_bwd 1.784 update_issue 0.009 tok/s 4584
+step    530/29296 loss 3.4511 gn 0.50 fwd_bwd 1.799 update_issue 0.009 tok/s 4506
+step    531/29296 loss 3.4675 gn 0.51 fwd_bwd 1.839 update_issue 0.009 tok/s 4437
+step    532/29296 loss 3.2135 gn 0.50 fwd_bwd 1.805 update_issue 0.009 tok/s 4505
+step    533/29296 loss 2.9824 gn 0.50 fwd_bwd 1.798 update_issue 0.009 tok/s 4547
+step    534/29296 loss 3.4062 gn 0.45 fwd_bwd 1.789 update_issue 0.009 tok/s 4546
+step    535/29296 loss 2.9961 gn 0.56 fwd_bwd 1.795 update_issue 0.009 tok/s 4508
+step    536/29296 loss 3.1418 gn 0.44 fwd_bwd 1.783 update_issue 0.009 tok/s 4592
+step    537/29296 loss 2.8289 gn 0.48 fwd_bwd 1.867 update_issue 0.009 tok/s 4326
+step    538/29296 loss 3.1587 gn 0.58 fwd_bwd 1.786 update_issue 0.009 tok/s 4553
+step    539/29296 loss 3.1284 gn 0.56 fwd_bwd 1.791 update_issue 0.009 tok/s 4579
+step    540/29296 loss 3.3844 gn 0.46 fwd_bwd 1.797 update_issue 0.009 tok/s 4508
+step    541/29296 loss 2.6002 gn 0.54 fwd_bwd 1.801 update_issue 0.009 tok/s 4505
+step    542/29296 loss 3.0577 gn 0.51 fwd_bwd 1.824 update_issue 0.009 tok/s 4468
+step    543/29296 loss 3.0562 gn 0.44 fwd_bwd 1.809 update_issue 0.009 tok/s 4524
+step    544/29296 loss 2.6208 gn 0.50 fwd_bwd 1.796 update_issue 0.009 tok/s 4511
+step    545/29296 loss 3.1129 gn 0.50 fwd_bwd 1.790 update_issue 0.010 tok/s 4527
+step    546/29296 loss 3.0428 gn 0.43 fwd_bwd 1.952 update_issue 0.009 tok/s 4175
+step    547/29296 loss 2.8969 gn 0.44 fwd_bwd 2.216 update_issue 0.010 tok/s 3667
+step    548/29296 loss 2.6534 gn 0.47 fwd_bwd 2.034 update_issue 0.009 tok/s 3996
+step    549/29296 loss 3.1012 gn 0.48 fwd_bwd 1.878 update_issue 0.010 tok/s 4331
+step    550/29296 loss 3.6691 gn 0.52 fwd_bwd 1.983 update_issue 0.009 tok/s 4108
+step    551/29296 loss 3.2780 gn 0.57 fwd_bwd 1.840 update_issue 0.010 tok/s 4427
+step    552/29296 loss 2.9958 gn 0.46 fwd_bwd 1.821 update_issue 0.009 tok/s 4493
+step    553/29296 loss 3.4019 gn 0.51 fwd_bwd 1.821 update_issue 0.010 tok/s 4472
+step    554/29296 loss 3.2851 gn 0.52 fwd_bwd 1.818 update_issue 0.009 tok/s 4461
+step    555/29296 loss 3.1603 gn 0.41 fwd_bwd 1.802 update_issue 0.009 tok/s 4511
+step    556/29296 loss 3.2570 gn 0.43 fwd_bwd 1.807 update_issue 0.009 tok/s 4502
+step    557/29296 loss 3.5168 gn 0.52 fwd_bwd 1.827 update_issue 0.009 tok/s 4467
+step    558/29296 loss 3.1814 gn 0.44 fwd_bwd 1.809 update_issue 0.009 tok/s 4504
+step    559/29296 loss 3.4205 gn 0.50 fwd_bwd 1.807 update_issue 0.009 tok/s 4504
+step    560/29296 loss 2.6326 gn 0.37 fwd_bwd 1.803 update_issue 0.009 tok/s 4499
+step    561/29296 loss 3.0476 gn 0.56 fwd_bwd 1.793 update_issue 0.009 tok/s 4540
+step    562/29296 loss 3.0195 gn 0.52 fwd_bwd 1.812 update_issue 0.009 tok/s 4509
+step    563/29296 loss 3.0356 gn 0.39 fwd_bwd 1.859 update_issue 0.009 tok/s 4357
+step    564/29296 loss 2.9110 gn 0.40 fwd_bwd 1.915 update_issue 0.009 tok/s 4250
+step    565/29296 loss 3.2171 gn 0.52 fwd_bwd 1.897 update_issue 0.011 tok/s 4301
+step    566/29296 loss 3.3780 gn 0.58 fwd_bwd 1.899 update_issue 0.009 tok/s 4276
+step    567/29296 loss 3.4465 gn 0.59 fwd_bwd 1.864 update_issue 0.009 tok/s 4368
+step    568/29296 loss 2.8788 gn 0.46 fwd_bwd 1.872 update_issue 0.009 tok/s 4354
+step    569/29296 loss 3.2302 gn 0.58 fwd_bwd 1.825 update_issue 0.009 tok/s 4461
+step    570/29296 loss 3.5450 gn 0.52 fwd_bwd 1.898 update_issue 0.009 tok/s 4291
+step    571/29296 loss 3.1763 gn 0.47 fwd_bwd 1.862 update_issue 0.009 tok/s 4397
+step    572/29296 loss 2.7354 gn 0.39 fwd_bwd 1.810 update_issue 0.009 tok/s 4470
+step    573/29296 loss 3.2699 gn 0.48 fwd_bwd 1.841 update_issue 0.009 tok/s 4435
+step    574/29296 loss 3.2630 gn 0.56 fwd_bwd 1.843 update_issue 0.009 tok/s 4415
+step    575/29296 loss 2.7455 gn 0.44 fwd_bwd 1.853 update_issue 0.009 tok/s 4370
+step    576/29296 loss 3.1103 gn 0.53 fwd_bwd 1.851 update_issue 0.009 tok/s 4432
+step    577/29296 loss 3.2791 gn 0.44 fwd_bwd 1.835 update_issue 0.009 tok/s 4428
+step    578/29296 loss 2.9945 gn 0.63 fwd_bwd 1.834 update_issue 0.010 tok/s 4410
+step    579/29296 loss 2.9579 gn 0.42 fwd_bwd 1.833 update_issue 0.010 tok/s 4462
+step    580/29296 loss 3.0808 gn 0.50 fwd_bwd 1.821 update_issue 0.009 tok/s 4475
+step    581/29296 loss 3.4020 gn 0.76 fwd_bwd 1.854 update_issue 0.009 tok/s 4395
+step    582/29296 loss 3.3077 gn 0.49 fwd_bwd 1.820 update_issue 0.009 tok/s 4469
+step    583/29296 loss 2.7625 gn 0.39 fwd_bwd 1.826 update_issue 0.009 tok/s 4431
+step    584/29296 loss 3.1473 gn 0.48 fwd_bwd 1.806 update_issue 0.009 tok/s 4506
+step    585/29296 loss 2.9824 gn 0.45 fwd_bwd 1.811 update_issue 0.009 tok/s 4504
+step    586/29296 loss 2.9865 gn 0.40 fwd_bwd 1.810 update_issue 0.009 tok/s 4512
+step    587/29296 loss 2.9494 gn 0.36 fwd_bwd 1.840 update_issue 0.009 tok/s 4392
+step    588/29296 loss 3.3402 gn 0.45 fwd_bwd 1.873 update_issue 0.009 tok/s 4369
+step    589/29296 loss 2.9347 gn 0.44 fwd_bwd 1.843 update_issue 0.009 tok/s 4398
+step    590/29296 loss 3.0544 gn 0.45 fwd_bwd 1.813 update_issue 0.009 tok/s 4506
+step    591/29296 loss 3.4182 gn 0.46 fwd_bwd 1.822 update_issue 0.010 tok/s 4448
+step    592/29296 loss 2.9224 gn 0.43 fwd_bwd 1.881 update_issue 0.009 tok/s 4345
+step    593/29296 loss 3.0113 gn 0.44 fwd_bwd 1.803 update_issue 0.009 tok/s 4527
+step    594/29296 loss 2.8042 gn 0.45 fwd_bwd 1.849 update_issue 0.009 tok/s 4375
+step    595/29296 loss 3.0169 gn 0.44 fwd_bwd 1.854 update_issue 0.009 tok/s 4381
+step    596/29296 loss 3.2753 gn 0.46 fwd_bwd 1.827 update_issue 0.009 tok/s 4472
+step    597/29296 loss 3.1412 gn 0.44 fwd_bwd 1.833 update_issue 0.009 tok/s 4441
+step    598/29296 loss 2.6153 gn 0.42 fwd_bwd 1.821 update_issue 0.009 tok/s 4469
+step    599/29296 loss 3.3200 gn 0.45 fwd_bwd 1.821 update_issue 0.009 tok/s 4471
+step    600/29296 loss 2.6531 gn 0.45 fwd_bwd 1.866 update_issue 0.010 tok/s 4332
+step    601/29296 loss 2.6717 gn 0.37 fwd_bwd 1.920 update_issue 0.010 tok/s 4237
+step    602/29296 loss 2.8937 gn 0.40 fwd_bwd 1.896 update_issue 0.009 tok/s 4307
+step    603/29296 loss 2.4971 gn 0.49 fwd_bwd 1.826 update_issue 0.009 tok/s 4435
+step    604/29296 loss 2.6805 gn 0.37 fwd_bwd 1.810 update_issue 0.010 tok/s 4502
+step    605/29296 loss 3.1235 gn 0.48 fwd_bwd 1.816 update_issue 0.009 tok/s 4474
+step    606/29296 loss 2.7815 gn 0.44 fwd_bwd 1.819 update_issue 0.009 tok/s 4470
+step    607/29296 loss 2.7915 gn 0.48 fwd_bwd 1.824 update_issue 0.009 tok/s 4468
+step    608/29296 loss 3.5790 gn 0.47 fwd_bwd 1.842 update_issue 0.009 tok/s 4400
+step    609/29296 loss 3.1756 gn 0.40 fwd_bwd 1.809 update_issue 0.009 tok/s 4500
+step    610/29296 loss 2.8461 gn 0.45 fwd_bwd 1.804 update_issue 0.009 tok/s 4513
+step    611/29296 loss 3.2696 gn 0.50 fwd_bwd 1.837 update_issue 0.009 tok/s 4435
+step    612/29296 loss 2.9430 gn 0.46 fwd_bwd 1.830 update_issue 0.009 tok/s 4472
+step    613/29296 loss 2.5837 gn 0.38 fwd_bwd 1.807 update_issue 0.009 tok/s 4469
+step    614/29296 loss 2.9961 gn 0.42 fwd_bwd 1.812 update_issue 0.009 tok/s 4514
+step    615/29296 loss 3.2869 gn 0.41 fwd_bwd 1.808 update_issue 0.009 tok/s 4513
+step    616/29296 loss 2.8439 gn 0.41 fwd_bwd 1.806 update_issue 0.009 tok/s 4470
+step    617/29296 loss 3.2369 gn 0.43 fwd_bwd 1.796 update_issue 0.009 tok/s 4546
+step    618/29296 loss 3.0161 gn 0.55 fwd_bwd 1.801 update_issue 0.009 tok/s 4519
+step    619/29296 loss 2.5774 gn 0.40 fwd_bwd 1.802 update_issue 0.009 tok/s 4508
+step    620/29296 loss 2.5683 gn 0.47 fwd_bwd 1.831 update_issue 0.009 tok/s 4429
+step    621/29296 loss 2.3637 gn 0.51 fwd_bwd 1.855 update_issue 0.009 tok/s 4389
+step    622/29296 loss 2.7263 gn 0.37 fwd_bwd 1.818 update_issue 0.009 tok/s 4471
+step    623/29296 loss 2.9961 gn 0.41 fwd_bwd 1.801 update_issue 0.009 tok/s 4545
+step    624/29296 loss 2.7221 gn 0.40 fwd_bwd 1.807 update_issue 0.009 tok/s 4502
+step    625/29296 loss 2.9286 gn 0.46 fwd_bwd 1.826 update_issue 0.009 tok/s 4422
+step    626/29296 loss 3.1205 gn 0.39 fwd_bwd 1.800 update_issue 0.009 tok/s 4529
+step    627/29296 loss 3.1124 gn 0.43 fwd_bwd 1.812 update_issue 0.009 tok/s 4512
+step    628/29296 loss 2.9983 gn 0.48 fwd_bwd 1.807 update_issue 0.009 tok/s 4476
+step    629/29296 loss 2.6817 gn 0.44 fwd_bwd 1.805 update_issue 0.009 tok/s 4510
+step    630/29296 loss 3.0116 gn 0.52 fwd_bwd 1.848 update_issue 0.009 tok/s 4432
+step    631/29296 loss 3.2117 gn 0.39 fwd_bwd 1.856 update_issue 0.009 tok/s 4358
+step    632/29296 loss 2.9127 gn 0.42 fwd_bwd 1.833 update_issue 0.009 tok/s 4469
+step    633/29296 loss 2.5290 gn 0.43 fwd_bwd 1.833 update_issue 0.009 tok/s 4431
+step    634/29296 loss 3.1399 gn 0.44 fwd_bwd 1.817 update_issue 0.009 tok/s 4473
+step    635/29296 loss 3.0237 gn 0.38 fwd_bwd 1.824 update_issue 0.009 tok/s 4468
+step    636/29296 loss 3.2177 gn 0.44 fwd_bwd 1.829 update_issue 0.009 tok/s 4436
+step    637/29296 loss 2.8426 gn 0.44 fwd_bwd 1.864 update_issue 0.009 tok/s 4353
+step    638/29296 loss 3.1217 gn 0.40 fwd_bwd 1.806 update_issue 0.009 tok/s 4507
+step    639/29296 loss 3.1658 gn 0.54 fwd_bwd 1.857 update_issue 0.009 tok/s 4388
+step    640/29296 loss 3.1553 gn 0.43 fwd_bwd 1.823 update_issue 0.009 tok/s 4471
+step    641/29296 loss 2.5958 gn 0.54 fwd_bwd 1.892 update_issue 0.009 tok/s 4290
+step    642/29296 loss 3.1188 gn 0.44 fwd_bwd 1.814 update_issue 0.009 tok/s 4505
+step    643/29296 loss 2.9885 gn 0.44 fwd_bwd 1.798 update_issue 0.009 tok/s 4507
+step    644/29296 loss 2.8726 gn 0.44 fwd_bwd 1.896 update_issue 0.010 tok/s 4322
+step    645/29296 loss 3.0701 gn 0.46 fwd_bwd 1.842 update_issue 0.009 tok/s 4399
+step    646/29296 loss 2.8948 gn 0.42 fwd_bwd 1.843 update_issue 0.009 tok/s 4418
+step    647/29296 loss 2.9331 gn 0.56 fwd_bwd 1.858 update_issue 0.009 tok/s 4371
+step    648/29296 loss 3.3724 gn 0.53 fwd_bwd 1.849 update_issue 0.009 tok/s 4437
+step    649/29296 loss 2.9630 gn 0.48 fwd_bwd 1.859 update_issue 0.010 tok/s 4355
+step    650/29296 loss 2.8855 gn 0.45 fwd_bwd 1.815 update_issue 0.009 tok/s 4495
+step    651/29296 loss 3.4119 gn 0.73 fwd_bwd 1.826 update_issue 0.009 tok/s 4434
+step    652/29296 loss 2.7509 gn 0.41 fwd_bwd 1.833 update_issue 0.009 tok/s 4467
+step    653/29296 loss 3.2707 gn 0.45 fwd_bwd 1.805 update_issue 0.009 tok/s 4508
+step    654/29296 loss 3.0930 gn 0.44 fwd_bwd 1.805 update_issue 0.009 tok/s 4509
+step    655/29296 loss 2.7700 gn 0.42 fwd_bwd 1.802 update_issue 0.009 tok/s 4507
+step    656/29296 loss 2.3898 gn 0.45 fwd_bwd 1.829 update_issue 0.009 tok/s 4429
+step    657/29296 loss 2.5624 gn 1.23 fwd_bwd 1.808 update_issue 0.009 tok/s 4502
+step    658/29296 loss 2.5656 gn 0.40 fwd_bwd 1.811 update_issue 0.009 tok/s 4497
+step    659/29296 loss 2.6446 gn 0.45 fwd_bwd 1.814 update_issue 0.009 tok/s 4473
+step    660/29296 loss 2.9294 gn 0.44 fwd_bwd 1.822 update_issue 0.009 tok/s 4477
+step    661/29296 loss 3.1512 gn 0.46 fwd_bwd 1.803 update_issue 0.009 tok/s 4508
+step    662/29296 loss 2.8661 gn 0.36 fwd_bwd 1.808 update_issue 0.009 tok/s 4500
+step    663/29296 loss 2.5561 gn 0.50 fwd_bwd 1.823 update_issue 0.009 tok/s 4473
+step    664/29296 loss 3.5655 gn 0.56 fwd_bwd 1.812 update_issue 0.009 tok/s 4473
+step    665/29296 loss 2.9810 gn 0.44 fwd_bwd 1.805 update_issue 0.009 tok/s 4543
+step    666/29296 loss 3.0343 gn 0.45 fwd_bwd 1.816 update_issue 0.009 tok/s 4458
+step    667/29296 loss 3.1493 gn 0.41 fwd_bwd 1.798 update_issue 0.009 tok/s 4549
+step    668/29296 loss 3.0295 gn 0.43 fwd_bwd 1.909 update_issue 0.009 tok/s 4255
+step    669/29296 loss 3.1999 gn 0.44 fwd_bwd 1.821 update_issue 0.009 tok/s 4469
+step    670/29296 loss 3.2971 gn 0.42 fwd_bwd 1.822 update_issue 0.009 tok/s 4471
+step    671/29296 loss 2.5944 gn 0.42 fwd_bwd 1.818 update_issue 0.009 tok/s 4464
+step    672/29296 loss 3.2597 gn 0.60 fwd_bwd 1.826 update_issue 0.009 tok/s 4475
+step    673/29296 loss 3.3929 gn 0.54 fwd_bwd 1.836 update_issue 0.009 tok/s 4435
+step    674/29296 loss 2.6437 gn 0.44 fwd_bwd 1.809 update_issue 0.009 tok/s 4490
+step    675/29296 loss 2.5788 gn 0.50 fwd_bwd 1.812 update_issue 0.009 tok/s 4473
+step    676/29296 loss 2.9639 gn 0.42 fwd_bwd 1.807 update_issue 0.009 tok/s 4508
+step    677/29296 loss 3.0542 gn 0.46 fwd_bwd 1.828 update_issue 0.009 tok/s 4471
+step    678/29296 loss 2.2804 gn 0.36 fwd_bwd 1.826 update_issue 0.009 tok/s 4430
+step    679/29296 loss 3.0218 gn 0.40 fwd_bwd 1.824 update_issue 0.009 tok/s 4479
+step    680/29296 loss 3.2164 gn 0.48 fwd_bwd 1.825 update_issue 0.009 tok/s 4465
+step    681/29296 loss 2.9247 gn 1.15 fwd_bwd 1.820 update_issue 0.009 tok/s 4475
+step    682/29296 loss 2.8268 gn 0.44 fwd_bwd 1.816 update_issue 0.010 tok/s 4467
+step    683/29296 loss 3.2387 gn 0.46 fwd_bwd 1.821 update_issue 0.009 tok/s 4459
+step    684/29296 loss 2.8924 gn 0.42 fwd_bwd 1.810 update_issue 0.009 tok/s 4509
+step    685/29296 loss 3.0224 gn 0.52 fwd_bwd 1.809 update_issue 0.009 tok/s 4477
+step    686/29296 loss 3.3112 gn 0.41 fwd_bwd 1.820 update_issue 0.009 tok/s 4506
+step    687/29296 loss 2.9836 gn 0.39 fwd_bwd 1.807 update_issue 0.009 tok/s 4474
+step    688/29296 loss 2.5872 gn 0.37 fwd_bwd 1.804 update_issue 0.009 tok/s 4504
+step    689/29296 loss 2.7513 gn 0.48 fwd_bwd 1.818 update_issue 0.009 tok/s 4506
+step    690/29296 loss 2.7645 gn 0.49 fwd_bwd 1.811 update_issue 0.009 tok/s 4470
+step    691/29296 loss 3.2454 gn 0.59 fwd_bwd 1.827 update_issue 0.009 tok/s 4452
+step    692/29296 loss 2.8138 gn 0.46 fwd_bwd 1.810 update_issue 0.009 tok/s 4509
+step    693/29296 loss 3.3067 gn 0.48 fwd_bwd 1.824 update_issue 0.009 tok/s 4470
+step    694/29296 loss 2.7453 gn 0.39 fwd_bwd 1.809 update_issue 0.009 tok/s 4507
+step    695/29296 loss 2.9321 gn 0.43 fwd_bwd 1.810 update_issue 0.009 tok/s 4496
+step    696/29296 loss 2.6537 gn 0.40 fwd_bwd 1.816 update_issue 0.009 tok/s 4471
+step    697/29296 loss 2.3003 gn 0.42 fwd_bwd 1.820 update_issue 0.009 tok/s 4469
+step    698/29296 loss 2.9999 gn 0.50 fwd_bwd 1.818 update_issue 0.009 tok/s 4477
+step    699/29296 loss 3.0181 gn 0.40 fwd_bwd 1.817 update_issue 0.009 tok/s 4457
+step    700/29296 loss 2.4093 gn 0.42 fwd_bwd 1.833 update_issue 0.009 tok/s 4431
+step    701/29296 loss 2.7030 gn 0.41 fwd_bwd 1.807 update_issue 0.009 tok/s 4514
+step    702/29296 loss 3.0527 gn 0.46 fwd_bwd 1.818 update_issue 0.009 tok/s 4470
+step    703/29296 loss 3.2632 gn 0.49 fwd_bwd 1.826 update_issue 0.010 tok/s 4452
+step    704/29296 loss 3.1016 gn 0.45 fwd_bwd 1.805 update_issue 0.009 tok/s 4521
+step    705/29296 loss 3.2069 gn 0.49 fwd_bwd 1.805 update_issue 0.009 tok/s 4509
+step    706/29296 loss 2.8475 gn 0.42 fwd_bwd 1.817 update_issue 0.009 tok/s 4474
+step    707/29296 loss 2.7350 gn 0.43 fwd_bwd 1.811 update_issue 0.009 tok/s 4497
+step    708/29296 loss 2.8739 gn 0.38 fwd_bwd 1.804 update_issue 0.009 tok/s 4505
+step    709/29296 loss 3.3055 gn 0.51 fwd_bwd 1.826 update_issue 0.009 tok/s 4465
+step    710/29296 loss 3.1936 gn 0.44 fwd_bwd 1.823 update_issue 0.009 tok/s 4472
+step    711/29296 loss 2.6319 gn 0.38 fwd_bwd 1.803 update_issue 0.009 tok/s 4518
+step    712/29296 loss 3.0997 gn 0.49 fwd_bwd 1.810 update_issue 0.009 tok/s 4491
+step    713/29296 loss 2.7447 gn 0.98 fwd_bwd 1.814 update_issue 0.009 tok/s 4483
+step    714/29296 loss 3.2759 gn 0.44 fwd_bwd 1.838 update_issue 0.009 tok/s 4434
+step    715/29296 loss 3.0871 gn 0.49 fwd_bwd 1.826 update_issue 0.009 tok/s 4455
+step    716/29296 loss 2.5117 gn 0.50 fwd_bwd 1.811 update_issue 0.010 tok/s 4510
+step    717/29296 loss 2.9225 gn 0.52 fwd_bwd 1.836 update_issue 0.009 tok/s 4427
+step    718/29296 loss 2.7683 gn 0.44 fwd_bwd 1.814 update_issue 0.009 tok/s 4472
+step    719/29296 loss 2.9553 gn 0.46 fwd_bwd 1.818 update_issue 0.009 tok/s 4464
+step    720/29296 loss 2.8874 gn 0.41 fwd_bwd 1.818 update_issue 0.009 tok/s 4506
+step    721/29296 loss 3.0946 gn 0.47 fwd_bwd 1.812 update_issue 0.009 tok/s 4460
+step    722/29296 loss 2.2978 gn 0.37 fwd_bwd 1.814 update_issue 0.009 tok/s 4513
+step    723/29296 loss 3.1771 gn 0.47 fwd_bwd 1.822 update_issue 0.009 tok/s 4469
+step    724/29296 loss 2.9682 gn 0.43 fwd_bwd 1.809 update_issue 0.009 tok/s 4491
+step    725/29296 loss 2.9778 gn 0.56 fwd_bwd 1.821 update_issue 0.009 tok/s 4464
+step    726/29296 loss 2.9636 gn 0.41 fwd_bwd 1.825 update_issue 0.009 tok/s 4469
+step    727/29296 loss 3.1407 gn 0.49 fwd_bwd 1.796 update_issue 0.009 tok/s 4501
+step    728/29296 loss 2.7169 gn 0.45 fwd_bwd 1.818 update_issue 0.009 tok/s 4475
+step    729/29296 loss 2.6480 gn 0.42 fwd_bwd 1.811 update_issue 0.009 tok/s 4510
+step    730/29296 loss 2.6339 gn 0.47 fwd_bwd 1.877 update_issue 0.009 tok/s 4320
+step    731/29296 loss 2.7772 gn 0.40 fwd_bwd 1.796 update_issue 0.009 tok/s 4534
+step    732/29296 loss 2.6701 gn 0.49 fwd_bwd 1.820 update_issue 0.009 tok/s 4470
+step    733/29296 loss 3.1509 gn 0.45 fwd_bwd 1.818 update_issue 0.009 tok/s 4508
+step    734/29296 loss 2.6119 gn 0.53 fwd_bwd 1.804 update_issue 0.009 tok/s 4508
+step    735/29296 loss 2.9643 gn 0.42 fwd_bwd 1.810 update_issue 0.009 tok/s 4474
+step    736/29296 loss 2.7660 gn 0.41 fwd_bwd 1.803 update_issue 0.009 tok/s 4508
+step    737/29296 loss 2.9086 gn 0.49 fwd_bwd 1.819 update_issue 0.009 tok/s 4463
+step    738/29296 loss 3.0360 gn 0.47 fwd_bwd 1.814 update_issue 0.009 tok/s 4511
+step    739/29296 loss 3.0214 gn 0.39 fwd_bwd 1.810 update_issue 0.009 tok/s 4503
+step    740/29296 loss 3.0106 gn 0.50 fwd_bwd 1.805 update_issue 0.009 tok/s 4500
+step    741/29296 loss 2.6466 gn 0.42 fwd_bwd 1.801 update_issue 0.009 tok/s 4509
+step    742/29296 loss 3.0586 gn 0.43 fwd_bwd 1.819 update_issue 0.009 tok/s 4466
+step    743/29296 loss 2.7618 gn 0.57 fwd_bwd 1.806 update_issue 0.009 tok/s 4506
+step    744/29296 loss 2.6805 gn 0.38 fwd_bwd 1.825 update_issue 0.009 tok/s 4466
+step    745/29296 loss 3.0237 gn 0.63 fwd_bwd 1.822 update_issue 0.010 tok/s 4474
+step    746/29296 loss 3.1002 gn 0.43 fwd_bwd 1.824 update_issue 0.009 tok/s 4470
+step    747/29296 loss 2.6451 gn 0.43 fwd_bwd 1.808 update_issue 0.009 tok/s 4477
+step    748/29296 loss 2.7551 gn 0.44 fwd_bwd 1.806 update_issue 0.009 tok/s 4508
+step    749/29296 loss 3.3217 gn 0.46 fwd_bwd 1.818 update_issue 0.009 tok/s 4502
+step    750/29296 loss 2.6890 gn 0.42 fwd_bwd 1.803 update_issue 0.010 tok/s 4507
+step    751/29296 loss 2.9161 gn 0.47 fwd_bwd 1.801 update_issue 0.009 tok/s 4521
+step    752/29296 loss 2.7728 gn 0.43 fwd_bwd 1.803 update_issue 0.009 tok/s 4508
+step    753/29296 loss 2.8039 gn 0.39 fwd_bwd 1.800 update_issue 0.009 tok/s 4509
+step    754/29296 loss 2.7906 gn 0.41 fwd_bwd 1.794 update_issue 0.009 tok/s 4545
+step    755/29296 loss 2.7095 gn 0.42 fwd_bwd 1.798 update_issue 0.009 tok/s 4504
+step    756/29296 loss 2.5874 gn 0.37 fwd_bwd 1.795 update_issue 0.009 tok/s 4541
+step    757/29296 loss 2.8369 gn 0.42 fwd_bwd 1.812 update_issue 0.009 tok/s 4508
+step    758/29296 loss 2.6839 gn 0.49 fwd_bwd 1.806 update_issue 0.009 tok/s 4477
+step    759/29296 loss 2.7940 gn 0.50 fwd_bwd 1.821 update_issue 0.009 tok/s 4470
+step    760/29296 loss 2.7412 gn 0.41 fwd_bwd 1.799 update_issue 0.009 tok/s 4530
+step    761/29296 loss 2.7675 gn 0.43 fwd_bwd 1.804 update_issue 0.009 tok/s 4511
+step    762/29296 loss 2.6967 gn 0.37 fwd_bwd 1.806 update_issue 0.009 tok/s 4509
+step    763/29296 loss 3.1763 gn 0.44 fwd_bwd 1.793 update_issue 0.009 tok/s 4541
+step    764/29296 loss 3.0380 gn 0.45 fwd_bwd 1.815 update_issue 0.009 tok/s 4468
+step    765/29296 loss 2.9386 gn 0.43 fwd_bwd 1.802 update_issue 0.009 tok/s 4540
+step    766/29296 loss 3.0164 gn 0.42 fwd_bwd 1.808 update_issue 0.009 tok/s 4510
+step    767/29296 loss 2.8057 gn 0.40 fwd_bwd 1.803 update_issue 0.009 tok/s 4503
+step    768/29296 loss 2.8405 gn 0.40 fwd_bwd 1.822 update_issue 0.009 tok/s 4464
+step    769/29296 loss 2.9008 gn 0.42 fwd_bwd 1.820 update_issue 0.009 tok/s 4467
+step    770/29296 loss 2.9150 gn 0.47 fwd_bwd 1.808 update_issue 0.009 tok/s 4486
+step    771/29296 loss 2.5929 gn 0.43 fwd_bwd 1.816 update_issue 0.009 tok/s 4511
+step    772/29296 loss 2.7845 gn 0.42 fwd_bwd 1.802 update_issue 0.009 tok/s 4508
+step    773/29296 loss 2.6121 gn 0.49 fwd_bwd 1.807 update_issue 0.009 tok/s 4496
+step    774/29296 loss 3.1068 gn 0.51 fwd_bwd 1.812 update_issue 0.009 tok/s 4509
+step    775/29296 loss 3.4135 gn 0.61 fwd_bwd 1.839 update_issue 0.009 tok/s 4391
+step    776/29296 loss 2.6172 gn 0.47 fwd_bwd 1.811 update_issue 0.009 tok/s 4511
+step    777/29296 loss 2.5644 gn 0.43 fwd_bwd 1.804 update_issue 0.009 tok/s 4509
+step    778/29296 loss 2.6014 gn 0.42 fwd_bwd 1.806 update_issue 0.009 tok/s 4513
+step    779/29296 loss 3.0180 gn 0.55 fwd_bwd 1.808 update_issue 0.009 tok/s 4470
+step    780/29296 loss 2.8756 gn 0.48 fwd_bwd 1.807 update_issue 0.009 tok/s 4509
+step    781/29296 loss 3.2961 gn 0.48 fwd_bwd 1.832 update_issue 0.009 tok/s 4452
+step    782/29296 loss 2.8110 gn 0.42 fwd_bwd 1.881 update_issue 0.009 tok/s 4323
+step    783/29296 loss 3.0392 gn 0.46 fwd_bwd 1.815 update_issue 0.009 tok/s 4508
+step    784/29296 loss 2.9451 gn 0.43 fwd_bwd 1.805 update_issue 0.009 tok/s 4507
+step    785/29296 loss 2.5950 gn 0.42 fwd_bwd 1.855 update_issue 0.009 tok/s 4392
+step    786/29296 loss 2.9902 gn 0.48 fwd_bwd 1.890 update_issue 0.009 tok/s 4276
+step    787/29296 loss 2.7595 gn 0.43 fwd_bwd 1.873 update_issue 0.010 tok/s 4348
+step    788/29296 loss 2.7512 gn 0.41 fwd_bwd 1.877 update_issue 0.010 tok/s 4350
+step    789/29296 loss 2.8488 gn 0.50 fwd_bwd 1.882 update_issue 0.010 tok/s 4312
+step    790/29296 loss 2.7515 gn 0.46 fwd_bwd 1.875 update_issue 0.010 tok/s 4350
+step    791/29296 loss 3.0322 gn 0.45 fwd_bwd 1.873 update_issue 0.010 tok/s 4350
+step    792/29296 loss 2.7721 gn 0.42 fwd_bwd 1.860 update_issue 0.009 tok/s 4389
+step    793/29296 loss 2.8904 gn 0.48 fwd_bwd 1.874 update_issue 0.010 tok/s 4312
+step    794/29296 loss 2.6626 gn 0.48 fwd_bwd 1.869 update_issue 0.010 tok/s 4350
+step    795/29296 loss 3.1280 gn 0.48 fwd_bwd 1.875 update_issue 0.010 tok/s 4350
+step    796/29296 loss 2.4584 gn 0.40 fwd_bwd 1.868 update_issue 0.010 tok/s 4350
+step    797/29296 loss 3.0370 gn 0.43 fwd_bwd 1.862 update_issue 0.009 tok/s 4389
+step    798/29296 loss 3.0590 gn 0.45 fwd_bwd 1.897 update_issue 0.010 tok/s 4274
+step    799/29296 loss 2.9516 gn 0.45 fwd_bwd 1.866 update_issue 0.009 tok/s 4389
+step    800/29296 loss 2.9183 gn 0.49 fwd_bwd 1.860 update_issue 0.010 tok/s 4350
+step    801/29296 loss 2.6303 gn 0.38 fwd_bwd 1.869 update_issue 0.010 tok/s 4350
+step    802/29296 loss 2.4590 gn 0.35 fwd_bwd 1.865 update_issue 0.009 tok/s 4379
+step    803/29296 loss 2.6530 gn 0.47 fwd_bwd 1.876 update_issue 0.010 tok/s 4321
+step    804/29296 loss 2.7223 gn 0.45 fwd_bwd 1.866 update_issue 0.009 tok/s 4352
+step    805/29296 loss 2.5030 gn 0.40 fwd_bwd 1.869 update_issue 0.009 tok/s 4386
+step    806/29296 loss 2.2988 gn 0.57 fwd_bwd 1.887 update_issue 0.009 tok/s 4276
+step    807/29296 loss 2.8004 gn 0.48 fwd_bwd 1.871 update_issue 0.009 tok/s 4387
+step    808/29296 loss 2.2953 gn 0.44 fwd_bwd 1.867 update_issue 0.009 tok/s 4350
+step    809/29296 loss 2.9363 gn 0.48 fwd_bwd 1.869 update_issue 0.009 tok/s 4350
+step    810/29296 loss 2.8186 gn 0.50 fwd_bwd 1.870 update_issue 0.009 tok/s 4350
+step    811/29296 loss 2.9277 gn 0.49 fwd_bwd 1.857 update_issue 0.009 tok/s 4389
+step    812/29296 loss 2.8240 gn 0.41 fwd_bwd 1.864 update_issue 0.010 tok/s 4350
+step    813/29296 loss 2.8938 gn 0.44 fwd_bwd 1.872 update_issue 0.010 tok/s 4350
+step    814/29296 loss 2.5817 gn 0.43 fwd_bwd 1.869 update_issue 0.010 tok/s 4350
+step    815/29296 loss 2.3521 gn 0.34 fwd_bwd 1.865 update_issue 0.010 tok/s 4350
+step    816/29296 loss 2.7846 gn 0.44 fwd_bwd 1.882 update_issue 0.009 tok/s 4350
+step    817/29296 loss 3.0562 gn 0.45 fwd_bwd 1.859 update_issue 0.010 tok/s 4350
+step    818/29296 loss 2.5577 gn 0.38 fwd_bwd 1.866 update_issue 0.009 tok/s 4352
+step    819/29296 loss 2.7342 gn 0.43 fwd_bwd 1.873 update_issue 0.010 tok/s 4348
+step    820/29296 loss 3.0828 gn 0.47 fwd_bwd 1.872 update_issue 0.010 tok/s 4350
+step    821/29296 loss 3.1207 gn 0.47 fwd_bwd 1.886 update_issue 0.009 tok/s 4350
+step    822/29296 loss 2.7642 gn 0.41 fwd_bwd 1.851 update_issue 0.009 tok/s 4389
+step    823/29296 loss 2.8829 gn 0.47 fwd_bwd 1.860 update_issue 0.009 tok/s 4350
+step    824/29296 loss 3.0524 gn 0.44 fwd_bwd 1.857 update_issue 0.010 tok/s 4389
+step    825/29296 loss 2.7986 gn 0.41 fwd_bwd 1.858 update_issue 0.010 tok/s 4389
+step    826/29296 loss 2.8968 gn 0.61 fwd_bwd 1.859 update_issue 0.009 tok/s 4389
+step    827/29296 loss 2.7479 gn 0.48 fwd_bwd 1.929 update_issue 0.010 tok/s 4201
+step    828/29296 loss 2.6573 gn 0.47 fwd_bwd 1.865 update_issue 0.009 tok/s 4352
+step    829/29296 loss 2.4306 gn 0.54 fwd_bwd 1.866 update_issue 0.009 tok/s 4386
+step    830/29296 loss 2.9658 gn 0.43 fwd_bwd 1.878 update_issue 0.010 tok/s 4312
+step    831/29296 loss 2.6240 gn 0.40 fwd_bwd 1.853 update_issue 0.010 tok/s 4384
+step    832/29296 loss 3.0447 gn 0.54 fwd_bwd 1.870 update_issue 0.010 tok/s 4355
+step    833/29296 loss 2.5698 gn 0.49 fwd_bwd 1.872 update_issue 0.010 tok/s 4350
+step    834/29296 loss 2.8908 gn 0.73 fwd_bwd 1.876 update_issue 0.010 tok/s 4350
+step    835/29296 loss 2.8149 gn 0.41 fwd_bwd 1.860 update_issue 0.009 tok/s 4389
+step    836/29296 loss 3.2294 gn 0.45 fwd_bwd 1.885 update_issue 0.010 tok/s 4312
+step    837/29296 loss 2.9057 gn 0.43 fwd_bwd 1.881 update_issue 0.010 tok/s 4312
+step    838/29296 loss 2.4616 gn 0.49 fwd_bwd 1.867 update_issue 0.010 tok/s 4350
+step    839/29296 loss 2.1761 gn 0.44 fwd_bwd 1.882 update_issue 0.009 tok/s 4350
+step    840/29296 loss 2.7982 gn 0.50 fwd_bwd 1.862 update_issue 0.010 tok/s 4350
+step    841/29296 loss 3.2158 gn 0.49 fwd_bwd 1.883 update_issue 0.010 tok/s 4312
+step    842/29296 loss 2.9287 gn 0.40 fwd_bwd 1.862 update_issue 0.010 tok/s 4389
+step    843/29296 loss 2.2349 gn 0.44 fwd_bwd 1.879 update_issue 0.010 tok/s 4312
+step    844/29296 loss 2.7964 gn 0.43 fwd_bwd 1.875 update_issue 0.010 tok/s 4350
+step    845/29296 loss 2.7608 gn 0.42 fwd_bwd 1.866 update_issue 0.010 tok/s 4350
+step    846/29296 loss 2.9994 gn 0.65 fwd_bwd 1.869 update_issue 0.009 tok/s 4352
+step    847/29296 loss 2.8693 gn 0.44 fwd_bwd 1.858 update_issue 0.010 tok/s 4387
+step    848/29296 loss 2.9707 gn 0.43 fwd_bwd 1.864 update_issue 0.009 tok/s 4389
+step    849/29296 loss 2.5395 gn 0.53 fwd_bwd 1.866 update_issue 0.010 tok/s 4350
+step    850/29296 loss 2.5396 gn 0.42 fwd_bwd 1.866 update_issue 0.010 tok/s 4350
+step    851/29296 loss 2.9609 gn 0.41 fwd_bwd 1.855 update_issue 0.010 tok/s 4389
+step    852/29296 loss 2.8200 gn 0.42 fwd_bwd 1.856 update_issue 0.010 tok/s 4389
+step    853/29296 loss 2.9777 gn 0.57 fwd_bwd 1.875 update_issue 0.009 tok/s 4350
+step    854/29296 loss 2.8260 gn 0.42 fwd_bwd 1.865 update_issue 0.010 tok/s 4350
+step    855/29296 loss 2.8209 gn 0.44 fwd_bwd 1.876 update_issue 0.009 tok/s 4350
+step    856/29296 loss 2.3611 gn 0.42 fwd_bwd 1.872 update_issue 0.009 tok/s 4350
+step    857/29296 loss 3.2647 gn 0.77 fwd_bwd 1.876 update_issue 0.010 tok/s 4312
+step    858/29296 loss 2.3576 gn 0.43 fwd_bwd 1.872 update_issue 0.010 tok/s 4350
+step    859/29296 loss 2.5650 gn 0.41 fwd_bwd 1.863 update_issue 0.009 tok/s 4389
+step    860/29296 loss 2.6679 gn 0.49 fwd_bwd 1.859 update_issue 0.010 tok/s 4350
+step    861/29296 loss 2.8847 gn 0.44 fwd_bwd 1.853 update_issue 0.010 tok/s 4389
+step    862/29296 loss 2.7850 gn 0.73 fwd_bwd 1.855 update_issue 0.010 tok/s 4389
+step    863/29296 loss 2.9548 gn 0.46 fwd_bwd 1.866 update_issue 0.009 tok/s 4389
+step    864/29296 loss 2.7385 gn 0.39 fwd_bwd 1.871 update_issue 0.009 tok/s 4350
+step    865/29296 loss 2.7542 gn 0.39 fwd_bwd 1.876 update_issue 0.010 tok/s 4312
+step    866/29296 loss 2.8245 gn 0.45 fwd_bwd 1.874 update_issue 0.010 tok/s 4350
+step    867/29296 loss 2.7218 gn 0.38 fwd_bwd 1.869 update_issue 0.010 tok/s 4345
+step    868/29296 loss 2.4596 gn 0.38 fwd_bwd 1.871 update_issue 0.010 tok/s 4355
+step    869/29296 loss 2.7707 gn 0.45 fwd_bwd 1.866 update_issue 0.009 tok/s 4352
+step    870/29296 loss 2.9653 gn 0.49 fwd_bwd 1.888 update_issue 0.009 tok/s 4312
+step    871/29296 loss 2.6650 gn 0.41 fwd_bwd 1.867 update_issue 0.009 tok/s 4386
+step    872/29296 loss 2.4889 gn 0.42 fwd_bwd 1.879 update_issue 0.010 tok/s 4312
+step    873/29296 loss 2.8505 gn 0.46 fwd_bwd 1.893 update_issue 0.010 tok/s 4312
+step    874/29296 loss 2.5913 gn 0.43 fwd_bwd 1.869 update_issue 0.010 tok/s 4350
+step    875/29296 loss 2.4244 gn 0.47 fwd_bwd 1.873 update_issue 0.009 tok/s 4348
+step    876/29296 loss 3.1926 gn 0.53 fwd_bwd 1.892 update_issue 0.009 tok/s 4296
+step    877/29296 loss 2.7987 gn 0.40 fwd_bwd 1.874 update_issue 0.010 tok/s 4329
+step    878/29296 loss 2.7023 gn 0.44 fwd_bwd 1.869 update_issue 0.009 tok/s 4350
+step    879/29296 loss 2.7609 gn 0.46 fwd_bwd 1.864 update_issue 0.009 tok/s 4389
+step    880/29296 loss 2.7232 gn 0.48 fwd_bwd 1.860 update_issue 0.009 tok/s 4350
+step    881/29296 loss 2.8630 gn 0.53 fwd_bwd 1.881 update_issue 0.010 tok/s 4350
+step    882/29296 loss 2.4825 gn 0.46 fwd_bwd 1.859 update_issue 0.009 tok/s 4389
+step    883/29296 loss 3.0847 gn 0.59 fwd_bwd 1.876 update_issue 0.010 tok/s 4312
+step    884/29296 loss 2.9445 gn 0.45 fwd_bwd 1.869 update_issue 0.009 tok/s 4350
+step    885/29296 loss 2.4717 gn 0.49 fwd_bwd 1.881 update_issue 0.009 tok/s 4350
+step    886/29296 loss 2.8812 gn 0.50 fwd_bwd 1.896 update_issue 0.010 tok/s 4274
+step    887/29296 loss 3.0277 gn 0.51 fwd_bwd 1.853 update_issue 0.010 tok/s 4389
+step    888/29296 loss 2.7895 gn 0.42 fwd_bwd 1.865 update_issue 0.009 tok/s 4389
+step    889/29296 loss 2.5247 gn 0.39 fwd_bwd 1.844 update_issue 0.009 tok/s 4379
+step    890/29296 loss 3.0073 gn 0.46 fwd_bwd 1.876 update_issue 0.010 tok/s 4359
+step    891/29296 loss 2.1184 gn 0.41 fwd_bwd 1.872 update_issue 0.009 tok/s 4350
+step    892/29296 loss 3.0582 gn 0.62 fwd_bwd 1.867 update_issue 0.009 tok/s 4336
+step    893/29296 loss 3.1143 gn 0.53 fwd_bwd 1.871 update_issue 0.010 tok/s 4364
+step    894/29296 loss 2.6801 gn 0.45 fwd_bwd 1.857 update_issue 0.010 tok/s 4389
+step    895/29296 loss 2.8146 gn 0.45 fwd_bwd 1.849 update_issue 0.010 tok/s 4387
+step    896/29296 loss 2.6028 gn 0.45 fwd_bwd 1.851 update_issue 0.009 tok/s 4392
+step    897/29296 loss 2.9742 gn 0.49 fwd_bwd 1.855 update_issue 0.009 tok/s 4387
+step    898/29296 loss 3.1365 gn 0.56 fwd_bwd 1.881 update_issue 0.009 tok/s 4331
+step    899/29296 loss 2.8908 gn 0.51 fwd_bwd 1.847 update_issue 0.009 tok/s 4408
+step    900/29296 loss 2.7553 gn 0.73 fwd_bwd 1.857 update_issue 0.010 tok/s 4389
+step    901/29296 loss 2.6478 gn 0.39 fwd_bwd 1.865 update_issue 0.009 tok/s 4389
+step    902/29296 loss 2.2986 gn 0.39 fwd_bwd 1.880 update_issue 0.010 tok/s 4312
+step    903/29296 loss 2.9366 gn 0.58 fwd_bwd 1.871 update_issue 0.010 tok/s 4350
+step    904/29296 loss 2.7275 gn 0.51 fwd_bwd 1.883 update_issue 0.010 tok/s 4312
+step    905/29296 loss 2.6415 gn 0.47 fwd_bwd 1.874 update_issue 0.010 tok/s 4350
+step    906/29296 loss 2.5425 gn 0.37 fwd_bwd 1.873 update_issue 0.010 tok/s 4350
+step    907/29296 loss 2.8254 gn 0.42 fwd_bwd 1.867 update_issue 0.010 tok/s 4350
+step    908/29296 loss 2.6027 gn 0.43 fwd_bwd 1.880 update_issue 0.009 tok/s 4349
+step    909/29296 loss 2.8137 gn 0.45 fwd_bwd 1.870 update_issue 0.009 tok/s 4350
+step    910/29296 loss 2.6869 gn 0.50 fwd_bwd 1.865 update_issue 0.010 tok/s 4350
+step    911/29296 loss 2.7816 gn 0.45 fwd_bwd 1.871 update_issue 0.010 tok/s 4350
+step    912/29296 loss 2.9354 gn 0.44 fwd_bwd 1.875 update_issue 0.009 tok/s 4350
+step    913/29296 loss 2.8161 gn 0.52 fwd_bwd 1.883 update_issue 0.010 tok/s 4312
+step    914/29296 loss 2.5732 gn 0.46 fwd_bwd 1.879 update_issue 0.009 tok/s 4314
+step    915/29296 loss 2.4202 gn 0.41 fwd_bwd 1.866 update_issue 0.009 tok/s 4387
+step    916/29296 loss 2.5525 gn 1.49 fwd_bwd 1.897 update_issue 0.010 tok/s 4274
+step    917/29296 loss 2.8631 gn 0.76 fwd_bwd 1.867 update_issue 0.010 tok/s 4350
+step    918/29296 loss 2.8440 gn 0.50 fwd_bwd 1.876 update_issue 0.010 tok/s 4350
+step    919/29296 loss 2.9924 gn 0.48 fwd_bwd 1.887 update_issue 0.010 tok/s 4312
+step    920/29296 loss 3.0465 gn 0.48 fwd_bwd 1.874 update_issue 0.010 tok/s 4350
+step    921/29296 loss 2.8517 gn 0.51 fwd_bwd 1.865 update_issue 0.009 tok/s 4350
+step    922/29296 loss 2.2761 gn 0.38 fwd_bwd 1.873 update_issue 0.010 tok/s 4350
+step    923/29296 loss 2.2522 gn 0.52 fwd_bwd 1.895 update_issue 0.009 tok/s 4314
+step    924/29296 loss 2.9133 gn 0.52 fwd_bwd 1.887 update_issue 0.009 tok/s 4309
+step    925/29296 loss 2.6808 gn 0.46 fwd_bwd 1.865 update_issue 0.010 tok/s 4350
+step    926/29296 loss 2.7742 gn 0.42 fwd_bwd 1.865 update_issue 0.009 tok/s 4352
+step    927/29296 loss 2.9042 gn 0.41 fwd_bwd 1.869 update_issue 0.009 tok/s 4369
+step    928/29296 loss 2.6926 gn 0.46 fwd_bwd 1.885 update_issue 0.010 tok/s 4329
+step    929/29296 loss 2.3217 gn 0.39 fwd_bwd 1.878 update_issue 0.010 tok/s 4312
+step    930/29296 loss 2.5966 gn 0.42 fwd_bwd 1.881 update_issue 0.009 tok/s 4317
+step    931/29296 loss 2.8091 gn 0.50 fwd_bwd 1.884 update_issue 0.009 tok/s 4344
+step    932/29296 loss 3.0190 gn 0.45 fwd_bwd 1.898 update_issue 0.010 tok/s 4274
+step    933/29296 loss 2.8454 gn 0.46 fwd_bwd 1.898 update_issue 0.009 tok/s 4312
+step    934/29296 loss 2.8272 gn 0.40 fwd_bwd 1.895 update_issue 0.010 tok/s 4274
+step    935/29296 loss 2.8884 gn 0.50 fwd_bwd 1.884 update_issue 0.009 tok/s 4350
+step    936/29296 loss 2.6516 gn 0.49 fwd_bwd 1.871 update_issue 0.009 tok/s 4350
+step    937/29296 loss 2.7266 gn 0.48 fwd_bwd 1.869 update_issue 0.009 tok/s 4350
+step    938/29296 loss 2.3036 gn 0.41 fwd_bwd 1.874 update_issue 0.009 tok/s 4314
+step    939/29296 loss 2.4689 gn 0.40 fwd_bwd 1.878 update_issue 0.010 tok/s 4348
+step    940/29296 loss 2.7128 gn 0.47 fwd_bwd 1.882 update_issue 0.010 tok/s 4307
+step    941/29296 loss 2.7924 gn 0.44 fwd_bwd 1.866 update_issue 0.009 tok/s 4386
+step    942/29296 loss 2.5571 gn 0.52 fwd_bwd 1.870 update_issue 0.009 tok/s 4357
+step    943/29296 loss 2.6197 gn 0.44 fwd_bwd 1.870 update_issue 0.009 tok/s 4350
+step    944/29296 loss 2.6220 gn 0.44 fwd_bwd 1.863 update_issue 0.010 tok/s 4350
+step    945/29296 loss 2.4934 gn 0.38 fwd_bwd 1.868 update_issue 0.010 tok/s 4348
+step    946/29296 loss 2.9939 gn 0.45 fwd_bwd 1.871 update_issue 0.010 tok/s 4351
+step    947/29296 loss 2.4287 gn 0.40 fwd_bwd 1.868 update_issue 0.010 tok/s 4350
+step    948/29296 loss 2.4623 gn 0.45 fwd_bwd 1.861 update_issue 0.010 tok/s 4366
+step    949/29296 loss 2.5707 gn 0.51 fwd_bwd 1.866 update_issue 0.010 tok/s 4373
+step    950/29296 loss 2.5911 gn 0.39 fwd_bwd 1.868 update_issue 0.010 tok/s 4350
+step    951/29296 loss 2.7940 gn 0.39 fwd_bwd 1.870 update_issue 0.009 tok/s 4350
+step    952/29296 loss 2.4911 gn 0.44 fwd_bwd 1.873 update_issue 0.010 tok/s 4350
+step    953/29296 loss 2.9534 gn 0.47 fwd_bwd 1.868 update_issue 0.009 tok/s 4389
+step    954/29296 loss 2.3095 gn 0.44 fwd_bwd 1.884 update_issue 0.009 tok/s 4312
+step    955/29296 loss 2.2586 gn 0.53 fwd_bwd 1.883 update_issue 0.009 tok/s 4312
+step    956/29296 loss 2.6073 gn 0.75 fwd_bwd 1.877 update_issue 0.010 tok/s 4312
+step    957/29296 loss 2.3451 gn 0.41 fwd_bwd 1.879 update_issue 0.009 tok/s 4350
+step    958/29296 loss 2.9655 gn 0.57 fwd_bwd 1.905 update_issue 0.010 tok/s 4274
+step    959/29296 loss 2.7786 gn 0.47 fwd_bwd 1.892 update_issue 0.009 tok/s 4281
+step    960/29296 loss 2.8111 gn 0.42 fwd_bwd 1.875 update_issue 0.009 tok/s 4343
+step    961/29296 loss 2.3848 gn 0.44 fwd_bwd 1.876 update_issue 0.010 tok/s 4350
+step    962/29296 loss 2.8964 gn 0.47 fwd_bwd 1.883 update_issue 0.010 tok/s 4312
+step    963/29296 loss 3.1489 gn 0.47 fwd_bwd 1.906 update_issue 0.010 tok/s 4274
+step    964/29296 loss 3.0099 gn 0.48 fwd_bwd 1.884 update_issue 0.009 tok/s 4350
+step    965/29296 loss 2.7987 gn 0.46 fwd_bwd 1.885 update_issue 0.009 tok/s 4312
+step    966/29296 loss 2.6596 gn 0.44 fwd_bwd 1.880 update_issue 0.010 tok/s 4312
+step    967/29296 loss 2.3952 gn 0.54 fwd_bwd 1.946 update_issue 0.009 tok/s 4201
+step    968/29296 loss 2.3378 gn 0.43 fwd_bwd 1.876 update_issue 0.010 tok/s 4312
+step    969/29296 loss 2.5326 gn 0.41 fwd_bwd 1.887 update_issue 0.010 tok/s 4312
+step    970/29296 loss 2.7691 gn 0.52 fwd_bwd 1.865 update_issue 0.009 tok/s 4389
+step    971/29296 loss 2.6687 gn 0.43 fwd_bwd 1.868 update_issue 0.010 tok/s 4350
+step    972/29296 loss 2.8911 gn 0.48 fwd_bwd 1.868 update_issue 0.010 tok/s 4350
+step    973/29296 loss 2.8387 gn 0.47 fwd_bwd 1.882 update_issue 0.009 tok/s 4312
+step    974/29296 loss 2.7072 gn 0.56 fwd_bwd 1.887 update_issue 0.009 tok/s 4314
+step    975/29296 loss 2.5288 gn 0.38 fwd_bwd 1.878 update_issue 0.010 tok/s 4347
+step    976/29296 loss 2.8331 gn 0.52 fwd_bwd 1.881 update_issue 0.009 tok/s 4315
+step    977/29296 loss 2.9153 gn 0.47 fwd_bwd 1.892 update_issue 0.010 tok/s 4308
+step    978/29296 loss 2.0698 gn 0.37 fwd_bwd 1.883 update_issue 0.010 tok/s 4312
+step    979/29296 loss 2.1376 gn 0.35 fwd_bwd 1.876 update_issue 0.009 tok/s 4350
+step    980/29296 loss 2.4767 gn 0.41 fwd_bwd 1.891 update_issue 0.009 tok/s 4312
+step    981/29296 loss 2.5743 gn 0.57 fwd_bwd 1.897 update_issue 0.010 tok/s 4274
+step    982/29296 loss 2.6933 gn 0.48 fwd_bwd 1.873 update_issue 0.010 tok/s 4350
+step    983/29296 loss 2.4295 gn 0.45 fwd_bwd 1.888 update_issue 0.010 tok/s 4312
+step    984/29296 loss 2.4567 gn 0.39 fwd_bwd 1.864 update_issue 0.010 tok/s 4350
+step    985/29296 loss 2.4498 gn 0.48 fwd_bwd 1.877 update_issue 0.009 tok/s 4350
+step    986/29296 loss 2.3034 gn 0.49 fwd_bwd 1.866 update_issue 0.010 tok/s 4350
+step    987/29296 loss 2.7263 gn 0.42 fwd_bwd 1.865 update_issue 0.010 tok/s 4350
+step    988/29296 loss 2.8515 gn 0.44 fwd_bwd 1.879 update_issue 0.009 tok/s 4350
+step    989/29296 loss 2.7378 gn 0.43 fwd_bwd 1.877 update_issue 0.009 tok/s 4313
+step    990/29296 loss 2.7483 gn 0.47 fwd_bwd 1.895 update_issue 0.010 tok/s 4310
+step    991/29296 loss 2.5604 gn 0.42 fwd_bwd 1.881 update_issue 0.009 tok/s 4312
+step    992/29296 loss 2.6601 gn 0.45 fwd_bwd 1.891 update_issue 0.010 tok/s 4312
+step    993/29296 loss 2.6161 gn 0.43 fwd_bwd 1.872 update_issue 0.010 tok/s 4350
+step    994/29296 loss 2.5975 gn 0.47 fwd_bwd 1.882 update_issue 0.009 tok/s 4352
+step    995/29296 loss 2.5570 gn 0.43 fwd_bwd 1.871 update_issue 0.009 tok/s 4322
+step    996/29296 loss 2.4106 gn 0.41 fwd_bwd 1.869 update_issue 0.009 tok/s 4375
+step    997/29296 loss 2.9117 gn 0.47 fwd_bwd 1.885 update_issue 0.010 tok/s 4312
+step    998/29296 loss 2.2445 gn 0.45 fwd_bwd 1.872 update_issue 0.009 tok/s 4350
+step    999/29296 loss 2.5147 gn 0.48 fwd_bwd 1.886 update_issue 0.009 tok/s 4312
+PILOT DONE {"core": "attn", "lr": 0.0015, "steps": 1000, "mean_loss_last100": 2.6530866289138793, "git_head": "a4dc0f91ee44aa81e10f1c6bda694d0fe2f08727", "registered": true}
+2026-12-17 19:39:12 exit 0

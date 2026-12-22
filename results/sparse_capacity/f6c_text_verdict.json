@@ -1,0 +1,10 @@
+{
+ "choice": "m2h",
+ "why": "tie within 0.01 BPB among ['hybrid', 'm2h']: the fewest phase-6 hours ({'hybrid': 535, 'm2h': 327})",
+ "tie": [
+  "hybrid",
+  "m2h"
+ ],
+ "engine": "the Mamba-2-style decode step in the engine (per-head state 64 x 96, scalar decay, conv 4 on xBC, gated RMSNorm before out_proj) beside the window attention, and logit parity as in phase 5",
+ "conflict_attn": false
+}

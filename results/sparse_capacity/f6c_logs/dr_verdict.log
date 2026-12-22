@@ -1,0 +1,30 @@
+2026-12-22 08:49:25 start C:\Users\Giorgio\AppData\Local\Programs\Python\Python312\python.exe -u D:\_THINGS\Progetti\SiliconLLM_sparse\benchmarks\sparse_capacity\sc6_verdict.py --dr
+  hybrid:
+    execution ceiling (explicit aff, 2,048 pairs) 0.973
+    EX apply on new digits (from examples): 0.161 against 0.023, margin +0.138 (8.8 SE) -> yes
+    DEMO apply on new digits: 0.189 against 0.023, margin +0.167 (10.8 SE) -> yes
+    DEMO minus EX (the same examples, plus the definition): 0.028 against 0.000, margin +0.028 (1.3 SE) -> no
+    UNDEMO apply: NOT MEASURABLE (the gate DEMO above EX fails: no definition is used even where demonstrated); reading 0.000
+    UNDEMO recall of the definition (f_X = lin_..., in definitions as in training): 0.992 against 0.000, margin +0.992 (180.0 SE) -> yes
+    readings: recall in use lines 0.957 (unseen 0.0000), DEMO recall 1.000; UNDEMO in context 0.000 (another name's definition there 0.000); UNDEMO twin 0.999, chain of thought 0.956; digits EX [0.5918, 0.6426, 0.6172, 0.6377], DEMO [0.6494, 0.6689, 0.6123, 0.6484], UNDEMO [0.1211, 0.1143, 0.1021, 0.1021]; seen-output share EX 0.232177734375, DEMO 0.2099609375; unseen names apply 0.0000, recall 0.0000; definitions per name {'demo': {'min': 258, 'mean': 305.14453125}, 'undemo': {'min': 256, 'mean': 304.96875}}
+  hybrid: INDUCES, HOLDS
+  attn:
+    execution ceiling (explicit aff, 2,048 pairs) 1.000
+    EX apply on new digits (from examples): 0.051 against 0.023, margin +0.028 (2.9 SE) -> no
+    DEMO apply on new digits: 0.045 against 0.023, margin +0.022 (2.6 SE) -> no
+    DEMO minus EX (the same examples, plus the definition): -0.006 against 0.000, margin -0.006 (-0.5 SE) -> no
+    UNDEMO apply: NOT MEASURABLE (the gate DEMO above EX fails: no definition is used even where demonstrated); reading 0.000
+    UNDEMO recall of the definition (f_X = lin_..., in definitions as in training): 0.996 against 0.000, margin +0.996 (255.0 SE) -> yes
+    readings: recall in use lines 0.004 (unseen 0.0000), DEMO recall 0.996; UNDEMO in context 0.000 (another name's definition there 0.000); UNDEMO twin 0.970, chain of thought 0.004; digits EX [0.4443, 0.3789, 0.4561, 0.4023], DEMO [0.4971, 0.3633, 0.457, 0.4434], UNDEMO [0.0986, 0.1113, 0.0947, 0.1064]; seen-output share EX 0.434326171875, DEMO 0.426025390625; unseen names apply 0.0000, recall 0.0000; definitions per name {'demo': {'min': 258, 'mean': 305.14453125}, 'undemo': {'min': 256, 'mean': 304.96875}}
+  attn: HOLDS
+  m2h:
+    execution ceiling (explicit aff, 2,048 pairs) 0.987
+    EX apply on new digits (from examples): 0.001 against 0.023, margin -0.022 (-22.6 SE) -> no
+    DEMO apply on new digits: 0.000 against 0.023, margin -0.023 (-22839788.7 SE) -> no
+    DEMO minus EX (the same examples, plus the definition): -0.001 against 0.000, margin -0.001 (-1.0 SE) -> no
+    UNDEMO apply: NOT MEASURABLE (the gate DEMO above EX fails: no definition is used even where demonstrated); reading 0.000
+    UNDEMO recall of the definition (f_X = lin_..., in definitions as in training): 0.996 against 0.000, margin +0.996 (255.0 SE) -> yes
+    readings: recall in use lines 0.898 (unseen 0.0000), DEMO recall 0.988; UNDEMO in context 0.000 (another name's definition there 0.000); UNDEMO twin 0.968, chain of thought 0.870; digits EX [0.1816, 0.2012, 0.2061, 0.2119], DEMO [0.1514, 0.2129, 0.1719, 0.1943], UNDEMO [0.1064, 0.1152, 0.1162, 0.0977]; seen-output share EX 0.565673828125, DEMO 0.5830078125; unseen names apply 0.0000, recall 0.0000; definitions per name {'demo': {'min': 258, 'mean': 305.14453125}, 'undemo': {'min': 256, 'mean': 304.96875}}
+  m2h: HOLDS
+D-R DESIGN FOR PHASE 6 (cores read: hybrid, attn, m2h): definitions are held but not used: at D256 D-R on named procedures is a fact test; phase 6 repeats the definition books (stage 2) on its D512 core beside the gain test; examples books are measurable with hybrid
+2026-12-22 08:49:25 exit 0

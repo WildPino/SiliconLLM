@@ -1,0 +1,60 @@
+{
+ "mode": "RUN",
+ "arm": "f6_attn",
+ "core": "attn",
+ "mixers": [
+  "ropew",
+  "ropew",
+  "ropew",
+  "ropew",
+  "ropew",
+  "ropew",
+  "ropew",
+  "ropew"
+ ],
+ "micro_batch": 16,
+ "bank_on_host": false,
+ "start_from": "E:/SiliconLLM_Artifacts/sparse_capacity/f6c/f6c_attn_e2k_s0/last.pt",
+ "git_head": "a4dc0f91ee44aa81e10f1c6bda694d0fe2f08727",
+ "pushed": true,
+ "dirty_sources": [],
+ "src_key": "c4885958f993b7c3ad87011a84fd364b4fb636feea5d432161e8a057ff681f7d",
+ "registered": true,
+ "steps": 5500,
+ "tokens": 45056000,
+ "cap_hours": 6.0,
+ "shares": {
+  "aff": 0.5,
+  "e4": 0.125,
+  "replay": 0.375
+ },
+ "replay_shares_within": {
+  "k": 0.04,
+  "p": 0.12,
+  "e": 0.04
+ },
+ "lr": {
+  "constant": 0.0003
+ },
+ "families": [
+  "aff"
+ ],
+ "parts": [
+  "mul",
+  "add",
+  "full"
+ ],
+ "digit_pos": [
+  1,
+  3,
+  5,
+  7
+ ],
+ "test_pairs": 2048,
+ "curve_every": 500,
+ "curve_n": 256,
+ "gpu": "NVIDIA GeForce RTX 3060",
+ "torch": "2.11.0+cu128",
+ "python": "3.12.10",
+ "cpu": "AMD64 Family 23 Model 113 Stepping 0, AuthenticAMD"
+}

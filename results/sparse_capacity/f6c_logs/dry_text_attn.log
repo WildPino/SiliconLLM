@@ -1,0 +1,77 @@
+2026-12-17 21:21:14 start C:\Users\Giorgio\AppData\Local\Programs\Python\Python312\python.exe -u D:\_THINGS\Progetti\SiliconLLM_sparse\benchmarks\sparse_capacity\sc4_train.py --dry --arm e2k --core attn --lr 0.003 --dry-steps 30 --data-dir E:/SiliconLLM_Artifacts/workspace/kaggle_rung1/main_run/data
+CONFIG mode = DRY (not a measurement)
+CONFIG arm = e2k
+CONFIG seed = 0
+CONFIG git_head = a4dc0f91ee44aa81e10f1c6bda694d0fe2f08727
+CONFIG core = attn
+CONFIG recipe = f6 (mamba_ssm no-decay grouping, lever for the hybrid)
+CONFIG pilot = False
+CONFIG mixers = ['ropew', 'ropew', 'ropew', 'ropew', 'ropew', 'ropew', 'ropew', 'ropew']
+CONFIG mixer_params = 3407872
+CONFIG pushed = True
+CONFIG dirty_files = []
+CONFIG src_sha256 = {'sc2_model.py': 'a1f8f577a4c3d96a0a97950f57feddc337703e09e79f7fb4aaa7cde77e15f72d', 'sc2_train.py': 'b3dc22f938af62f42c92da1e28f7c02c8b5a3b9dafee706abcdd856c6532c513', 'sc4_model.py': '46e82ab6e45366419ff776e57ef7e7d6ae916f92a65b8505fb17cb3aa8fe27d9', 'sc4_host.py': 'cefbdf1c13bee5a9d7500e63a9927f143d4c9017570bf22b0725350ec0c6ab06', 'sc4_adamw.py': '9997531b914716633f804556a0b3ea53dd9bbd4cec130cb5d448c41d7a8398d6', 'sc4_train.py': '061f563b6abc928a19aa09aa8e428ed43dab1bd61f810df776d740211d7b33a7', 'sc_proc.py': '22e6c8dc607adc8c9bf57e3f3ddb7f84f55dd2cf0a1d6ebaa47ed3e261b0d8c0', 'sc_rt_train.py': 'c996d01902090f2cab9136c05ddf04b3dd2e891ef5ca460a08ff4cb21ad72620', 'csrc\\adamw_tern.c': 'acb6e8c26e65fd90a529a456b24587a83668af0e01df4d580cda6853a71a016b', 'sc6_cores.py': 'f426687178f0446b7a6f89e66953ede71dbaa02b1861b1685faa7bc6756b3361', 'sc_attn_mech.py': '0f618279e7fbe134692bbde2090b022226b7392f50415bc4fe9131e6115b35f1', '..\\phase55\\phase55_ssm.py': '6b309fce85857cb6cdbc9547baed58713017af1982a63cd4cef0eb4995bd7742'}
+CONFIG registered = True
+CONFIG python = 3.12.10
+CONFIG torch = 2.11.0+cu128
+CONFIG gpu = NVIDIA GeForce RTX 3060
+CONFIG cpu = AMD64 Family 23 Model 113 Stepping 0, AuthenticAMD
+CONFIG E = 2048
+CONFIG bank_on_host = False
+CONFIG params = {'bank': 100663296, 'router': 312064, 'core_and_router': 4772864, 'total': 105436160, 'active': 11064320, 'E': 2048}
+CONFIG host_bytes = 0
+CONFIG gpu_bank_bytes = 0
+CONFIG router = product keys, dk 128, n1 x n2 = 64 x 32
+CONFIG k = 128
+CONFIG micro_batch = 16
+CONFIG accum = 1
+CONFIG tokens = 239992832
+CONFIG steps = 29296
+CONFIG lr = 0.003
+CONFIG warmup = 200
+CONFIG opt_groups = [{'n': 99, 'weight_decay': 0.1}, {'n': 0, 'weight_decay': 0.0}]
+CONFIG lr_floor = 0.1
+CONFIG schedule = phase 2 (linear warmup, cosine to the floor)
+CONFIG wd = 0.1
+CONFIG betas = (0.9, 0.95)
+CONFIG eps = 1e-08
+CONFIG clip = 1.0
+CONFIG shares = {'k': 0.04, 'p': 0.12, 'e': 0.04}
+CONFIG p_books = (64, 512)
+CONFIG p_digits_spaced = True
+CONFIG tokens_per_expert = 14999552.0
+CONFIG data_dir = E:/SiliconLLM_Artifacts/workspace/kaggle_rung1/main_run/data
+CONFIG ts_sha256_first256MiB = ab2b0e8dd533d0f40a38af0f9e3ab380e66b30f825d7788014adf06d2cdec8f2
+CONFIG threads = 6
+step      0/29296 loss 7.8230 gn 2.18 fwd_bwd 2.496 update_issue 0.019
+step      1/29296 loss 7.7830 gn 1.19 fwd_bwd 1.784 update_issue 0.009 tok/s 4591
+step      2/29296 loss 7.7417 gn 1.21 fwd_bwd 1.888 update_issue 0.009 tok/s 4289
+step      3/29296 loss 7.6838 gn 1.30 fwd_bwd 1.910 update_issue 0.009 tok/s 4259
+step      4/29296 loss 7.5799 gn 1.77 fwd_bwd 1.918 update_issue 0.009 tok/s 4240
+step      5/29296 loss 7.5435 gn 1.35 fwd_bwd 1.786 update_issue 0.009 tok/s 4553
+step      6/29296 loss 7.4140 gn 1.58 fwd_bwd 1.840 update_issue 0.009 tok/s 4429
+step      7/29296 loss 7.3643 gn 1.50 fwd_bwd 1.898 update_issue 0.009 tok/s 4284
+step      8/29296 loss 7.1270 gn 1.89 fwd_bwd 1.979 update_issue 0.009 tok/s 4114
+step      9/29296 loss 7.0433 gn 1.86 fwd_bwd 2.012 update_issue 0.009 tok/s 4050
+step     10/29296 loss 6.8307 gn 2.01 fwd_bwd 2.048 update_issue 0.009 tok/s 3978
+step     11/29296 loss 6.9395 gn 1.57 fwd_bwd 1.983 update_issue 0.009 tok/s 4098
+step     12/29296 loss 6.8108 gn 1.41 fwd_bwd 2.033 update_issue 0.009 tok/s 4010
+step     13/29296 loss 6.7224 gn 1.07 fwd_bwd 2.050 update_issue 0.009 tok/s 3974
+step     14/29296 loss 6.1727 gn 1.45 fwd_bwd 2.017 update_issue 0.009 tok/s 4048
+step     15/29296 loss 6.6778 gn 1.07 fwd_bwd 1.912 update_issue 0.009 tok/s 4243
+step     16/29296 loss 6.4991 gn 1.04 fwd_bwd 1.911 update_issue 0.009 tok/s 4258
+step     17/29296 loss 6.6134 gn 1.15 fwd_bwd 1.901 update_issue 0.010 tok/s 4279
+step     18/29296 loss 6.2835 gn 1.13 fwd_bwd 1.914 update_issue 0.009 tok/s 4250
+step     19/29296 loss 6.3819 gn 0.86 fwd_bwd 1.920 update_issue 0.009 tok/s 4253
+step     20/29296 loss 6.3679 gn 1.01 fwd_bwd 1.912 update_issue 0.009 tok/s 4266
+step     21/29296 loss 6.2956 gn 1.25 fwd_bwd 1.921 update_issue 0.009 tok/s 4229
+step     22/29296 loss 5.9954 gn 1.96 fwd_bwd 2.011 update_issue 0.009 tok/s 4065
+step     23/29296 loss 6.2101 gn 1.32 fwd_bwd 1.910 update_issue 0.009 tok/s 4267
+step     24/29296 loss 5.9575 gn 1.67 fwd_bwd 1.941 update_issue 0.009 tok/s 4199
+step     25/29296 loss 5.7794 gn 1.56 fwd_bwd 1.960 update_issue 0.009 tok/s 4136
+step     26/29296 loss 5.9069 gn 0.92 fwd_bwd 2.056 update_issue 0.009 tok/s 3979
+step     27/29296 loss 5.6734 gn 0.72 fwd_bwd 2.110 update_issue 0.009 tok/s 3861
+step     28/29296 loss 5.6848 gn 0.61 fwd_bwd 2.004 update_issue 0.009 tok/s 4035
+step     29/29296 loss 5.7884 gn 1.00 fwd_bwd 2.068 update_issue 0.009 tok/s 3944
+DRY DONE {"kind": "dry_done", "peak_gb": 3.3906259536743164, "curve_s": 132.11073088645935, "ckpt_save_s": 1.0478236675262451, "ckpt_load_s": 0.5214061737060547, "ckpt_gb": 1.1784643856808543, "ckpt_roundtrip_maxabs": 0.0, "curve_bpb": 3.1033411437015377}
+2026-12-17 21:24:33 exit 0

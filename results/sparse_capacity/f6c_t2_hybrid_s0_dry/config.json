@@ -1,0 +1,64 @@
+{
+ "mode": "DRY (not a measurement)",
+ "core": "hybrid",
+ "mixers": [
+  "m1",
+  "m1",
+  "m1",
+  "m1",
+  "m1",
+  "swa",
+  "m1",
+  "m1"
+ ],
+ "arm": "e2k",
+ "seed": 0,
+ "micro_batch": 16,
+ "start_from": "E:/SiliconLLM_Artifacts/sparse_capacity/f6c/f6c_t1_hybrid.pt",
+ "git_head": "a4dc0f91ee44aa81e10f1c6bda694d0fe2f08727",
+ "pushed": true,
+ "dirty_sources": [],
+ "src_key": "dd854c07ca416e5f3fb35e390dbcfbac9c4cb99705afa12b8b361696c4bc50db",
+ "registered": true,
+ "steps": 5500,
+ "tokens": 45056000,
+ "cap_hours": 14.0,
+ "kinds_per_8": [
+  "aff",
+  "aff",
+  "use",
+  "def",
+  "e4",
+  "replay",
+  "replay",
+  "replay"
+ ],
+ "lr": {
+  "constant": 0.0003
+ },
+ "books": {
+  "ex": 256,
+  "demo": 256,
+  "undemo": 256
+ },
+ "unseen": 1024,
+ "templates": 16,
+ "use_share_ex": 0.5,
+ "test_undemo": 8,
+ "pool": 16,
+ "test_per_fn": 4,
+ "curve_every": 1000,
+ "curve_fn": 64,
+ "curve_aff": 256,
+ "explicit_test_pairs": 2048,
+ "digit_pos": [
+  1,
+  3,
+  5,
+  7
+ ],
+ "gpu": "NVIDIA GeForce RTX 3060",
+ "torch": "2.11.0+cu128",
+ "python": "3.12.10",
+ "cpu": "AMD64 Family 23 Model 113 Stepping 0, AuthenticAMD"
+}

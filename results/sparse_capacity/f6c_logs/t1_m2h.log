@@ -1,0 +1,152 @@
+2026-12-22 01:37:05 start C:\Users\Giorgio\AppData\Local\Programs\Python\Python312\python.exe -u D:\_THINGS\Progetti\SiliconLLM_sparse\benchmarks\sparse_capacity\sc_aff_calib2.py --run --resume --arm f6_m2h --data-dir E:/SiliconLLM_Artifacts/workspace/kaggle_rung1/main_run/data
+CONFIG mode = RUN
+CONFIG arm = f6_m2h
+CONFIG core = m2h
+CONFIG mixers = ['m2', 'm2', 'm2', 'm2', 'm2', 'swa', 'm2', 'm2']
+CONFIG micro_batch = 16
+CONFIG bank_on_host = False
+CONFIG start_from = E:/SiliconLLM_Artifacts/sparse_capacity/f6c/f6c_m2h_e2k_s0/last.pt
+CONFIG git_head = a4dc0f91ee44aa81e10f1c6bda694d0fe2f08727
+CONFIG pushed = True
+CONFIG dirty_sources = []
+CONFIG src_key = c4885958f993b7c3ad87011a84fd364b4fb636feea5d432161e8a057ff681f7d
+CONFIG registered = True
+CONFIG steps = 5500
+CONFIG tokens = 45056000
+CONFIG cap_hours = 6.0
+CONFIG shares = {'aff': 0.5, 'e4': 0.125, 'replay': 0.375}
+CONFIG replay_shares_within = {'k': 0.04, 'p': 0.12, 'e': 0.04}
+CONFIG lr = {'constant': 0.0003}
+CONFIG families = ('aff',)
+CONFIG parts = ('mul', 'add', 'full')
+CONFIG digit_pos = (1, 3, 5, 7)
+CONFIG test_pairs = 2048
+CONFIG curve_every = 500
+CONFIG curve_n = 256
+CONFIG gpu = NVIDIA GeForce RTX 3060
+CONFIG torch = 2.11.0+cu128
+CONFIG python = 3.12.10
+CONFIG cpu = AMD64 Family 23 Model 113 Stepping 0, AuthenticAMD
+step     0/5500 loss 1.6897 gn 8.46 lr 3.00e-04 wall 0.03 h
+step    50/5500 loss 1.0941 gn 0.38 lr 3.00e-04 wall 0.05 h
+step   100/5500 loss 0.9429 gn 0.42 lr 3.00e-04 wall 0.08 h
+step   150/5500 loss 0.8257 gn 0.32 lr 3.00e-04 wall 0.10 h
+step   200/5500 loss 0.9145 gn 0.29 lr 3.00e-04 wall 0.13 h
+step   250/5500 loss 0.8462 gn 0.34 lr 3.00e-04 wall 0.16 h
+step   300/5500 loss 0.7723 gn 0.27 lr 3.00e-04 wall 0.18 h
+step   350/5500 loss 0.8043 gn 0.31 lr 3.00e-04 wall 0.21 h
+step   400/5500 loss 0.9188 gn 0.32 lr 3.00e-04 wall 0.23 h
+step   450/5500 loss 0.6907 gn 0.27 lr 3.00e-04 wall 0.26 h
+curve 500: aff 0.426 e4 0.893
+step   500/5500 loss 0.9075 gn 0.34 lr 3.00e-04 wall 0.31 h
+step   550/5500 loss 0.8819 gn 0.32 lr 3.00e-04 wall 0.34 h
+step   600/5500 loss 0.8906 gn 0.35 lr 3.00e-04 wall 0.36 h
+step   650/5500 loss 0.8544 gn 0.33 lr 3.00e-04 wall 0.39 h
+step   700/5500 loss 0.7786 gn 0.30 lr 3.00e-04 wall 0.41 h
+step   750/5500 loss 0.9053 gn 0.31 lr 3.00e-04 wall 0.44 h
+step   800/5500 loss 0.8744 gn 0.34 lr 3.00e-04 wall 0.46 h
+step   850/5500 loss 0.7817 gn 0.32 lr 3.00e-04 wall 0.49 h
+step   900/5500 loss 0.7501 gn 0.32 lr 3.00e-04 wall 0.51 h
+step   950/5500 loss 0.8852 gn 0.36 lr 3.00e-04 wall 0.54 h
+curve 1000: aff 0.992 e4 0.930
+step  1000/5500 loss 0.7723 gn 0.28 lr 3.00e-04 wall 0.59 h
+step  1050/5500 loss 0.9419 gn 0.32 lr 3.00e-04 wall 0.62 h
+step  1100/5500 loss 0.8434 gn 0.33 lr 3.00e-04 wall 0.64 h
+step  1150/5500 loss 0.8501 gn 0.32 lr 3.00e-04 wall 0.67 h
+step  1200/5500 loss 0.8135 gn 0.29 lr 3.00e-04 wall 0.69 h
+step  1250/5500 loss 0.8372 gn 0.28 lr 3.00e-04 wall 0.72 h
+step  1300/5500 loss 0.8013 gn 0.39 lr 3.00e-04 wall 0.74 h
+step  1350/5500 loss 0.8903 gn 0.31 lr 3.00e-04 wall 0.77 h
+step  1400/5500 loss 0.7403 gn 0.31 lr 3.00e-04 wall 0.79 h
+step  1450/5500 loss 0.9929 gn 0.33 lr 3.00e-04 wall 0.82 h
+curve 1500: aff 1.000 e4 0.936
+step  1500/5500 loss 0.8864 gn 0.29 lr 3.00e-04 wall 0.87 h
+step  1550/5500 loss 0.8141 gn 0.33 lr 3.00e-04 wall 0.89 h
+step  1600/5500 loss 0.9177 gn 0.36 lr 3.00e-04 wall 0.92 h
+step  1650/5500 loss 0.9411 gn 0.30 lr 3.00e-04 wall 0.95 h
+step  1700/5500 loss 0.7716 gn 0.30 lr 3.00e-04 wall 0.97 h
+step  1750/5500 loss 0.8065 gn 0.29 lr 3.00e-04 wall 1.00 h
+step  1800/5500 loss 0.8086 gn 0.27 lr 3.00e-04 wall 1.02 h
+step  1850/5500 loss 0.8836 gn 0.36 lr 3.00e-04 wall 1.05 h
+step  1900/5500 loss 0.8145 gn 0.27 lr 3.00e-04 wall 1.07 h
+step  1950/5500 loss 0.9019 gn 0.33 lr 3.00e-04 wall 1.10 h
+curve 2000: aff 1.000 e4 0.947
+step  2000/5500 loss 0.7600 gn 0.28 lr 3.00e-04 wall 1.15 h
+step  2050/5500 loss 0.9205 gn 0.29 lr 3.00e-04 wall 1.17 h
+step  2100/5500 loss 0.9234 gn 0.33 lr 3.00e-04 wall 1.20 h
+step  2150/5500 loss 1.0426 gn 0.34 lr 3.00e-04 wall 1.23 h
+step  2200/5500 loss 1.0000 gn 0.32 lr 3.00e-04 wall 1.25 h
+step  2250/5500 loss 0.7826 gn 0.29 lr 3.00e-04 wall 1.28 h
+step  2300/5500 loss 0.8453 gn 0.30 lr 3.00e-04 wall 1.30 h
+step  2350/5500 loss 0.8802 gn 0.29 lr 3.00e-04 wall 1.33 h
+step  2400/5500 loss 0.8849 gn 0.31 lr 3.00e-04 wall 1.35 h
+step  2450/5500 loss 0.8412 gn 0.29 lr 3.00e-04 wall 1.38 h
+curve 2500: aff 0.996 e4 0.947
+step  2500/5500 loss 0.7804 gn 0.34 lr 3.00e-04 wall 1.43 h
+step  2550/5500 loss 0.8065 gn 0.32 lr 3.00e-04 wall 1.45 h
+step  2600/5500 loss 0.7031 gn 0.29 lr 3.00e-04 wall 1.48 h
+step  2650/5500 loss 0.7794 gn 0.29 lr 3.00e-04 wall 1.50 h
+step  2700/5500 loss 1.0625 gn 0.36 lr 3.00e-04 wall 1.53 h
+step  2750/5500 loss 0.8068 gn 0.28 lr 3.00e-04 wall 1.55 h
+step  2800/5500 loss 0.8355 gn 0.32 lr 3.00e-04 wall 1.58 h
+step  2850/5500 loss 0.8679 gn 0.32 lr 3.00e-04 wall 1.60 h
+step  2900/5500 loss 0.7276 gn 0.31 lr 3.00e-04 wall 1.63 h
+step  2950/5500 loss 0.8281 gn 0.35 lr 3.00e-04 wall 1.66 h
+curve 3000: aff 0.996 e4 0.955
+step  3000/5500 loss 0.8729 gn 0.35 lr 3.00e-04 wall 1.71 h
+step  3050/5500 loss 0.8418 gn 0.35 lr 3.00e-04 wall 1.73 h
+step  3100/5500 loss 0.9983 gn 0.34 lr 3.00e-04 wall 1.76 h
+step  3150/5500 loss 0.8850 gn 0.29 lr 3.00e-04 wall 1.78 h
+step  3200/5500 loss 0.8054 gn 0.29 lr 3.00e-04 wall 1.81 h
+step  3250/5500 loss 0.9714 gn 0.36 lr 3.00e-04 wall 1.83 h
+step  3300/5500 loss 0.8412 gn 0.33 lr 3.00e-04 wall 1.86 h
+step  3350/5500 loss 0.8885 gn 0.30 lr 3.00e-04 wall 1.88 h
+step  3400/5500 loss 0.8983 gn 0.34 lr 3.00e-04 wall 1.91 h
+step  3450/5500 loss 0.9868 gn 0.31 lr 3.00e-04 wall 1.93 h
+curve 3500: aff 1.000 e4 0.941
+step  3500/5500 loss 0.8580 gn 0.30 lr 3.00e-04 wall 1.99 h
+step  3550/5500 loss 0.9522 gn 0.33 lr 3.00e-04 wall 2.01 h
+step  3600/5500 loss 0.9740 gn 0.33 lr 3.00e-04 wall 2.04 h
+step  3650/5500 loss 0.7508 gn 0.29 lr 3.00e-04 wall 2.06 h
+step  3700/5500 loss 0.8097 gn 0.32 lr 3.00e-04 wall 2.09 h
+step  3750/5500 loss 0.8707 gn 0.32 lr 3.00e-04 wall 2.11 h
+step  3800/5500 loss 0.7286 gn 0.24 lr 3.00e-04 wall 2.14 h
+step  3850/5500 loss 1.0302 gn 0.37 lr 3.00e-04 wall 2.16 h
+step  3900/5500 loss 0.7416 gn 0.25 lr 3.00e-04 wall 2.19 h
+step  3950/5500 loss 0.8105 gn 0.35 lr 3.00e-04 wall 2.21 h
+curve 4000: aff 1.000 e4 0.957
+step  4000/5500 loss 0.9604 gn 0.35 lr 3.00e-04 wall 2.26 h
+step  4050/5500 loss 0.7257 gn 0.30 lr 3.00e-04 wall 2.29 h
+step  4100/5500 loss 0.9248 gn 0.35 lr 3.00e-04 wall 2.31 h
+step  4150/5500 loss 0.7427 gn 0.35 lr 3.00e-04 wall 2.34 h
+step  4200/5500 loss 0.9739 gn 0.33 lr 3.00e-04 wall 2.37 h
+step  4250/5500 loss 0.7090 gn 0.29 lr 3.00e-04 wall 2.39 h
+step  4300/5500 loss 0.8701 gn 0.30 lr 3.00e-04 wall 2.42 h
+step  4350/5500 loss 0.8653 gn 0.35 lr 3.00e-04 wall 2.44 h
+step  4400/5500 loss 1.1470 gn 0.35 lr 3.00e-04 wall 2.47 h
+step  4450/5500 loss 0.9835 gn 0.35 lr 3.00e-04 wall 2.49 h
+curve 4500: aff 1.000 e4 0.955
+step  4500/5500 loss 1.0494 gn 0.42 lr 3.00e-04 wall 2.54 h
+step  4550/5500 loss 1.0140 gn 0.33 lr 3.00e-04 wall 2.57 h
+step  4600/5500 loss 0.9424 gn 0.31 lr 3.00e-04 wall 2.59 h
+step  4650/5500 loss 0.8922 gn 0.33 lr 3.00e-04 wall 2.62 h
+step  4700/5500 loss 0.9817 gn 0.39 lr 3.00e-04 wall 2.64 h
+step  4750/5500 loss 0.8350 gn 0.32 lr 3.00e-04 wall 2.67 h
+step  4800/5500 loss 0.8316 gn 0.29 lr 3.00e-04 wall 2.69 h
+step  4850/5500 loss 0.8828 gn 0.33 lr 3.00e-04 wall 2.72 h
+step  4900/5500 loss 0.8117 gn 0.32 lr 3.00e-04 wall 2.74 h
+step  4950/5500 loss 0.7388 gn 0.28 lr 3.00e-04 wall 2.77 h
+curve 5000: aff 0.980 e4 0.959
+step  5000/5500 loss 0.8043 gn 0.32 lr 3.00e-04 wall 2.82 h
+step  5050/5500 loss 0.8700 gn 0.34 lr 3.00e-04 wall 2.85 h
+step  5100/5500 loss 0.9470 gn 0.34 lr 3.00e-04 wall 2.87 h
+step  5150/5500 loss 0.5782 gn 0.22 lr 3.00e-04 wall 2.90 h
+step  5200/5500 loss 0.8870 gn 0.32 lr 3.00e-04 wall 2.92 h
+step  5250/5500 loss 0.8479 gn 0.30 lr 3.00e-04 wall 2.95 h
+step  5300/5500 loss 0.9593 gn 0.37 lr 3.00e-04 wall 2.97 h
+step  5350/5500 loss 0.8268 gn 0.31 lr 3.00e-04 wall 3.00 h
+step  5400/5500 loss 0.7678 gn 0.30 lr 3.00e-04 wall 3.02 h
+step  5450/5500 loss 0.8978 gn 0.32 lr 3.00e-04 wall 3.05 h
+RESULT {"git_head": "a4dc0f91ee44aa81e10f1c6bda694d0fe2f08727", "core": "m2h", "src_key": "c4885958f993b7c3ad87011a84fd364b4fb636feea5d432161e8a057ff681f7d", "registered": true, "steps": 5500, "capped": false, "wall_hours": 3.0741777939928903, "counts": {"aff": 44000, "e4": 11000, "replay": 33000}, "lines": {"aff": 572000}, "parts": {"add": 190871, "full": 191241, "mul": 189888}, "aff": {"acc": 0.99853515625, "n": 2048, "tok_acc": 0.9998535156773869, "ctl_wrong_name": 0.00048828125, "base_y_eq_x": 0.00048828125, "acc_unseen_rule": 0.9984326018808778, "n_unseen_rule": 1914, "digit": [1.0, 1.0, 1.0, 0.9985], "ctl_wrong_name_digit": [0.1162, 0.1143, 0.1074, 0.1021]}, "e_phase4": {"acc": 0.95751953125, "n": 2048, "ctl_wrong_name": 0.00732421875, "ctl_copy": 0.013671875, "ctl_common_rule": 0.04345703125, "tok_acc": 0.9918945320241619}, "val": {"bpb": 0.946938573362059, "top1": 0.6396549379160267, "bytes": 5149663, "tokens": 1999872, "temp_fit": 1.0, "bpb_B_t1": 0.9686126927621463, "bpb_B_tfit": 0.9686126927621463}}
+DONE -> D:\_THINGS\Progetti\SiliconLLM_sparse\results\sparse_capacity\f6c_t1_m2h
+2026-12-22 04:56:19 exit 0

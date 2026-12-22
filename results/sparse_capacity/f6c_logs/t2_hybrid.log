@@ -1,0 +1,153 @@
+2026-12-21 08:50:54 start C:\Users\Giorgio\AppData\Local\Programs\Python\Python312\python.exe -u D:\_THINGS\Progetti\SiliconLLM_sparse\benchmarks\sparse_capacity\sc_dr3_named.py --run --resume --core hybrid --data-dir E:/SiliconLLM_Artifacts/workspace/kaggle_rung1/main_run/data
+CONFIG mode = RUN
+CONFIG core = hybrid
+CONFIG mixers = ['m1', 'm1', 'm1', 'm1', 'm1', 'swa', 'm1', 'm1']
+CONFIG arm = e2k
+CONFIG seed = 0
+CONFIG micro_batch = 16
+CONFIG start_from = E:/SiliconLLM_Artifacts/sparse_capacity/f6c/f6c_t1_hybrid.pt
+CONFIG git_head = a4dc0f91ee44aa81e10f1c6bda694d0fe2f08727
+CONFIG pushed = True
+CONFIG dirty_sources = []
+CONFIG src_key = dd854c07ca416e5f3fb35e390dbcfbac9c4cb99705afa12b8b361696c4bc50db
+CONFIG registered = True
+CONFIG steps = 5500
+CONFIG tokens = 45056000
+CONFIG cap_hours = 14.0
+CONFIG kinds_per_8 = ['aff', 'aff', 'use', 'def', 'e4', 'replay', 'replay', 'replay']
+CONFIG lr = {'constant': 0.0003}
+CONFIG books = {'ex': 256, 'demo': 256, 'undemo': 256}
+CONFIG unseen = 1024
+CONFIG templates = 16
+CONFIG use_share_ex = 0.5
+CONFIG test_undemo = 8
+CONFIG pool = 16
+CONFIG test_per_fn = 4
+CONFIG curve_every = 1000
+CONFIG curve_fn = 64
+CONFIG curve_aff = 256
+CONFIG explicit_test_pairs = 2048
+CONFIG digit_pos = (1, 3, 5, 7)
+CONFIG gpu = NVIDIA GeForce RTX 3060
+CONFIG torch = 2.11.0+cu128
+CONFIG python = 3.12.10
+CONFIG cpu = AMD64 Family 23 Model 113 Stepping 0, AuthenticAMD
+START FROM {'path': 'E:/SiliconLLM_Artifacts/sparse_capacity/f6c/f6c_t1_hybrid.pt', 'key': ['f6c_t1_hybrid', 'c4885958f993b7c3ad87011a84fd364b4fb636feea5d432161e8a057ff681f7d'], 'step': 5500}
+step     0/5500 loss 1.4703 gn 0.79 wall 0.12 h
+step    50/5500 loss 0.9118 gn 0.35 wall 0.19 h
+step   100/5500 loss 0.9962 gn 0.34 wall 0.26 h
+step   150/5500 loss 1.0102 gn 0.37 wall 0.32 h
+step   200/5500 loss 0.8960 gn 0.29 wall 0.39 h
+step   250/5500 loss 0.8883 gn 0.34 wall 0.46 h
+step   300/5500 loss 0.9737 gn 0.35 wall 0.53 h
+step   350/5500 loss 0.9670 gn 0.35 wall 0.60 h
+step   400/5500 loss 0.9027 gn 0.29 wall 0.66 h
+step   450/5500 loss 0.9030 gn 0.32 wall 0.73 h
+step   500/5500 loss 0.7779 gn 0.34 wall 0.80 h
+step   550/5500 loss 0.8743 gn 0.32 wall 0.87 h
+step   600/5500 loss 0.9520 gn 0.38 wall 0.93 h
+step   650/5500 loss 0.9158 gn 0.34 wall 1.00 h
+step   700/5500 loss 0.8817 gn 0.30 wall 1.07 h
+step   750/5500 loss 0.7801 gn 0.34 wall 1.14 h
+step   800/5500 loss 1.0703 gn 0.42 wall 1.21 h
+step   850/5500 loss 0.9238 gn 0.37 wall 1.27 h
+step   900/5500 loss 0.8953 gn 0.40 wall 1.34 h
+step   950/5500 loss 0.8926 gn 0.37 wall 1.41 h
+curve 1000: ex apply 0.035 demo apply 0.027 undemo apply 0.000 demo recall 0.062  undemo recall 0.094 aff 0.953 e4 0.951
+step  1000/5500 loss 0.8128 gn 0.31 wall 1.60 h
+step  1050/5500 loss 0.7308 gn 0.30 wall 1.67 h
+step  1100/5500 loss 1.0580 gn 0.39 wall 1.74 h
+step  1150/5500 loss 0.9183 gn 0.35 wall 1.80 h
+step  1200/5500 loss 0.6801 gn 0.33 wall 1.87 h
+step  1250/5500 loss 0.8834 gn 0.37 wall 1.94 h
+step  1300/5500 loss 1.0212 gn 0.43 wall 2.01 h
+step  1350/5500 loss 0.9271 gn 0.33 wall 2.07 h
+step  1400/5500 loss 0.9084 gn 0.36 wall 2.14 h
+step  1450/5500 loss 0.8092 gn 0.33 wall 2.21 h
+step  1500/5500 loss 0.8191 gn 0.35 wall 2.28 h
+step  1550/5500 loss 0.7533 gn 0.33 wall 2.35 h
+step  1600/5500 loss 0.9275 gn 0.39 wall 2.41 h
+step  1650/5500 loss 0.7441 gn 0.36 wall 2.48 h
+step  1700/5500 loss 0.9576 gn 0.40 wall 2.55 h
+step  1750/5500 loss 0.9515 gn 0.37 wall 2.62 h
+step  1800/5500 loss 0.8277 gn 0.33 wall 2.69 h
+step  1850/5500 loss 1.0388 gn 0.36 wall 2.75 h
+step  1900/5500 loss 0.8225 gn 0.35 wall 2.82 h
+step  1950/5500 loss 0.9133 gn 0.34 wall 2.89 h
+curve 2000: ex apply 0.113 demo apply 0.078 undemo apply 0.000 demo recall 0.859  undemo recall 0.719 aff 0.930 e4 0.969
+step  2000/5500 loss 0.8190 gn 0.35 wall 3.08 h
+step  2050/5500 loss 0.7180 gn 0.35 wall 3.14 h
+step  2100/5500 loss 0.8865 gn 0.36 wall 3.21 h
+step  2150/5500 loss 0.7204 gn 0.32 wall 3.28 h
+step  2200/5500 loss 0.8979 gn 0.36 wall 3.35 h
+step  2250/5500 loss 0.9554 gn 0.32 wall 3.41 h
+step  2300/5500 loss 0.8910 gn 0.36 wall 3.48 h
+step  2350/5500 loss 0.8894 gn 0.38 wall 3.55 h
+step  2400/5500 loss 0.9876 gn 0.37 wall 3.62 h
+step  2450/5500 loss 0.8063 gn 0.37 wall 3.69 h
+step  2500/5500 loss 0.7142 gn 0.33 wall 3.75 h
+step  2550/5500 loss 0.8510 gn 0.33 wall 3.82 h
+step  2600/5500 loss 0.9307 gn 0.41 wall 3.89 h
+step  2650/5500 loss 0.6750 gn 0.34 wall 3.96 h
+step  2700/5500 loss 0.8117 gn 0.39 wall 4.02 h
+step  2750/5500 loss 0.7752 gn 0.32 wall 4.09 h
+step  2800/5500 loss 0.8830 gn 0.58 wall 4.16 h
+step  2850/5500 loss 0.9072 gn 0.37 wall 4.23 h
+step  2900/5500 loss 0.9163 gn 0.36 wall 4.30 h
+step  2950/5500 loss 0.8161 gn 0.34 wall 4.36 h
+curve 3000: ex apply 0.133 demo apply 0.129 undemo apply 0.000 demo recall 0.922  undemo recall 0.812 aff 0.973 e4 0.969
+step  3000/5500 loss 0.8193 gn 0.36 wall 4.55 h
+step  3050/5500 loss 0.9985 gn 0.44 wall 4.62 h
+step  3100/5500 loss 0.8657 gn 0.34 wall 4.69 h
+step  3150/5500 loss 0.7951 gn 0.32 wall 4.75 h
+step  3200/5500 loss 0.8234 gn 0.36 wall 4.82 h
+step  3250/5500 loss 0.7897 gn 0.35 wall 4.89 h
+step  3300/5500 loss 0.8941 gn 0.34 wall 4.96 h
+step  3350/5500 loss 0.8041 gn 0.39 wall 5.03 h
+step  3400/5500 loss 0.8303 gn 0.39 wall 5.09 h
+step  3450/5500 loss 0.9100 gn 0.36 wall 5.16 h
+step  3500/5500 loss 0.6297 gn 0.32 wall 5.23 h
+step  3550/5500 loss 0.7340 gn 0.35 wall 5.30 h
+step  3600/5500 loss 0.7856 gn 0.36 wall 5.36 h
+step  3650/5500 loss 0.6781 gn 0.31 wall 5.43 h
+step  3700/5500 loss 1.0035 gn 0.38 wall 5.50 h
+step  3750/5500 loss 0.9165 gn 0.34 wall 5.57 h
+step  3800/5500 loss 0.9589 gn 0.37 wall 5.64 h
+step  3850/5500 loss 0.7965 gn 0.30 wall 5.70 h
+step  3900/5500 loss 0.9304 gn 0.34 wall 5.77 h
+step  3950/5500 loss 0.8084 gn 0.36 wall 5.84 h
+curve 4000: ex apply 0.141 demo apply 0.129 undemo apply 0.000 demo recall 0.938  undemo recall 0.969 aff 0.977 e4 0.965
+step  4000/5500 loss 0.8826 gn 0.37 wall 6.03 h
+step  4050/5500 loss 0.7565 gn 0.32 wall 6.09 h
+step  4100/5500 loss 0.9330 gn 0.36 wall 6.16 h
+step  4150/5500 loss 0.9502 gn 0.38 wall 6.23 h
+step  4200/5500 loss 0.9634 gn 0.37 wall 6.30 h
+step  4250/5500 loss 0.7211 gn 0.34 wall 6.37 h
+step  4300/5500 loss 0.7015 gn 0.30 wall 6.43 h
+step  4350/5500 loss 0.6951 gn 0.34 wall 6.50 h
+step  4400/5500 loss 0.7954 gn 0.33 wall 6.57 h
+step  4450/5500 loss 0.8428 gn 0.38 wall 6.64 h
+step  4500/5500 loss 0.7399 gn 0.30 wall 6.70 h
+step  4550/5500 loss 0.8347 gn 0.40 wall 6.77 h
+step  4600/5500 loss 0.8508 gn 0.34 wall 6.84 h
+step  4650/5500 loss 0.8539 gn 0.35 wall 6.91 h
+step  4700/5500 loss 0.8754 gn 0.34 wall 6.98 h
+step  4750/5500 loss 0.7740 gn 0.34 wall 7.04 h
+step  4800/5500 loss 0.8835 gn 0.35 wall 7.11 h
+step  4850/5500 loss 0.8420 gn 0.39 wall 7.18 h
+step  4900/5500 loss 0.8211 gn 0.35 wall 7.25 h
+step  4950/5500 loss 1.0401 gn 0.40 wall 7.32 h
+curve 5000: ex apply 0.176 demo apply 0.191 undemo apply 0.000 demo recall 0.969  undemo recall 0.969 aff 0.953 e4 0.980
+step  5000/5500 loss 0.7739 gn 0.37 wall 7.50 h
+step  5050/5500 loss 0.8414 gn 0.38 wall 7.57 h
+step  5100/5500 loss 0.9703 gn 0.39 wall 7.64 h
+step  5150/5500 loss 0.9512 gn 0.35 wall 7.71 h
+step  5200/5500 loss 0.9874 gn 0.36 wall 7.77 h
+step  5250/5500 loss 0.8012 gn 0.38 wall 7.84 h
+step  5300/5500 loss 0.7886 gn 0.33 wall 7.91 h
+step  5350/5500 loss 0.9773 gn 0.36 wall 7.98 h
+step  5400/5500 loss 0.7449 gn 0.33 wall 8.05 h
+step  5450/5500 loss 0.7628 gn 0.32 wall 8.11 h
+RESULT {"core": "hybrid", "mixers": ["m1", "m1", "m1", "m1", "m1", "swa", "m1", "m1"], "seed": 0, "git_head": "a4dc0f91ee44aa81e10f1c6bda694d0fe2f08727", "src_key": "dd854c07ca416e5f3fb35e390dbcfbac9c4cb99705afa12b8b361696c4bc50db", "registered": true, "src_info": {"path": "E:/SiliconLLM_Artifacts/sparse_capacity/f6c/f6c_t1_hybrid.pt", "key": ["f6c_t1_hybrid", "c4885958f993b7c3ad87011a84fd364b4fb636feea5d432161e8a057ff681f7d"], "step": 5500}, "steps": 5500, "capped": false, "wall_hours": 8.180945403112306, "counts": {"aff": 22000, "use": 11000, "def_": 11000, "e4": 11000, "replay": 33000}, "parts": {"add": 95253, "full": 95231, "mul": 95516}, "plog_lines": 177927, "dlog_lines": 156189, "aff": {"acc": 0.97314453125, "n": 2048, "tok_acc": 0.9972167978121433, "ctl_wrong_name": 0.00048828125, "base_y_eq_x": 0.00048828125, "acc_unseen_rule": 0.9725190839694656, "n_unseen_rule": 1965, "digit": [0.9946, 0.9863, 0.9912, 1.0], "ctl_wrong_name_digit": [0.1162, 0.1143, 0.1089, 0.1021]}, "e_phase4": {"acc": 0.978515625, "n": 2048, "ctl_wrong_name": 0.0068359375, "ctl_copy": 0.013671875, "ctl_common_rule": 0.04345703125, "tok_acc": 0.9971191412769258}, "def_exposures": {"demo": {"min": 258, "mean": 305.14453125}, "undemo": {"min": 256, "mean": 304.96875}}, "val": {"bpb": 0.9594857693699559, "top1": 0.6365397385432667, "bytes": 5149663, "tokens": 1999872, "temp_fit": 1.0, "bpb_B_t1": 0.981778382659965, "bpb_B_tfit": 0.981778382659965}}
+DONE -> D:\_THINGS\Progetti\SiliconLLM_sparse\results\sparse_capacity\f6c_t2_hybrid_s0
+2026-12-21 17:47:38 exit 0
