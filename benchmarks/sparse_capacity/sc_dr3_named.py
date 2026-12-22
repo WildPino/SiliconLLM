@@ -221,7 +221,7 @@ def main():
     g = ap.add_mutually_exclusive_group(required=True)
     g.add_argument("--selftest", action="store_true"); g.add_argument("--dry", action="store_true"); g.add_argument("--run", action="store_true")
     ap.add_argument("--data-dir", required=True); ap.add_argument("--resume", action="store_true"); ap.add_argument("--dry-steps", type=int, default=20)
-    ap.add_argument("--core", choices=C6.CORES, required=False, default="hybrid"); ap.add_argument("--seed", type=int, choices=(0,), default=0)
+    ap.add_argument("--core", choices=C6.CORES, required=False, default="hybrid"); ap.add_argument("--seed", type=int, choices=(0, 1), default=0)   # 1: F6_CORES_EM1 (the hybrid only)
     a = ap.parse_args()
     if a.selftest:
         sys.exit(0 if selftest(a.data_dir) else 1)
@@ -232,6 +232,8 @@ def main():
     torch.backends.cuda.matmul.allow_bf16_reduced_precision_reduction = False
     S4.lr_at = lr_const
     src_path, src_tag = SRC[a.core]
+    if a.seed == 1 and a.core != "hybrid":
+        sys.exit("REFUSED: seed 1 is registered for the hybrid only (F6_CORES_EM1)")
     tag = f"f6c_t2_{a.core}_s{a.seed}" + ("_dry" if a.dry else "")
     run_dir = os.path.join(ROOT, "results", "sparse_capacity", tag); os.makedirs(run_dir, exist_ok=True); os.makedirs(CKPT_DIR, exist_ok=True)
     ckpt_path = os.path.join(CKPT_DIR, tag + ".pt")

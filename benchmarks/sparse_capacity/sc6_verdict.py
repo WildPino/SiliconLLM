@@ -212,6 +212,21 @@ def dr(res=None, choice=None, quiet=False):
     return out, row, conflict
 
 
+def induce_s1(r=None, quiet=False):
+    """F6_CORES_EM1: the hybrid's stage 2 at seed 1, the same rule of INDUCES as dr_core (EX above the larger of its
+    controls by >= 0.10 and 4 SE over functions). Prints HOLDS or DOES NOT HOLD; the core choice is not made here."""
+    say = (lambda *x: None) if quiet else print
+    if r is None:
+        r = load(os.path.join(RES, "f6c_t2_hybrid_s1", "result.json"))
+    if r is None or r.get("capped"):
+        say("INDUCES AT SEED 1: NOT MEASURED (" + ("capped" if r else "no result") + ")"); return None
+    say("  hybrid s1:"); lab = dr_core(r, say)
+    ok = "INDUCES" in lab and "NO EXECUTION" not in lab
+    say(f"INDUCES AT SEED 1: {'HOLDS' if ok else 'DOES NOT HOLD'} (labels {lab}); the core choice goes to the user"
+        " (F6_CORES_EM1) with the phase-6 hours and the tokens per month of each core")
+    return ok
+
+
 def selftest():
     res = []
     def check(name, c):
@@ -258,6 +273,8 @@ def selftest():
     check("dr: no execution keeps only HOLDS / INDUCES", o["hybrid"] == ["HOLDS", "NO EXECUTION"])
     o, row, _ = dr({"hybrid": R(0.0, 0.0, 0.0, 0.05)}, "hybrid", True)
     check("dr: nothing -> row 4", o["hybrid"] == [] and row == 3)
+    check("induce_s1: same rule as INDUCES", induce_s1(R(0.161, 0.19, 0.0, 0.99), True) is True
+          and induce_s1(R(0.09, 0.1, 0.0, 0.99), True) is False and induce_s1(R(0.3, 0.3, 0.0, 0.99, aff=0.3), True) is False)
     o, row, c = dr({}, "hybrid", True)
     check("dr: no core read -> NOT MEASURABLE, not a closure (second review B1)", row is None and not c)
     o, row, c = dr({"m2h": R(0.001, 0.002, 0.001, 0.3)}, "hybrid", True)
@@ -272,7 +289,7 @@ def selftest():
 
 def main():
     ap = argparse.ArgumentParser(); g = ap.add_mutually_exclusive_group(required=True)
-    for f in ("pilot", "text", "dr", "selftest"):
+    for f in ("pilot", "text", "dr", "induce_s1", "selftest"):
         g.add_argument("--" + f, action="store_true")
     a = ap.parse_args()
     if a.selftest:
@@ -281,6 +298,8 @@ def main():
         out = pilot(); sys.exit(0 if len(out) == len(CORES) else 3)
     if a.text:
         sys.exit(0 if text() else 3)
+    if a.induce_s1:
+        sys.exit(0 if induce_s1() is not None else 3)
     dr()
 
 
