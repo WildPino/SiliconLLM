@@ -7,7 +7,7 @@ si del 2026-12-22. E una lettura per la scelta del nucleo della fase 6, alla dom
 - il checkpoint di partenza `f6c_t1_hybrid.pt`;
 - le rubriche EX, DEMO e UNDEMO, con i pool, le cifre tenute, i nomi mai visti e i contesti delle letture: dipendono
   da seed fissi, non dal seed del run;
-- la ricetta, 5.500 passi, lr 3e-3 costante, e le quote del flusso;
+- la ricetta, 5.500 passi, lr 3e-4 costante, e le quote del flusso;
 - il tetto di 14 h.
 
 Cambia solo l'ordine dei dati: il flusso della fase 4 (60 + seed), lo stream aff (7400 + seed), gli usi (6100 + seed),
