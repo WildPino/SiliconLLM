@@ -182,6 +182,8 @@ Il protocollo sostituisce i bracci e la base qui sotto (base m1 invece del denso
   - **Regola:** ibrido se le sue ore stanno entro il 15% di quelle di m2h, altrimenti m2h.
   - L'induzione dell'ibrido (EX 0,161 e 0,160 su due seed) e un vantaggio in piu, non il criterio.
   - Accanto alle ore, i token al mese per nucleo.
+  - **Applicata il 2026-12-22 ([`F6_SCAN_KERNEL.md`](F6_SCAN_KERNEL.md)): ibrido,** con lo scan fuso ~331 h contro ~323
+    di m2h; si riapplica con i tempi di Linux se la sessione si fa.
 - **Prima del protocollo della fase 6, in quest'ordine:**
   1. il confronto con una tabella stile Engram a D256, a pari parametri della banca e2k, sullo stesso nucleo e con gli
      stessi 240 M token degli e2k della scelta del nucleo; letteratura letta prima, protocollo pushato prima del run,
@@ -258,3 +260,4 @@ Questo piano parte da un charter iniziale. Cosa ne toglie, e perche:
 | 2026-12-22 | Confronto dei nuclei ([F6_CORES_RESULT](F6_CORES_RESULT.md)): m2h per le ore a pari BPB; definizioni tenute e non applicate da nessun nucleo; solo l'ibrido induce da esempi (0,161). Scelta del nucleo sospesa a un s1 dell'ibrido. |
 | 2026-12-22 | Emendamento 1 ([F6_CORES_EM1](F6_CORES_EM1.md)): s1 del tempo 2 dell'ibrido; la scelta del nucleo non si fa da sola, torna all'utente con ore e token al mese dopo s1 e pagina sulle leve. |
 | 2026-12-22 | Seed 1 dell'ibrido: INDUCE regge (EX 0,160 contro 0,023, 8,8 SE). Direzione: la fase 6 diventa il modello da mostrare, D-R resta lettura nel flusso; nucleo per qualita e ore (ibrido se entro il 15% di m2h); prima confronto Engram a D256 e pagina linea d'arrivo. |
+| 2026-12-22 | Regola del nucleo applicata ([F6_SCAN_KERNEL](F6_SCAN_KERNEL.md)): con lo scan fuso in Triton l'ibrido fa ~331 h della fase 6 contro ~323 di m2h (+2,7%, dentro il 15%): nucleo ibrido. Il motore lo esegue gia. Controllo di 2.000 passi prima di un run lungo. |
