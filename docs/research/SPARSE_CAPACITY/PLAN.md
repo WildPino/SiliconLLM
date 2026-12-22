@@ -27,6 +27,8 @@
 - **Risultato pieno (D-R):** in piu, a nucleo fisso il ragionamento sale con la banca oltre il rumore, misurato separato
   dalla conoscenza.
 - **Non e un obiettivo:** un chatbot, l'instruction tuning, l'allineamento.
+- **Dal 2026-12-22 D-R e una lettura,** non un gate: le sonde D-R (rubriche con nome, EX) restano nel flusso della
+  fase 6, senza bracci in piu (fase 6 qui sotto).
 
 ## 3. Vincoli
 
@@ -170,6 +172,23 @@ Il protocollo sostituisce i bracci e la base qui sotto (base m1 invece del denso
   procedure con rubriche abbastanza grandi da lasciare e2k in basso, come K16384 per la memoria, con regola e
   controlli scritti prima. Entra nel prossimo run di allenamento; non blocca la fase 5.
 
+### Fase 6: il modello da mostrare (DIREZIONE DEL 2026-12-22; bozza [`F6_BOZZA.md`](F6_BOZZA.md), da rifare)
+
+- **Cosa e:** la fase 6 e il modello da mostrare, non un esperimento su D-R. Le sonde D-R (rubriche con nome, EX)
+  restano letture nel flusso: niente gate D-R, niente bracci in piu per D-R.
+- **Il nucleo** si sceglie per qualita sul testo e ore di allenamento. m2h e ibrido sono pari sul testo
+  ([`F6_CORES_RESULT.md`](F6_CORES_RESULT.md)). Si usano le ore della fase 6 con la leva migliore disponibile per
+  ciascun nucleo: lo scan fuso su Windows, poi quelle di Linux se la sessione si fa ([`F6_LINUX.md`](F6_LINUX.md)).
+  - **Regola:** ibrido se le sue ore stanno entro il 15% di quelle di m2h, altrimenti m2h.
+  - L'induzione dell'ibrido (EX 0,161 e 0,160 su due seed) e un vantaggio in piu, non il criterio.
+  - Accanto alle ore, i token al mese per nucleo.
+- **Prima del protocollo della fase 6, in quest'ordine:**
+  1. il confronto con una tabella stile Engram a D256, a pari parametri della banca e2k, sullo stesso nucleo e con gli
+     stessi 240 M token degli e2k della scelta del nucleo; letteratura letta prima, protocollo pushato prima del run,
+     revisore oltre 10 h di GPU;
+  2. una pagina "linea d'arrivo" (~2 pagine) da approvare: il claim con quattro predizioni da misurare, la suite di
+     valutazione, i riferimenti, i dati e la taglia.
+
 ## 6. Regole contro la deriva
 
 - **Ogni sonda D-R futura passa prima una taratura corta dell'esplicita** (lezione della rubrica grande, 2026-12-10).
@@ -238,3 +257,4 @@ Questo piano parte da un charter iniziale. Cosa ne toglie, e perche:
 | 2026-12-17 | Confronto dei nuclei della fase 6 registrato ([F6_CORES_PROTOCOL](F6_CORES_PROTOCOL.md), leva in [F6_SCAN_LEVER](F6_SCAN_LEVER.md)): testo dei tre nuclei con la ricetta f6, poi D-R da esempi e da definizione; attn scelto = la scelta torna all'utente. |
 | 2026-12-22 | Confronto dei nuclei ([F6_CORES_RESULT](F6_CORES_RESULT.md)): m2h per le ore a pari BPB; definizioni tenute e non applicate da nessun nucleo; solo l'ibrido induce da esempi (0,161). Scelta del nucleo sospesa a un s1 dell'ibrido. |
 | 2026-12-22 | Emendamento 1 ([F6_CORES_EM1](F6_CORES_EM1.md)): s1 del tempo 2 dell'ibrido; la scelta del nucleo non si fa da sola, torna all'utente con ore e token al mese dopo s1 e pagina sulle leve. |
+| 2026-12-22 | Seed 1 dell'ibrido: INDUCE regge (EX 0,160 contro 0,023, 8,8 SE). Direzione: la fase 6 diventa il modello da mostrare, D-R resta lettura nel flusso; nucleo per qualita e ore (ibrido se entro il 15% di m2h); prima confronto Engram a D256 e pagina linea d'arrivo. |
