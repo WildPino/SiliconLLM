@@ -36,3 +36,21 @@ GPU. La GPU resta all'ibrido s1 per tutto il run; i timing della pagina sulle le
 **Cosa toglie.** Un seed solo in piu, e solo per l'ibrido: m2h (0,001, con il 57% di uscite gia viste) e attn (0,051)
 non si ripetono. Lo s1 non separa le due cause possibili (decadimento su `A_log` tolto, usi raddoppiati rispetto a DR2).
 Misura solo se il segnale regge a un altro ordine dei dati.
+
+## Risultato (2026-12-22)
+
+**INDUCE REGGE.** Verdetto in `results/sparse_capacity/f6c_logs/induce_s1_verdict.log`; run in
+`results/sparse_capacity/f6c_t2_hybrid_s1/` (5.500 passi, 8,35 h, non al tetto).
+
+| Lettura | s0 | s1 | controllo |
+|---|---|---|---|
+| esplicita aff (2.048 coppie) | 0,973 | 0,958 | soglia 0,5 |
+| **EX, cifre mai viste** | **0,161** (8,8 SE) | **0,160** (8,8 SE) | 0,023 (esclusione con parita) |
+| cifre di EX | 0,59-0,64 | 0,59-0,64 | 0,39 |
+| uscite gia viste (EX) | 0,23 | 0,23 | |
+| DEMO meno EX | +0,028 (1,3 SE) | −0,022 (−1,0 SE) | porta ≥ 0,10 e 4 SE: no |
+| UNDEMO richiamo | 0,992 | 0,996 | 0,000 |
+| UNDEMO solo nome | 0,000 | 0,000 | |
+
+L'induzione dell'ibrido si ripete a un altro ordine dei dati con lo stesso valore. La scelta del nucleo torna
+all'utente, come registrato.

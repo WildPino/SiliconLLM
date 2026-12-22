@@ -1,0 +1,11 @@
+2026-12-22 20:37:08 start ['D:/_THINGS/Progetti/SiliconLLM_sparse/benchmarks/sparse_capacity/sc6_verdict.py', '--induce_s1']
+  hybrid s1:
+    execution ceiling (explicit aff, 2,048 pairs) 0.958
+    EX apply on new digits (from examples): 0.160 against 0.023, margin +0.137 (8.8 SE) -> yes
+    DEMO apply on new digits: 0.138 against 0.023, margin +0.115 (7.8 SE) -> yes
+    DEMO minus EX (the same examples, plus the definition): -0.022 against 0.000, margin -0.022 (-1.0 SE) -> no
+    UNDEMO apply: NOT MEASURABLE (the gate DEMO above EX fails: no definition is used even where demonstrated); reading 0.000
+    UNDEMO recall of the definition (f_X = lin_..., in definitions as in training): 0.996 against 0.000, margin +0.996 (255.0 SE) -> yes
+    readings: recall in use lines 0.945 (unseen 0.0000), DEMO recall 0.988; UNDEMO in context 0.000 (another name's definition there 0.000); UNDEMO twin 0.998, chain of thought 0.943; digits EX [0.5859, 0.6152, 0.6436, 0.6416], DEMO [0.6152, 0.624, 0.5908, 0.6357], UNDEMO [0.1152, 0.1011, 0.1172, 0.0923]; seen-output share EX 0.231689453125, DEMO 0.2373046875; unseen names apply 0.0000, recall 0.0000; definitions per name {'demo': {'min': 251, 'mean': 304.34765625}, 'undemo': {'min': 258, 'mean': 305.78125}}
+INDUCES AT SEED 1: HOLDS (labels ['INDUCES', 'HOLDS']); the core choice goes to the user (F6_CORES_EM1) with the phase-6 hours and the tokens per month of each core
+2026-12-22 20:37:08 exit 0
