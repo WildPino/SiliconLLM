@@ -220,3 +220,42 @@ citate.
     della fase 2: niente BN, e l'uso e la KL si leggono in ogni braccio;
   - l'instabilita di Memory Layers riguarda proprio un nucleo piccolo con una memoria grande: si legge la norma del
     gradiente, e un valore non finito ferma il run.
+
+## Aggiunte del 2026-12-23: chi ha confrontato Engram con una memoria a chiavi
+
+Ricerca del 2026-12-23 sui lavori usciti dopo Engram (arXiv 2601.07372, gennaio 2026), con le chiavi "Engram" insieme a
+product key memory, PEER, UltraMem, Memory Layers e learned keys. Letti nel testo HTML di arXiv i 12 lavori trovati.
+Di ognuno sono state lette per intero circa le prime 40 mila battute; il resto (spesso dal §4 o §5 in poi) e passato
+da un estratto. La domanda: negli esperimenti, non nei lavori correlati, c'e un braccio PKM, PEER, UltraMem, Memory
+Layers o un'altra memoria con chiavi apprese accanto a Engram?
+
+| Lavoro (arXiv, v1) | Contro Engram negli esperimenti | Chiavi apprese negli esperimenti | Taglia piu piccola |
+|---|---|---|---|
+| Hot-tier per Engram (2601.16531, gen.) | varianti di tabelle a hash, a pari parametri (313,6 M) | no; PKM solo al §2.1 | nucleo ~185 M + 128 M di tabella, ~82-100 M token |
+| MeKi (2602.03359, 03-02) | si, Tab. 2: 0,6B 53,7 contro MeKi 55,5 | no | 0,6B, 50 G token |
+| Memory Grafting (2605.20948, 20-05) | si, Tab. 1-2 | no; PKM e UltraMem solo al §2.1 | 0,92B (0,29B attivi), 50 G token |
+| Tensorizing Engram (2606.08347, 06-06) | si, Tab. 1 | no | 9 strati, d 512, ~3 G token (stimati dai passi) |
+| Memory for LLMs, rassegna (2607.25380, 28-07) | nessun esperimento | nessun confronto citato nel testo letto | - |
+| Frozen Memory Is Not Enough (2608.17050) | memoria Engram contro RAG, kNN-LM, LoRA | no; Lample e Berges solo al §2.2 | Pythia-160M |
+| Memory Is Not Always Needed (2608.23982, 25-08) | Engram contro MeKi in SFT | no | Qwen2.5-7B, SFT |
+| MoME (2609.15126, 14-09) | si, Tab. 16 (estratto) | no | 135 M, ~3,3 G token |
+| FactorEngram (2609.35578, 28-09) | si, Tab. 1 | no | 340 M + 1B di tabella, 30 G token |
+| Writability and the Pathway (2610.21553, 15-10) | no (indirizzi polinomiali) | no | GPT-2 congelato |
+| N-Gram Memories at Two Bits (2610.21810) | modelli rilasciati, nessun braccio | no; PKM solo al §6 | LongCat-Flash-Lite |
+| Many Sites, Rich Gates (2612.13575, 08-12) | si, Tab. 3-6, a pari parametri totali | no nel testo letto; PKM, PEER, UltraMem e Memory Layers al §8 (estratto) | 299 M, 84 G token |
+
+**Esito:** in nessuno dei 12 lavori letti c'e un braccio con chiavi apprese accanto a Engram. I confronti sono con
+MoE, con il modello denso o con altre tabelle a hash. Sotto 1B, Engram si e allenato al massimo con ~185 M di nucleo e
+~0,1 G token (hot-tier), mai a pari parametri contro una banca di esperti.
+
+**Cosa si puo scrivere:** "non ho trovato un confronto", con la data della ricerca e questi 12 lavori; non "nessuno
+l'ha fatto". Le parti lette solo dall'estratto e i lavori fuori da arXiv possono contenerne uno.
+
+**Cosa serve a F6_ENGRAM:**
+- **N-Gram Memories at Two Bits,** Tab. 1, quantizzazione dopo l'allenamento:
+  - DeepSeek: punteggio 79,8 in originale, 79,7 a 2 bit con arrotondamento al piu vicino;
+  - LongCat: da 68,2 a 66,7.
+  - Le tabelle grandi reggono a 2 bit. Se si arriva alla cella a pari byte del §6 di F6_ENGRAM, la prima forma da
+    provare e la tabella intera a 2 bit, prima di una tabella con meno righe in FP8. La lettura in ternario del §4.7 e
+    gia vicina a quella forma.
+- **Many Sites, Rich Gates,** §6 (estratto, non verificato): le tabelle sono tenute in FP8, come in F6_ENGRAM.

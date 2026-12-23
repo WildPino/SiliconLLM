@@ -190,6 +190,11 @@ Il protocollo sostituisce i bracci e la base qui sotto (base m1 invece del denso
      revisore oltre 10 h di GPU;
   2. una pagina "linea d'arrivo" (~2 pagine) da approvare: il claim con quattro predizioni da misurare, la suite di
      valutazione, i riferimenti, i dati e la taglia.
+- **Linea d'arrivo approvata il 2026-12-23 ([`F6_ARRIVO.md`](F6_ARRIVO.md)),** budget di 4 settimane. Prima del
+  protocollo:
+  - il profilo del passo della banca a D384 (e2k, e16k), a PC fermo, con la leva misurata se ce n'e una forte;
+  - il controllo su Pythia ai token della taglia, da cui il protocollo sceglie la taglia;
+  - il braccio senza banca continua fino alle ore della banca piccola: e una lettura, senza soglia.
 
 ## 6. Regole contro la deriva
 
@@ -262,3 +267,4 @@ Questo piano parte da un charter iniziale. Cosa ne toglie, e perche:
 | 2026-12-22 | Seed 1 dell'ibrido: INDUCE regge (EX 0,160 contro 0,023, 8,8 SE). Direzione: la fase 6 diventa il modello da mostrare, D-R resta lettura nel flusso; nucleo per qualita e ore (ibrido se entro il 15% di m2h); prima confronto Engram a D256 e pagina linea d'arrivo. |
 | 2026-12-22 | Regola del nucleo applicata ([F6_SCAN_KERNEL](F6_SCAN_KERNEL.md)): con lo scan fuso in Triton l'ibrido fa ~331 h della fase 6 contro ~323 di m2h (+2,7%, dentro il 15%): nucleo ibrido. Il motore lo esegue gia. Controllo di 2.000 passi prima di un run lungo. |
 | 2026-12-23 | Protocollo F6_ENGRAM registrato ([F6_ENGRAM_PROTOCOL](F6_ENGRAM_PROTOCOL.md)): banca e2k contro tabella stile Engram pura a pari parametri, D256, tabella in FP8; DIMOSTRATA porta (d) nella linea d'arrivo, PARI o CONTRO una cella a pari byte. |
+| 2026-12-23 | Linea d'arrivo approvata ([F6_ARRIVO](F6_ARRIVO.md)): budget 4 settimane; prima del protocollo, profilo del passo della banca a D384 e controllo su Pythia, da cui la taglia; il braccio senza banca continua a pari ore, come lettura. |
