@@ -58,6 +58,9 @@ consumer. Il costo dell'host cresce linearmente con la banca. Sul ragionamento (
 
   K16384 si legge su 4.096 voci, con un errore standard di circa 0,006: la banca grande memorizza molto di piu. Il
   BPB misura un guadagno piccolo, K uno grande.
+- **Esposizioni per voce** (ricontate il 2026-12-23 da `results/sparse_capacity/f4_e32k_s0/result.json`, `counts.k` =
+  18.889 finestre K da 513 token, ~18,8 token per voce, rubrica scelta a caso fra tre): K16384 ~10,5, K2048 ~84, K256
+  ~670. DR2 e DR_PROC_BIG riportano 14 e 111, circa un terzo di piu.
 - **P62** (BPB, top-1): e2k 0,9696 e 0,6105; e8k 0,9623 e 0,6134; e32k 0,9614 e 0,6144.
 
 ## 3. D-R
