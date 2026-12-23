@@ -236,6 +236,12 @@ PARITY = ("f6e_parity_hybrid.json", "f6e_parity_hybrid_engram.json")   # fused/l
 SIG_K = (0.05, 4.0)           # a K difference counts at >= 0.05 and >= 4 SE (binomial, the two arms)
 INERT_BPB = 0.006             # the table is inert if it gains < 2 seed spreads (0.003, F6_CORES) over the empty table ...
 BITS = {"bank": "ternary, 2 bits stored per weight", "table": "FP8 e4m3, 8 bits per value plus a scale per row"}
+# F6_ENGRAM_EM1, the equal-bytes cell: the same rules against the same bank and empty table, with the table trained at
+# 2 bits (hybrid_engram2); its own pilot, parity file and verdict file, no stage readings
+FORMS = {"fp8": dict(core="hybrid_engram", parity=PARITY, out="f6e_verdict.json", bits=BITS["table"], scope="equal parameters, not equal bytes"),
+         "2bit": dict(core="hybrid_engram2", parity=("f6e_parity_hybrid.json", "f6e_parity_hybrid_engram2.json"), out="f6e_bytes_verdict.json",
+                      bits="ternary, 2 bits stored per value plus a scale per row of 32 (fewer code bits and fewer scales than the bank: sc6_engram.bytes_equal)",
+                      scope="equal bytes: the table at most the bank's code bits and scales")}
 K_N = {"2048": 2048, "16384": 4096}
 
 
@@ -289,11 +295,11 @@ def engram_check(ref=None, new=None, lref=None, lnew=None, quiet=False):
     return ok
 
 
-def engram_pilot(res=None, quiet=False):
+def engram_pilot(res=None, quiet=False, core="hybrid_engram"):
     say = (lambda *x: None) if quiet else print
     rows = {}
     for tm in ENG_MULTS:
-        r = (res or {}).get(tm) if res is not None else load(os.path.join(RES, f"f6c_pilot_hybrid_engram_lr0.003_tm{tm:g}", "result.json"))
+        r = (res or {}).get(tm) if res is not None else load(os.path.join(RES, f"f6c_pilot_{core}_lr0.003_tm{tm:g}", "result.json"))
         if r is not None and math.isfinite(r["mean_loss_last100"]):
             rows[tm] = r["mean_loss_last100"]
     if not rows:
@@ -313,9 +319,11 @@ def _ksig(d, se):
     return abs(d) >= SIG_K[0] and abs(d) >= SIG_K[1] * max(se, 1e-9)
 
 
-def engram(res=None, quiet=False):
-    """F6_ENGRAM section 4. res (tests): dict(bank=, table=, dense=, bank_t2=, table_t2=) of result dicts."""
+def engram(res=None, quiet=False, form="fp8"):
+    """F6_ENGRAM section 4 (form "fp8"), or F6_ENGRAM_EM1, the same rules with the 2-bit table (form "2bit").
+    res (tests): dict(bank=, table=, dense=, bank_t2=, table_t2=) of result dicts."""
     say = (lambda *x: None) if quiet else print
+    F = FORMS[form]
     def get(name, d):
         if res is not None:
             return res.get(name)
@@ -325,19 +333,19 @@ def engram(res=None, quiet=False):
         if stopped(os.path.join(p, "train.jsonl")):
             say(f"  {name}: VOID (stopped: {stopped(os.path.join(p, 'train.jsonl'))})"); return None
         return load(os.path.join(p, "result.json"))
-    bank, table, dense = get("bank", "f6c_hybrid_e2k_s0"), get("table", "f6c_hybrid_engram_e2k_s0"), get("dense", "f6c_hybrid_empty_e2k_s0")
-    bt2, tt2 = get("bank_t2", "f6c_t2_hybrid_s0"), get("table_t2", "f6c_t2_hybrid_engram_s0")
+    bank, table, dense = get("bank", "f6c_hybrid_e2k_s0"), get("table", f"f6c_{F['core']}_e2k_s0"), get("dense", "f6c_hybrid_empty_e2k_s0")
+    bt2, tt2 = (get("bank_t2", "f6c_t2_hybrid_s0"), get("table_t2", "f6c_t2_hybrid_engram_s0")) if form == "fp8" else (None, None)
     if bank is None or table is None:
         say("CLAIM (d) AT D256: NOT MEASURED (no valid bank or table run)"); return None
-    say(f"  storage: bank {BITS['bank']}; table {BITS['table']} (equal parameters, not equal bytes)")
-    par = (res or {}).get("parity") if res is not None else [load(os.path.join(RES, p)) for p in PARITY]
+    say(f"  storage: bank {BITS['bank']}; table {F['bits']} ({F['scope']})")
+    par = (res or {}).get("parity") if res is not None else [load(os.path.join(RES, p)) for p in F["parity"]]
     par_ok = par is not None and all(p is not None and p.get("ok") for p in par)
     for p in par or []:
         if p:
             say(f"  fused/lever parity on the trained {p['core']}: BPB {p['d_bpb']:+.6f}, gradient cosine {p['grad_cos']:.5f} -> {'PASS' if p['ok'] else 'FAIL'}")
     if not par_ok:
         say("  fused/lever parity: missing or FAIL")
-    for nm, r in (("bank (e2k, F6_CORES)", bank), ("table (Engram-style)", table), ("empty table (no memory)", dense)):
+    for nm, r in (("bank (e2k, F6_CORES)", bank), ("table (Engram-style, %s)" % form, table), ("empty table (no memory)", dense)):
         if r is None:
             say(f"  {nm}: no result"); continue
         v = r["val"]; k = r["k"]
@@ -393,11 +401,17 @@ def engram(res=None, quiet=False):
         verdict = "NOT DECIDED (no valid empty-table control)"
     elif inert:
         verdict = "NOT DECIDED (the table is inert at this scale: it does not show that the bank beats a working table)"
+    elif form == "2bit":
+        verdict = {"BANK": "SHOWN IN THE 2-BIT FORM (the bank beats the table trained at 2 bits, at equal bytes; next the FP8 table with ~25 M parameters)",
+                   "TABLE": "AGAINST AT EQUAL BYTES (the table trained at 2 bits beats the bank with fewer code bits and scales)",
+                   "TIE": "TIE AT EQUAL BYTES (equal on text and memory with the table trained at 2 bits)"}[side]
     else:
         verdict = {"BANK": "SHOWN (the bank beats a pure Engram-style table holding all the sparse capacity, at equal parameters; D256, code, V 2,048)",
                    "TABLE": "AGAINST (the table beats the bank at equal parameters; the table has more bits per parameter: equal-bytes cell next)",
                    "TIE": "TIE (equal on text and memory at equal parameters; the table has more bits per parameter: equal-bytes cell next)"}[side]
-    say(f"CLAIM (d) AT D256: {verdict}")
+    if inert and form == "2bit":
+        verdict = "NOT DECIDED (the table trained at 2 bits is inert: the FP8 table with ~25 M parameters is the equal-bytes form)"
+    say(f"CLAIM (d) AT D256{' (EQUAL BYTES)' if form == '2bit' else ''}: {verdict}")
     if bt2 is not None and tt2 is not None:
         for nm, r in (("bank", bt2), ("table", tt2)):
             ex = r["p"]["ex"]["apply"]
@@ -407,7 +421,7 @@ def engram(res=None, quiet=False):
         say(f"  reading: EX bank - table {e1['acc'] - e2['acc']:+.3f} ({(e1['acc'] - e2['acc']) / max((e1['se_fn'] ** 2 + e2['se_fn'] ** 2) ** 0.5, 1e-9):.1f} SE)")
     if res is None:
         json.dump(dict(r1=r1, r2=r2, inert=inert, verdict=verdict, d_bpb=d, d_bpb_fit=dfit),
-                  open(os.path.join(RES, "f6e_verdict.json"), "w"), indent=1)
+                  open(os.path.join(RES, F["out"]), "w"), indent=1)
     return verdict
 
 
@@ -494,12 +508,18 @@ def selftest():
     check("engram: the two books disagree -> TIE on memory", E(er(0.925, 0.92, 0.0), er(0.93, 0.80, 0.10), er(0.95, 0.80, 0.0)).startswith("TIE"))
     check("engram: inert on BPB but K16384 up -> works", E(er(0.92, 0.9, 0.10), er(0.948, 0.9, 0.10), er(0.95, 0.9, 0.01)).startswith("SHOWN"))
     check("engram pilot: the lower loss", engram_pilot({1.0: dict(mean_loss_last100=2.30), 5.0: dict(mean_loss_last100=2.28)}, True) == 5.0)
+    B = lambda b, t, dn, par=POK: engram(dict(bank=b, table=t, dense=dn, parity=par), quiet=True, form="2bit")
+    check("equal bytes (EM1): bank better -> SHOWN IN THE 2-BIT FORM (the FP8 form next)", B(er(0.92), er(0.935), er(0.95)).startswith("SHOWN IN THE 2-BIT FORM"))
+    check("equal bytes (EM1): table better on memory, text tied -> AGAINST AT EQUAL BYTES", B(er(0.925, 0.80), er(0.928, 0.95), er(0.95, 0.80)).startswith("AGAINST AT EQUAL BYTES"))
+    check("equal bytes (EM1): tie -> TIE AT EQUAL BYTES", B(er(0.925), er(0.93), er(0.95)).startswith("TIE AT EQUAL BYTES"))
+    check("equal bytes (EM1): inert 2-bit table -> NOT DECIDED, the FP8 form", "FP8 table with ~25 M" in B(er(0.92), er(0.948), er(0.95)))
+    check("equal bytes (EM1): parity FAIL -> NOT DECIDED", B(er(0.92), er(0.935), er(0.95), [dict(core="hybrid", d_bpb=0.01, grad_cos=0.9, ok=False)]).startswith("NOT DECIDED"))
     print("SELFTEST (sc6_verdict)", "PASS" if all(res) else "FAIL", f"({sum(res)}/{len(res)})"); return all(res)
 
 
 def main():
     ap = argparse.ArgumentParser(); g = ap.add_mutually_exclusive_group(required=True)
-    for f in ("pilot", "text", "dr", "induce_s1", "engram_check", "engram_pilot", "engram", "selftest"):
+    for f in ("pilot", "text", "dr", "induce_s1", "engram_check", "engram_pilot", "engram", "engram2_pilot", "engram_bytes", "selftest"):
         g.add_argument("--" + f, *(["--" + f.replace("_", "-")] if "_" in f else []), action="store_true")   # both spellings
     a = ap.parse_args()
     if a.selftest:
@@ -516,6 +536,10 @@ def main():
         sys.exit(0 if engram_pilot() is not None else 3)
     if a.engram:
         sys.exit(0 if engram() is not None else 3)
+    if a.engram2_pilot:
+        sys.exit(0 if engram_pilot(core="hybrid_engram2") is not None else 3)
+    if a.engram_bytes:
+        sys.exit(0 if engram(form="2bit") is not None else 3)
     dr()
 
 

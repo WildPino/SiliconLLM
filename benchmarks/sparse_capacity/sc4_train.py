@@ -445,7 +445,7 @@ def main():
     ap.add_argument("--out", default=os.path.join(ROOT, "results", "sparse_capacity"))
     ap.add_argument("--resume", action="store_true")
     ap.add_argument("--core", choices=C6.ALL_CORES, default=None, help="phase 6 core choice (F6_CORES_PROTOCOL.md): e2k, the f6 recipe; "
-                    "hybrid_fused / hybrid_engram / hybrid_empty: F6_ENGRAM_PROTOCOL.md")
+                    "hybrid_fused / hybrid_engram / hybrid_empty: F6_ENGRAM_PROTOCOL.md; hybrid_engram2: F6_ENGRAM_EM1.md")
     ap.add_argument("--table-mult", type=float, default=None, help="F6_ENGRAM: the lr multiplier of the Engram tables")
     ap.add_argument("--lr", type=float, default=None, help="phase 6: the peak lr (from the pilots)")
     ap.add_argument("--fallback", action="store_true", help="phase 6: the one rerun at the other pilot lr after a spike (tag _fb)")
@@ -474,7 +474,7 @@ def main():
             sys.exit("REFUSED: the core choice runs e2k with an explicit --lr")
         arm = dict(arm, mb=C6.MB_CORE[a.core]); T.LR = a.lr                # lr_at reads T.LR
         if (a.core in C6.TABLE_CORES) != (a.table_mult is not None):
-            sys.exit("REFUSED: --table-mult goes with hybrid_engram and hybrid_empty, and only with them")
+            sys.exit("REFUSED: --table-mult goes with the table cores (hybrid_engram, hybrid_empty, hybrid_engram2), and only with them")
     steps = TOKENS // (SEQ * MB)
     if not a.core:
         tag = f"f4_{a.arm}_s{a.seed}" + ("_dry" if a.dry else "")
@@ -484,7 +484,7 @@ def main():
     run_dir = os.path.join(a.out, tag); ckpt_dir = os.path.join(C6.CKPT_ROOT if a.core else CKPT_ROOT, tag)
     if (a.run or a.pilot) and os.path.exists(os.path.join(run_dir, "result.json")):
         sys.exit(f"REFUSED: {tag} is finished (result.json exists)")
-    if (a.run or a.pilot) and a.core and not (C6.REGISTERED_ENGRAM if a.core in C6.MEM_CORES else C6.REGISTERED):
+    if (a.run or a.pilot) and a.core and not C6.registered(a.core):
         sys.exit("REFUSED: the core choice is not registered yet")
     os.makedirs(run_dir, exist_ok=True); os.makedirs(ckpt_dir, exist_ok=True)
     ckpt_path = os.path.join(ckpt_dir, "last.pt")
@@ -497,7 +497,7 @@ def main():
     else:
         dirty = T.git("status", "--porcelain", "--", "benchmarks/sparse_capacity", "docs/research/SPARSE_CAPACITY")
     srcs = {f: T.sha256(os.path.join(HERE, f)) for f in src_files}
-    reg_flag = (C6.REGISTERED_ENGRAM if a.core in C6.MEM_CORES else C6.REGISTERED) if a.core else REGISTERED
+    reg_flag = C6.registered(a.core) if a.core else REGISTERED
     memarm = a.core in C6.TABLE_CORES                                        # no bank: no expert usage, no router
     data = Data4(a.data_dir, a.seed)
     m, opt, hws = build_arm(arm, data.V, a.seed, dev)
@@ -517,7 +517,8 @@ def main():
                core=a.core, recipe=("f6 (mamba_ssm no-decay grouping, fused Triton scan)" if a.core in C6.MEM_CORES else
                                     "f6 (mamba_ssm no-decay grouping, lever for the hybrid)") if a.core else "phase 4",
                table_mult=a.table_mult, engram=(dict(orders=EG.ORDERS, heads=EG.HEADS, dh=EG.DH, layers=EG.LAYERS,
-                                                     rows=EG.ROWS if a.core == "hybrid_engram" else 1, storage="FP8 e4m3, scale per row, STE")
+                                                     rows=1 if a.core == "hybrid_empty" else EG.ROWS,
+                                                     table_rows_module1=int(m.engram["1"].table.shape[0]), storage=EG.STORAGE[m.engram["1"].quant])
                                                 if memarm else None),
                pilot=a.pilot, mixers=kinds, mixer_params=C6.mixer_params(m),
                pushed=(head == upstream), dirty_files=dirty.splitlines(), src_sha256=srcs, registered=reg_flag,
@@ -630,7 +631,7 @@ def main():
     if a.pilot:                                                              # phase 6: the lr pilot (sc6_verdict --pilot)
         losses = [json.loads(l)["loss"] for l in open(os.path.join(run_dir, "train.jsonl")) if '"kind": "step"' in l]
         rec = dict(core=a.core, lr=a.lr, table_mult=a.table_mult, steps=steps_run, mean_loss_last100=float(np.mean(losses[-100:])), git_head=head,
-                   registered=C6.REGISTERED_ENGRAM if a.core in C6.MEM_CORES else C6.REGISTERED)
+                   registered=C6.registered(a.core))
         json.dump(rec, open(os.path.join(run_dir, "result.json"), "w"), indent=1); print("PILOT DONE", json.dumps(rec)); return
     if steps_run < steps:                                                    # e2k-h: the equivalence arm stops here
         json.dump(dict(arm=a.arm, seed=a.seed, git_head=head, steps=steps_run, registered=reg_flag,
@@ -645,10 +646,12 @@ def main():
     res["usage"] = None if memarm else usage(m, val, dev, mb)
     if memarm:
         T.eval_stream(m, val[:T.VAL_CURVE_TOK + 1], data.el, dev, mb); res["gate"] = EG.gate_stats(m)   # gate of the last val batch
-    if a.core == "hybrid_engram":                                            # readings (reviewer 1, 3): the table in ternary, Y = 0
-        for e in m.engram.values(): e.quant = "ternary"
-        res["val_table_ternary"] = T.eval_stream(m, val, data.el, dev, mb)
-        for e in m.engram.values(): e.quant = "fp8"; e.off = True
+    if a.core in ("hybrid_engram", "hybrid_engram2"):                         # readings (reviewer 1, 3): the FP8 table in ternary, Y = 0
+        q0 = m.engram["1"].quant
+        if q0 == "fp8":
+            EG.set_quant(m, "ternary"); res["val_table_ternary"] = T.eval_stream(m, val, data.el, dev, mb)
+        EG.set_quant(m, q0)
+        for e in m.engram.values(): e.off = True
         res["val_table_off"] = T.eval_stream(m, val, data.el, dev, mb)
         for e in m.engram.values(): e.off = False
     res.update(readings(m, data, dev, True, mb))

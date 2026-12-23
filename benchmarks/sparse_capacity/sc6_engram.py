@@ -21,6 +21,9 @@
 #     "ternary" (absmean per row) and off = True (Y = 0) are readings of a trained model only (reviewer, F6_ENGRAM 1, 3)
 #   - rows = 1: one row per head, so no n-gram information reaches the module (the control of F6_ENGRAM, same active
 #     parameters: projections, gate, conv)
+#   - the equal-bytes cell (F6_ENGRAM_EM1.md): the same table trained with quant = "ternary", the bank's quantizer
+#     (sc2_model.w_q: absmean scale per row, straight-through gradient), here per row of DH = 32 values. Codes at 2 bits
+#     per value and one scale per row: fewer code bits and fewer scales than the e2k bank (bytes_equal, selftest)
 import math, os, sys, unicodedata
 
 import numpy as np
@@ -36,6 +39,7 @@ LAYERS = (1, 4)
 ROWS = 91_948                 # per head (the primes nearest to it, half below and half above): the two modules hold the e2k bank's
                               # parameters (rows_for_budget; selftest: total within 0.1% of the e2k model's 105,600,480)
 TABLE_LR_MULT = 5.0
+STORAGE = {"fp8": "FP8 e4m3, scale per row, STE", "ternary": "ternary (absmean per row of 32 values), 2 bits stored per value, STE"}
 HASH_SEED = 20260112
 
 
@@ -198,6 +202,27 @@ def table_params(m):
     return [p for n, p in m.named_parameters() if n.endswith(".table")]
 
 
+def set_quant(m, q):
+    """The storage the tables are read in, for every module (training and evaluation alike)."""
+    assert q in STORAGE, q
+    for e in m.engram.values():
+        e.quant = q
+
+
+def bytes_equal(m_table, m_bank):
+    """F6_ENGRAM_EM1: the 2-bit table against the e2k bank, as stored. Code bits: 2 per value / per weight. Scales: one
+    per table row (DH values); the bank's w_q scales, one per row of the last dim: E x h for gate and up (rows of D),
+    E x D for down (rows of h). Returns the counts and whether the table is at most the bank on both."""
+    tv = sum(p.numel() for n, p in m_table.named_parameters() if n.endswith(".table"))
+    ts = sum(p.shape[0] for n, p in m_table.named_parameters() if n.endswith(".table"))
+    bv = bs = 0
+    for b in m_bank.blocks:
+        E, h, D = b.mlp.E, b.mlp.h, b.mlp.D
+        bv += 3 * E * h * D; bs += 2 * E * h + E * D
+    return dict(table_code_bytes=tv * 2 / 8, table_scales=ts, bank_code_bytes=bv * 2 / 8, bank_scales=bs,
+                ok=(tv <= bv and ts <= bs))
+
+
 def selftest():
     sys.path.insert(0, HERE)
     import sc2_model as SM
@@ -229,8 +254,13 @@ def selftest():
     g = torch.autograd.grad(e.read_rows(ix).sum(), e.table)[0]
     check("FP8 rows: within e4m3 rounding (<= 1/16 of the row max), gradient straight through",
           rel8 <= 1 / 16 and rel8 > 0 and torch.equal(g, torch.autograd.grad(F.embedding(ix, e.table).sum(), e.table)[0]), f"max rel {rel8:.4f}")
-    e.quant = "ternary"; qt = e.read_rows(ix); e.quant = "fp8"
+    e.quant = "ternary"; qt = e.read_rows(ix)
+    gt = torch.autograd.grad(e.read_rows(ix).sum(), e.table)[0]; e.quant = "fp8"
     check("ternary reading: three levels per row", all(len(torch.unique(qt[0, 0, j])) <= 3 for j in range(4)))
+    check("ternary training (EM1): the rows are sign(round) x absmean of the row, gradient straight through",
+          torch.allclose(qt, (r / r.abs().mean(-1, keepdim=True)).round().clamp(-1, 1) * r.abs().mean(-1, keepdim=True), atol=1e-6)
+          and torch.equal(gt, torch.autograd.grad(F.embedding(ix, e.table).sum(), e.table)[0]))
+    set_quant(m, "ternary"); check("set_quant: every module", all(x.quant == "ternary" for x in m.engram.values())); set_quant(m, "fp8")
     e.off = True; check("off: Y = 0", float(e(x, ids).abs().max()) == 0.0); e.off = False
     m1 = SM.Student(2048, M=0, quant=True); attach(m1, [bytes([t % 256]) for t in range(2048)], 2048, 1)
     i1 = m1.engram["1"].indices(ids)
@@ -248,6 +278,9 @@ def selftest():
     nd = sum(p.numel() for p in md.parameters())
     check("engram arm total within 0.1% of the e2k model's", abs(nd / ne - 1) < 1e-3, f"{nd:,} against {ne:,}")
     check("rows_for_budget gives ROWS", rows_for_budget(ne - sum(p.numel() for p in SM.Student(2048, M=0, quant=True).parameters()), 256) == ROWS)
+    be = bytes_equal(md, me)
+    check("EM1 equal bytes: the 2-bit table has fewer code bits and fewer scales than the e2k bank", be["ok"],
+          f"codes {be['table_code_bytes'] / 1e6:.2f} against {be['bank_code_bytes'] / 1e6:.2f} MB, scales {be['table_scales']:,} against {be['bank_scales']:,}")
     # planted positive: a stream whose next token is a fixed function of the two before it; embedding + one module +
     # head learns it, embedding + head alone (a bigram) cannot
     print("  planted control (CPU, ~1 min) ...", flush=True)
@@ -257,10 +290,12 @@ def selftest():
     _, a3_on = planted(True, order=3, V=16, steps=800); _, a3_off = planted(False, order=3, V=16, steps=800)
     check("planted, 3-gram path: a rule of the three previous tokens is learned (> 0.9), without the module not (< 0.3)",
           a3_on > 0.9 and a3_off < 0.3, f"with {a3_on:.3f}, without {a3_off:.3f}")
+    _, a2t = planted(True, quant="ternary")
+    check("planted, the table trained at 2 bits (EM1): the trigram rule is learned (> 0.9)", a2t > 0.9, f"with {a2t:.3f}")
     print("SELFTEST (engram)", "PASS" if all(res) else "FAIL", f"({sum(res)}/{len(res)})"); return all(res)
 
 
-def planted(with_module, V=64, steps=400, seed=0, order=2):
+def planted(with_module, V=64, steps=400, seed=0, order=2, quant="fp8"):
     g = torch.Generator().manual_seed(seed)
     rule = torch.randint(0, V, (V,) * order, generator=g)                     # next = rule[t-order, ..., t-1]
     def look(x, t):
@@ -274,7 +309,7 @@ def planted(with_module, V=64, steps=400, seed=0, order=2):
         return x
     torch.manual_seed(seed)
     D = 64; emb = nn.Embedding(V, D); head = nn.Linear(D, V)
-    canon = torch.arange(V); mod = EngramModule(D, 4099, 0, canon, V)
+    canon = torch.arange(V); mod = EngramModule(D, 4099, 0, canon, V); mod.quant = quant
     ps = list(emb.parameters()) + list(head.parameters()) + (list(mod.parameters()) if with_module else [])
     opt = torch.optim.Adam(ps, lr=3e-3)
     for _ in range(steps):
@@ -303,7 +338,7 @@ def parity(core, ckpt, data_dir, out):
     torch.backends.cuda.matmul.allow_tf32 = False; torch.backends.cudnn.allow_tf32 = False
     data = S4.Data4(data_dir, 0)
     m, opt, hws = S4.build_arm(dict(S4.ARMS["e2k"], mb=16), data.V, 0, dev)
-    opt, _ = C6.apply_core(m, hws, core, 0, dev, 3e-3, bpe=data.d.bpe, table_mult=1.0 if core in ("hybrid_engram", "hybrid_empty") else None)
+    opt, _ = C6.apply_core(m, hws, core, 0, dev, 3e-3, bpe=data.d.bpe, table_mult=1.0 if core in C6.TABLE_CORES else None)
     ck = torch.load(ckpt, map_location="cpu", weights_only=False, mmap=True)
     m.load_state_dict({k: v.to(dev) for k, v in ck["model"].items()})
     val = data.ids[data.ntr:data.ntr + T.VAL_CURVE_TOK + 1]

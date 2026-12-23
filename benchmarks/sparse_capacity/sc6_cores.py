@@ -38,8 +38,10 @@ CORES = ("hybrid", "attn", "m2h")
 #                  128 experts x 8) and two Engram-style tables at the e2k bank's parameters (sc6_engram)
 #   hybrid_empty   the same module with one row per head: no n-gram information, the same active parameters
 #                  (projections, gate, conv): the no-memory control (reviewer, objection 3)
-MEM_CORES = ("hybrid_fused", "hybrid_engram", "hybrid_empty")
-TABLE_CORES = ("hybrid_engram", "hybrid_empty")
+#   hybrid_engram2 the equal-bytes cell (F6_ENGRAM_EM1.md): hybrid_engram with the tables trained in ternary (2 bits per
+#                  value, absmean scale per row, straight-through: the bank's quantizer)
+MEM_CORES = ("hybrid_fused", "hybrid_engram", "hybrid_empty", "hybrid_engram2")
+TABLE_CORES = ("hybrid_engram", "hybrid_empty", "hybrid_engram2")
 ALL_CORES = CORES + MEM_CORES
 CHECK_STEPS = 4000
 ATTN_INNER = lambda D: 13 * D // 8
@@ -209,11 +211,19 @@ def swap_core(m, core, seed=0):
     return [kind(b.mix) for b in m.blocks]
 
 
-MB_CORE = {"hybrid": 16, "attn": 16, "m2h": 16, "hybrid_fused": 16, "hybrid_engram": 16, "hybrid_empty": 16}   # micro-batch of the D256 e2k step (16 x 512, no accumulation): the
+MB_CORE = {"hybrid": 16, "attn": 16, "m2h": 16, "hybrid_fused": 16, "hybrid_engram": 16, "hybrid_empty": 16, "hybrid_engram2": 16}   # micro-batch of the D256 e2k step (16 x 512, no accumulation): the
                                                  # hybrid fits at 16 with the lever (time cell: 3.6 GB, 4.94 s)
 CKPT_ROOT = "E:/SiliconLLM_Artifacts/sparse_capacity/f6c"
 REGISTERED = True             # F6_CORES_PROTOCOL registered (the phase-6 runs of the three cores)
 REGISTERED_ENGRAM = True     # F6_ENGRAM_PROTOCOL: set to True only in the commit that registers it
+REGISTERED_BYTES = True      # F6_ENGRAM_EM1 (the equal-bytes cell): set to True only in the commit that registers it
+
+
+def registered(core):
+    """The registration flag of a phase-6 core's protocol."""
+    if core == "hybrid_engram2":
+        return REGISTERED_BYTES
+    return REGISTERED_ENGRAM if core in MEM_CORES else REGISTERED
 
 
 def no_decay(name):
@@ -259,7 +269,8 @@ def apply_core(m, hws, core, seed, dev, lr, bpe=None, table_mult=None):
             torch.manual_seed(30_000 + seed)
             for b in m.blocks:
                 b.mlp = SM.DenseMLP(D, SM.ACTIVE)
-            EG.attach(m, bpe.exp_bytes, V, EG.ROWS if core == "hybrid_engram" else 1)
+            EG.attach(m, bpe.exp_bytes, V, 1 if core == "hybrid_empty" else EG.ROWS)
+            EG.set_quant(m, "ternary" if core == "hybrid_engram2" else "fp8")
     m.to(dev)
     opt = make_opt(m, lr, table_mult)
     m.updater = H4.Updater(hws); m._opt = opt
