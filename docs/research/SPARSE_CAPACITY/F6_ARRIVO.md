@@ -1,101 +1,102 @@
-# Fase 6: la linea d'arrivo
+# Phase 6: the finish line
 
-2026-12-23. Fase 6 del [piano](PLAN.md): il modello da mostrare. Questa pagina fissa cosa si vuole poter dire alla fine
-e come si misura. Il protocollo della fase 6 viene dopo e si dimensiona su questa pagina.
+2026-12-23. Phase 6 of the [plan](PLAN.md): the model to show. This page fixes what one wants to be able to say at the
+end and how it is measured. The protocol of phase 6 comes after and is sized on this page.
 
-**Approvata il 2026-12-23,** con un budget di 4 settimane e quattro aggiunte:
-1. **Lettura a pari ore.** Il braccio senza banca salva il checkpoint a pari token, per (c), poi continua fino alle ore
-   della banca piccola. La suite gira su tutti e due i checkpoint. E una lettura, senza soglia. Il costo e nel §4.
-2. **Profilo del passo della banca, prima del protocollo.** A D384 con e2k ed e16k, a PC fermo, il passo si divide in
-   routing, calcolo sparso avanti e indietro, host e AdamW sulla CPU. Se una leva puo ridurre molto il passo, si scrive
-   e si misura prima del protocollo, come lo scan fuso.
-3. **La taglia la sceglie il protocollo,** dopo il controllo su Pythia: quali compiti stanno sopra il caso a quei token.
-4. **Prima di un post** che dica che nessuno ha confrontato Engram con una memoria a chiavi prodotto, si cercano i lavori
-   del 2026 usciti dopo Engram e l'esito va in [LITERATURE](LITERATURE.md).
+**Approved on 2026-12-23,** with a budget of 4 weeks and four additions:
+1. **Reading at equal hours.** The bankless arm saves the checkpoint at equal tokens, for (c), then continues up to the
+   hours of the small bank. The suite runs on both checkpoints. It is a reading, without a threshold. The cost is in §4.
+2. **Profile of the bank step, before the protocol.** At D384 with e2k and e16k, on an idle PC, the step is split into
+   routing, sparse compute forward and backward, host and AdamW on the CPU. If a lever can reduce the step a lot, it is
+   written and measured before the protocol, like the fused scan.
+3. **The size is chosen by the protocol,** after the Pythia check: which tasks are above chance at those tokens.
+4. **Before a post** saying that nobody has compared Engram with a product-key memory, the 2026 works published after
+   Engram are searched and the outcome goes into [LITERATURE](LITERATURE.md).
 
-## 1. Il claim: quattro predizioni da misurare
+## 1. The claim: four predictions to measure
 
-Un modello con un nucleo piccolo e una banca di micro-esperti in RAM, allenato su questo PC:
+A model with a small core and a bank of micro-experts in RAM, trained on this PC:
 
-| | Predizione | Misura | Regola (da registrare nel protocollo) |
+| | Prediction | Measurement | Rule (to be registered in the protocol) |
 |---|---|---|---|
-| **a** | La velocita sulla CPU non cambia con la taglia della banca | Motore C, 1 e 6 thread, due taglie di banca sullo stesso nucleo; in piu la quota della banca nel tempo di un token, che la fase 5 non ha misurato | tok/s banca grande / piccola ≥ 0,9, con la banca grande almeno 8 volte la piccola. Controllo banale: la piccola contro se stessa (G-T della fase 5) |
-| **b** | La conoscenza sale con la banca | TriviaQA e NQ-open a libro chiuso (corrispondenza esatta) e le rubriche K, banca piccola contro grande, stessi nucleo e token | grande − piccola ≥ 4 errori standard. Un compito conta solo se la banca piccola sta sopra il pavimento (risposta piu comune) di 4 SE |
-| **c** | Il ragionamento non scende sotto un modello senza banca con gli stessi parametri attivi e token | La suite: HellaSwag, ARC-E, ARC-C, PIQA, WinoGrande, LAMBADA, SciQ, OBQA. Lettura accanto: lo stesso braccio senza banca a pari ore | Non inferiorita: media(banca) − media(senza banca) ≥ −margine, con il margine tarato sulla dispersione fra due seed. Un compito conta solo se il modello senza banca sta sopra il caso di 4 SE: un compito al caso passerebbe da solo |
-| **d** | La banca fa meglio di una tabella stile Engram a pari parametri | [F6_ENGRAM](F6_ENGRAM_PROTOCOL.md) a D256, codice, V = 2.048 | Le regole di F6_ENGRAM, con la sua tabella esito-azione (§6): DIMOSTRATA, (d) con quello scope e nessun braccio tabella nella fase 6; PARI o CONTRO, prima la cella a pari byte; NON DECIDE, un braccio tabella nella fase 6 |
+| **a** | The speed on the CPU does not change with the size of the bank | C engine, 1 and 6 threads, two bank sizes on the same core; in addition the share of the bank in the time of one token, which phase 5 did not measure | tok/s large bank / small ≥ 0.9, with the large bank at least 8 times the small one. Trivial control: the small one against itself (G-T of phase 5) |
+| **b** | Knowledge rises with the bank | TriviaQA and NQ-open closed-book (exact match) and the K phone books, small bank against large, same core and tokens | large − small ≥ 4 standard errors. A task counts only if the small bank is above the floor (most common answer) by 4 SE |
+| **c** | Reasoning does not fall below a model without a bank with the same active parameters and tokens | The suite: HellaSwag, ARC-E, ARC-C, PIQA, WinoGrande, LAMBADA, SciQ, OBQA. Reading alongside: the same bankless arm at equal hours | Non-inferiority: mean(bank) − mean(no bank) ≥ −margin, with the margin calibrated on the spread between two seeds. A task counts only if the model without a bank is above chance by 4 SE: a task at chance would pass by itself |
+| **d** | The bank does better than an Engram-style table at equal parameters | [F6_ENGRAM](F6_ENGRAM_PROTOCOL.md) at D256, code, V = 2,048 | The rules of F6_ENGRAM, with its outcome-action table (§6): SHOWN, (d) with that scope and no table arm in phase 6; TIE or AGAINST, first the equal-bytes cell; NOT DECIDED, a table arm in phase 6 |
 
-- **MMLU e GSM8K** sono letture: a queste taglie stanno al caso.
-- **Accanto a ogni compito:** il BPB e il top-1 sul nostro testo tenuto da parte, il livello del caso e un controllo
-  banale. Per la scelta multipla, la risposta con la verosimiglianza piu alta senza la domanda; per le domande, la
-  risposta piu comune.
-- **Cosa non dice:**
-  - la suite mescola conoscenza e ragionamento, e a questa scala non li separa: (c) dice "non peggio", non
-    "ragiona meglio";
-  - niente chat ne instruction tuning (piano §2).
+- **MMLU and GSM8K** are readings: at these sizes they are at chance.
+- **Next to each task:** the BPB and the top-1 on our held-out text, the chance level and a trivial control. For
+  multiple choice, the answer with the highest likelihood without the question; for the questions, the most common
+  answer.
+- **What it does not say:**
+  - the suite mixes knowledge and reasoning, and at this scale it does not separate them: (c) says "not worse", not
+    "reasons better";
+  - no chat and no instruction tuning (plan §2).
 
-## 2. Con che cosa si misura
+## 2. What it is measured with
 
-- **lm-evaluation-harness** (EleutherAI), con un involucro del nostro modello: una sottoclasse di `lm_eval.api.model.LM`
-  con `loglikelihood`, `loglikelihood_rolling` e `generate_until`. I compiti hanno i loro nomi nella libreria
+- **lm-evaluation-harness** (EleutherAI), with a wrapper of our model: a subclass of `lm_eval.api.model.LM`
+  with `loglikelihood`, `loglikelihood_rolling` and `generate_until`. The tasks have their names in the library
   (`hellaswag`, `arc_easy`, `arc_challenge`, `piqa`, `winogrande`, `lambada_openai`, `sciq`, `openbookqa`, `triviaqa`,
-  `nq_open`, `mmlu`, `gsm8k`). L'involucro si scrive e si prova sui checkpoint della fase 4 prima del protocollo.
-- **Contro chi:**
-  - **Pythia** (Biderman et al. 2023; 70M, 160M, 410M) al checkpoint piu vicino ai nostri token. I checkpoint sono ai
-    passi 1, 2, 4 … 512 e poi ogni 1.000, con 2.097.152 token al passo, quindi 0,54 G al passo 256, 1,07 G al 512,
-    2,1 G al 1.000.
-    - Sola valutazione, su Kaggle o sulla CPU, senza la 3060.
-    - Il BPB si confronta (e in byte); il top-1 no, perche il tokenizer e diverso.
-    - Pythia ha visto il Pile, che contiene anche codice.
-    - **Prima del protocollo:** la suite su Pythia al checkpoint giusto dice quali compiti stanno sopra il caso con
-      quei token. Se nessun compito di (b) o di (c) ci sta, la predizione non si puo misurare a quella taglia e va
-      detto prima.
-  - **Per (c), il nostro controllo senza banca,** stessi parametri attivi e token; poi, come lettura, lo stesso braccio
-    a pari ore della banca piccola (aggiunta 1). Il costo e in tabella (§4).
-  - **Per (d), la tabella stile Engram** (F6_ENGRAM).
-  - **Per la velocita,** il modello pubblico con la stessa qualita sulla suite (scelto dopo la valutazione), con
-    llama.cpp su questo 3600X allo stesso contesto, a 1 e 6 thread.
+  `nq_open`, `mmlu`, `gsm8k`). The wrapper is written and tested on the phase 4 checkpoints before the protocol.
+- **Against whom:**
+  - **Pythia** (Biderman et al. 2023; 70M, 160M, 410M) at the checkpoint closest to our tokens. The checkpoints are at
+    steps 1, 2, 4 … 512 and then every 1,000, with 2,097,152 tokens per step, so 0.54 G at step 256, 1.07 G at 512,
+    2.1 G at 1,000.
+    - Evaluation only, on Kaggle or on the CPU, without the 3060.
+    - The BPB is compared (it is in bytes); the top-1 is not, because the tokenizer is different.
+    - Pythia has seen the Pile, which also contains code.
+    - **Before the protocol:** the suite on Pythia at the right checkpoint says which tasks are above chance with
+      those tokens. If no task of (b) or of (c) is, the prediction cannot be measured at that size and this must be
+      said before.
+  - **For (c), our bankless control,** same active parameters and tokens; then, as a reading, the same arm
+    at the equal hours of the small bank (addition 1). The cost is in the table (§4).
+  - **For (d), the Engram-style table** (F6_ENGRAM).
+  - **For the speed,** the public model with the same quality on the suite (chosen after the evaluation), with
+    llama.cpp on this 3600X at the same context, at 1 and 6 threads.
 
-## 3. Dati
+## 3. Data
 
-- **La regola del piano (§3):** testo pubblico scritto da persone, con licenza; niente testo generato da LLM.
-- **Candidato:** The Common Pile v0.1 (Kandpal et al. 2025, arXiv 2506.05209): 8 TB di testo di pubblico dominio o con
-  licenza aperta, da 30 fonti, con una miscela filtrata (quella di Comma v0.1).
-  - Da leggere nel testo prima del protocollo: le licenze ammesse, come tratta il testo generato da LLM, quanto
-    italiano c'e. Nelle pagine lette finora non c'e nessuna delle tre cose.
-- **Inglese.** L'italiano e un bonus se costa poco (Wikipedia IT, CC BY-SA). Il costo vero e il tokenizer: si allena
-  qui, e il vocabolario di oggi (2.048) e fatto per il codice.
-  - Il protocollo fissa il vocabolario: piu grande costa testa e tempo sulla CPU, piu piccolo costa BPB per token.
+- **The rule of the plan (§3):** public text written by people, with a license; no text generated by LLMs.
+- **Candidate:** The Common Pile v0.1 (Kandpal et al. 2025, arXiv 2506.05209): 8 TB of public-domain or openly licensed
+  text, from 30 sources, with a filtered mix (that of Comma v0.1).
+  - To be read in the text before the protocol: the licenses admitted, how it treats LLM-generated text, how much
+    Italian there is. The pages read so far contain none of the three things.
+- **English.** Italian is a bonus if it costs little (Wikipedia IT, CC BY-SA). The true cost is the tokenizer: it is
+  trained here, and today's vocabulary (2,048) is made for code.
+  - The protocol fixes the vocabulary: a larger one costs head and time on the CPU, a smaller one costs BPB per token.
 
-## 4. Taglia: cosa entra in 4 settimane
+## 4. Size: what fits in 4 weeks
 
-Ibrido con lo scan fuso, passo di 16 x 512 token, banca sull'host da D384 in su
+Hybrid with the fused scan, step of 16 x 512 tokens, bank on the host from D384 up
 (`results/sparse_capacity/f6_cores_time_kernel.json`, `f6_cores_time_sizes.json`, `f6_cores_time_dense.json`).
-Quattro settimane di PC acceso giorno e notte; il protocollo rimisura tutto a PC fermo e dopo il profilo (aggiunta 2).
+Four weeks of the PC on day and night; the protocol measures everything again on an idle PC and after the profile
+(addition 2).
 
-**I bracci:**
-- banca piccola s0 e s1;
-- banca grande;
-- senza banca: a pari token per (c), poi fino alle ore della banca piccola (aggiunta 1), quindi costa quanto un braccio
-  della banca piccola.
+**The arms:**
+- small bank s0 and s1;
+- large bank;
+- bankless: at equal tokens for (c), then up to the hours of the small bank (addition 1), so it costs as much as one
+  small-bank arm.
 
-Un insieme costa 3 passi della banca piccola piu uno della grande.
+One set costs 3 steps of the small bank plus one of the large.
 
-| Nucleo | Banca piccola (parametri totali), passo | Banca grande, passo | Senza banca, passo | Token per braccio in 4 settimane | Senza banca a pari ore |
+| Core | Small bank (total parameters), step | Large bank, step | Bankless, step | Tokens per arm in 4 weeks | Bankless at equal hours |
 |---|---|---|---|---|---|
-| D256 L8 | e2k (106 M), 1,86 s | non misurata con lo scan fuso | 0,38 s | 3,55 G (senza banca grande) | 17,3 G |
-| D384 L10 | e2k (200 M), 4,82 s | e16k (1,52 G), 11,04 s | 0,76 s | 0,78 G | 4,96 G |
-| D512 L12 | e2k (325 M), 9,28 s | e16k (2,44 G), 22,15 s | 1,32 s | 0,40 G | 2,78 G |
-| D768 L16 | e1k (366 M), 23,98 s | e8k (2,48 G), 45,15 s | 2,95 s | 0,17 G | 1,38 G |
+| D256 L8 | e2k (106 M), 1.86 s | not measured with the fused scan | 0.38 s | 3.55 G (without large bank) | 17.3 G |
+| D384 L10 | e2k (200 M), 4.82 s | e16k (1.52 G), 11.04 s | 0.76 s | 0.78 G | 4.96 G |
+| D512 L12 | e2k (325 M), 9.28 s | e16k (2.44 G), 22.15 s | 1.32 s | 0.40 G | 2.78 G |
+| D768 L16 | e1k (366 M), 23.98 s | e8k (2.48 G), 45.15 s | 2.95 s | 0.17 G | 1.38 G |
 
-- **Contro Pythia:**
-  - 0,78 G sta fra i checkpoint dei passi 256 (0,54 G) e 512 (1,07 G); 0,40 G fra 128 (0,27 G) e 256;
-  - a pari ore, 4,96 G sta fra i passi 2.000 (4,19 G) e 3.000 (6,29 G).
-  - Il controllo su Pythia si fa a quei checkpoint (aggiunta 3).
-- **Il costo e la banca.** A D512 il passo con la banca piccola vale 7 volte quello senza banca: calcolo sparso piu
-  banca sull'host. Gia in [F4](F4_BEYOND_VRAM_RESULT.md) §2 il calcolo sparso pagava buona parte della distanza da m1.
-  Il profilo dell'aggiunta 2 dice dove va il tempo.
-- **D768 con la banca grande ora entra a micro-batch 16:** con lo scan a ciclo non entrava nemmeno a 1
-  ([F6_BOZZA](F6_BOZZA.md) §2). La RAM privata dell'host arriva pero a 62 GB, al limite: D768 e8k va rimisurata a PC
-  fermo prima di sceglierla. D384 e16k sta a 39 GB.
-- **Il braccio tabella per (d)** serve solo se F6_ENGRAM non decide. Ha il passo vicino a quello senza banca: a pari
-  token toglie circa il 3% dei token per braccio.
+- **Against Pythia:**
+  - 0.78 G sits between the checkpoints of steps 256 (0.54 G) and 512 (1.07 G); 0.40 G between 128 (0.27 G) and 256;
+  - at equal hours, 4.96 G sits between steps 2,000 (4.19 G) and 3,000 (6.29 G).
+  - The Pythia check is done at those checkpoints (addition 3).
+- **The cost is the bank.** At D512 the step with the small bank is 7 times the one without a bank: sparse compute plus
+  bank on the host. Already in [F4](F4_BEYOND_VRAM_RESULT.md) §2 the sparse compute paid a good part of the distance
+  from m1. The profile of addition 2 says where the time goes.
+- **D768 with the large bank now fits at micro-batch 16:** with the loop scan it did not fit even at 1
+  ([F6_BOZZA](F6_BOZZA.md) §2). The private RAM of the host, however, reaches 62 GB, at the limit: D768 e8k must be
+  measured again on an idle PC before choosing it. D384 e16k sits at 39 GB.
+- **The table arm for (d)** is needed only if F6_ENGRAM does not decide. Its step is close to the bankless one: trained
+  at equal tokens with the other arms, it lowers the tokens per arm by about 3%.

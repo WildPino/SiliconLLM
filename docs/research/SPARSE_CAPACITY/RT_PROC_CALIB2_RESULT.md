@@ -1,78 +1,78 @@
-# RT: le sonde R allenate, seconda taratura su m1
+# RT: the trained R probes, second calibration on m1
 
-2026-11-28. Regola registrata prima del run: [`RT_PROC_PROTOCOL.md`](RT_PROC_PROTOCOL.md) §5 (commit `0bc4eb1`).
-- Run: `results/sparse_capacity/rt2_m1_s0/` e `rt2_m1_s1/`, sul commit `a58aa5b` (codice delle sonde uguale a
-  `0bc4eb1`; in mezzo solo i tempi del kernel). CONFIG verificato: pushato, nessun file modificato, tappa 0.
-- La prima taratura e in [`RT_PROC_CALIB_RESULT.md`](RT_PROC_CALIB_RESULT.md).
+2026-11-28. Rule registered before the run: [`RT_PROC_PROTOCOL.md`](RT_PROC_PROTOCOL.md) §5 (commit `0bc4eb1`).
+- Run: `results/sparse_capacity/rt2_m1_s0/` and `rt2_m1_s1/`, on commit `a58aa5b` (probe code equal to
+  `0bc4eb1`; in between only the kernel timings). CONFIG verified: pushed, no modified file, stage 0.
+- The first calibration is in [`RT_PROC_CALIB_RESULT.md`](RT_PROC_CALIB_RESULT.md).
 
-**Esito: la rubrica esplicita NON PASSA in m1. Per la regola registrata D-R si chiude come "non misurabile a nucleo
-D256".** Niente m64, niente altri bracci. La raccomandazione per la fase 4 e al §4.
+**Outcome: the explicit phone book DOES NOT PASS in m1. By the registered rule D-R closes as "not measurable at core
+D256".** No m64, no other arms. The recommendation for phase 4 is in §4.
 
-## 1. Numeri (m1, fine della ripresa di 15 M token; s0 / s1)
+## 1. Numbers (m1, end of the 15 M-token continued training; s0 / s1)
 
-**Rubrica esplicita** (positivo piantato, 2.048 coppie mai allenate). La regola chiedeva, in tutti e due i seed, un
-margine di almeno 0,10 e di almeno 4 errori standard sul controllo piu forte.
+**Explicit phone book** (planted positive, 2,048 pairs never trained). The rule required, in both seeds, a
+margin of at least 0.10 and of at least 4 standard errors over the strongest control.
 
 | | s0 | s1 |
 |---|---|---|
-| esatto | 0,063 | 0,038 |
-| controllo piu forte: regola piu frequente del test | 0,043 | 0,043 |
-| nome di un'altra regola nella chiamata | 0,022 | 0,020 |
-| copia dell'input | 0,014 | 0,014 |
-| margine (errori standard) | +0,020 (4,3) | −0,005 (−1,2) |
-| token giusti | 0,754 | 0,746 |
-| curva (ogni ~2 M token, dal passo 0) | 0 → 0,004 → 0,004 → 0,010 → 0,027 → 0,031 → 0,023 → 0,031 → 0,059 | 0 → 0 → 0,004 → 0,012 → 0,014 → 0,037 → 0,027 → 0,027 → 0,041 |
+| exact | 0.063 | 0.038 |
+| strongest control: most frequent rule of the test | 0.043 | 0.043 |
+| name of another rule in the call | 0.022 | 0.020 |
+| copy of the input | 0.014 | 0.014 |
+| margin (standard errors) | +0.020 (4.3) | −0.005 (−1.2) |
+| correct tokens | 0.754 | 0.746 |
+| curve (every ~2 M tokens, from step 0) | 0 → 0.004 → 0.004 → 0.010 → 0.027 → 0.031 → 0.023 → 0.031 → 0.059 | 0 → 0 → 0.004 → 0.012 → 0.014 → 0.037 → 0.027 → 0.027 → 0.041 |
 
-**Rubriche con nome** (lettura: in m1 non si chiede niente). Esatto, s0 / s1.
+**Named phone books** (reading: nothing is asked of m1). Exact, s0 / s1.
 
-| N | esposizioni per funzione | esatto | regola piu frequente | funzioni mai viste |
+| N | exposures per function | exact | most frequent rule | never-seen functions |
 |---|---|---|---|---|
-| 64 | 323 | 0,109 / 0,055 | 0,090 | 0,029 / 0,032 |
-| 512 | 40 | 0,039 / 0,031 | 0,047 | |
-| 4.096 | 5 | 0,031 / 0,029 | 0,040 | |
+| 64 | 323 | 0.109 / 0.055 | 0.090 | 0.029 / 0.032 |
+| 512 | 40 | 0.039 / 0.031 | 0.047 | |
+| 4,096 | 5 | 0.031 / 0.029 | 0.040 | |
 
-- **Il resto regge:** K256 0,996 / 0,988; K2048 0,094 / 0,071. BPB del val 1,033 / 1,036, top-1 0,614 / 0,612: gli
-  stessi della prima taratura.
-- **T (lettura):** con il 4% del flusso invece del 10%, s0 impara ancora un salto (m2 d1 0,78); s1 meno (0,48). Da d = 2
-  in su, tutti e due stanno al caso.
+- **The rest holds:** K256 0.996 / 0.988; K2048 0.094 / 0.071. Val BPB 1.033 / 1.036, top-1 0.614 / 0.612: the
+  same as in the first calibration.
+- **T (reading):** with 4% of the stream instead of 10%, s0 still learns one hop (m2 d1 0.78); s1 less (0.48). From
+  d = 2 up, both are at chance.
 
-## 2. Cosa dice
+## 2. What it says
 
-- **Con le cifre separate il nucleo comincia a eseguire, ma troppo poco.**
-  - In s0 l'esplicita sale fino a 0,063 e supera il controllo di 4,3 errori standard; legge un po' il nome (0,063 contro
-    0,022 con il nome sbagliato).
-  - In s1 resta sotto la regola piu frequente.
-  - Il margine richiesto era 0,10: s0 ne fa un quinto. In 15 M token il nucleo D256 non esegue in modo affidabile
-    regole di 1-2 operazioni scritte per esteso.
-- **Senza esecuzione, P con nome non puo misurare D-R.** Un buon punteggio richiede sia la memoria (quale regola) sia
-  l'esecuzione. Una banca piu grande potrebbe migliorare la sola memoria, ma un esito di P con nome non separerebbe le
-  due.
-- **Le curve salgono ancora alla fine,** sia l'esplicita sia P64 con nome (0 → 0,09 / 0,05). Il limite e di token piu che
-  di forma. Con molti piu token la stessa sonda potrebbe passare; a questa ripresa no.
-- **P64 con nome sopra le funzioni mai viste** (0,109 / 0,055 contro 0,03): il modello qualcosa lega al nome. Ma sta al
-  livello del controllo cieco al nome (0,09), che nella rubrica da 64 e alto perche una regola copre il 7,8% delle
-  funzioni.
+- **With separated digits the core begins to execute, but too little.**
+  - In s0 the explicit probe rises to 0.063 and beats the control by 4.3 standard errors; it reads the name a little
+    (0.063 against 0.022 with the wrong name).
+  - In s1 it stays below the most frequent rule.
+  - The required margin was 0.10: s0 makes a fifth of it. In 15 M tokens the D256 core does not reliably execute
+    rules of 1-2 operations written out in full.
+- **Without execution, named P cannot measure D-R.** A good score requires both the memory (which rule) and the
+  execution. A larger bank could improve the memory alone, but an outcome of named P would not separate the
+  two.
+- **The curves are still rising at the end,** both the explicit probe and named P64 (0 → 0.09 / 0.05). The limit is
+  one of tokens more than of form. With many more tokens the same probe could pass; in this continued training, no.
+- **Named P64 above the never-seen functions** (0.109 / 0.055 against 0.03): the model binds something to the name. But
+  it sits at the level of the name-blind control (0.09), which in the 64 phone book is high because one rule covers
+  7.8% of the functions.
 
-## 3. Conduzione
+## 3. Conduct
 
-- Due run, nessuna ripresa, nessun valore non finito; 2,49 h e 2,25 h.
-- Quote misurate del flusso: 1.174 / 1.165 sequenze esplicite su 29.296 (4,0%), 3.478 / 3.430 con nome (11,8%).
-- La regola e stata applicata cosi come era scritta nel §5 del protocollo, sul punteggio a fine ripresa.
+- Two runs, no resume, no non-finite value; 2.49 h and 2.25 h.
+- Measured shares of the stream: 1,174 / 1,165 explicit sequences out of 29,296 (4.0%), 3,478 / 3,430 named (11.8%).
+- The rule was applied as it was written in §5 of the protocol, on the score at the end of the continued training.
 
-## 4. Raccomandazione per la fase 4
+## 4. Recommendation for phase 4
 
-**Si procede con la fase 4 per D-M, con la leva "la banca viaggia ternaria" e un bersaglio di 20 GB. Nel suo flusso
-restano, come letture, K, la rubrica esplicita e P con nome da 64 e 512, con le cifre separate.** La fase 4 vede molti
-piu token, e le curve stavano ancora salendo. La lettura costa solo una quota del flusso e qualche minuto di valutazione
-per curva.
+**Phase 4 goes ahead for D-M, with the lever "the bank travels ternary" and a target of 20 GB. In its stream
+remain, as readings, K, the explicit phone book and named P of 64 and 512, with separated digits.** Phase 4 sees many
+more tokens, and the curves were still rising. The reading costs only a share of the stream and a few minutes of
+evaluation per curve.
 
-- Il kernel fuso AdamW + ternario costa 1,31 ns per parametro della banca (`a58aa5b`), contro 3,34 con torch.
-- Il protocollo della fase 4 mette questa lettura in "Cosa toglie al design": D-R non e una domanda della fase 4, che
-  non ha gate su D-R.
-- **D-R si riapre solo se,** nel run della fase 4, la rubrica esplicita supera la regola registrata qui (margine di
-  almeno 0,10 e almeno 4 errori standard). Solo allora P con nome e una misura e si confrontano banche diverse.
+- The fused AdamW + ternary kernel costs 1.31 ns per bank parameter (`a58aa5b`), against 3.34 with torch.
+- The phase 4 protocol puts this reading in "What it removes from the design": D-R is not a question of phase 4,
+  which has no gate on D-R.
+- **D-R reopens only if,** in the phase 4 run, the explicit phone book beats the rule registered here (margin of
+  at least 0.10 and at least 4 standard errors). Only then is named P a measurement and different banks are compared.
 
-**Cosa la smentirebbe:**
-- se le curve dell'esplicita si appiattiscono sotto il margine nel run della fase 4, l'esecuzione e fuori portata a
-  nucleo D256 e la lettura P va tolta;
-- se l'esplicita passa ma P con nome resta al controllo, la memoria delle procedure non c'e a questa scala.
+**What would refute it:**
+- if the curves of the explicit probe flatten below the margin in the phase 4 run, execution is out of reach at
+  core D256 and the P reading must be removed;
+- if the explicit probe passes but named P stays at the control, the memory of procedures is not there at this scale.

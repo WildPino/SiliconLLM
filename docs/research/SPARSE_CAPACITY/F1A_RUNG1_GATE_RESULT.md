@@ -1,52 +1,52 @@
-# F1a: il gate 1 del rung-1, il risultato
+# F1a: gate 1 of rung-1, the result
 
-2026-11-18. Fase 1a del [piano](PLAN.md), domanda **D-0**. Protocollo [`F1A_RUNG1_GATE_PROTOCOL.md`](F1A_RUNG1_GATE_PROTOCOL.md)
+2026-11-18. Phase 1a of the [plan](PLAN.md), question **D-0**. Protocol [`F1A_RUNG1_GATE_PROTOCOL.md`](F1A_RUNG1_GATE_PROTOCOL.md)
 (cab3e1c), run `results/sparse_capacity/f1a_20261118_181303/` (`config.json`, `stages.jsonl`, `verdict.txt`).
 
-**Esito: BANDIERA ROSSA, come predetto.** Sul P62 lo stadio con la banca (E) e peggio del denso (D) di 0,016 BPB
-(+3,2σ).
+**Outcome: RED FLAG, as predicted.** On P62 the stage with the bank (E) is worse than the dense one (D) by 0.016 BPB
+(+3.2σ).
 
-## 1. I numeri
+## 1. The numbers
 
-| Stadio | Passo | Parametri | Val interno (registrato / ricalcolato) | P62 BPB | Top-1 | T scelta | P62 meta B, T = 1 / T scelta |
+| Stage | Step | Parameters | Internal val (recorded / recomputed) | P62 BPB | Top-1 | Chosen T | P62 half B, T = 1 / chosen T |
 |---|---|---|---|---|---|---|---|
-| D | 137.328 | 10,92 M | 0,90371 / 0,90371 | 1,02803 | 0,5929 | 1,00 | 1,04827 / 1,04827 |
-| E | 173.949 | 29,99 M | 0,91770 / 0,91770 | 1,04412 | 0,5903 | 1,00 | 1,06453 / 1,06453 |
-| F | 183.104 | 29,99 M | 0,80851 / 0,80851 | 0,92766 | 0,6230 | 1,00 | 0,94796 / 0,94796 |
+| D | 137,328 | 10.92 M | 0.90371 / 0.90371 | 1.02803 | 0.5929 | 1.00 | 1.04827 / 1.04827 |
+| E | 173,949 | 29.99 M | 0.91770 / 0.91770 | 1.04412 | 0.5903 | 1.00 | 1.06453 / 1.06453 |
+| F | 183,104 | 29.99 M | 0.80851 / 0.80851 | 0.92766 | 0.6230 | 1.00 | 0.94796 / 0.94796 |
 
-- **E − D:** +0,0161 BPB (+3,2σ), top-1 −0,0026. Sulla meta B a T scelta, +0,0163. Predizione: da +0,01 a +0,02.
-- **F − D (lettura):** −0,100 BPB, top-1 +0,030. Predizione: circa −0,08. F ha la discesa del lr, D no.
-- **Validita:** il val interno torna al quinto decimale nei tre stadi. I byte di P62 tornano (1.499.998 contati piu 2
-  del primo token). F ritrova il P62 gia noto del run principale (0,9277).
-- **Controllo banale:** la temperatura sceglie T = 1 in tutti e tre gli stadi, quindi non prende nulla. Il distacco
-  E − D non e un problema di calibrazione.
+- **E − D:** +0.0161 BPB (+3.2σ), top-1 −0.0026. On half B at the chosen T, +0.0163. Prediction: from +0.01 to +0.02.
+- **F − D (reading):** −0.100 BPB, top-1 +0.030. Prediction: about −0.08. F has the lr decay, D does not.
+- **Validity:** the internal val matches to the fifth decimal in all three stages. The P62 bytes match (1,499,998
+  counted plus 2 of the first token). F recovers the already known P62 of the main run (0.9277).
+- **Trivial control:** the temperature picks T = 1 in all three stages, so it takes nothing. The E − D gap is not a
+  calibration problem.
 
-## 2. Cosa dice
+## 2. What it says
 
-- Allo stesso lr, il rung-1 con la banca non batte la sua versione densa. Ha 2,7 volte i parametri e 36.621 passi in
-  piu, ed e peggio sia in BPB sia in top-1.
-- Il guadagno di F viene dalla discesa del lr, che D non ha avuto. Non e un argomento per la banca.
-- Il confronto ha quattro differenze insieme: upcycle da un denso gia allenato, slot di recall, sequenze da 2.048 e
-  passi in piu. Il risultato non dice quale delle quattro costa.
-- Non dice neppure se una banca allenata da zero perde contro un denso con gli stessi token. Questa e la domanda D-0,
-  e la fase 2 la misura con la base m1.
+- At the same lr, rung-1 with the bank does not beat its dense version. It has 2.7 times the parameters and 36,621 more
+  steps, and it is worse both in BPB and in top-1.
+- F's gain comes from the lr decay, which D did not have. It is not an argument for the bank.
+- The comparison has four differences at once: upcycle from an already trained dense model, recall slots, sequences of
+  2,048, and more steps. The result does not say which of the four costs.
+- Nor does it say whether a bank trained from scratch loses against a dense model with the same tokens. That is the
+  question D-0, and phase 2 measures it with the m1 baseline.
 
-## 3. Raccomandazione
+## 3. Recommendation
 
-**Far partire la fase 2 come registrata (F2_BANK_PROTOCOL, 9c4baf4), senza modifiche.**
+**Start phase 2 as registered (F2_BANK_PROTOCOL, 9c4baf4), without changes.**
 
-- La fase 2 toglie le quattro differenze della 1a:
-  - banca allenata da zero, senza upcycle e senza recall;
-  - stessa finestra per tutti i bracci;
-  - m1 vede gli stessi token e ha la stessa precisione delle banche.
-- La bandiera rossa alza la probabilita di un D-0 FAIL, ma non cambia il design: il gate della fase 2 sta gia contro
-  m1, non contro un denso piu povero.
-- Un esito sfavorevole e gia previsto dal piano. Se m4-m64 non scendono sotto m1 di almeno 4σ, D-0 e FAIL e il
-  programma si ferma come scritto.
-- **Costo:** circa 122 h di 3060, dopo la catena GPU di S2N.
+- Phase 2 removes the four differences of 1a:
+  - bank trained from scratch, without upcycle and without recall;
+  - same window for all arms;
+  - m1 sees the same tokens and has the same precision as the banks.
+- The red flag raises the probability of a D-0 FAIL, but it does not change the design: the phase 2 gate already stands
+  against m1, not against a poorer dense model.
+- An unfavorable outcome is already foreseen by the plan. If m4-m64 do not go below m1 by at least 4σ, D-0 is FAIL and
+  the program stops as written.
+- **Cost:** about 122 h of 3060, after the S2N GPU chain.
 
-**Cosa la smentirebbe.** Un motivo per credere che la fase 2 erediti la causa della 1a. Ad esempio, un difetto che
-colpisce ogni banca allenata con la ricetta del rung-1 e non il denso. In quel caso perderebbero tutte le banche,
-m1 compreso, e la base della fase 2 non distinguerebbe la capacita dalla ricetta. Il braccio `dense` della fase 2
-(ternario, stessi token) misura proprio questo: se m1 sta sopra `dense` di oltre 2σ, la lettura di D-0 va fatta
-anche contro `dense`, e lo si scrive nel risultato.
+**What would refute it.** A reason to believe that phase 2 inherits the cause of 1a. For example, a defect that hits
+every bank trained with the rung-1 recipe and not the dense model. In that case all the banks would lose, m1 included,
+and the phase 2 baseline would not tell capacity from recipe. The phase 2 `dense` arm (ternary, same tokens) measures
+exactly this: if m1 sits above `dense` by more than 2σ, the D-0 reading must also be done against `dense`, and this is
+written in the result.

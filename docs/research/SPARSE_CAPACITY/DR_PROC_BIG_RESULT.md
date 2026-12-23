@@ -1,81 +1,81 @@
-# D-R: la rubrica di procedure grande, il risultato
+# D-R: the large procedure phone book, the result
 
-2026-12-10. Domanda **D-R** del [piano](PLAN.md). Protocollo: [`DR_PROC_BIG_PROTOCOL.md`](DR_PROC_BIG_PROTOCOL.md)
-(run registrato in `d6e1143`). Numeri: `results/sparse_capacity/dr_e2k_s0/` (`result.json`, `train.jsonl`,
+2026-12-10. Question **D-R** of the [plan](PLAN.md). Protocol: [`DR_PROC_BIG_PROTOCOL.md`](DR_PROC_BIG_PROTOCOL.md)
+(run registered in `d6e1143`). Numbers: `results/sparse_capacity/dr_e2k_s0/` (`result.json`, `train.jsonl`,
 `diag.txt`), `dr_verdict_measurable.txt`, `dr_chain.jsonl`.
 
-**Esito: la sonda NON E MISURABILE.** Dopo e2k s0 il positivo con nome (512 funzioni, ~149 righe allenate per
-funzione) vale 0,000 esatti, contro 0,003 del controllo. La regola di conduzione ha fermato la catena: e2k s1 ed e32k
-non sono partiti. Sono state spese ~50 h di GPU invece di ~195.
+**Outcome: the probe IS NOT MEASURABLE.** After e2k s0 the named positive (512 functions, ~149 trained rows per
+function) is worth 0.000 exact, against 0.003 for the control. The conduct rule stopped the chain: e2k s1 and e32k
+did not start. ~50 h of GPU were spent instead of ~195.
 
-## 1. Cosa e successo
+## 1. What happened
 
-| Lettura finale, e2k s0 | Esatti | Per token |
+| Final reading, e2k s0 | Exact | Per token |
 |---|---|---|
-| Positivo con nome 512, input visti | 0,000 | 0,642 |
-| Positivo con nome 512, input nuovi | 0,000 | 0,642 |
-| Rubriche grandi 2k-32k, input nuovi | 0,000-0,0002 | 0,639-0,642 |
-| Nomi mai visti (controllo) | 0,0002 | 0,641 |
-| Esplicita (σ e π scritte nel nome) | 0,000 | 0,639 |
+| Named positive 512, seen inputs | 0.000 | 0.642 |
+| Named positive 512, new inputs | 0.000 | 0.642 |
+| Large phone books 2k-32k, new inputs | 0.000-0.0002 | 0.639-0.642 |
+| Never-seen names (control) | 0.0002 | 0.641 |
+| Explicit (σ and π written in the name) | 0.000 | 0.639 |
 
-- **Soffitto dell'oracolo:** 1,00 per le rubriche fino a 4.096, poi 0,997, 0,917, 0,580. Le righe allenate bastavano a
-  fissare le risposte.
-- **Il run e sano:**
-  - BPB di validazione 0,9233;
-  - K256 1,00, K2048 0,917, K16384 0,005;
-  - la memoria dei fatti funziona nello stesso run. Per il protocollo questi numeri non si confrontano con la fase 4,
-    perche il flusso e diverso.
-- **Le curve** sono piatte dal passo 2.000 alla fine: esatti 0 e per token ~0,64 a ogni lettura.
-- **Conduzione:** quattro pause, tutte riprese dal checkpoint:
-  - due per le celle di tempo, l'8-12;
-  - due il 9-12, 14:05-14:12 e 14:29-14:53.
+- **Oracle ceiling:** 1.00 for the phone books up to 4,096, then 0.997, 0.917, 0.580. The trained rows were enough to
+  fix the answers.
+- **The run is healthy:**
+  - validation BPB 0.9233;
+  - K256 1.00, K2048 0.917, K16384 0.005;
+  - the memory of facts works in the same run. Per the protocol these numbers are not compared with phase 4,
+    because the stream is different.
+- **The curves** are flat from step 2,000 to the end: exact 0 and per token ~0.64 at every reading.
+- **Conduct:** four pauses, all resumed from the checkpoint:
+  - two for the timing cells, on 8-12;
+  - two on 9-12, 14:05-14:12 and 14:29-14:53.
 
-## 2. Diagnosi (`sc_dr_diag.py`, sul checkpoint finale)
+## 2. Diagnosis (`sc_dr_diag.py`, on the final checkpoint)
 
-La risposta e lunga 10 token: 6 di formato (virgolette, spazi, fine riga) e 4 cifre. Si legge una cifra alla volta,
-con la risposta giusta forzata in ingresso:
+The answer is 10 tokens long: 6 of format (quotes, spaces, end of line) and 4 digits. It is read one digit at a time,
+with the right answer forced in the input:
 
-| e2k s0 | Formato giusto | Cifra giusta, per posizione | Solo π applicata | Solo σ applicata | Copia |
+| e2k s0 | Right format | Right digit, per position | Only π applied | Only σ applied | Copy |
 |---|---|---|---|---|---|
-| Esplicita | 1,000 | 0,096 / 0,088 / 0,094 / 0,109 | 0,054 | 0,059 | 0,059 |
-| Con nome 512, visti | 1,000 | 0,094 / 0,109 / 0,094 / 0,115 | 0,052 | 0,068 | 0,047 |
-| Con nome 512, nuovi | 1,000 | 0,123 / 0,109 / 0,098 / 0,107 | 0,060 | 0,057 | 0,059 |
+| Explicit | 1.000 | 0.096 / 0.088 / 0.094 / 0.109 | 0.054 | 0.059 | 0.059 |
+| Named 512, seen | 1.000 | 0.094 / 0.109 / 0.094 / 0.115 | 0.052 | 0.068 | 0.047 |
+| Named 512, new | 1.000 | 0.123 / 0.109 / 0.098 / 0.107 | 0.060 | 0.057 | 0.059 |
 
-- **Le cifre sono al caso** (1/10) in tutte e tre le letture. Il formato e perfetto: e da li che viene lo 0,64 per
-  token (6/10 + 4/10 × 0,1).
-- **Il modello non ha imparato ne σ ne π,** nemmeno quando sono scritte nella chiamata. Le coppie viste, ~9 volte
-  ciascuna, non sono state memorizzate come fatti. E coerente con K: con ~14 esposizioni K16384 e allo 0,005.
-- **La differenza con la fase 4 sta nella famiglia di procedure.** Nella fase 4 erano composizioni di 1-2 operazioni
-  uniformi sulle cifre (somma, rotazione, inversione, permutazione), e l'esplicita arrivava a 0,924. Qui ogni funzione
-  e una sostituzione arbitraria delle 10 cifre, presa in una permutazione delle posizioni: per ogni cifra servono due
-  indirizzamenti. Il nucleo D256, con 240 M token, non la impara.
+- **The digits are at chance** (1/10) in all three readings. The format is perfect: that is where the 0.64 per
+  token comes from (6/10 + 4/10 × 0.1).
+- **The model learned neither σ nor π,** not even when they are written in the call. The seen pairs, ~9 times
+  each, were not memorized as facts. It is consistent with K: with ~14 exposures K16384 is at 0.005.
+- **The difference from phase 4 lies in the family of procedures.** In phase 4 they were compositions of 1-2 uniform
+  operations on the digits (addition, rotation, reversal, permutation), and the explicit probe reached 0.924. Here each
+  function is an arbitrary substitution of the 10 digits, taken in a permutation of the positions: each digit needs two
+  addressings. The D256 core, with 240 M tokens, does not learn it.
 
-## 3. Cosa dice
+## 3. What it says
 
-- **Su D-R.** Con il nucleo D256 le procedure stanno in due casi:
-  - quelle che il nucleo sa eseguire si condividono fra i nomi e saturano (fase 4: 8,5 bit per nome);
-  - quelle uniche da ~26 bit non si eseguono nemmeno scritte.
-  In tutti e due i casi la banca non e quello che limita. A nucleo D256 D-R resta **non misurabile**: non e chiusa,
-  e non c'e un segnale.
-- **Difetto del design, registrato.** Il soffitto dell'oracolo controllava che le righe contenessero l'informazione,
-  non che il nucleo sapesse eseguire la procedura. Una sola cosa poteva vederlo prima del run: l'esplicita di questa
-  famiglia su un run corto. Il revisore l'aveva segnalata come rischiosa (protocollo §7, obiezione 3), e diventata una
-  lettura. Il positivo con nome ha fatto il suo lavoro e ha fermato la catena al primo braccio.
+- **On D-R.** With the D256 core the procedures fall in two cases:
+  - those the core can execute are shared between the names and saturate (phase 4: 8.5 bits per name);
+  - the unique ~26-bit ones are not executed even when written.
+  In both cases the bank is not what limits. At a D256 core D-R stays **not measurable**: it is not closed,
+  and there is no signal.
+- **Design defect, registered.** The oracle ceiling checked that the rows contained the information, not that the core
+  could execute the procedure. Only one thing could have seen it before the run: the explicit probe of this
+  family on a short run. The reviewer had flagged it as risky (protocol §7, objection 3), it became a
+  reading. The named positive did its job and stopped the chain at the first arm.
 
-## 4. Raccomandazione
+## 4. Recommendation
 
-**Chiudere D-R a nucleo D256 come "non misurabile", senza una terza sonda su questo nucleo.** D-R passa al nucleo piu
-grande, come il piano gia prevede.
-- Ogni sonda nuova a D256 misurerebbe prima di tutto cosa il nucleo sa eseguire, non la capacita della banca.
-- Costerebbe almeno ~50 h di GPU solo per e2k s0.
+**Close D-R at the D256 core as "not measurable", without a third probe on this core.** D-R moves to the larger
+core, as the plan already foresees.
+- Every new probe at D256 would measure first of all what the core can execute, not the capacity of the bank.
+- It would cost at least ~50 h of GPU just for e2k s0.
 
-**Cosa la smentirebbe:** una famiglia di funzioni uniche per nome che il nucleo D256 esegue gia quando sono scritte
-(esplicita sopra 0,5 su un run corto) e che non satura con e2k.
-- **Correzione del 2026-12-10:** la prima versione indicava le composizioni di 3 operazioni della fase 4, con ~15 bit per
-  nome. E sbagliato. Le operazioni della fase 4 sono mappe affini uguali su ogni cifra (40) e permutazioni delle
-  posizioni (24), e le due commutano. Con 3 operazioni ci sono quindi solo 960 funzioni distinte, ~9,9 bit, cioe di
-  nuovo un puntatore condiviso (conto esaustivo: 36, 362 e 960 funzioni con 1, 2 e 3 operazioni).
-- **La famiglia giusta per questa smentita** sono le mappe affini per posizione dopo una permutazione:
-  y[i] = a_i · x[π[i]] + b_i (mod 10), con a_i in {1, 3, 7, 9} e b_i in 0-9. Sono 40^4 × 24 funzioni, ~25,9 bit come
-  σ∘π e K. Usano le stesse operazioni della fase 4 (somma, moltiplicazione, permutazione), ma con un coefficiente
-  diverso per posizione.
+**What would refute it:** a family of functions unique per name that the D256 core already executes when they are
+written (explicit probe above 0.5 on a short run) and that does not saturate with e2k.
+- **Correction of 2026-12-10:** the first version pointed to the 3-operation compositions of phase 4, with ~15 bits per
+  name. That is wrong. The phase 4 operations are affine maps equal on every digit (40) and permutations of the
+  positions (24), and the two commute. With 3 operations there are therefore only 960 distinct functions, ~9.9 bits,
+  that is again a shared pointer (exhaustive count: 36, 362 and 960 functions with 1, 2 and 3 operations).
+- **The right family for this refutation** is the per-position affine maps after a permutation:
+  y[i] = a_i · x[π[i]] + b_i (mod 10), with a_i in {1, 3, 7, 9} and b_i in 0-9. They are 40^4 × 24 functions, ~25.9 bits like
+  σ∘π and K. They use the same operations as phase 4 (addition, multiplication, permutation), but with a different
+  coefficient per position.

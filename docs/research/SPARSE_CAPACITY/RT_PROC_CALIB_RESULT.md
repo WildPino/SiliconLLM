@@ -1,72 +1,71 @@
-# RT: le sonde R allenate, la taratura su m1
+# RT: the trained R probes, the calibration on m1
 
-2026-11-27. Protocollo in bozza: [`RT_PROC_PROTOCOL.md`](RT_PROC_PROTOCOL.md), con la regola di misurabilita
-registrata prima della taratura (commit `c17909e`).
-- Run: `results/sparse_capacity/rt_m1_s0/` (commit `c17909e`) e `rt_m1_s1/` (`2a456d0`). Fra i due sono cambiati
-  solo il kernel della fase 4 e la letteratura: il trainer e le sonde hanno lo stesso SHA-256 nei due CONFIG.
-- Valutazione delle sonde rifatta sui pesi finali con `--rescore`, al commit `3eede7a` (§3); i numeri sono in
+2026-11-27. Draft protocol: [`RT_PROC_PROTOCOL.md`](RT_PROC_PROTOCOL.md), with the measurability rule
+registered before the calibration (commit `c17909e`).
+- Runs: `results/sparse_capacity/rt_m1_s0/` (commit `c17909e`) and `rt_m1_s1/` (`2a456d0`). Between the two only
+  the phase 4 kernel and the literature changed: the trainer and the probes have the same SHA-256 in the two CONFIGs.
+- Evaluation of the probes redone on the final weights with `--rescore`, at commit `3eede7a` (§3); the numbers are in
   `result_rescore.json`.
-- Gli altri otto modelli non sono stati toccati.
+- The other eight models were not touched.
 
-**Esito: P NON MISURABILE su m1.** In tutte e tre le rubriche P sta al livello delle funzioni mai viste. Il modello
-non ha legato nessuna regola al suo nome. Per la regola registrata ci si ferma: niente altri bracci. Una
-raccomandazione e al §4.
+**Outcome: P NOT MEASURABLE on m1.** In all three phone books P is at the level of the never-seen functions. The model
+has bound no rule to its name. By the registered rule, it stops here: no other arms. A recommendation is in §4.
 
-## 1. Numeri (m1, fine della ripresa di 15 M token; s0 / s1)
+## 1. Numbers (m1, end of the 15 M-token continuation; s0 / s1)
 
-| Rubrica P | esposizioni per funzione | esatto | controllo piu forte | token giusti | token giusti, funzioni mai viste |
+| P phone book | exposures per function | exact | strongest control | right tokens | right tokens, never-seen functions |
 |---|---|---|---|---|---|
-| 256 | 91 | 0,010 / 0,006 | 0,055 (regola piu frequente) | 0,599 / 0,581 | 0,598 / 0,580 |
-| 2.048 | 11 | 0,006 / 0,004 | 0,044 | 0,588 / 0,576 | |
-| 16.384 | 1,4 | 0,006 / 0,003 | 0,038 | 0,596 / 0,584 | |
+| 256 | 91 | 0.010 / 0.006 | 0.055 (most frequent rule) | 0.599 / 0.581 | 0.598 / 0.580 |
+| 2,048 | 11 | 0.006 / 0.004 | 0.044 | 0.588 / 0.576 | |
+| 16,384 | 1.4 | 0.006 / 0.003 | 0.038 | 0.596 / 0.584 | |
 
-- **Esatto:** sotto il controllo piu forte in tutte le rubriche, e uguale alle funzioni mai viste (0,006 / 0,002).
-- **Token giusti** (lettura aggiunta al §3): sulle funzioni allenate quanto sulle mai viste, con uno scarto di 0,001.
-  Lo 0,6 sono il formato (virgolette, a capo) e il tiro a indovinare. Della regola, il nome non porta niente.
-- **Curva di P256** (s0, ogni 2 M token): da 0 a 0,006, piatta. Non sta salendo lentamente: non sale.
-- **Il resto regge:** K2048 sale da 0,029 a 0,086 / 0,071. Il BPB del val scende da 1,039 a 1,033 / 1,036 (top-1
-  0,614 / 0,612). La ripresa allena e la rubrica K continua a imparare.
-- **T (lettura),** il legame allenato:
-  - impara la lettura a un salto: d = 1 vale 0,91 / 0,78 con 2 catene e 0,76 / 0,63 con 3, contro il caso 0,50 e
-    0,33;
-  - da d = 2 in su sta al caso: m3 d3 0,33 / 0,32 contro 1/3, m4 d4 0,23 / 0,22 contro 1/4;
-  - le celle fuori distribuzione sono al caso.
+- **Exact:** below the strongest control in all phone books, and equal to the never-seen functions (0.006 / 0.002).
+- **Right tokens** (reading added in §3): on the trained functions as much as on the never-seen ones, with a gap of
+  0.001. The 0.6 is the format (quotes, newline) and guessing. The name carries nothing of the rule.
+- **Curve of P256** (s0, every 2 M tokens): from 0 to 0.006, flat. It is not rising slowly: it does not rise.
+- **The rest holds up:** K2048 rises from 0.029 to 0.086 / 0.071. The val BPB falls from 1.039 to 1.033 / 1.036 (top-1
+  0.614 / 0.612). The continuation trains and the K phone book keeps learning.
+- **T (reading),** the trained binding:
+  - it learns the one-hop reading: d = 1 is 0.91 / 0.78 with 2 chains and 0.76 / 0.63 with 3, against chance 0.50 and
+    0.33;
+  - from d = 2 up it is at chance: m3 d3 0.33 / 0.32 against 1/3, m4 d4 0.23 / 0.22 against 1/4;
+  - the out-of-distribution cells are at chance.
 
-## 2. Cosa dice
+## 2. What it says
 
-- **A m1, in 15 M token, P non si impara affatto.** 91 esposizioni per funzione non bastano a legare una regola a un
-  nome, mentre bastano a K per ricordare un numero (K256 resta a 0,98).
-- **La causa piu probabile e l'esecuzione, non la memoria.** Un fatto di K e una stringa da ricordare. Una regola di
-  P va anche eseguita su un input nuovo: sommare mod 10 per cifra, permutare le posizioni. Se il nucleo non sa
-  eseguire le operazioni, P non puo misurare la memoria delle procedure.
-  - Questa prova non separa le due cose: manca un controllo in cui la regola sia scritta nella chiamata.
-  - Lo stesso vale per T: il nucleo impara un salto, non la catena.
-- **D-R resta aperta.** P cosi com'e non la misura a questa scala.
+- **At m1, in 15 M tokens, P is not learned at all.** 91 exposures per function are not enough to bind a rule to a
+  name, while they are enough for K to remember a number (K256 stays at 0.98).
+- **The most likely cause is execution, not memory.** A K fact is a string to remember. A P rule must also be
+  executed on a new input: add mod 10 per digit, permute the positions. If the core cannot execute the operations,
+  P cannot measure the memory of procedures.
+  - This test does not separate the two things: a control in which the rule is written in the call is missing.
+  - The same holds for T: the core learns one hop, not the chain.
+- **D-R stays open.** P as it is does not measure it at this scale.
 
-## 3. Conduzione
+## 3. Conduct
 
-- **Errore nello scorer di T, trovato e corretto dopo il run.** Nel flusso il letterale e seguito da una riga vuota,
-  e il BPE la fonde in un token solo (`\n\n`). Lo scorer si aspettava `\n`, quindi T valeva 0 per costruzione.
-  - Corretto (`bc8faac`, poi `3eede7a` per una riga di commento rotta): si giudica solo il token del letterale.
-  - Le sonde sono state rivalutate sui pesi finali, controllati con lo SHA-256 del log. L'addestramento non ne e
-    toccato.
-  - P era tokenizzato in modo coerente fra flusso e scorer (controllato): i suoi numeri di esatto sono quelli del run.
-- **Lettura aggiunta dopo il run:** l'accuratezza per token di P. Non decide niente: la regola registrata guarda
-  l'esatto.
-- Due run, nessuna ripresa, nessun valore non finito.
+- **Error in the T scorer, found and fixed after the run.** In the stream the literal is followed by an empty line,
+  and the BPE merges it into a single token (`\n\n`). The scorer expected `\n`, so T was 0 by construction.
+  - Fixed (`bc8faac`, then `3eede7a` for a broken comment line): only the token of the literal is judged.
+  - The probes were re-evaluated on the final weights, checked against the SHA-256 in the log. The training is not
+    affected.
+  - P was tokenized consistently between stream and scorer (checked): its exact numbers are those of the run.
+- **Reading added after the run:** the per-token accuracy of P. It decides nothing: the registered rule looks at
+  the exact score.
+- Two runs, no resume, no non-finite value.
 
-## 4. Raccomandazione
+## 4. Recommendation
 
-**Una seconda taratura su m1 con P separata in esecuzione e memoria, prima di qualsiasi altro braccio.**
-- **Una rubrica "esplicita"** come positivo piantato. La regola sta scritta nella chiamata
-  (`assert rot1_add3("3812") == ...`), con le stesse 36 operazioni. Non c'e niente da ricordare, solo da eseguire.
-  - Deve stare sopra i controlli in m1.
-  - Se non ci sta, il nucleo non sa eseguire le regole e P non puo misurare D-R a questo nucleo.
-- **Rubriche con nome piu piccole e piu esposte:** N = 64, 512 e 4.096, circa 440, 55 e 7 esposizioni.
-- **Il flusso:** 76% codice, 4% K, 12% P con nome, 4% P esplicita, 4% T (resta una lettura).
-- **Taratura:** di nuovo dallo stato della fase 2, sempre solo m1 s0 e s1 (circa 4 h). Regola di misurabilita come
-  quella registrata, sulla rubrica con nome; in piu, la rubrica esplicita sopra i controlli in tutti e due i seed.
+**A second calibration on m1 with P separated into execution and memory, before any other arm.**
+- **An "explicit" phone book** as a planted positive. The rule is written in the call
+  (`assert rot1_add3("3812") == ...`), with the same 36 operations. There is nothing to remember, only to execute.
+  - It must be above the controls in m1.
+  - If it is not, the core cannot execute the rules and P cannot measure D-R at this core.
+- **Smaller and more exposed named phone books:** N = 64, 512 and 4,096, about 440, 55 and 7 exposures.
+- **The stream:** 76% code, 4% K, 12% named P, 4% explicit P, 4% T (it stays a reading).
+- **Calibration:** again from the phase 2 state, still only m1 s0 and s1 (about 4 h). Measurability rule like
+  the registered one, on the named phone book; in addition, the explicit phone book above the controls in both seeds.
 
-**Cosa la smentirebbe:** se anche la rubrica esplicita resta al caso in m1, l'esecuzione e fuori portata per questo
-nucleo con questi token. In quel caso nessuna variante di P misura D-R a questa scala: serve un nucleo piu grande, o
-D-R si chiude come "non misurabile a questa scala".
+**What would refute it:** if the explicit phone book also stays at chance in m1, execution is out of reach for this
+core with these tokens. In that case no variant of P measures D-R at this scale: a larger core is needed, or
+D-R closes as "not measurable at this scale".

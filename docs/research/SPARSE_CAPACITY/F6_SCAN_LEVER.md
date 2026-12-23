@@ -1,48 +1,48 @@
-# F6: la leva dello scan (ricalcolo a blocchi al posto della memoria B·L·2D·N)
+# F6: the scan lever (chunked recompute in place of the B·L·2D·N memory)
 
-2026-12-17. Pagina chiesta con il si del 2026-12-17. Serve alla fase 6: dice quante ore costa la bozza a D512 con
-l'ibrido.
+2026-12-17. Page requested with the go-ahead of 2026-12-17. It serves phase 6: it says how many hours the draft at D512
+costs with the hybrid.
 
-**La leva.** Lo scan di Mamba-1 (`phase55_ssm.SSMBlock`) tiene per il backward gli stati di ogni passo, cioe
-B·L·2D·N valori per strato. La leva (`sc6_cores.m1_forward_chunked`) fa lo stesso ciclo sequenziale a blocchi di
-T = 64 passi, sotto `torch.utils.checkpoint`. Tiene solo lo stato all'inizio di ogni blocco e nel backward ricalcola
-il blocco. La matematica e la stessa:
-- in avanti le uscite sono identiche bit a bit;
-- i gradienti differiscono al massimo di 9,5e-8 relativo, per l'ordine delle somme (selftest di `sc6_cores.py`).
+**The lever.** The Mamba-1 scan (`phase55_ssm.SSMBlock`) keeps the states of every step for the backward, i.e.
+B·L·2D·N values per layer. The lever (`sc6_cores.m1_forward_chunked`) runs the same sequential loop in blocks of
+T = 64 steps, under `torch.utils.checkpoint`. It keeps only the state at the start of each block, and in the backward it
+recomputes the block. The math is the same:
+- in the forward the outputs are identical bit for bit;
+- the gradients differ by at most 9.5e-8 relative, because of the order of the sums (selftest of `sc6_cores.py`).
 
-**Misura** (`sc6_time.py`; 3 passi di riscaldamento e 12 misurati, mediana; passo di 16 x 512 token; RTX 3060 al 97%
-della memoria; PC in uso, carico CPU 1-6%). File: `results/sparse_capacity/f6_cores_time.json` e
-`f6_cores_time_e16k.json`; l'attenzione a parametri pari in `f6_cores_time_attnw.json`.
+**Measurement** (`sc6_time.py`; 3 warmup steps and 12 measured, median; step of 16 x 512 tokens; RTX 3060 at 97%
+of memory; PC in use, CPU load 1-6%). Files: `results/sparse_capacity/f6_cores_time.json` and
+`f6_cores_time_e16k.json`; attention at equal parameters in `f6_cores_time_attnw.json`.
 
-| Configurazione | Oggi: micro-batch, passo, picco GPU | Con la leva: micro-batch, passo, picco GPU | Passo con la leva / oggi |
+| Configuration | Today: micro-batch, step, GPU peak | With the lever: micro-batch, step, GPU peak | Step with the lever / today |
 |---|---|---|---|
-| D256 L8 e2k, banca su GPU (fase 4) | 8 x 2, 5,91 s, 6,8 GB | 16, 4,94 s, 3,6 GB | 0,84 |
-| D512 L12 e2k, banca sull'host | 8 x 2, 17,39 s, 10,8 GB | 16, 18,18 s, 4,1 GB | 1,05 |
-| D512 L12 e16k, banca sull'host | 4 x 4 (8 e 16 OOM), 38,52 s, 7,8 GB | 16, 30,98 s, 6,8 GB | 0,80 |
+| D256 L8 e2k, bank on GPU (phase 4) | 8 x 2, 5.91 s, 6.8 GB | 16, 4.94 s, 3.6 GB | 0.84 |
+| D512 L12 e2k, bank on the host | 8 x 2, 17.39 s, 10.8 GB | 16, 18.18 s, 4.1 GB | 1.05 |
+| D512 L12 e16k, bank on the host | 4 x 4 (8 and 16 OOM), 38.52 s, 7.8 GB | 16, 30.98 s, 6.8 GB | 0.80 |
 
-- La leva toglie la memoria dello scan: a ogni taglia il micro-batch arriva a 16 senza accumulo.
-- Il ricalcolo costa un secondo scan in avanti nel backward. A D512 e2k quel costo supera il risparmio dell'accumulo, e
-  la leva e piu lenta del 5%.
-- A D256 e a e16k la leva vince, rispettivamente del 16% e del 20%.
-- Questa ripartizione fra scan e accumulo e una lettura dei tre numeri, non una misura per parti.
+- The lever removes the memory of the scan: at every size the micro-batch reaches 16 without accumulation.
+- The recompute costs a second forward scan in the backward. At D512 e2k that cost exceeds the saving on accumulation,
+  and the lever is 5% slower.
+- At D256 and at e16k the lever wins, by 16% and 20% respectively.
+- This split between scan and accumulation is a reading of the three numbers, not a measurement by parts.
 
-**Ore della fase 6.** I tre bracci della bozza a D512 (e2k s0, e2k s1, e16k) fanno 240 M token ciascuno, cioe 29.296
-passi.
+**Phase 6 hours.** The three arms of the draft at D512 (e2k s0, e2k s1, e16k) do 240 M tokens each, i.e. 29,296
+steps.
 
-| | e2k (x2) | e16k | Ore |
+| | e2k (x2) | e16k | Hours |
 |---|---|---|---|
-| Ibrido, oggi | 17,39 s | 38,52 s | ~597 |
-| Ibrido, il meglio per braccio (oggi su e2k, la leva su e16k) | 17,39 s | 30,98 s | ~535 |
-| m2h | 9,26 s | 21,65 s | ~327 |
-| attn (13 D/8, parametri pari) | 8,80 s | 21,62 s | ~319 |
+| Hybrid, today | 17.39 s | 38.52 s | ~597 |
+| Hybrid, the best per arm (today on e2k, the lever on e16k) | 17.39 s | 30.98 s | ~535 |
+| m2h | 9.26 s | 21.65 s | ~327 |
+| attn (13 D/8, equal parameters) | 8.80 s | 21.62 s | ~319 |
 
-- **Guadagno della leva sulla bozza:** ~62 h su ~597, cioe il 10%, tutto sul braccio e16k (da ~313 a ~252 h).
-- **Sul confronto dei nuclei a D256** porta il run dell'ibrido da ~48 h a ~40 h di passi.
-- **La leva non cambia l'ordine dei nuclei.** A D512 il passo dell'ibrido resta circa il doppio di quello di m2h
-  (17,4 contro 9,3 s su e2k), perche il limite e il ciclo sequenziale in Python. Lo scan a blocchi T x T e stato provato
-  nell'emendamento 1 del test di meccanismo ed e 10 volte piu lento.
-- **Il 2x si recupera con un nucleo che lo scan non lo fa in sequenza** (SSD di m2h), non con la memoria. E la domanda
-  di [F6_CORES_PROTOCOL](F6_CORES_PROTOCOL.md).
+- **Gain of the lever on the draft:** ~62 h out of ~597, i.e. 10%, all on the e16k arm (from ~313 to ~252 h).
+- **On the comparison of the cores at D256** it brings the run of the hybrid from ~48 h to ~40 h of steps.
+- **The lever does not change the order of the cores.** At D512 the step of the hybrid stays about double that of m2h
+  (17.4 against 9.3 s on e2k), because the limit is the sequential loop in Python. The T x T block scan was tried
+  in amendment 1 of the mechanism test and is 10 times slower.
+- **The 2x is recovered with a core that does not run the scan in sequence** (SSD of m2h), not with memory. It is the
+  question of [F6_CORES_PROTOCOL](F6_CORES_PROTOCOL.md).
 
-**Uso.** La ricetta f6 accende la leva per l'ibrido (`sc6_cores.apply_core`). Alla fase 6 si sceglie per braccio il
-modo piu veloce: e la regola delle ore nel verdetto (`sc6_verdict.phase6_hours`).
+**Use.** The f6 recipe turns the lever on for the hybrid (`sc6_cores.apply_core`). In phase 6 the fastest mode is
+chosen per arm: it is the hours rule in the verdict (`sc6_verdict.phase6_hours`).

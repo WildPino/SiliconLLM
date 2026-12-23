@@ -1,170 +1,173 @@
-# D-R: la rubrica di procedure grande, il protocollo
+# D-R: the large procedure phone book, the protocol
 
-2026-12-07. Domanda **D-R** del [piano](PLAN.md), registrata durante la fase 5 e prima di qualunque run che la usi.
-Codice: `benchmarks/sparse_capacity/sc_proc_big.py` (rubriche, flussi, letture, soffitto dell'oracolo; selftest 15/15).
+2026-12-07. Question **D-R** of the [plan](PLAN.md), registered during phase 5 and before any run that uses it.
+Code: `benchmarks/sparse_capacity/sc_proc_big.py` (phone books, streams, readings, oracle ceiling; selftest 15/15).
 
-**Stato: REGISTRATO** il 2026-12-07, dopo due giri del revisore (§7). Run che la ospita (§5) con via il 2026-12-08:
-e2k s0, e2k s1, e32k, senza e8k; e8k si aggiunge in coda solo se esce un segnale, per la condizione di monotonia.
+**Status: REGISTERED** on 2026-12-07, after two reviewer rounds (§7). Host run (§5) with the go-ahead on 2026-12-08:
+e2k s0, e2k s1, e32k, without e8k; e8k is added at the end of the queue only if a signal comes out, for the
+monotonicity condition.
 
-**Perche.** Nella fase 4 ([`F4_BEYOND_VRAM_RESULT.md`](F4_BEYOND_VRAM_RESULT.md) §3) le rubriche con nome da 64 e 512
-funzioni erano gia sature in e2k (1,000 e 0,998). Erano anche povere: 361 regole condivise, quindi un nome valeva circa
-8,5 bit, un puntatore. La memoria invece discrimina su K16384: e2k 0,006, e8k 0,054, e32k 0,160. A nucleo D256 D-R e
-"non mostrato con sonde sature", non chiuso.
+**Why.** In phase 4 ([`F4_BEYOND_VRAM_RESULT.md`](F4_BEYOND_VRAM_RESULT.md) §3) the named phone books of 64 and 512
+functions were already saturated in e2k (1.000 and 0.998). They were also poor: 361 shared rules, so a name was worth
+about 8.5 bits, a pointer. Memory, instead, discriminates on K16384: e2k 0.006, e8k 0.054, e32k 0.160. At core D256,
+D-R is "not shown with saturated probes", not closed.
 
-**La domanda** (forma di [`RT_PROC_PROTOCOL.md`](RT_PROC_PROTOCOL.md) §1): a nucleo fisso, una banca piu grande tiene
-piu procedure e le applica a input nuovi?
+**The question** (form of [`RT_PROC_PROTOCOL.md`](RT_PROC_PROTOCOL.md) §1): at fixed core, does a larger bank hold
+more procedures and apply them to new inputs?
 
-**Riga sulla tesi.** Qui una procedura e una mappa delle cifre e un ordine delle posizioni, con un nome, da comporre su
-un input mai visto. Un segnale dice che la banca tiene mappe con una chiave che si compongono su input nuovi. Non dice
-niente del ragionamento a piu passi, ne che la banca tenga un algoritmo.
+**Line on the thesis.** Here a procedure is a map of the digits and an order of the positions, with a name, to be
+composed on an input never seen. A signal says that the bank holds maps with a key that compose on new inputs. It says
+nothing about multi-step reasoning, nor that the bank holds an algorithm.
 
-## 1. La sonda
+## 1. The probe
 
-- **Ogni funzione e unica:** una biiezione casuale delle dieci cifre (σ) e una permutazione casuale delle quattro
-  posizioni (π), y[i] = σ[x[π[i]]].
-  - Circa 26,4 bit per funzione, quanto il valore di 8 cifre di una voce K (26,6 bit).
-  - Nessuna regola e condivisa fra due nomi (selftest).
-- **Riga:** `assert f_kqzvw("3 8 1 2") == "8 9 7 1"`. Le cifre sono separate, ogni cifra un token (selftest sul BPE).
-- **Pool e test:**
-  - ogni funzione si allena su un pool fisso di 16 input;
-  - si chiedono 4 input del pool (**visti**) e 4 input mai usati con quella funzione (**nuovi**: la funzione va
-    composta).
-- **Rubriche,** nella quota P del flusso (12%), al posto di P64 e P512:
+- **Every function is unique:** a random bijection of the ten digits (σ) and a random permutation of the four
+  positions (π), y[i] = σ[x[π[i]]].
+  - About 26.4 bits per function, as much as the 8-digit value of a K entry (26.6 bits).
+  - No rule is shared between two names (selftest).
+- **Line:** `assert f_kqzvw("3 8 1 2") == "8 9 7 1"`. The digits are separated, each digit a token (selftest on the BPE).
+- **Pool and test:**
+  - every function is trained on a fixed pool of 16 inputs;
+  - 4 inputs from the pool are asked (**seen**) and 4 inputs never used with that function (**new**: the function
+    must be composed).
+- **Phone books,** in the P share of the stream (12%), in place of P64 and P512:
 
-  | Rubrica | Funzioni | Quota delle righe con nome | Esposizioni per funzione in 240 M token | Soffitto simulato |
+  | Phone book | Functions | Share of the named lines | Exposures per function in 240 M tokens | Simulated ceiling |
   |---|---|---|---|---|
-  | positivo con nome | 512 | 1/12 | ~162 | 1,00 |
-  | grandi | 2.048, 4.096, 8.192, 16.384, 32.768 | 11/60 ciascuna | ~89, 44, 22, 11, 5,6 | 1,00 / 1,00 / 1,00 / 0,97 / 0,70 |
+  | named positive | 512 | 1/12 | ~162 | 1.00 |
+  | large | 2,048, 4,096, 8,192, 16,384, 32,768 | 11/60 each | ~89, 44, 22, 11, 5.6 | 1.00 / 1.00 / 1.00 / 0.97 / 0.70 |
 
-  A confronto, in K della fase 4: K2048 aveva 111 esposizioni (e2k 0,92), K16384 ne aveva 14 (e2k 0,006).
-- **Il soffitto dell'oracolo.** Con poche righe i dati possono non fissare la risposta.
-  - Il trainer registra ogni riga con nome che sta intera in una finestra di allenamento (emendamento del 07-12, §5).
-  - Una domanda nuova conta come **determinata** se tutte le coppie (σ, π) coerenti con quelle righe danno la stessa
-    risposta.
-  - Il soffitto e la quota di domande determinate.
-- **La rubrica esplicita di questa famiglia** (4%), con la regola scritta nella chiamata:
-  `assert sub_6_8_9_7_5_3_0_4_1_2__perm_2_3_0_1("3 8 1 2") == "8 9 7 1"`. E una lettura, non una condizione.
-- **Lettura:**
-  - per rubrica, un campione fisso di 1.024 funzioni;
-  - punteggio: tutti i token della risposta giusti in greedy;
-  - errore standard sulle funzioni (le 4 risposte di una funzione non sono indipendenti);
-  - contesti ricostruiti da un seed fisso, uguali in tutti i bracci (selftest). Il contesto non mostra mai la funzione
-    chiesta.
+  For comparison, in K of phase 4: K2048 had 111 exposures (e2k 0.92), K16384 had 14 (e2k 0.006).
+- **The oracle ceiling.** With few lines the data may not pin down the answer.
+  - The trainer logs every named line that fits whole in a training window (amendment of 07-12, §5).
+  - A new question counts as **determined** if all the (σ, π) pairs consistent with those lines give the same
+    answer.
+  - The ceiling is the share of determined questions.
+- **The explicit phone book of this family** (4%), with the rule written in the call:
+  `assert sub_6_8_9_7_5_3_0_4_1_2__perm_2_3_0_1("3 8 1 2") == "8 9 7 1"`. It is a reading, not a condition.
+- **Reading:**
+  - per phone book, a fixed sample of 1,024 functions;
+  - score: all the tokens of the answer right in greedy;
+  - standard error over the functions (the 4 answers of a function are not independent);
+  - contexts rebuilt from a fixed seed, equal in all arms (selftest). The context never shows the function
+    asked.
 
-## 2. Controlli
+## 2. Controls
 
-- **Copia** dell'input.
-- **Regola cieca al nome:** la migliore fra 64 regole delle funzioni mai viste, applicata a tutte le funzioni
-  testate; esatta e per cifra.
-- **Nomi mai visti** (1.024 funzioni mai allenate), esatti e per token: il pavimento pratico del modello.
-- **Il positivo con nome** (512 funzioni): e la condizione di misurabilita (§4).
+- **Copy** of the input.
+- **Name-blind rule:** the best of 64 rules from the never-seen functions, applied to all the tested functions;
+  exact and per digit.
+- **Never-seen names** (1,024 never-trained functions), exact and per token: the practical floor of the model.
+- **The named positive** (512 functions): it is the measurability condition (§4).
 
-## 3. Quale rubrica decide (scritto prima, deciso solo da e2k e dal flusso)
+## 3. Which phone book decides (written before, decided only by e2k and the stream)
 
-- Si considerano le rubriche grandi che soddisfano due condizioni:
-  - il soffitto dell'oracolo, sul flusso del run, vale almeno 0,8;
-  - e2k (seed 0), sulle domande nuove alle letture finali, sta fra 0,05 e 0,50.
-- Decide quella con e2k piu vicino a 0,25.
-- Le altre sono letture: una che passa non e un segnale, e non salvano una rubrica che decide e fallisce.
-- Se nessuna rubrica soddisfa le due condizioni, la sonda e **non misurabile** in quel run.
+- The large phone books that satisfy two conditions are considered:
+  - the oracle ceiling, on the stream of the run, is at least 0.8;
+  - e2k (seed 0), on the new questions at the final readings, is between 0.05 and 0.50.
+- The one with e2k closest to 0.25 decides.
+- The others are readings: one that passes is not a signal, and they do not save a deciding phone book that fails.
+- If no phone book satisfies the two conditions, the probe is **not measurable** in that run.
 
-## 4. La regola (lettura registrata, non un gate di D-M)
+## 4. The rule (registered reading, not a D-M gate)
 
-**Misurabilita:** il positivo con nome passa in e2k, con un margine di almeno 0,10 e 4 errori standard sul controllo
-piu forte.
+**Measurability:** the named positive passes in e2k, with a margin of at least 0.10 and 4 standard errors over the
+strongest control.
 
-Poi, sulla rubrica che decide, sulle domande nuove, banca grande (e32k nella forma della fase 4) contro banca piccola
-(e2k), stesso router e stesso flusso (seed 0):
-1. la banca grande sta sopra il suo controllo piu forte (il massimo fra copia, regola cieca e nomi mai visti) di
-   almeno 0,10 e di almeno 4 errori standard;
-2. il guadagno sulla piccola vale almeno il piu grande di tre numeri:
-   - 0,05;
-   - 4 errori standard della differenza appaiata per funzione;
-   - 2 volte lo scarto |s0 − s1| fra due seed di e2k sulla stessa rubrica.
-   La differenza fra due run singoli ha deviazione √2 σ, che |s0 − s1| stima: 2 |s0 − s1| e il "2σ" del piano. La
-   stima ha un grado di liberta solo, per questo valgono anche le altre due soglie.
-   Il seed 1 e `--seed 1` del trainer: cambia l'inizializzazione e l'ordine del flusso, come i seed della fase 2. Il
-   soffitto dell'oracolo si calcola per ogni run;
-3. se il run ha una banca intermedia, la serie e monotona (e2k < e8k < e32k). Senza, questa condizione non si legge.
+Then, on the deciding phone book, on the new questions, large bank (e32k in the phase 4 form) against small bank
+(e2k), same router and same stream (seed 0):
+1. the large bank is above its strongest control (the maximum of copy, blind rule and never-seen names) by
+   at least 0.10 and by at least 4 standard errors;
+2. the gain over the small one is at least the largest of three numbers:
+   - 0.05;
+   - 4 standard errors of the paired difference per function;
+   - 2 times the gap |s0 − s1| between two e2k seeds on the same phone book.
+   The difference between two single runs has deviation √2 σ, which |s0 − s1| estimates: 2 |s0 − s1| is the "2σ"
+   of the plan. The estimate has only one degree of freedom, which is why the other two thresholds also apply.
+   Seed 1 is the trainer's `--seed 1`: it changes the initialization and the order of the stream, like the seeds of
+   phase 2. The oracle ceiling is computed for every run;
+3. if the run has an intermediate bank, the series is monotone (e2k < e8k < e32k). Without one, this condition is not
+   read.
 
-**Segnale D-R registrato** se valgono tutte. Senza il secondo seed di e2k la regola non registra un segnale: si
-riportano i numeri come lettura.
+**D-R signal registered** if all hold. Without the second e2k seed the rule does not register a signal: the numbers
+are reported as a reading.
 
-## 5. Il run che la ospita e cosa costa
+## 5. The host run and what it costs
 
-- **Serve un run di allenamento** con almeno la banca piu piccola e la piu grande di una serie, con lo stesso router e
-  gli stessi token, almeno 240 M token, e queste quote: P 12% (questa sonda), esplicita di questa famiglia 4%, K 4%.
-  Serve anche un secondo seed della banca piccola.
-- **Costo:** la sonda non aggiunge run, ma il suo run non e gratis. Se fosse la serie della fase 4 rifatta, sarebbero
-  ~200 h, piu ~56 h per e2k s1. Il run lo decide l'utente; questo protocollo dice solo come leggerlo.
-- **Il flusso cambia il carico sulla banca:** circa 63 k funzioni da ~26 bit. Il BPB, K e il gate su log E di quel run
-  non si confrontano con la fase 4.
-- **Le letture** costano 6 rubriche per 8.192 domande piu i controlli, alla fine; a ogni curva un campione ridotto.
-  Il dry del run che la ospita da i tempi.
+- **A training run is needed** with at least the smallest and the largest bank of a series, with the same router and
+  the same tokens, at least 240 M tokens, and these shares: P 12% (this probe), explicit of this family 4%, K 4%.
+  A second seed of the small bank is also needed.
+- **Cost:** the probe adds no runs, but its run is not free. If it were the phase 4 series redone, it would be
+  ~200 h, plus ~56 h for e2k s1. The user decides the run; this protocol only says how to read it.
+- **The stream changes the load on the bank:** about 63 k functions of ~26 bits. The BPB, K and the gate on log E of
+  that run are not compared with phase 4.
+- **The readings** cost 6 phone books times 8,192 questions plus the controls, at the end; at every curve a reduced
+  sample. The dry run of the host run gives the times.
 
-**Il run, emendamento del 2026-12-07 prima del lancio** (`sc_dr_train.py`, `sc_dr_chain.py`, `sc_dr_verdict.py`):
-- **Bracci e ordine:** e2k s0, e2k s1, e32k s0, con la ricetta, il router e le quote della fase 4. e8k s0 si aggiunge
-  solo se l'utente lo chiede: serve alla condizione 3 di §4, che senza banca intermedia non si legge.
-- **Regola di conduzione:** dopo e2k s0, `sc_dr_verdict.py --measurable-only`.
-  - Se il positivo con nome non passa, o nessuna rubrica grande soddisfa le due condizioni di §3, la catena si ferma.
-    La sonda e non misurabile e i run grandi non partono.
-- **Il soffitto si calcola sulle righe davvero allenate:** il registro del trainer, non il flusso ripetuto, che
-  contava anche le righe tagliate al bordo delle finestre.
-- **Le letture alle curve** (ogni 2.000 passi): le domande nuove sulle prime 128 funzioni del campione fisso di ogni
-  rubrica, e 256 domande dell'esplicita. Alla fine si fanno tutte, viste e nuove, piu K.
-- **Pausa per le celle di tempo della fase 5:**
-  - con il file `PAUSE` il run salva il checkpoint a fine passo ed esce;
-  - la catena aspetta che il file sparisca e riprende dal checkpoint;
-  - la ripresa richiede lo stesso braccio, lo stesso seed e lo stesso hash dei sorgenti dell'allenamento.
+**The run, amendment of 2026-12-07 before the launch** (`sc_dr_train.py`, `sc_dr_chain.py`, `sc_dr_verdict.py`):
+- **Arms and order:** e2k s0, e2k s1, e32k s0, with the recipe, the router and the shares of phase 4. e8k s0 is added
+  only if the user asks for it: it serves condition 3 of §4, which without an intermediate bank is not read.
+- **Conduct rule:** after e2k s0, `sc_dr_verdict.py --measurable-only`.
+  - If the named positive does not pass, or no large phone book satisfies the two conditions of §3, the chain stops.
+    The probe is not measurable and the large runs do not start.
+- **The ceiling is computed on the lines actually trained:** the trainer's log, not the replayed stream, which
+  also counted the lines cut at the edge of the windows.
+- **The readings at the curves** (every 2,000 steps): the new questions on the first 128 functions of the fixed sample
+  of every phone book, and 256 questions of the explicit probe. At the end all of them are done, seen and new, plus K.
+- **Pause for the timing cells of phase 5:**
+  - with the `PAUSE` file the run saves the checkpoint at the end of the step and exits;
+  - the chain waits for the file to disappear and resumes from the checkpoint;
+  - the resume requires the same arm, the same seed and the same hash of the training sources.
 
-## 6. Letture accanto e cosa toglie
+## 6. Side readings and what it removes
 
-- **Visti contro nuovi:**
-  - le domande viste contano solo se la riga e stata emessa almeno una volta (dal flusso ripetuto), e si riportano per
-    numero di emissioni;
-  - dicono quanto la banca tiene come coppie e quanto come mappa.
-- **Le procedure accanto ai fatti:** il guadagno sulle domande nuove, in unita del soffitto, accanto a quello di K
-  sulla rubrica con le esposizioni piu vicine. E un confronto descrittivo: una riga K rivela tutti i suoi bit, una riga
-  P solo una parte.
-- **Un fit su tutte le rubriche:** accuratezza contro il log delle esposizioni, con un termine per braccio. E una
-  lettura.
+- **Seen against new:**
+  - the seen questions count only if the line was emitted at least once (by the replayed stream), and they are
+    reported by number of emissions;
+  - they say how much the bank holds as pairs and how much as a map.
+- **The procedures beside the facts:** the gain on the new questions, in units of the ceiling, beside that of K
+  on the phone book with the closest exposures. It is a descriptive comparison: a K line reveals all its bits, a
+  P line only a part.
+- **A fit over all the phone books:** accuracy against the log of the exposures, with one term per arm. It is a
+  reading.
 
-| Elemento | Qui | Perche |
+| Element | Here | Why |
 |---|---|---|
-| Ragionamento a piu passi | no: una mappa con un nome, composta una volta | E la forma di D-R di RT_PROC §1 |
-| La famiglia delle 361 regole (P della fase 4) | tolta | Un nome valeva un puntatore da ~8,5 bit |
-| Un seed per i bracci grandi | si; due seed solo per e2k | Costo; la soglia usa lo scarto fra i seed di e2k |
-| L'esplicita come condizione | no, lettura | Chiede di indicizzare nel contesto, che la strada con nome non fa |
+| Multi-step reasoning | no: a map with a name, composed once | It is the form of D-R of RT_PROC §1 |
+| The family of the 361 rules (P of phase 4) | removed | A name was worth a pointer of ~8.5 bits |
+| One seed for the large arms | yes; two seeds only for e2k | Cost; the threshold uses the gap between the e2k seeds |
+| The explicit probe as a condition | no, reading | It asks to index into the context, which the named path does not do |
 
-**Predizione:** decide la rubrica da 8.192 o da 16.384; e32k sopra e2k, di quanto e incerto (K16384 sale di 0,15).
+**Prediction:** the phone book of 8,192 or of 16,384 decides; e32k above e2k, by how much is uncertain (K16384 rises
+by 0.15).
 
-## 7. Revisore indipendente (regola 6): obiezioni e risposte
+## 7. Independent reviewer (rule 6): objections and answers
 
-**Primo giro** (2026-12-07, sulla bozza con 361 regole condivise, tre rubriche e l'errore binomiale): dieci obiezioni,
-cinque bloccanti, tutte accolte.
-1. P non separava procedure e fatti: funzioni uniche da ~26 bit, domande viste e nuove.
-2. Il confronto con K non era a informazione pari: ora ~26 bit contro ~27.
-3. L'errore standard era troppo piccolo: SE sulle funzioni, appaiato; soglia sul secondo seed di e2k.
-4. Una rubrica poteva non cadere nella fascia, e il run non era nominato: cinque rubriche a passi di 2, run e costo in
+**First round** (2026-12-07, on the draft with 361 shared rules, three phone books and the binomial error): ten
+objections, five blocking, all accepted.
+1. P did not separate procedures and facts: unique functions of ~26 bits, seen and new questions.
+2. The comparison with K was not at equal information: now ~26 bits against ~27.
+3. The standard error was too small: SE over the functions, paired; threshold on the second e2k seed.
+4. A phone book might not fall in the band, and the run was not named: five phone books in steps of 2, run and cost in
    §5.
-5. "P ≤ esplicita" era falso: tolto.
-6. Mancava un positivo con nome: la rubrica da 512.
-7. Altre rubriche: solo letture.
-8. Controlli per cifra: aggiunti.
-9. Il codice di lettura mancava: scritto, con selftest.
-10. Il "2σ" del piano: nella soglia.
+5. "P ≤ explicit" was false: removed.
+6. A named positive was missing: the 512 phone book.
+7. Other phone books: readings only.
+8. Per-digit controls: added.
+9. The reading code was missing: written, with selftest.
+10. The "2σ" of the plan: in the threshold.
 
-**Secondo giro** (sulla versione con le funzioni uniche): tre obiezioni bloccanti e sette minori, accolte.
-1. **Con poche righe i dati non fissano la risposta,** e un nullo sarebbe falso. Accolta: soffitto dell'oracolo sul
-   flusso ripetuto, fascia solo con soffitto ≥ 0,8 (simulato: 0,97 a 11 righe, 0,70 a 5,6).
-2. **Molte domande "viste" non sono mai state emesse.** Accolta: si contano solo quelle emesse, per numero di
-   emissioni.
-3. **L'esplicita di questa famiglia e una condizione rischiosa** (indicizzare nel contesto). Accolta: diventa una
-   lettura.
-4. Un successo puo essere fatti con chiave che si compongono: la riga sulla tesi lo dice; tolta la frase sul nullo.
-5. Il confronto con K: descrittivo, in unita del soffitto.
-6. La soglia sui seed: spiegata in §4.2, con cosa cambia il seed 1.
-7. L'appaiamento: contesti da un seed fisso, `paired_se`, selftest.
-8. La monotonia: solo con una banca intermedia.
-9. Il controllo cieco ora prende le regole dalle funzioni mai viste; i nomi mai visti per token sono il pavimento.
-10. Il carico del flusso: scritto in §5.
+**Second round** (on the version with the unique functions): three blocking objections and seven minor ones, accepted.
+1. **With few lines the data do not pin down the answer,** and a null would be false. Accepted: oracle ceiling on the
+   replayed stream, band only with ceiling ≥ 0.8 (simulated: 0.97 at 11 lines, 0.70 at 5.6).
+2. **Many "seen" questions were never emitted.** Accepted: only the emitted ones are counted, by number of
+   emissions.
+3. **The explicit probe of this family is a risky condition** (indexing into the context). Accepted: it becomes a
+   reading.
+4. A success can be keyed facts that compose: the line on the thesis says so; the sentence on the null removed.
+5. The comparison with K: descriptive, in units of the ceiling.
+6. The seed threshold: explained in §4.2, with what seed 1 changes.
+7. The pairing: contexts from a fixed seed, `paired_se`, selftest.
+8. Monotonicity: only with an intermediate bank.
+9. The blind control now takes the rules from the never-seen functions; the never-seen names per token are the floor.
+10. The load of the stream: written in §5.

@@ -1,148 +1,149 @@
-# F5: nel motore, il protocollo
+# F5: in the engine, the protocol
 
-2026-12-07. Fase 5 del [piano](PLAN.md), domanda **D-M** (il metodo arriva fino all'inferenza). Prima parte, gia fatta:
-la RAM di e32k ([`F5_RAM_E32K.md`](F5_RAM_E32K.md)).
+2026-12-07. Phase 5 of the [plan](PLAN.md), question **D-M** (the method reaches inference). First part, already done:
+the RAM of e32k ([`F5_RAM_E32K.md`](F5_RAM_E32K.md)).
 
-**Stato: REGISTRATO** il 2026-12-08, prima delle celle di parita su e8k ed e32k e
-prima della cella di tempo (`sc5_time.py`).
+**Status: REGISTERED** on 2026-12-08, before the parity cells on e8k and e32k and
+before the timing cell (`sc5_time.py`).
 
-**Perche.** Le banche della fase 4 sono allenate. Il motore della fase 60 ha la forma fissata nel codice (6 strati,
-32 esperti da 128 con router denso). Le banche di questa pista hanno invece:
-- 8 strati;
-- un router a chiavi prodotto;
-- 2.048-32.768 esperti da 8 neuroni per strato, 128 attivi;
-- x_proj a rango 26.
+**Why.** The banks of phase 4 are trained. The engine of phase 60 has its shape fixed in the code (6 layers, 32 experts
+of 128 with a dense router). The banks of this track instead have:
+- 8 layers;
+- a product-key router;
+- 2,048-32,768 experts of 8 neurons per layer, 128 active;
+- x_proj at rank 26.
 
-Serve un motore nuovo, `benchmarks/sparse_capacity/sc5_engine.c`, che legge la forma dal file.
+A new engine is needed, `benchmarks/sparse_capacity/sc5_engine.c`, which reads the shape from the file.
 
-**Riga sulla tesi.** La tesi vuole modelli con molti piu parametri della RAM attiva, veloci su un PC normale. Questa
-fase misura due cose sul modello vero, non su un kernel:
-- quanto costa un token quando la banca cresce 4 volte a parametri attivi fissi;
-- quanta RAM occupa la banca nel motore (codici a 2 bit piu le scale).
+**Line on the thesis.** The thesis wants models with many more parameters than the active RAM, fast on a normal PC.
+This phase measures two things on the real model, not on a kernel:
+- how much a token costs when the bank grows 4 times at fixed active parameters;
+- how much RAM the bank takes in the engine (2-bit codes plus the scales).
 
-Un PASS non dice niente sulla qualita a scala piu grande, ne sulla velocita con un nucleo piu grande.
+A PASS says nothing about quality at a larger scale, nor about speed with a larger core.
 
-## 1. Cosa si costruisce
+## 1. What is built
 
-- **Il motore** (`sc5_engine.c`), un token alla volta, con lo stato portato avanti:
-  - **Nucleo in fp32,** come nell'allenamento:
-    - scansione SSM e conv causale;
-    - anello SWA da 128;
+- **The engine** (`sc5_engine.c`), one token at a time, with the state carried forward:
+  - **Core in fp32,** as in training:
+    - SSM scan and causal conv;
+    - SWA ring of 128;
     - RMSNorm;
-    - testa.
+    - head.
   - **Router:**
     - q = Wq x;
     - s1 = K1 q1 + b1, s2 = K2 q2 + b2;
-    - top-128 esatto di s1_i + s2_j, fra i top-k1 × top-k2, fuso con un heap;
-    - pesi softmax(scelti) × k. x non e quantizzato.
-  - **Esperti:**
-    - A1 su x;
-    - gate e up come prodotti interi con le righe ternarie impacchettate (4 trit per byte), con il trucco del segno
-      AVX2;
-    - dReLU con il gate, per il peso del router;
-    - A2 per esperto;
-    - down con le scale per (esperto, uscita), tramite una tabella per byte;
-    - le 128 uscite sommate nell'ordine degli slot.
-  - **Determinismo:** i thread dividono solo uscite indipendenti. Ogni somma ha un ordine fisso, quindi i logit non
-    dipendono dal numero di thread.
-- **L'export** (`sc5_export.py`), dal checkpoint finale della fase 4:
-  - codici e scale come `sc2_model.w_q` dei master in fp32;
-  - per e32k conta i byte dei codici diversi da quelli del kernel con cui il run si e allenato.
-- **Il riferimento** (`sc5_parity.py`):
-  - il modello della fase 4 in fp32 sulla GPU, senza autocast e senza TF32;
-  - legge il checkpoint, non il file del motore: un errore di layout nell'export si vede come parita fallita.
+    - exact top-128 of s1_i + s2_j, among the top-k1 × top-k2, merged with a heap;
+    - weights softmax(chosen) × k. x is not quantized.
+  - **Experts:**
+    - A1 on x;
+    - gate and up as integer products with the packed ternary rows (4 trits per byte), with the AVX2 sign
+      trick;
+    - dReLU with the gate, times the router weight;
+    - A2 per expert;
+    - down with the scales per (expert, output), through a per-byte table;
+    - the 128 outputs summed in slot order.
+  - **Determinism:** the threads split only independent outputs. Every sum has a fixed order, so the logits do not
+    depend on the number of threads.
+- **The export** (`sc5_export.py`), from the final checkpoint of phase 4:
+  - codes and scales as `sc2_model.w_q` of the fp32 masters;
+  - for e32k it counts the bytes of the codes that differ from those of the kernel the run was trained with.
+- **The reference** (`sc5_parity.py`):
+  - the phase 4 model in fp32 on the GPU, without autocast and without TF32;
+  - it reads the checkpoint, not the engine file: a layout error in the export shows up as a failed parity.
 
-**Sviluppo su e2k.** Il motore si scrive e si corregge su e2k, che e quindi il braccio di sviluppo. Le celle che
-decidono sono su e8k ed e32k, mai passati nel motore prima della registrazione.
-- Un errore trovato su e2k: l'offset dei token letto a 32 bit (`long` su Windows). I primi due token coincidevano per
-  caso.
-- Dopo la correzione, la parita su e2k passa con le soglie di §3.
+**Development on e2k.** The engine is written and debugged on e2k, which is therefore the development arm. The cells
+that decide are on e8k and e32k, never passed through the engine before the registration.
+- An error found on e2k: the token offset read at 32 bits (`long` on Windows). The first two tokens matched by
+  chance.
+- After the fix, the parity on e2k passes with the thresholds of §3.
 
-## 2. Celle
+## 2. Cells
 
-| Cella | Cosa | Macchina |
+| Cell | What | Machine |
 |---|---|---|
-| P, parita | e8k ed e32k (e2k come lettura). 65.536 posizioni di validazione: 128 finestre da 512, stato azzerato a ogni finestra. Logit del motore a 1 e a 6 thread, del riferimento, del gemello nullo e del controllo piantato | Qualunque (non e un tempo) |
-| T, tempo | e2k, e8k, e32k, a 1 e a 6 thread. 4.096 token di validazione uno alla volta, 5 ripetizioni dopo 64 token di riscaldamento | Libera: il run D-R in pausa |
+| P, parity | e8k and e32k (e2k as a reading). 65,536 validation positions: 128 windows of 512, state reset at every window. Logits of the engine at 1 and at 6 threads, of the reference, of the null twin and of the planted control | Any (it is not a timing) |
+| T, timing | e2k, e8k, e32k, at 1 and at 6 threads. 4,096 validation tokens one at a time, 5 repetitions after 64 warmup tokens | Idle: the D-R run paused |
 
-- **Il gemello nullo:**
-  - e il riferimento con ogni `nn.Linear` sommato in due meta dell'ingresso, cioe un riordino lecito delle somme in
-    fp32;
-  - misura quanto si allontanano due implementazioni corrette in fp32 su questo modello, compresi gli scatti dei
-    quantizzatori A1 e A2 al confine di un arrotondamento.
-- **Il controllo piantato:** il motore con A2 saltato (lo strato nascosto va al down senza quantizzazione). E un errore
-  plausibile, che la parita deve vedere.
+- **The null twin:**
+  - it is the reference with every `nn.Linear` summed in two halves of the input, that is a legitimate reordering of
+    the sums in fp32;
+  - it measures how far two correct fp32 implementations drift apart on this model, including the flips of the A1 and
+    A2 quantizers at the boundary of a rounding.
+- **The planted control:** the engine with A2 skipped (the hidden layer goes to down without quantization). It is a
+  plausible error, which the parity must see.
 
-## 3. Gate
+## 3. Gates
 
-**G-P, parita**, per e8k e per e32k:
-1. Il top-1 del motore diverge da quello del riferimento al massimo su max(3 × quello del gemello nullo; 0,1%) delle
-   posizioni.
-2. |BPB del motore − BPB del riferimento| ≤ max(3 × quello del gemello nullo; 0,00002).
-3. I logit a 1 e a 6 thread sono uguali bit a bit.
+**G-P, parity**, for e8k and for e32k:
+1. The top-1 of the engine diverges from that of the reference on at most max(3 × that of the null twin; 0.1%) of the
+   positions.
+2. |BPB of the engine − BPB of the reference| ≤ max(3 × that of the null twin; 0.00002).
+3. The logits at 1 and at 6 threads are bit-for-bit equal.
 
-- **Controllo banale:** il controllo piantato deve fallire 1 o 2 con le stesse soglie, altrimenti il gate e VOID (non
-  vede un errore noto).
-- Accanto si riporta il top-1 contro il token vero, del motore e del riferimento.
-- **I due pavimenti sono tarati su e2k,** il braccio di sviluppo (`results/sparse_capacity/f5_parity_e2k.json`):
+- **Trivial control:** the planted control must fail 1 or 2 with the same thresholds, otherwise the gate is VOID (it
+  does not see a known error).
+- Beside it the top-1 against the true token is reported, for the engine and for the reference.
+- **The two floors are calibrated on e2k,** the development arm (`results/sparse_capacity/f5_parity_e2k.json`):
 
-  | e2k | Top-1 diverso | ΔBPB |
+  | e2k | Top-1 different | ΔBPB |
   |---|---|---|
-  | Gemello nullo | 0,058% | 0,000008 |
-  | Motore, 1 e 6 thread (uguali bit a bit) | 0,085% | 0,000011 |
-  | Piantato (A2 saltato) | 0,565% | 0,000050 |
-  | Soglia | 0,174% | 0,000023 |
+  | Null twin | 0.058% | 0.000008 |
+  | Engine, 1 and 6 threads (bit-for-bit equal) | 0.085% | 0.000011 |
+  | Planted (A2 skipped) | 0.565% | 0.000050 |
+  | Threshold | 0.174% | 0.000023 |
 
-  - Il piantato fallisce tutti e due i criteri.
-  - Con i pavimenti della bozza (0,2% e 0,001) il criterio sul BPB non lo vedeva.
+  - The planted control fails both criteria.
+  - With the floors of the draft (0.2% and 0.001) the BPB criterion did not see it.
 
-**G-T, il costo di un token non dipende dalla banca**, a 1 thread:
-- la mediana dei tok/s di e32k e almeno 0,8 di quella di e8k;
-- anche il caso peggiore (il minimo di e32k sul massimo di e8k) sta sopra 0,75.
-- Lo stesso rapporto a 6 thread e una lettura.
-- **Controllo banale:** e2k contro se stesso in due serie da 5, cioe la dispersione del rapporto.
+**G-T, the cost of a token does not depend on the bank**, at 1 thread:
+- the median tok/s of e32k is at least 0.8 of that of e8k;
+- the worst case too (the minimum of e32k over the maximum of e8k) stays above 0.75.
+- The same ratio at 6 threads is a reading.
+- **Trivial control:** e2k against itself in two series of 5, that is the dispersion of the ratio.
 
-**D-M, fase 5: PASS se G-P e G-T passano.**
+**D-M, phase 5: PASS if G-P and G-T pass.**
 
-**Letture:**
-- tok/s assoluti per braccio e per thread;
-- RAM residente del motore contro la dimensione del file: codici, scale e nucleo;
-- BPB del motore contro il BPB di validazione della fase 4, che era in bf16;
-- byte dei codici diversi fra l'export e il kernel per e32k.
+**Readings:**
+- absolute tok/s per arm and per thread;
+- resident RAM of the engine against the file size: codes, scales and core;
+- BPB of the engine against the phase 4 validation BPB, which was in bf16;
+- bytes of the codes that differ between the export and the kernel for e32k.
 
-## 4. Cosa toglie al design
+## 4. What it removes from the design
 
-| Elemento | Qui | Perche |
+| Element | Here | Why |
 |---|---|---|
-| Prefill a blocchi, batch | no: un token alla volta | E il caso d'uso di un PC; il prefill non cambia il costo della banca per token |
-| Exp veloce (polinomio, E3.5 della fase 60) | no: `expf` di libm | Prima la correttezza; si aggiunge solo con la sua parita |
-| Riuso degli esperti fra token, speculazione | no | Fuori da questa fase |
-| Nucleo ternario | no: il nucleo e in fp32, come nell'allenamento | Il design quantizza solo la banca |
-| AVX-512, VNNI | no: AVX2 e FMA | Portabilita sulla classe x86-64-v3; il 3600X e il pavimento |
-| Generazione campionata | no: token di validazione forzati | Stesso costo per token, ed e confrontabile con il riferimento |
+| Block prefill, batch | no: one token at a time | It is the use case of a PC; prefill does not change the cost of the bank per token |
+| Fast exp (polynomial, E3.5 of phase 60) | no: `expf` from libm | Correctness first; it is added only with its parity |
+| Reuse of experts across tokens, speculation | no | Outside this phase |
+| Ternary core | no: the core is in fp32, as in training | The design quantizes only the bank |
+| AVX-512, VNNI | no: AVX2 and FMA | Portability across the x86-64-v3 class; the 3600X is the floor |
+| Sampled generation | no: forced validation tokens | Same cost per token, and it is comparable with the reference |
 
-## 5. Letteratura e modi noti di fallire
+## 5. Literature and known failure modes
 
-- **Chiavi prodotto** (Lample et al. 2019, arXiv 1907.05242, §3.1): il top-k sul prodotto cartesiano e esatto fra i
-  top-k delle due meta. Il motore lo usa come l'allenamento, senza approssimazioni.
-  - Modo noto di fallire: un top-k approssimato cambia gli esperti. Qui l'heap e esatto, e la parita lo controlla.
-- **Prodotti ternari su CPU** (T-MAC, bitnet.cpp, gia citati in [`LITERATURE.md`](LITERATURE.md)): tabelle per byte e
-  trucco del segno sono noti.
-  - Modo noto di fallire: un accumulatore che trabocca. Qui |x| ≤ 63, con somme in int16 a coppie e int32 dopo.
-- **Quantizzatori al confine:** un riordino delle somme in fp32 cambia un arrotondamento e fa scattare un'attivazione
-  A1 o A2. Per questo la soglia di parita si misura sul gemello nullo e non e zero.
+- **Product keys** (Lample et al. 2019, arXiv 1907.05242, §3.1): the top-k over the Cartesian product is exact among
+  the top-k of the two halves. The engine uses it as training does, without approximations.
+  - Known failure mode: an approximate top-k changes the experts. Here the heap is exact, and the parity checks it.
+- **Ternary products on CPU** (T-MAC, bitnet.cpp, already cited in [`LITERATURE.md`](LITERATURE.md)): per-byte tables
+  and the sign trick are known.
+  - Known failure mode: an accumulator that overflows. Here |x| ≤ 63, with sums in int16 in pairs and int32 after.
+- **Quantizers at the boundary:** a reordering of the sums in fp32 changes a rounding and flips an A1 or A2
+  activation. That is why the parity threshold is measured on the null twin and is not zero.
 
-## 6. Predizioni e conduzione
+## 6. Predictions and conduct
 
-- **Predizioni:**
-  - G-P passa per tutti e due i bracci;
-  - G-T fra 0,85 e 1,0. La banca di e32k (~690 MB) non entra nella cache come quella di e8k (~170 MB), ma per token
-    si leggono ~200 KB per strato in tutti e due;
-  - tok/s a 1 thread fra 60 e 200.
-- **Ordine:**
-  1. export di e8k ed e32k e riferimenti, sulla GPU (minuti, anche a run D-R in corso, perche non e un tempo);
-  2. dump del motore e verdetto di parita;
-  3. la cella T, con il run D-R in pausa (file `PAUSE`), una prenotazione e la macchina scarica;
-  4. via la pausa.
-- **Revisore** (regola 6): non richiesto, perche nessuna cella spende piu di 10 h di GPU e le metriche sono quelle
-  delle fasi 60-63 (parita contro un riferimento, tok/s con la dispersione).
+- **Predictions:**
+  - G-P passes for both arms;
+  - G-T between 0.85 and 1.0. The bank of e32k (~690 MB) does not fit in the cache like that of e8k (~170 MB), but per
+    token ~200 KB per layer are read in both;
+  - tok/s at 1 thread between 60 and 200.
+- **Order:**
+  1. export of e8k and e32k and the references, on the GPU (minutes, even with the D-R run going, because it is not a
+     timing);
+  2. dump of the engine and parity verdict;
+  3. the T cell, with the D-R run paused (`PAUSE` file), a booking and the machine idle;
+  4. the pause removed.
+- **Reviewer** (rule 6): not required, because no cell spends more than 10 h of GPU and the metrics are those of
+  phases 60-63 (parity against a reference, tok/s with the dispersion).

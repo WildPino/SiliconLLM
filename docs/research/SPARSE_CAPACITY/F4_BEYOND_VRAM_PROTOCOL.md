@@ -1,243 +1,243 @@
-# F4: oltre la VRAM, il protocollo
+# F4: beyond the VRAM, the protocol
 
-2026-11-28. Fase 4 del [piano](PLAN.md), domanda **D-M** e gate di fase su log E. Codice in
-`benchmarks/sparse_capacity/`: `sc4_model.py` (router e calcolo sparso), `sc4_host.py` (banca sull'host),
-`csrc/adamw_tern.c` e `sc4_adamw.py` (il kernel), `sc4_train.py` (il trainer). Il verdetto lo calcola
-`sc4_verdict.py` con le regole del §4, scritte qui prima dei run.
+2026-11-28. Phase 4 of the [plan](PLAN.md), question **D-M** and phase gate on log E. Code in
+`benchmarks/sparse_capacity/`: `sc4_model.py` (router and sparse computation), `sc4_host.py` (bank on the host),
+`csrc/adamw_tern.c` and `sc4_adamw.py` (the kernel), `sc4_train.py` (the trainer). The verdict is computed by
+`sc4_verdict.py` with the rules of §4, written here before the runs.
 
-**Stato: REGISTRATO** il 2026-11-28, dopo il revisore (§9). I numeri di §5 sono stime contese: la cella di ritmo a
-macchina libera e il primo passo dei run.
+**Status: REGISTERED** on 2026-11-28, after the reviewer (§9). The numbers of §5 are contended estimates: the pace cell
+on an idle machine is the first step of the runs.
 
-**Le domande.**
-- **D-M:** su questo PC si puo allenare una banca di micro-esperti che non entra nella GPU, con la stessa matematica
-  dell'addestramento solo-GPU, a un ritmo utilizzabile?
-- **Gate di fase:** la banca piu grande abbassa ancora il BPB, a parita di router e di token?
+**The questions.**
+- **D-M:** on this PC, can a bank of micro-experts that does not fit in the GPU be trained, with the same math as
+  GPU-only training, at a usable pace?
+- **Phase gate:** does the bigger bank still lower the BPB, at equal router and tokens?
 
-**Riga sulla tesi.** La banca e di 1,61 G parametri: 25,8 GB sull'host, contando i master, i due momenti di AdamW e
-il gradiente. Un PASS di D-M e il risultato minimo del piano (§2): un metodo misurato che allena oltre la VRAM, entro
-il rumore del solo-GPU e ad almeno meta del suo ritmo. Il costo sull'host cresce linearmente con la banca (§5), quindi
-dice anche quanto costerebbe a 40 GB. Non dice niente sul ragionamento (D-R, §6).
+**Line on the thesis.** The bank has 1.61 G parameters: 25.8 GB on the host, counting the masters, the two AdamW
+moments and the gradient. A PASS of D-M is the minimum result of the plan (§2): a measured method that trains beyond the
+VRAM, within the noise of GPU-only and at least at half its pace. The cost on the host grows linearly with the bank
+(§5), so it also tells how much it would cost at 40 GB. It says nothing about reasoning (D-R, §6).
 
-## 1. Cosa si allena
+## 1. What is trained
 
-| Braccio | E per strato | Banca (8 strati) | Master e AdamW | Micro-batch | Token | Token per esperto |
+| Arm | E per layer | Bank (8 layers) | Master and AdamW | Micro-batch | Tokens | Tokens per expert |
 |---|---|---|---|---|---|---|
-| e2k | 2.048 | 101 M | GPU | 16 | 240 M | 15,0 M |
-| e8k | 8.192 | 403 M | GPU | 8, accumulo 2 | 240 M | 3,75 M |
-| e32k | 32.768 | 1.611 M | host | 16 | 240 M | 0,94 M |
-| e2k-h | 2.048 | 101 M | host | 16 | i primi 32,8 M di e2k (4.000 passi) | (equivalenza, G0) |
+| e2k | 2,048 | 101 M | GPU | 16 | 240 M | 15.0 M |
+| e8k | 8,192 | 403 M | GPU | 8, accumulation 2 | 240 M | 3.75 M |
+| e32k | 32,768 | 1,611 M | host | 16 | 240 M | 0.94 M |
+| e2k-h | 2,048 | 101 M | host | 16 | the first 32.8 M of e2k (4,000 steps) | (equivalence, G0) |
 
-- **Uguale per tutti i bracci:**
-  - il nucleo della fase 2 (rung-1 S0: D256, N96, H8, L8, SWA allo strato 5);
-  - esperti h8, k = 128 attivi, hidden attivo 1.024;
-  - pesi ternari e attivazioni del motore come nella fase 2 (F2 §3);
-  - la ricetta della fase 2: AdamW (0,9, 0,95), weight decay 0,1, lr 3e-3, 200 passi di warmup e coseno fino al 10%
-    su 29.296 passi, clip 1;
-  - seed 0 e stessi batch.
-- **Il router a chiavi prodotto** (§7):
-  - q = Wq x con dk = 128; due insiemi di sottochiavi, n1 × n2 = E;
-  - top-k esatto, softmax sui k scelti per k (la formula del gating della fase 2);
-  - la perdita di bilanciamento della fase 2, calcolata esatta (peso 0,01).
-- **Il calcolo degli esperti** usa solo le coppie (token, esperto) scelte, raggruppate per esperto: e la matematica
-  della fase 2 (§3).
-- **Il flusso dei dati:** 80% codice, 4% K, 12% P con nome (rubriche da 64 e 512), 4% rubrica esplicita; cifre
-  separate da spazi. Sono letture (§6).
-- **Il metodo (e32k, e2k-h):**
-  - master fp32, gradiente e momenti di AdamW nella RAM dell'host;
-  - il kernel fuso fa AdamW (con il coefficiente del clip) e ricalcola i ternari impacchettati: uguale bit a bit ad
-    AdamW di torch, codici uguali a `w_q`;
-  - alla GPU vanno i codici a 2 bit e le scale per riga (0,43 byte per peso) una volta a passo; restano li per il
-    forward e il backward;
-  - il backward manda alla RAM, strato per strato, il gradiente straight-through g/s in fp32, con la sua norma per il
+- **Same for all arms:**
+  - the phase 2 core (rung-1 S0: D256, N96, H8, L8, SWA at layer 5);
+  - experts h8, k = 128 active, active hidden 1,024;
+  - ternary weights and engine activations as in phase 2 (F2 §3);
+  - the phase 2 recipe: AdamW (0.9, 0.95), weight decay 0.1, lr 3e-3, 200 warmup steps and cosine down to 10%
+    over 29,296 steps, clip 1;
+  - seed 0 and same batches.
+- **The product-key router** (§7):
+  - q = Wq x with dk = 128; two sets of subkeys, n1 × n2 = E;
+  - exact top-k, softmax over the k chosen, times k (the gating formula of phase 2);
+  - the phase 2 balance loss, computed exactly (weight 0.01).
+- **The expert computation** uses only the chosen (token, expert) pairs, grouped by expert: it is the math
+  of phase 2 (§3).
+- **The data stream:** 80% code, 4% K, 12% named P (phone books of 64 and 512), 4% explicit phone book; digits
+  separated by spaces. They are readings (§6).
+- **The method (e32k, e2k-h):**
+  - fp32 master, gradient and AdamW moments in the host RAM;
+  - the fused kernel does AdamW (with the clip coefficient) and recomputes the packed ternaries: bit-identical to
+    torch's AdamW, codes equal to `w_q`;
+  - the 2-bit codes and the per-row scales (0.43 bytes per weight) go to the GPU once per step; they stay there for the
+    forward and the backward;
+  - the backward sends to RAM, layer by layer, the straight-through gradient g/s in fp32, with its norm for the
     clip;
-  - l'aggiornamento dell'host gira strato per strato in un thread: lo strato l arriva sulla GPU mentre il forward del
-    passo dopo lavora sugli strati prima di l. Stesse operazioni nello stesso ordine (§3).
+  - the host update runs layer by layer in a thread: layer l arrives on the GPU while the forward of the
+    next step works on the layers before l. Same operations in the same order (§3).
 
-## 2. Perche quattro bracci
+## 2. Why four arms
 
-- **Il gate su log E si legge a parita di router e di token** (PLAN, fase 4). e2k ed e8k entrano nella GPU con lo
-  stesso router e gli stessi token di e32k: tre punti a passi di 4 volte, come nella fase 2. Con due punti si vede solo
-  una differenza, non la saturazione.
-- **e2k-h** e il metodo a una taglia che entra anche nella GPU: e2k-h contro e2k misura l'equivalenza su 4.000 passi
-  (G0), con il codice di e32k.
-- e2k ed e8k sono anche il riferimento solo-GPU del ritmo (G1).
+- **The gate on log E is read at equal router and tokens** (PLAN, phase 4). e2k and e8k fit in the GPU with the
+  same router and the same tokens as e32k: three points at steps of 4 times, as in phase 2. With two points one sees
+  only a difference, not the saturation.
+- **e2k-h** is the method at a size that also fits in the GPU: e2k-h against e2k measures the equivalence over 4,000
+  steps (G0), with the code of e32k.
+- e2k and e8k are also the GPU-only reference for the pace (G1).
 
-## 3. Controlli fatti prima della registrazione
+## 3. Checks done before registration
 
-| Controllo | Esito |
+| Check | Outcome |
 |---|---|
-| Kernel: AdamW fuso con il coefficiente del clip, contro clip e AdamW fused di torch | uguale bit a bit; 20/20 |
-| Router: top-k a chiavi prodotto contro il top-k su tutti gli E (E = 128, 2.048, 32.768) | identico |
-| Router: pesi e perdita di bilanciamento contro le formule della fase 2 sulla softmax piena | ≤ 3e-7 relativo |
-| Calcolo sparso contro quello denso della fase 2: somme intere di gate e up | uguali bit a bit |
-| Lo stesso: forward, gradienti di x e dei pesi | ≤ 4e-7 relativo |
-| Determinismo: due forward e backward, router compreso | uguali bit a bit; 29/29 |
-| Host contro solo-GPU dallo stesso init, gli stessi batch e lr 3e-3 dal primo passo: E = 2.048; clip forzato (0,05); E = 32.768 sullo strato 0 | §3.1 |
-| Aggiornamento in pipeline contro quello sincrono, 30 passi; ripresa da stato salvato | uguali bit a bit (perdite, master, momenti, nucleo) |
-| Dry a dimensioni vere (e32k): picco GPU; checkpoint da 18 GB salvato e riletto, master e momenti compresi | 10,1 GB; 2 min, identico |
+| Kernel: AdamW fused with the clip coefficient, against torch's clip and fused AdamW | bit-identical; 20/20 |
+| Router: product-key top-k against the top-k over all E (E = 128, 2,048, 32,768) | identical |
+| Router: weights and balance loss against the phase 2 formulas on the full softmax | ≤ 3e-7 relative |
+| Sparse computation against the dense one of phase 2: integer sums of gate and up | bit-identical |
+| The same: forward, gradients of x and of the weights | ≤ 4e-7 relative |
+| Determinism: two forwards and backwards, router included | bit-identical; 29/29 |
+| Host against GPU-only from the same init, the same batches and lr 3e-3 from the first step: E = 2,048; forced clip (0.05); E = 32,768 on layer 0 | §3.1 |
+| Pipelined update against the synchronous one, 30 steps; resume from saved state | bit-identical (losses, masters, moments, core) |
+| Dry at true sizes (e32k): GPU peak; 18 GB checkpoint saved and reread, masters and moments included | 10.1 GB; 2 min, identical |
 
-**3.1. L'equivalenza a 20 passi.** Le due strade differiscono solo per gli arrotondamenti: la scala per riga del kernel
-somma |w| in un altro ordine rispetto a torch (fino a 2,7e-7 relativo), e AdamW gira sulla CPU invece che su CUDA.
-- Il metro e un gemello nullo: la strada solo-GPU con tutte le scale moltiplicate per (1 + 2,4e-7).
-- Regola: l'host resta entro 3 volte lo scostamento del gemello nullo, sulla perdita e sulla norma del gradiente; un
-  negativo piantato (uno strato dell'host mai aggiornato) sta fuori di almeno 10 volte.
-- **Esiti** (`--equiv`, 13/13), scostamento massimo della perdita:
+**3.1. The 20-step equivalence.** The two paths differ only in rounding: the kernel's per-row scale
+sums |w| in a different order from torch (up to 2.7e-7 relative), and AdamW runs on the CPU instead of on CUDA.
+- The meter is a null twin: the GPU-only path with all the scales multiplied by (1 + 2.4e-7).
+- Rule: the host stays within 3 times the deviation of the null twin, on the loss and on the gradient norm; a
+  planted negative (a host layer never updated) lies outside by at least 10 times.
+- **Outcomes** (`--equiv`, 13/13), maximum deviation of the loss:
 
-  | Caso | Passi | Gemello nullo | Host | Negativo piantato (primi 6 passi) |
+  | Case | Steps | Null twin | Host | Planted negative (first 6 steps) |
   |---|---|---|---|---|
-  | E = 2.048, lr 3e-3 | 20 | 7,4e-3 | 7,3e-3 | 2,7e-2 (host 9,6e-4) |
-  | E = 2.048, clip 0,05 (coefficiente ≤ 0,09 a ogni passo) | 12 | 2,6e-3 | 1,4e-3 | 2,7e-2 (host 3,9e-4) |
-  | E = 32.768 sullo strato 0 | 10 | 8,8e-4 | 1,1e-3 | 1,6e-1 (host 1,1e-3) |
+  | E = 2,048, lr 3e-3 | 20 | 7.4e-3 | 7.3e-3 | 2.7e-2 (host 9.6e-4) |
+  | E = 2,048, clip 0.05 (coefficient ≤ 0.09 at every step) | 12 | 2.6e-3 | 1.4e-3 | 2.7e-2 (host 3.9e-4) |
+  | E = 32,768 on layer 0 | 10 | 8.8e-4 | 1.1e-3 | 1.6e-1 (host 1.1e-3) |
 
-  Le norme del gradiente stanno entro 0,1-0,4 volte la soglia. Al passo 0 (solo il forward) l'host si scosta di
-  3,1e-5 contro 9,5e-7 del nullo, ma i codici sono identici: il nullo cambia tutte le scale dello stesso fattore, che
-  la quantizzazione A2 (per massimo) assorbe. Con un ulp diverso riga per riga, come nel kernel, il nullo da 1,1e-5. Il
-  nullo uniforme e quindi il metro piu severo.
-- **Correzione della regola, dichiarata.** Nella prima prova a lr 3e-3 il negativo piantato si leggeva sul massimo dei
-  20 passi. Anche il gemello nullo deriva di 7,3e-3 (l'host di 7,3e-3, il piantato di 2,7e-2): a quel lr
-  l'arrotondamento cresce in fretta. Un aggiornamento saltato si vede invece subito, quindi il negativo piantato si
-  legge sui primi 6 passi. La regola sull'host (entro 3 volte il nullo su tutti i passi) non cambia.
-- La fase 3 aveva gia mostrato l'equivalenza della banca in streaming su 7.324 passi (ΔBPB −0,0005), ma con un altro
-  codice; per questo c'e G0.
+  The gradient norms stay within 0.1-0.4 times the threshold. At step 0 (forward only) the host deviates by
+  3.1e-5 against 9.5e-7 for the null, but the codes are identical: the null changes all the scales by the same factor,
+  which the A2 quantization (by maximum) absorbs. With a different ulp row by row, as in the kernel, the null gives
+  1.1e-5. The uniform null is therefore the stricter meter.
+- **Correction of the rule, declared.** In the first test at lr 3e-3 the planted negative was read on the maximum of
+  the 20 steps. The null twin too drifts by 7.3e-3 (the host by 7.3e-3, the planted one by 2.7e-2): at that lr
+  rounding grows fast. A skipped update instead shows at once, so the planted negative is read on the first 6 steps.
+  The rule on the host (within 3 times the null on all steps) does not change.
+- Phase 3 had already shown the equivalence of the streaming bank over 7,324 steps (ΔBPB −0.0005), but with different
+  code; that is why there is G0.
 
-## 4. Gate (registrati prima dei run)
+## 4. Gates (registered before the runs)
 
-- **G0, equivalenza lunga.** e2k-h contro e2k, stesso seed, programma e batch: il BPB delle curve ai passi 2.000 e
-  4.000 differisce al massimo di 0,010, la tolleranza delle curve della fase 3.
-- **G1, ritmo.** Token/s di e32k diviso per i token/s del piu veloce fra e2k ed e8k: almeno 0,5.
-  - Si misura nella cella di ritmo (`sc4_train.py --time`): 200 passi dopo 20 di riscaldamento, i batch fatti dentro
-    il cronometro come nel run, macchina libera, codice registrato. Il file riporta il carico della CPU e gli altri
-    processi Python.
-  - **Accanto, letture:** il ritmo contro m1 della fase 2, misurato nella stessa cella; il costo dell'host esposto (il
-    passo di e32k meno lo stesso passo con l'aggiornamento dell'host saltato); il ritmo a meta run, da un checkpoint e
-    dalle finestre del run (§9, obiezioni 1 e 5).
-  - **Lettura del ritmo proiettato** (aggiunta il 2026-11-28, prima dei run): il ritmo se il calcolo sparso costasse
-    quanto il banco denso di m1. E il passo di m1, piu quanto il routing sparso aggiunge alla scansione del router di
-    m1, piu il costo dell'host esposto, a confronto con m1. Serve a sapere quanto pesera l'host quando il calcolo
-    sparso avra un kernel suo.
-    - Il routing sparso (router a chiavi prodotto, perdita di bilanciamento e raggruppamento per esperto) contro la
-      scansione di m1 si misura nella cella `--time-parts`. Forward, backward e il forward di nuovo (checkpointing),
-      per strato, alle forme del run. Dry: 82 ms contro 3,5 ms per strato, cioe 0,63 s a passo.
-    - Si riporta anche il limite con tutto l'aggiornamento dell'host esposto: con un forward piu corto la pipeline
-      nasconde meno.
-  - La cella gira prima dei run lunghi: se G1 fallisce, i run non partono.
-- **D-M PASS = G0 e G1.** Conduzione: G0 si legge dopo e2k; se fallisce, e32k ed e8k non partono e si scrive il
-  risultato.
-- **G2, log E (gate di fase).** Sul val della fase 2 (2 M token):
-  - il BPB scende in modo monotono, e2k > e8k > e32k;
-  - l'ultimo passo, BPB(e8k) − BPB(e32k), vale almeno 0,005, il pavimento σ della fase 2 (R1);
-  - controllo banale: lo stesso guadagno sulla meta B del val, alla temperatura scelta sulla meta A, almeno 0,005;
-  - accanto, la top-1 e l'uso degli esperti.
-  - **Cosa puo dire un seed solo.** Con σ fra i seed di 0,0019 (fase 2), la differenza fra due bracci ha σ ≈ 0,0027.
-    Con guadagno vero zero, G2 passa per caso circa 3 volte su 100. Con guadagno vero 0,005 passa una volta su due,
-    con 0,010 quasi sempre (97%).
-- **Se G2 fallisce, la lettura delle curve decide la raccomandazione (registrata).** Si confronta il distacco
-  e8k − e32k nelle curve a fine run e al passo 14.000:
-  - se e cresciuto di almeno 0,002, si raccomandano piu token;
-  - altrimenti il guadagno si chiude a questo nucleo.
-- **Regole di arresto (run VOID, nessun verdetto su G2):**
-  - un valore non finito;
-  - un picco: dal passo 2.000, la media della perdita su 500 passi supera di 0,10 la migliore media precedente;
-  - una banca morta: a una curva dal passo 2.000, exp(entropia del carico)/E sotto 0,5 in uno strato (misurato su
-    262 k token di val; m64 della fase 2 aveva 0,91).
-  - **Rimedio registrato:** dopo un picco o una banca morta si rilancia con la BatchNorm sulla query (il rimedio di
-    PKM, §7), senza altri cambi.
-- **Predizioni:**
-  - G0 PASS, entro 0,005;
-  - G1 PASS, con un ritmo fra 0,6 e 0,8 contro e2k. Contro m1, fra 0,35 e 0,45;
-  - G2 incerto. Nella fase 2, m16 → m64 (gli stessi token per esperto di e8k → e32k) ha guadagnato 0,004, ma il
-    distacco cresceva ancora a fine run, e qui il nucleo vede 4 volte i token. Stima 0,003-0,012. Non e una predizione
-    contro lo scopo: con un FAIL cambia la decisione sulla fase 5 (piu token, o la chiusura del guadagno a questo
-    nucleo).
+- **G0, long equivalence.** e2k-h against e2k, same seed, schedule and batches: the BPB of the curves at steps 2,000
+  and 4,000 differs by at most 0.010, the tolerance of the phase 3 curves.
+- **G1, pace.** Tokens/s of e32k divided by the tokens/s of the faster of e2k and e8k: at least 0.5.
+  - It is measured in the pace cell (`sc4_train.py --time`): 200 steps after 20 of warm-up, the batches made inside
+    the stopwatch as in the run, idle machine, registered code. The file reports the CPU load and the other
+    Python processes.
+  - **Beside it, readings:** the pace against m1 of phase 2, measured in the same cell; the exposed host cost (the
+    e32k step minus the same step with the host update skipped); the pace at mid-run, from a checkpoint and
+    from the windows of the run (§9, objections 1 and 5).
+  - **Reading of the projected pace** (added on 2026-11-28, before the runs): the pace if the sparse computation cost
+    as much as the dense bank of m1. It is the m1 step, plus what the sparse routing adds to the router scan of
+    m1, plus the exposed host cost, compared with m1. It serves to know how much the host will weigh when the sparse
+    computation has a kernel of its own.
+    - The sparse routing (product-key router, balance loss and grouping by expert) against the
+      m1 scan is measured in the `--time-parts` cell. Forward, backward and the forward again (checkpointing),
+      per layer, at the shapes of the run. Dry: 82 ms against 3.5 ms per layer, i.e. 0.63 s per step.
+    - The bound with the whole host update exposed is also reported: with a shorter forward the pipeline
+      hides less.
+  - The cell runs before the long runs: if G1 fails, the runs do not start.
+- **D-M PASS = G0 and G1.** Conduct: G0 is read after e2k; if it fails, e32k and e8k do not start and the
+  result is written.
+- **G2, log E (phase gate).** On the phase 2 val (2 M tokens):
+  - the BPB falls monotonically, e2k > e8k > e32k;
+  - the last step, BPB(e8k) − BPB(e32k), is at least 0.005, the σ floor of phase 2 (R1);
+  - trivial control: the same gain on half B of the val, at the temperature chosen on half A, at least 0.005;
+  - beside it, the top-1 and the use of the experts.
+  - **What a single seed can say.** With σ across seeds of 0.0019 (phase 2), the difference between two arms has
+    σ ≈ 0.0027. With a true gain of zero, G2 passes by chance about 3 times in 100. With a true gain of 0.005 it passes
+    once in two, with 0.010 almost always (97%).
+- **If G2 fails, the reading of the curves decides the recommendation (registered).** The gap
+  e8k − e32k is compared in the curves at the end of the run and at step 14,000:
+  - if it has grown by at least 0.002, more tokens are recommended;
+  - otherwise the gain closes at this core.
+- **Stop rules (run VOID, no verdict on G2):**
+  - a non-finite value;
+  - a spike: from step 2,000, the mean loss over 500 steps exceeds the best previous mean by 0.10;
+  - a dead bank: at a curve from step 2,000, exp(entropy of the load)/E below 0.5 in a layer (measured on
+    262 k val tokens; m64 of phase 2 had 0.91).
+  - **Registered remedy:** after a spike or a dead bank the run is relaunched with BatchNorm on the query (the PKM
+    remedy, §7), with no other changes.
+- **Predictions:**
+  - G0 PASS, within 0.005;
+  - G1 PASS, with a pace between 0.6 and 0.8 against e2k. Against m1, between 0.35 and 0.45;
+  - G2 uncertain. In phase 2, m16 → m64 (the same tokens per expert as e8k → e32k) gained 0.004, but the
+    gap was still growing at the end of the run, and here the core sees 4 times the tokens. Estimate 0.003-0.012. It is
+    not a prediction against the purpose: with a FAIL the decision on phase 5 changes (more tokens, or the closing of
+    the gain at this core).
 
-## 5. Costi
+## 5. Costs
 
-- **Stime dalla cella di ritmo in dry, contese** (sulla CPU girava un altro lavoro, carico 54-85%):
+- **Estimates from the dry pace cell, contended** (another job was running on the CPU, load 54-85%):
 
-  | Braccio | Passo | Token/s | Note |
+  | Arm | Step | Tokens/s | Notes |
   |---|---|---|---|
-  | m1 (fase 2) | 3,32 s | 2.470 | riferimento denso, E = 128 |
-  | e2k | 6,10-6,75 s | 1.214-1.343 | picco GPU 11,0 GB |
-  | e8k | ~9,5 s | ~860 | dal dry; picco 10,8 GB |
-  | e32k | 9,15 s (min 8,01, max 9,25) | 895 | picco 10,1 GB; aggiornamento dell'host 2,47 s, nascosto in parte dalla pipeline (senza pipeline: 11,4 s). Misura con la CPU al 5-14% |
+  | m1 (phase 2) | 3.32 s | 2,470 | dense reference, E = 128 |
+  | e2k | 6.10-6.75 s | 1,214-1,343 | GPU peak 11.0 GB |
+  | e8k | ~9.5 s | ~860 | from the dry; peak 10.8 GB |
+  | e32k | 9.15 s (min 8.01, max 9.25) | 895 | peak 10.1 GB; host update 2.47 s, partly hidden by the pipeline (without pipeline: 11.4 s). Measured with the CPU at 5-14% |
 
-  - Dove va il tempo in piu di e2k su m1: il calcolo sparso costa 142 ms per strato (forward e backward) contro 20 ms
-    del banco denso di m1. E limitato dalla memoria: ogni coppia porta con se il vettore del suo token, e i tensori
-    per coppia sono di 1 M × 256 (circa 1 GB ciascuno).
-  - AdamW dell'host a macchina libera: 1,31 ns per parametro (`a58aa5b`), 2,1 s a passo. Cresce linearmente con la banca.
-- **Il budget**, da queste misure contese, che sono un tetto: circa 50 h per e2k, 77 per e8k, 75 per e32k e 7 per
-  e2k-h. Si aggiungono 15 curve da circa 7 minuti per braccio e i checkpoint (e32k: 18 GB, 2 minuti ogni 3 ore). In
-  tutto **~220 h di GPU**, circa 9 giorni. La cella di ritmo a macchina libera dara i numeri veri.
-- **RAM dell'host per e32k:** 25,8 GB (6,4 GB di gradiente in memoria bloccata).
-- **Ordine** (`sc4_chain.py`): le celle di ritmo (m1, e2k, e8k, e32k, e32k senza host) e la cella del routing a
-  macchina libera; il verdetto del ritmo; poi e2k-h, e2k, il verdetto di G0, e32k, e8k. I run lunghi non sono benchmark: possono convivere con lavori sulla
-  CPU, a costo di allungarsi.
+  - Where the extra time of e2k over m1 goes: the sparse computation costs 142 ms per layer (forward and backward)
+    against 20 ms for the dense bank of m1. It is memory-bound: each pair carries the vector of its token with it, and
+    the per-pair tensors are 1 M × 256 (about 1 GB each).
+  - Host AdamW on an idle machine: 1.31 ns per parameter (`a58aa5b`), 2.1 s per step. It grows linearly with the bank.
+- **The budget**, from these contended measurements, which are a ceiling: about 50 h for e2k, 77 for e8k, 75 for e32k
+  and 7 for e2k-h. Add 15 curves of about 7 minutes per arm and the checkpoints (e32k: 18 GB, 2 minutes every 3 hours).
+  In all **~220 h of GPU**, about 9 days. The pace cell on an idle machine will give the true numbers.
+- **Host RAM for e32k:** 25.8 GB (6.4 GB of gradient in pinned memory).
+- **Order** (`sc4_chain.py`): the pace cells (m1, e2k, e8k, e32k, e32k without host) and the routing cell on an
+  idle machine; the pace verdict; then e2k-h, e2k, the G0 verdict, e32k, e8k. The long runs are not benchmarks: they can
+  coexist with jobs on the CPU, at the cost of getting longer.
 
-## 6. Letture (non gate)
+## 6. Readings (not gates)
 
-- P62, K, P con nome (64 e 512), rubrica esplicita, uso degli esperti e KL dall'uniforme, norma del gradiente, curve
-  ogni 2.000 passi (BPB, uso e sonde), tempi del metodo e token/s per finestra.
-- **Ripiego per D-R** (PLAN, fase 4): la regola della rubrica esplicita (margine di almeno 0,10 e 4 errori standard
-  sul controllo piu forte) si applica al run di e32k. Se non passa, dopo la fase 4 si apre una fase D-R con un nucleo
-  piu grande.
-- **Se l'esplicita passa in e32k, la regola su P con nome** (registrata il 2026-11-28, prima dei run; lettura, non gate
-  di D-M):
-  - per ciascuna rubrica con nome (64 e 512), sulle letture finali;
-  - P di e32k sta sopra il suo controllo piu forte (il massimo fra copia, regola piu frequente e funzioni mai viste)
-    di almeno 0,10 e di almeno 4 errori standard binomiali;
-  - e P di e32k sta sopra P di e2k di almeno 0,05 e di almeno 4 errori standard della differenza,
-    √(p₁(1−p₁)/n + p₂(1−p₂)/n). Con n = 256 (P64) servono circa 0,16, con n = 2.048 (P512) circa 0,06;
-  - **segnale D-R registrato** se le due condizioni valgono in almeno una rubrica. Si riportano tutte e due le
-    rubriche ed e8k accanto. Se l'esplicita non passa, la regola non si legge.
+- P62, K, named P (64 and 512), explicit phone book, use of the experts and KL from uniform, gradient norm, curves
+  every 2,000 steps (BPB, use and probes), method times and tokens/s per window.
+- **Fallback for D-R** (PLAN, phase 4): the rule of the explicit phone book (margin of at least 0.10 and 4 standard
+  errors over the strongest control) applies to the e32k run. If it does not pass, after phase 4 a D-R phase opens with
+  a larger core.
+- **If the explicit probe passes in e32k, the rule on named P** (registered on 2026-11-28, before the runs; reading, not
+  a gate of D-M):
+  - for each named phone book (64 and 512), on the final readings;
+  - P of e32k lies above its strongest control (the maximum of copy, most frequent rule and never-seen functions)
+    by at least 0.10 and by at least 4 binomial standard errors;
+  - and P of e32k lies above P of e2k by at least 0.05 and by at least 4 standard errors of the difference,
+    √(p₁(1−p₁)/n + p₂(1−p₂)/n). With n = 256 (P64) about 0.16 is needed, with n = 2,048 (P512) about 0.06;
+  - **D-R signal registered** if both conditions hold in at least one phone book. Both phone books are reported, with
+    e8k beside them. If the explicit probe does not pass, the rule is not read.
 
-## 7. Letteratura e modi noti di fallire
+## 7. Literature and known failure modes
 
-In [`LITERATURE.md`](LITERATURE.md), aggiunte del 2026-11-27 e del 2026-11-28.
-- **Chiavi prodotto** (PKM, arXiv 1907.05242; PEER, arXiv 2407.04153; Memory Layers at Scale, arXiv 2412.09764). La
-  ricerca e esatta (PKM sez. 3.1).
-  - **Uso delle chiavi che crolla** con memorie grandi. In PKM senza BatchNorm l'uso e 98,97% a 65k chiavi e 25,8% a
-    1M (tab. 2). Qui E = 32.768, c'e la perdita di bilanciamento della fase 2 e c'e la regola della banca morta (§4).
-  - **Instabilita** con memorie grandi su nuclei piccoli (Memory Layers sez. 3.1.4, che usa la qk-norm "when needed"):
-    regola del picco (§4).
-- **Pesi quantizzati nel trasferimento:** il precedente piu vicino e il float8 all-gather di FSDP2. Qui la matematica
-  non cambia (aggiunte del 2026-11-27).
+In [`LITERATURE.md`](LITERATURE.md), additions of 2026-11-27 and 2026-11-28.
+- **Product keys** (PKM, arXiv 1907.05242; PEER, arXiv 2407.04153; Memory Layers at Scale, arXiv 2412.09764). The
+  search is exact (PKM sec. 3.1).
+  - **Key usage that collapses** with large memories. In PKM without BatchNorm the usage is 98.97% at 65k keys and
+    25.8% at 1M (tab. 2). Here E = 32,768, there is the phase 2 balance loss and there is the dead-bank rule (§4).
+  - **Instability** with large memories on small cores (Memory Layers sec. 3.1.4, which uses the qk-norm "when
+    needed"): spike rule (§4).
+- **Quantized weights in the transfer:** the closest precedent is the float8 all-gather of FSDP2. Here the math
+  does not change (additions of 2026-11-27).
 
-## 8. Cosa toglie al design
+## 8. What it removes from the design
 
-| Elemento | Qui | Perche |
+| Element | Here | Why |
 |---|---|---|
-| Molti piu token per esperto della fase 2 (PLAN) | e32k ne ha 0,94 M, quanti m64 nella fase 2; e8k 3,75 M; e2k 15 M | I 20 GB fissano E; quattro volte m64 a e32k vorrebbe 960 M token, 4 volte questo budget. Alla scala della tesi la domanda resta aperta: le curve dicono se il distacco cresce ancora (§4) |
-| Il ritmo contro il passo di m1 (proposto alla fine della fase 3) | m1 e una lettura; G1 usa lo stesso codice sulla GPU | Nella fase 3 m1 e il braccio in streaming erano lo stesso modello. Qui no: una banca di 32 k esperti chiede un calcolo sparso su qualsiasi GPU (in denso costerebbe da 16 a 256 volte i FLOP). Quel costo e del modello, non del metodo. Contro m1 il ritmo si riporta, con il costo dell'host esposto (§9, obiezione 1) |
-| Un kernel fuso di raccolta e GEMM per il calcolo sparso (come ScatterMoE o MegaBlocks, non letti) | calcolo sparso in PyTorch | Su questa macchina non ci sono ne Triton ne nvcc. `torch.sparse` non serve: SpMM non e deterministico, SDDMM e lento (48 ms per strato) |
-| Un gemello solo-GPU di e32k | non esiste: non entra | Equivalenza a 2.048 su 4.000 passi (G0) e a 32.768 su uno strato (§3) |
-| Due seed per braccio | un seed | Costo: e8k s1 costerebbe ~77 h. σ dalla fase 2; potere statistico dichiarato in §4 |
-| Teste multiple, BatchNorm sulla query, qk-norm (PKM, PEER, Memory Layers) | una testa, top-128, perdita di bilanciamento | Tiene la formula del gating della fase 2; la BatchNorm e il rimedio registrato (§4) |
-| lr piu alto per i valori (PKM) | lr unico | La ricetta della fase 2 |
-| La sonda T (legame) nel flusso | tolta | Le letture scelte sono K, esplicita e P con nome |
-| Gradiente in bf16 sul bus, Adagrad per riga | no | Cambiano la matematica; solo se G1 non basta |
-| Stesso micro-batch per tutti | e8k a 8 con accumulo 2 | A 16 il picco e 15,5 GB su 12. La cross-entropy media e la stessa; la perdita di bilanciamento si calcola su ogni mezzo batch (peso 0,01) |
+| Many more tokens per expert than phase 2 (PLAN) | e32k has 0.94 M, as many as m64 in phase 2; e8k 3.75 M; e2k 15 M | The 20 GB fix E; four times m64 at e32k would want 960 M tokens, 4 times this budget. At the scale of the thesis the question remains open: the curves tell whether the gap is still growing (§4) |
+| The pace against the m1 step (proposed at the end of phase 3) | m1 is a reading; G1 uses the same code on the GPU | In phase 3 m1 and the streaming arm were the same model. Not here: a bank of 32 k experts requires a sparse computation on any GPU (dense, it would cost 16 to 256 times the FLOPs). That cost belongs to the model, not to the method. The pace against m1 is reported, with the exposed host cost (§9, objection 1) |
+| A fused gather and GEMM kernel for the sparse computation (like ScatterMoE or MegaBlocks, not read) | sparse computation in PyTorch | On this machine there is neither Triton nor nvcc. `torch.sparse` does not help: SpMM is not deterministic, SDDMM is slow (48 ms per layer) |
+| A GPU-only twin of e32k | does not exist: it does not fit | Equivalence at 2,048 over 4,000 steps (G0) and at 32,768 on one layer (§3) |
+| Two seeds per arm | one seed | Cost: e8k s1 would cost ~77 h. σ from phase 2; statistical power declared in §4 |
+| Multiple heads, BatchNorm on the query, qk-norm (PKM, PEER, Memory Layers) | one head, top-128, balance loss | Keeps the gating formula of phase 2; BatchNorm is the registered remedy (§4) |
+| Higher lr for the values (PKM) | single lr | The phase 2 recipe |
+| The T probe (binding) in the stream | removed | The chosen readings are K, explicit and named P |
+| Gradient in bf16 on the bus, per-row Adagrad | no | They change the math; only if G1 is not enough |
+| Same micro-batch for all | e8k at 8 with accumulation 2 | At 16 the peak is 15.5 GB out of 12. The mean cross-entropy is the same; the balance loss is computed on each half batch (weight 0.01) |
 
-## 9. Revisore indipendente (regola 6): obiezioni e risposte
+## 9. Independent reviewer (rule 6): objections and answers
 
-Revisione del 2026-11-28, sul protocollo, sul piano e sul codice.
-1. **Il riferimento di G1 era cambiato senza dirlo** (la fase 3 aveva proposto m1; contro m1 la stima e 0,34).
-   Accolta in parte: il cambio e dichiarato in §8 con il motivo. Il ritmo contro m1 si misura nella stessa cella e si
-   riporta; si riporta anche il costo dell'host esposto, cosi un denominatore lento non nasconde l'host. Il profilo
-   del calcolo sparso e in §5.
-2. **D-M non aveva un gate di qualita per questo codice** (la fase 3 provava un altro codice, 20 passi sono pochi).
-   Accolta: G0, e2k-h contro e2k su 4.000 passi (~7 h); D-M = G0 e G1.
-3. **G2 non decide la saturazione con un seed; il ramo FAIL non aveva una regola.** Accolta in parte: verdetto
-   separato (D-M non dipende da G2), potere statistico dichiarato, regola numerica sulle curve. Il secondo seed non si
-   aggiunge (costo, §8).
-4. **L'equivalenza a 20 passi era debole** (lr basso, clip mai attivo, niente norme, pipeline provata su un passo).
-   Accolta: lr 3e-3 dal primo passo, clip forzato, norme del gradiente, E = 32.768 su uno strato, pipeline contro
-   sincrono su 30 passi (§3).
-5. **La cella di ritmo non e il run** (batch fatti prima del cronometro, solo il warmup, nessuna dispersione).
-   Accolta: batch dentro il cronometro, min, mediana e max del passo, carico della CPU; il ritmo a meta run e dalle
-   finestre del run e una lettura.
-6. **Il router a chiavi prodotto non e il router della fase 2, e i suoi modi di fallire erano solo letture.** Accolta:
-   regole di arresto per la banca morta e per i picchi, con un rimedio registrato. "Gating identico" corretto in "la
-   formula del gating della fase 2".
-7. **Minori.** Perdita di bilanciamento con l'accumulo: dichiarata in §8. Il verdetto controlla registrazione, push e
-   passi completati. Le letture ripartono da flussi nuovi a ogni curva, quindi non dipendono da una ripresa. Il
-   conteggio dell'uso in addestramento conta due volte (checkpointing): l'uso si legge solo in eval.
+Review of 2026-11-28, on the protocol, on the plan and on the code.
+1. **The G1 reference had changed without saying so** (phase 3 had proposed m1; against m1 the estimate is 0.34).
+   Partly accepted: the change is declared in §8 with the reason. The pace against m1 is measured in the same cell and
+   reported; the exposed host cost is also reported, so that a slow denominator does not hide the host. The profile
+   of the sparse computation is in §5.
+2. **D-M had no quality gate for this code** (phase 3 tested different code, 20 steps are few).
+   Accepted: G0, e2k-h against e2k over 4,000 steps (~7 h); D-M = G0 and G1.
+3. **G2 does not decide the saturation with one seed; the FAIL branch had no rule.** Partly accepted: separate
+   verdict (D-M does not depend on G2), statistical power declared, numerical rule on the curves. The second seed is
+   not added (cost, §8).
+4. **The 20-step equivalence was weak** (low lr, clip never active, no norms, pipeline tested on one step).
+   Accepted: lr 3e-3 from the first step, forced clip, gradient norms, E = 32,768 on one layer, pipeline against
+   synchronous over 30 steps (§3).
+5. **The pace cell is not the run** (batches made before the stopwatch, only the warmup, no dispersion).
+   Accepted: batches inside the stopwatch, min, median and max of the step, CPU load; the pace at mid-run and from
+   the windows of the run is a reading.
+6. **The product-key router is not the phase 2 router, and its failure modes were only readings.** Accepted:
+   stop rules for the dead bank and for the spikes, with a registered remedy. "Identical gating" corrected to "the
+   gating formula of phase 2".
+7. **Minor.** Balance loss with accumulation: declared in §8. The verdict checks registration, push and
+   completed steps. The readings restart from fresh streams at every curve, so they do not depend on a resume. The
+   count of the use in training counts twice (checkpointing): the use is read only in eval.

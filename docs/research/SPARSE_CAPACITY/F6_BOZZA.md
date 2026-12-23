@@ -1,133 +1,135 @@
-# F6: nucleo piu grande con D-R dall'inizio, la bozza
+# F6: larger core with D-R from the start, the draft
 
-2026-12-10. **Stato: BOZZA.** Via dato il 2026-12-10 ai passi 1 e 2 di §4 (cella di taglia e taratura). Il run lungo resta da
-approvare dopo il protocollo. Le fasi 0-5 del [piano](PLAN.md) sono
-finite: D-0 e D-M PASS, D-R non misurabile a nucleo D256 ([`DR_PROC_BIG_RESULT.md`](DR_PROC_BIG_RESULT.md)).
+2026-12-10. **Status: DRAFT.** Go-ahead given on 2026-12-10 for steps 1 and 2 of §4 (size cell and calibration). The long run is still to
+be approved after the protocol. Phases 0-5 of the [plan](PLAN.md) are
+finished: D-0 and D-M PASS, D-R not measurable at core D256 ([`DR_PROC_BIG_RESULT.md`](DR_PROC_BIG_RESULT.md)).
 
-**Perche.** A D256 le procedure che il nucleo sa eseguire saturano, e quelle uniche non si eseguono. La banca invece
-discrimina sulla memoria (K16384: e2k 0,005, e32k 0,160). D-R chiede se la banca aiuta anche le procedure: serve un
-nucleo che le sappia eseguire.
+**Why.** At D256 the procedures that the core can execute saturate, and the unique ones are not executed. The bank
+instead discriminates on memory (K16384: e2k 0.005, e32k 0.160). D-R asks whether the bank also helps procedures: it
+needs a core that can execute them.
 
-**Riga sulla tesi.** Un nucleo da ~20 M resta lontano dal 100B. Un PASS direbbe che, con un nucleo che sa eseguire le
-procedure, la capacita della banca compra procedure e non solo fatti. Un FAIL con l'esplicita che passa direbbe che
-la banca, a questa scala, tiene solo fatti.
+**Line on the thesis.** A ~20 M core stays far from the 100B. A PASS would say that, with a core that can execute the
+procedures, the capacity of the bank buys procedures and not only facts. A FAIL with the explicit probe passing would
+say that the bank, at this scale, holds only facts.
 
-## 1. Taglia
+## 1. Size
 
-Vincoli della macchina:
-- **RAM:** stato della banca sull'host ≤ ~40 GB. La fase 4 usava 16 byte per parametro (25,8 GB per 1,61 G), quindi
-  ≤ ~2,5 G parametri. Il residente misurato era ~1,25 volte lo stato (F5_RAM_E32K).
-- **GPU (12 GB):** nucleo e Adam (16 byte per parametro), codici a 2 bit della banca, attivazioni con il checkpointing
-  gia attivo. Con la micro-batch che entra, piu passi di accumulo.
+Constraints of the machine:
+- **RAM:** state of the bank on the host ≤ ~40 GB. Phase 4 used 16 bytes per parameter (25.8 GB for 1.61 G), hence
+  ≤ ~2.5 G parameters. The measured resident memory was ~1.25 times the state (F5_RAM_E32K).
+- **GPU (12 GB):** core and Adam (16 bytes per parameter), 2-bit codes of the bank, activations with the checkpointing
+  already on. With the micro-batch that fits, plus accumulation steps.
 
-Parametri contati con il codice del modello (`sc2_model.Student`, attivo = 4D, esperti da 8):
+Parameters counted with the code of the model (`sc2_model.Student`, active = 4D, experts of 8):
 
-| Nucleo | Nucleo senza MLP | Banca per 1k esperti | Banca grande (≤ 2,5 G) | Banca piccola (1/8) |
+| Core | Core without MLP | Bank per 1k experts | Large bank (≤ 2.5 G) | Small bank (1/8) |
 |---|---|---|---|---|
-| D256 L8 (fasi 2-5) | 4,6 M | 49 M | e32k 1,61 G | e2k (1/16) |
-| D384 L10 | 11,2 M | 92 M | e24k 2,2 G | e3k |
-| **D512 L12** | **22,2 M** | **147 M** | **e16k 2,36 G (37,7 GB)** | **e2k 0,29 G** |
-| D768 L16 | 62,0 M | 295 M | e8k 2,36 G | e1k |
+| D256 L8 (phases 2-5) | 4.6 M | 49 M | e32k 1.61 G | e2k (1/16) |
+| D384 L10 | 11.2 M | 92 M | e24k 2.2 G | e3k |
+| **D512 L12** | **22.2 M** | **147 M** | **e16k 2.36 G (37.7 GB)** | **e2k 0.29 G** |
+| D768 L16 | 62.0 M | 295 M | e8k 2.36 G | e1k |
 
-- **Proposta: D512 L12,** circa 5 volte il nucleo attuale, con e2k contro e16k. Il rapporto e 8 e non 16, perche la
-  RAM non basta. D768 lascia una banca di soli 8k esperti; D384 e il ripiego se D512 e troppo lento.
-- **Tutte e due le banche sull'host,** cosi i due bracci fanno la stessa strada di codice (nella fase 4 e2k era sulla
+- **Proposal: D512 L12,** about 5 times the current core, with e2k against e16k. The ratio is 8 and not 16, because the
+  RAM is not enough. D768 leaves a bank of only 8k experts; D384 is the fallback if D512 is too slow.
+- **Both banks on the host,** so the two arms take the same code path (in phase 4 e2k was on the
   GPU).
-- **Gli esperti attivi passano da 128 a 256** (attivo = 4D). Il router a chiavi prodotto resta quello della fase 4.
+- **The active experts go from 128 to 256** (active = 4D). The product-key router stays the one of phase 4.
 
-## 2. Token e ore
+## 2. Tokens and hours
 
-- **240 M token per braccio,** come la fase 4. Le esposizioni di K e delle rubriche restano quelle gia tarate. Per un
-  nucleo da 22 M sono ~11 token per parametro: il nucleo e sotto-allenato, ma D-R confronta bracci con gli stessi
-  token.
-- **Bracci:** e2k s0, e2k s1 (il secondo seed che la regola D-R chiede), e16k s0. e8k solo con un segnale.
-- **Ore misurate dalla cella di taglia** (2026-12-10, `results/sparse_capacity/f6_size.json`; banche sull'host,
-  allocatore limitato alla memoria fisica, PC in uso con carico 1-16%):
+- **240 M tokens per arm,** as in phase 4. The exposures of K and of the phone books stay the ones already calibrated.
+  For a 22 M core that is ~11 tokens per parameter: the core is under-trained, but D-R compares arms with the same
+  tokens.
+- **Arms:** e2k s0, e2k s1 (the second seed that the D-R rule asks for), e16k s0. e8k only with a signal.
+- **Hours measured by the size cell** (2026-12-10, `results/sparse_capacity/f6_size.json`; banks on the host,
+  allocator limited to physical memory, PC in use with load 1-16%):
 
-  | Nucleo | Banca | Micro-batch che entra | tok/s | Ore per 240 M token | RAM privata dell'host |
+  | Core | Bank | Micro-batch that fits | tok/s | Hours per 240 M tokens | Private RAM of the host |
   |---|---|---|---|---|---|
-  | D384 L10 | e2k | 4 (16 e 8 OOM) | 562 | 119 | 18 GB |
-  | D384 L10 | e16k (1,51 G) | 4 | 291 | 229 | 45 GB |
+  | D384 L10 | e2k | 4 (16 and 8 OOM) | 562 | 119 | 18 GB |
+  | D384 L10 | e16k (1.51 G) | 4 | 291 | 229 | 45 GB |
   | D512 L12 | e2k | 4 | 358 | 186 | 19 GB |
-  | D512 L12 | e16k (2,42 G) | 4 | 189 | 353 | 55 GB |
+  | D512 L12 | e16k (2.42 G) | 4 | 189 | 353 | 55 GB |
   | D768 L16 | e1k | 2 (16, 8, 4 OOM) | 134 | 498 | 22 GB |
-  | D768 L16 | e8k (2,42 G) | nessuna, nemmeno 2 | - | - | 63 GB |
+  | D768 L16 | e8k (2.42 G) | none, not even 2 | - | - | 63 GB |
 
-  - **Tre bracci** (banca piccola s0 e s1, banca grande): D384 ~466 h (~19 giorni), D512 ~725 h (~30 giorni). D768 non
-    entra con la banca grande.
-  - **Il limite della VRAM e soprattutto lo scan dell'SSM, non la banca** (correzione del 2026-12-11).
-    - Lo scan tiene in fp32 tensori da B · L · 2D · N (N = 96) per strato.
-    - Misura: il nucleo denso D256 L8 senza banca, a 8.192 token per micro-batch, arriva a 10,1 GB di picco; lo stesso
-      nucleo con sola attenzione a 0,86 GB (`results/sparse_capacity/attn_mech/time.json`).
-    - La banca aggiunge un buffer transitorio da N · k · D in fp32, che cresce con D² (~4 GB per strato a D512 con 16
-      sequenze).
-    - La prima versione di questa bozza dava tutto il limite alla banca: era sbagliato.
-  - **Il costo dell'host e per passo, non per token.** Con passi da 2.048 token l'aggiornamento della banca grande si
-    paga quattro volte di piu per token: e la differenza fra e2k ed e16k (5,7 contro 10,8 s a passo a D512).
-- **Due leve d'ingegneria, fatte il 2026-12-11** (via dato; nessuna cambia la matematica):
-  1. **Calcolo sparso a blocchi di token** (`sc4_model.n_chunks`): il buffer per coppia sta sotto 512 MB.
-     - Selftest: uguale al calcolo in un pezzo entro 5e-7 relativo. Non e bit a bit, perche il prodotto a lotti arrotonda
-       diversamente con gruppi di forma diversa.
-     - Deterministico: due run sono uguali bit a bit.
-  2. **Accumulo dei gradienti con la banca sull'host** (`sc4_host.grads_out`): la somma torna dall'host e si somma sulla
-     GPU, in ordine di micro-batch.
-     - Equivalenza con la banca sulla GPU con accumulo 4 x 4 nel margine del gemello nullo.
-     - Il negativo piantato (sovrascrivere invece di sommare) cade fuori.
-  - Le ore vere le dice la seconda cella di taglia (`sc6_size.py --full-step`, passi interi da 8.192 token).
-  - Se lo scan resta il limite, la leva che manca e uno scan che non materializza i tensori B · L · 2D · N: da proporre
-    con i numeri della cella.
-- **Seconda cella di taglia, con le leve** (2026-12-11, `results/sparse_capacity/f6_size_v2.json`; passi interi da
-  8.192 token con accumulo, PC in uso con carico 1-9%):
+  - **Three arms** (small bank s0 and s1, large bank): D384 ~466 h (~19 days), D512 ~725 h (~30 days). D768 does not
+    fit with the large bank.
+  - **The VRAM limit is mostly the SSM scan, not the bank** (correction of 2026-12-11).
+    - The scan holds fp32 tensors of B · L · 2D · N (N = 96) per layer.
+    - Measurement: the dense D256 L8 core without a bank, at 8,192 tokens per micro-batch, reaches a peak of 10.1 GB;
+      the same core with attention only, 0.86 GB (`results/sparse_capacity/attn_mech/time.json`).
+    - The bank adds a transient buffer of N · k · D in fp32, which grows with D² (~4 GB per layer at D512 with 16
+      sequences).
+    - The first version of this draft gave the whole limit to the bank: that was wrong.
+  - **The cost of the host is per step, not per token.** With steps of 2,048 tokens the update of the large bank is
+    paid four times more per token: it is the difference between e2k and e16k (5.7 against 10.8 s per step at D512).
+- **Two engineering levers, done on 2026-12-11** (go-ahead given; neither changes the math):
+  1. **Sparse computation in blocks of tokens** (`sc4_model.n_chunks`): the buffer per pair stays below 512 MB.
+     - Selftest: equal to the computation in one piece within 5e-7 relative. It is not bit for bit, because the batched
+       product rounds differently with groups of different shape.
+     - Deterministic: two runs are equal bit for bit.
+  2. **Gradient accumulation with the bank on the host** (`sc4_host.grads_out`): the sum comes back from the host and
+     is added on the GPU, in micro-batch order.
+     - Equivalence with the bank on the GPU with 4 x 4 accumulation within the margin of the null twin.
+     - The planted negative (overwriting instead of adding) falls outside.
+  - The true hours are given by the second size cell (`sc6_size.py --full-step`, full steps of 8,192 tokens).
+  - If the scan stays the limit, the missing lever is a scan that does not materialize the B · L · 2D · N tensors: to
+    be proposed with the numbers of the cell.
+- **Second size cell, with the levers** (2026-12-11, `results/sparse_capacity/f6_size_v2.json`; full steps of
+  8,192 tokens with accumulation, PC in use with load 1-9%):
 
-  | Nucleo | Banca | Micro-batch x accumulo | tok/s (prima) | Ore per 240 M token | RAM privata dell'host |
+  | Core | Bank | Micro-batch x accumulation | tok/s (before) | Hours per 240 M tokens | Private RAM of the host |
   |---|---|---|---|---|---|
   | D384 L10 | e2k | 8 x 2 | 795 (562) | 84 | 19 GB |
   | D384 L10 | e16k | 4 x 4 | 334 (291) | 200 | 45 GB |
   | D512 L12 | e2k | 8 x 2 | 478 (358) | 139 | 24 GB |
   | D512 L12 | e16k | 4 x 4 | 216 (189) | 309 | 56 GB |
   | D768 L16 | e1k | 4 x 4 | 183 (134) | 364 | 22 GB |
-  | D768 L16 | e8k | nessuna, nemmeno 1 | - | - | 64 GB |
+  | D768 L16 | e8k | none, not even 1 | - | - | 64 GB |
 
-  - **Tre bracci** (banca piccola s0 e s1, banca grande): D384 ~370 h (~15 giorni), D512 ~590 h (~24 giorni).
-  - **Le leve danno +14-42% di tok/s**, e il passo resta da 8.192 token come nella fase 4.
-  - **D768 con la banca grande non entra nemmeno a micro-batch 1.** La causa non e isolata: va misurata in un processo
-    pulito, perche dopo un errore di memoria il processo puo trattenere tensori.
-  - **Lo scan dell'SSM resta il limite**, in memoria e in tempo: il nucleo denso D256 fa 2,8 s per 8.192 token contro
-    0,29 s del nucleo di sola attenzione (`attn_mech/time.json`).
-- **Raccomandazione per ora:** D512 L12 resta il candidato, D384 L10 il ripiego. L'architettura del nucleo (quante
-  attenzioni) la decide prima il test di meccanismo ([ATTN_MECH_PROTOCOL](ATTN_MECH_PROTOCOL.md)).
+  - **Three arms** (small bank s0 and s1, large bank): D384 ~370 h (~15 days), D512 ~590 h (~24 days).
+  - **The levers give +14-42% of tok/s**, and the step stays at 8,192 tokens as in phase 4.
+  - **D768 with the large bank does not fit even at micro-batch 1.** The cause is not isolated: it must be measured in
+    a clean process, because after a memory error the process can retain tensors.
+  - **The SSM scan stays the limit**, in memory and in time: the dense D256 core takes 2.8 s per 8,192 tokens against
+    0.29 s for the attention-only core (`attn_mech/time.json`).
+- **Recommendation for now:** D512 L12 stays the candidate, D384 L10 the fallback. The architecture of the core (how
+  many attentions) is decided first by the mechanism test ([ATTN_MECH_PROTOCOL](ATTN_MECH_PROTOCOL.md)).
 
-## 3. Cosa misura
+## 3. What it measures
 
-- **D-R, primaria:** le regole di `DR_PROC_BIG` (positivo con nome, rubrica decisa da e2k nella banda 0,05-0,50,
-  soffitto dell'oracolo, secondo seed). La famiglia di funzioni e quella che passa la taratura del passo 2.
-- **Letture:**
+- **D-R, primary:** the rules of `DR_PROC_BIG` (named positive, phone book decided by e2k in the band 0.05-0.50,
+  ceiling of the oracle, second seed). The family of functions is the one that passes the calibration of step 2.
+- **Readings:**
   - K;
-  - l'esplicita;
-  - BPB e top-1 di validazione;
-  - D-M alla taglia nuova: ritmo del trainer, RAM dell'host, tok/s e RAM del motore C, con la parita contro PyTorch.
-- **Cosa toglie** (da scrivere per intero nel protocollo):
-  - nessun braccio denso, quindi D-0 non si rimisura;
-  - nessuna banca intermedia, quindi la monotonia non si legge;
-  - un solo seed della banca grande;
-  - 240 M token, non un allenamento ottimo del nucleo.
+  - the explicit probe;
+  - validation BPB and top-1;
+  - D-M at the new size: pace of the trainer, RAM of the host, tok/s and RAM of the C engine, with parity against
+    PyTorch.
+- **What it removes** (to be written in full in the protocol):
+  - no dense arm, so D-0 is not measured again;
+  - no intermediate bank, so monotonicity is not read;
+  - a single seed of the large bank;
+  - 240 M tokens, not an optimal training of the core.
 
-## 4. Ordine, prima di qualunque run lungo
+## 4. Order, before any long run
 
-1. **Cella di taglia** (~2 h di GPU, via dato il 2026-12-10, `sc6_size.py`): tempo di un passo, picco di VRAM e RAM
-   dell'host per D384 L10, D512 L12 e D768 L16, ciascuno con la banca piccola e la grande sull'host. Da qui le ore vere
-   e la scelta del nucleo.
-   - **Primo numero, dal collaudo della cella:** a D384 L10 entra solo una micro-batch di 4 sequenze (2.048 token,
-     ~600 tok/s). Il limite e soprattutto lo scan dell'SSM (vedi §2).
-   - Accumulo con la banca sull'host aggiunto il 2026-12-11: i passi restano da 8.192 token.
-2. **Taratura dell'esplicita** (la regola del PLAN, §6): un run corto da zero sul nucleo scelto, con quota esplicita
-   alta, soglia 0,5 e tetto di ore scritti prima. La fase parte solo se passa una famiglia con funzioni uniche per
-   nome, che permetta una rubrica con informazione totale sopra la capacita della banca piccola.
-   Le esatte si leggono anche per posizione: a D256 l'ultima cifra era sempre giusta e le altre a ~0,21
+1. **Size cell** (~2 h of GPU, go-ahead given on 2026-12-10, `sc6_size.py`): time of a step, VRAM peak and host RAM
+   for D384 L10, D512 L12 and D768 L16, each with the small and the large bank on the host. From here the true hours
+   and the choice of the core.
+   - **First number, from the test run of the cell:** at D384 L10 only a micro-batch of 4 sequences fits (2,048 tokens,
+     ~600 tok/s). The limit is mostly the SSM scan (see §2).
+   - Accumulation with the bank on the host added on 2026-12-11: the steps stay at 8,192 tokens.
+2. **Calibration of the explicit probe** (the rule of the PLAN, §6): a short run from scratch on the chosen core, with
+   a high explicit share, threshold 0.5 and cap on hours written beforehand. The phase starts only if a family passes
+   with functions unique per name, which allows a phone book with total information above the capacity of the small
+   bank.
+   The exact scores are also read per position: at D256 the last digit was always right and the others at ~0.21
    ([AFF_CALIB_RESULT](AFF_CALIB_RESULT.md)).
-3. **Protocollo,** con revisore (regola 6: piu di 10 h di GPU).
-4. **Il via dell'utente.**
-5. Il run, in catena con lo stop dopo e2k s0 come nel run D-R.
+3. **Protocol,** with reviewer (rule 6: more than 10 h of GPU).
+4. **The user's go-ahead.**
+5. The run, in a chain with the stop after e2k s0 as in the D-R run.
 
-**Costo prima della decisione sul run:** ~2 h per la cella e il tetto della taratura (da fissare, nell'ordine di
+**Cost before the decision on the run:** ~2 h for the cell and the cap of the calibration (to be set, in the order of
 10-20 h).

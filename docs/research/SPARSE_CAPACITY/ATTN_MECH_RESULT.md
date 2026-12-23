@@ -1,68 +1,67 @@
-# Test di meccanismo delle attenzioni: run VOID, ricetta corretta
+# Mechanism test of the attentions: run VOID, recipe fixed
 
-2026-12-12. Protocollo: [ATTN_MECH_PROTOCOL](ATTN_MECH_PROTOCOL.md). Run del 2026-12-11 sul commit aaefd1a.
+2026-12-12. Protocol: [ATTN_MECH_PROTOCOL](ATTN_MECH_PROTOCOL.md). Run of 2026-12-11 on commit aaefd1a.
 
-## 1. Cosa dice il run
+## 1. What the run says
 
-- **VOID per regola:** il controllo positivo (rope, RoPE a tutti gli 8 strati) non esegue aff. La catena si e fermata
-  dopo rope (0,29 h); gli ibridi non sono partiti.
+- **VOID by rule:** the positive control (rope, RoPE in all 8 layers) does not execute aff. The chain stopped after
+  rope (0.29 h); the hybrids did not start.
 
-| Lettura (rope, passo 3.000) | aff | affperm |
+| Reading (rope, step 3,000) | aff | affperm |
 |---|---|---|
-| Esatte su 2.048 coppie di test | 0,000 | 0,000 |
-| Per cifra | 0,105 / 0,102 / 0,106 / 0,107 | 0,105 / 0,096 / 0,104 / 0,104 |
-| Nome di un'altra regola | 0,000 | 0,000 |
+| Exact on 2,048 test pairs | 0.000 | 0.000 |
+| Per digit | 0.105 / 0.102 / 0.106 / 0.107 | 0.105 / 0.096 / 0.104 / 0.104 |
+| Name of another rule | 0.000 | 0.000 |
 
-- **Loss piatta a 0,78 dal passo 100.** Loss per token dal checkpoint finale (`diag_token_loss.txt`):
-  - le cifre della risposta stanno a **2,303 = ln 10**: il modello da le frequenze delle cifre e ignora regola e
-    ingresso;
-  - la parte di formato e nota (0,000);
-  - le cifre della permutazione scendono ln 4 → ln 3 → ln 2 → 0: il ripescaggio in contesto il modello lo sa fare.
+- **Loss flat at 0.78 from step 100.** Loss per token from the final checkpoint (`diag_token_loss.txt`):
+  - the answer digits sit at **2.303 = ln 10**: the model gives the digit frequencies and ignores rule and input;
+  - the format part is known (0.000);
+  - the permutation digits go down ln 4 → ln 3 → ln 2 → 0: in-context retrieval is something the model can do.
 
-## 2. Perche: nessuna parte del calcolo abbassa la loss da sola
+## 2. Why: no part of the computation lowers the loss by itself
 
-- Con a e b uniformi, y = a·x + b (mod 10) e uniforme dato ogni sottoinsieme di (a, x, b) che non contiene insieme
-  x e b. Leggere x_i, a_i o b_i da soli non riduce la loss: serve almeno l'interazione (x, b), ed e la struttura delle
-  parita.
-- **Letteratura** (letta il 2026-12-12):
-  - Barak et al. 2022 (arXiv 2207.08799): SGD impara le parita k-sparse con un salto brusco dopo ~n^O(k)
-    iterazioni, "progresso invisibile alla loss e all'errore" (abstract); fra le architetture provate ci sono i
-    Transformer (Sez. 1.1);
-  - Abbe et al. 2023 (arXiv 2306.16921): esempi piu semplici nella stessa distribuzione accorciano l'apprendimento
-    delle parita (Teo. 1-2).
-- **Perche l'esplicita della fase 4 si imparava:** le sue operazioni hanno un parametro unico per tutte le cifre
-  (per esempio y_i = x_i + c). aff ne ha uno per cifra.
+- With a and b uniform, y = a·x + b (mod 10) is uniform given any subset of (a, x, b) that does not contain x and b
+  together. Reading x_i, a_i or b_i alone does not reduce the loss: at least the interaction (x, b) is needed, and it
+  is the structure of parities.
+- **Literature** (read on 2026-12-12):
+  - Barak et al. 2022 (arXiv 2207.08799): SGD learns k-sparse parities with a sudden jump after ~n^O(k) iterations,
+    "progress invisible to the loss and to the error" (abstract); among the architectures tried there are Transformers
+    (Sec. 1.1);
+  - Abbe et al. 2023 (arXiv 2306.16921): simpler examples in the same distribution shorten the learning of parities
+    (Thm. 1-2).
+- **Why the phase 4 explicit probe was learned:** its operations have a single parameter for all the digits (for
+  example y_i = x_i + c). aff has one per digit.
 
-## 3. Piloti di diagnosi (braccio rope, non misure: `diag_pilots.log`)
+## 3. Diagnostic pilots (rope arm, not measurements: `diag_pilots.log`)
 
-| Pilota | Righe di training | Passi | Esatte |
+| Pilot | Training rows | Steps | Exact |
 |---|---|---|---|
-| copy | y = x | 750 | 1,000 dal passo 250 |
-| add | y = x + b (a = 1) | 1.500 | 0,000, cifre ~0,10: piatto come aff |
-| mix | 1/3 b = 0, 1/3 a = 1, 1/3 regola piena | 3.000 | aff piena 0,93 al passo 1.250, **0,969 su 512 coppie di test**, nome sbagliato 0,000 |
+| copy | y = x | 750 | 1.000 from step 250 |
+| add | y = x + b (a = 1) | 1,500 | 0.000, digits ~0.10: flat like aff |
+| mix | 1/3 b = 0, 1/3 a = 1, 1/3 full rule | 3,000 | full aff 0.93 at step 1,250, **0.969 on 512 test pairs**, wrong name 0.000 |
 
-- Anche la sola somma resta piatta: y = x + b ha la stessa struttura. Con b = 0, invece, y = a·x dipende gia da x da
-  solo (parita, 0 e 5 fissi). E il termine basso da cui il gradiente parte, poi arrivano a e b.
+- The sum alone also stays flat: y = x + b has the same structure. With b = 0, instead, y = a·x already depends on x
+  alone (parity, 0 and 5 fixed). It is the low term from which the gradient starts, then a and b come.
 
-## 4. Raccomandazione
+## 4. Recommendation
 
-**Rilanciare il test con l'emendamento 1:**
-- ogni riga di training e, a caso, una delle tre parti di una regola nuova: b = 0, a = 1, oppure piena;
-- solo aff, come nel pilota (con affperm le righe piene sarebbero la meta), per tutti i bracci;
-- test, soglia, bracci, ordine, tetti e regola di decisione restano quelli registrati, e il test resta sulle sole
-  regole piene mai viste. Testo e risposte del revisore in ATTN_MECH_PROTOCOL §9.
-- Il controllo rope dovrebbe passare la porta: nel pilota esegue al passo 1.250 su 3.000.
-- Costo: come prima, ~7,2 h per i bracci D256, +14 h se serve big1.
+**Relaunch the test with amendment 1:**
+- every training row is, at random, one of the three parts of a new rule: b = 0, a = 1, or full;
+- aff only, as in the pilot (with affperm the full rows would be half), for all the arms;
+- test, threshold, arms, order, ceilings and decision rule stay those registered, and the test stays on the full rules
+  never seen only. Text and answers of the reviewer in ATTN_MECH_PROTOCOL §9.
+- The rope control should pass the gate: in the pilot it executes at step 1,250 of 3,000.
+- Cost: as before, ~7.2 h for the D256 arms, +14 h if big1 is needed.
 
-**Cosa la smentirebbe:**
-- **rope non esegue nel run registrato:** il pilota non si ripete con il seed e con il flusso del run;
-- **eseguono tutti i bracci, a1 compreso:** con la miscela il compito diventa facile anche per una sola attenzione, e
-  il test non separa i bracci. Il verdetto darebbe 2 attenzioni (a2 esegue) con la nota "una basterebbe a questa
-  scala", e non direbbe da dove viene la caduta della taratura (solo l'ultima coppia).
+**What would refute it:**
+- **rope does not execute in the registered run:** the pilot does not repeat with the seed and the stream of the run;
+- **all the arms execute, a1 included:** with the mixture the task becomes easy even for a single attention, and the
+  test does not separate the arms. The verdict would give 2 attentions (a2 executes) with the note "one would be enough
+  at this scale", and it would not say where the calibration's drop comes from (only the last pair).
 
-## 5. File
+## 5. Files
 
-- Run VOID: `results/sparse_capacity/attn_mech/` (`rope/`, `mech.log`) e `attn_mech_verdict.txt`.
-- Diagnosi:
-  - `benchmarks/sparse_capacity/sc_attn_mech_diag.py`, con l'esito in `diag_token_loss.txt`;
-  - `benchmarks/sparse_capacity/sc_attn_mech_pilot.py`, con l'esito in `diag_pilots.log`.
+- VOID run: `results/sparse_capacity/attn_mech/` (`rope/`, `mech.log`) and `attn_mech_verdict.txt`.
+- Diagnosis:
+  - `benchmarks/sparse_capacity/sc_attn_mech_diag.py`, with the outcome in `diag_token_loss.txt`;
+  - `benchmarks/sparse_capacity/sc_attn_mech_pilot.py`, with the outcome in `diag_pilots.log`.

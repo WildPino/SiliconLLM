@@ -1,266 +1,268 @@
-# F2: la banca su E, il protocollo
+# F2: the bank on E, the protocol
 
-2026-11-18. Fase 2 del [piano](PLAN.md), domande **D-0** e **D-R**, solo GPU. Codice in `benchmarks/sparse_capacity/`
-(`sc2_model.py`, `sc2_probes.py`, `sc2_train.py`). Il verdetto lo calcola `sc2_verdict.py` con le regole del §6,
-scritte qui prima dei run.
+2026-11-18. Phase 2 of the [plan](PLAN.md), questions **D-0** and **D-R**, GPU only. Code in `benchmarks/sparse_capacity/`
+(`sc2_model.py`, `sc2_probes.py`, `sc2_train.py`). The verdict is computed by `sc2_verdict.py` with the rules of §6,
+written here before the runs.
 
-**Le domande.**
-- **D-0:** a nucleo fisso, calcolo degli esperti fisso e token fissi, una banca di esperti piu grande abbassa il BPB?
-- **D-R:** la banca fa salire solo la conoscenza, o anche il ragionamento?
+**The questions.**
+- **D-0:** at a fixed core, fixed expert compute and fixed tokens, does a larger bank of experts lower the BPB?
+- **D-R:** does the bank raise only knowledge, or reasoning too?
 
-**Riga sulla tesi.** E una prova piccola, non alla scala della tesi:
-- **la tesi di D-M e D-R:** banche oltre la VRAM, da miliardi di parametri;
-- **qui:** nucleo da 4,6 M, banca fino a 403 M (64 volte la MLP densa), 60 M token per run.
+**Line on the thesis.** It is a small test, not at the scale of the thesis:
+- **the thesis of D-M and D-R:** banks beyond VRAM, of billions of parameters;
+- **here:** a 4.6 M core, a bank up to 403 M (64 times the dense MLP), 60 M tokens per run.
 
-Un PASS di D-0 dice che su questa architettura la banca lavora, e giustifica le fasi 3 e 4. Una D-R VIVA sarebbe il
-primo segnale, non una prova: le fasi 3 e 4 la rimisurano a banche piu grandi. Una D-R PIATTA e la predizione (§7), e
-a questa scala vale "non mostrato": la domanda resta aperta, e K e R restano come letture nelle fasi 3 e 4.
+A D-0 PASS says that on this architecture the bank does work, and it justifies phases 3 and 4. A D-R ALIVE would be the
+first signal, not a proof: phases 3 and 4 measure it again at larger banks. A D-R PIATTA (flat) is the prediction (§7),
+and at this scale it means "not shown": the question stays open, and K and R remain as readings in phases 3 and 4.
 
-## 1. Cosa si allena
+## 1. What is trained
 
-| Braccio | MLP di ogni strato | Totali | Attivi | Seed | Ruolo |
+| Arm | MLP of each layer | Total | Active | Seed | Role |
 |---|---|---|---|---|---|
-| m1 | banca di 128 esperti h8, tutti attivi (E = k) | 11,2 M | 11,2 M | 0, 1 | base del gate |
-| m4 | 512 esperti h8, top-128 | 30,8 M | 12,0 M | 0, 1 | gate |
-| m16 | 2.048 esperti h8, top-128 | 109,5 M | 15,1 M | 0, 1 | gate |
-| m64 | 8.192 esperti h8, top-128 | 424,1 M | 27,8 M | 0, 1 | gate |
-| dense | dReLU con gate, hidden 1.024 (la MLP del rung-1 prima dell'upcycle) | 10,9 M | 10,9 M | 0 | lettura |
-| dense-fp | come dense, senza quantizzazione | 10,9 M | 10,9 M | 0 | lettura sulla precisione (§3) |
+| m1 | bank of 128 h8 experts, all active (E = k) | 11.2 M | 11.2 M | 0, 1 | gate baseline |
+| m4 | 512 h8 experts, top-128 | 30.8 M | 12.0 M | 0, 1 | gate |
+| m16 | 2,048 h8 experts, top-128 | 109.5 M | 15.1 M | 0, 1 | gate |
+| m64 | 8,192 h8 experts, top-128 | 424.1 M | 27.8 M | 0, 1 | gate |
+| dense | gated dReLU, hidden 1,024 (the rung-1 MLP before the upcycle) | 10.9 M | 10.9 M | 0 | reading |
+| dense-fp | like dense, without quantization | 10.9 M | 10.9 M | 0 | reading on precision (§3) |
 
-- **Nucleo:** la forma del rung-1, invariata: D256, N96, H8, L8, SWA allo strato 5, dt_rank 16, x_proj a rango 26. Il
-  conto del braccio dense coincide con lo `stage_D` del rung-1 (10.916.576).
-- **Base del gate, m1:** ha la quantizzazione, il gating pesato e il router della banca, ma nessuna capacita in piu.
-  - Cosi la differenza m1 → m64 e solo la taglia della banca (con il suo router).
-  - Il dense quantizza l'hidden su 1.024 valori invece che su 8: come base non sarebbe onesto (revisore, obiezione 2).
-- **Calcolo:** l'hidden attivo per token e 1.024 in tutti i bracci. Il router cresce con E e vale 1/24 dei parametri
-  della banca. Gli "attivi" della tabella lo contano: 2,1 M per strato a m64.
-- **Router:** softmax su tutti gli E in fp32, top-k rinormalizzato, perdita di bilanciamento del rung-1 (peso 0,01).
-- **Down della banca:** inizializzata alla scala del denso (±1/32). Il fattore k dei pesi rinormalizzati sta sui pesi
-  del gating, non sulla down, e la scala A2 lo assorbe (revisore, obiezione 3).
-- **Dati:** il pacchetto `m0` del rung-1:
-  - codice Python da The Stack, licenze permissive, decontaminato contro P62;
-  - 2,3 G token, BPE V = 2.048 addestrato qui;
-  - file `ts_m0.u16`, `meta_m0.json`, `bpe2048_ts.bin`, `p62_m0.u16`, su E: o nel dataset Kaggle del rung-1.
-  - Finestre da 512 token pescate a caso dalla parte di training. Il 10% delle sequenze sono le sonde del §4.
-- **Ricetta, uguale per tutti:**
-  - AdamW (0,9, 0,95), weight decay 0,1, lr 3e-3 con 200 passi di riscaldamento e coseno fino al 10%, clip 1,0;
-  - 8.192 token per passo, 7.324 passi, 60 M token;
-  - bf16 nel nucleo; micro-batch 16, tranne m64 a 4 con accumulo 4 (a 8 non entra in 12 GB).
-- **Calcolo della banca:**
-  - gate e up in un solo prodotto denso su tutte le unita, poi si tengono i k esperti scelti;
-  - le operazioni elemento per elemento solo sulla selezione;
-  - la down come prodotto denso della selezione riportata in (N, E·h).
-  - La matematica e quella "solo attivi": un esperto non scelto ha gradiente esattamente zero (selftest). Il costo in
-    FLOP e E/k volte quello attivo, ma solo sulla GPU (§8).
+- **Core:** the rung-1 shape, unchanged: D256, N96, H8, L8, SWA at layer 5, dt_rank 16, x_proj at rank 26. The
+  count of the dense arm matches the rung-1 `stage_D` (10,916,576).
+- **Gate baseline, m1:** it has the quantization, the weighted gating and the router of the bank, but no extra capacity.
+  - So the difference m1 → m64 is only the size of the bank (with its router).
+  - The dense arm quantizes the hidden over 1,024 values instead of 8: as a baseline it would not be fair (reviewer,
+    objection 2).
+- **Compute:** the active hidden per token is 1,024 in all arms. The router grows with E and is 1/24 of the parameters
+  of the bank. The "active" figures of the table count it: 2.1 M per layer at m64.
+- **Router:** softmax over all E in fp32, renormalized top-k, the rung-1 balancing loss (weight 0.01).
+- **Down of the bank:** initialized at the dense scale (±1/32). The factor k of the renormalized weights sits on the
+  gating weights, not on the down, and the A2 scale absorbs it (reviewer, objection 3).
+- **Data:** the rung-1 `m0` package:
+  - Python code from The Stack, permissive licenses, decontaminated against P62;
+  - 2.3 G tokens, BPE V = 2,048 trained here;
+  - files `ts_m0.u16`, `meta_m0.json`, `bpe2048_ts.bin`, `p62_m0.u16`, on E: or in the rung-1 Kaggle dataset.
+  - 512-token windows drawn at random from the training part. 10% of the sequences are the probes of §4.
+- **Recipe, the same for all:**
+  - AdamW (0.9, 0.95), weight decay 0.1, lr 3e-3 with 200 warmup steps and cosine down to 10%, clip 1.0;
+  - 8,192 tokens per step, 7,324 steps, 60 M tokens;
+  - bf16 in the core; micro-batch 16, except m64 at 4 with accumulation 4 (at 8 it does not fit in 12 GB).
+- **Compute of the bank:**
+  - gate and up in a single dense product over all units, then the k chosen experts are kept;
+  - the elementwise operations only on the selection;
+  - the down as a dense product of the selection mapped back to (N, E·h).
+  - The math is the "active only" one: an expert that is not chosen has exactly zero gradient (selftest). The cost in
+    FLOPs is E/k times the active one, but only on the GPU (§8).
 
-## 2. La granularita: h8, non h1
+## 2. Granularity: h8, not h1
 
-La scelta e presa con i dati della 1b ([`F1B_CROSSOVER_RESULT.md`](F1B_CROSSOVER_RESULT.md)), dell'audit e della
-letteratura.
-- **Costo nel metodo.** Alla r del regime, in streaming, h1 costa per parametro della banca:
-  - da 1,9 a 2,7 volte h8 con Adagrad per riga (S2 h1 1,26 e 1,85 contro S2d h8 0,67 e 0,68 ns, a r = 8 e 16, stessa
-    densita);
-  - da 1,2 a 1,8 volte con Adam.
-  - Sulla CPU il rapporto sale a 3-4 volte. A pari banca e pari token la r per esperto non dipende da h, quindi il
-    rapporto vale per tutto il passo della banca.
-  - La causa sono le attivazioni: ogni coppia (esperto, token) muove D valori per h parametri.
-- **Router.** Con lo stesso router a scansione piena, a m64 h1 vorrebbe E = 65.536: 16,8 M moltiplicazioni per token e
-  per strato, 21 volte gli esperti attivi (h8: 2,1 M, 2,7 volte).
-  - Per h1 servono le chiavi prodotto di PEER (arXiv 2407.04153), un meccanismo nuovo che il piano rinvia (H5).
-- **Motore.** Sotto h32 il motore non ha un percorso ([`F0_QUANT_AUDIT.md`](F0_QUANT_AUDIT.md) §3).
-  - A h1 la down ha una scala per peso: circa 4,5 byte per peso invece di 0,5.
-  - A h8 le scale della down costano 0,5 byte per peso.
-- **Cosa si perde.** PEER (Tab. 1) batte denso e MoE a pari FLOP con esperti da un neurone. Krajewski (arXiv
-  2402.07871) trova ritorni della grana fine che convergono a una costante, con il costo del routing che domina gia a
-  G = 16.
-  - Qui h8 e G = 128 rispetto alla MLP densa.
-  - La qualita di h1 a pari parametri non si misura.
-- **Cosa smentirebbe la scelta:** un D-0 FAIL a h8.
-  - Le sole prove positive finora sono a h128 top-8 (Probe-4, rung-1). Prima di chiudere il programma, il FAIL porta un
-    braccio h128 top-8 alla taglia di m64 (E = 512, un seed, circa 25 h).
-  - Il rapporto dice che h1 con chiavi prodotto non e stato provato.
+The choice is made with the data of 1b ([`F1B_CROSSOVER_RESULT.md`](F1B_CROSSOVER_RESULT.md)), of the audit and of the
+literature.
+- **Cost in the method.** At the r of the regime, in streaming, h1 costs per bank parameter:
+  - from 1.9 to 2.7 times h8 with per-row Adagrad (S2 h1 1.26 and 1.85 against S2d h8 0.67 and 0.68 ns, at r = 8 and 16,
+    same density);
+  - from 1.2 to 1.8 times with Adam.
+  - On the CPU the ratio rises to 3-4 times. At equal bank and equal tokens the r per expert does not depend on h, so the
+    ratio holds for the whole bank step.
+  - The cause is the activations: each (expert, token) pair moves D values for h parameters.
+- **Router.** With the same full-scan router, at m64 h1 would want E = 65,536: 16.8 M multiplications per token and
+  per layer, 21 times the active experts (h8: 2.1 M, 2.7 times).
+  - For h1 the product keys of PEER (arXiv 2407.04153) are needed, a new mechanism that the plan postpones (H5).
+- **Engine.** Below h32 the engine has no path ([`F0_QUANT_AUDIT.md`](F0_QUANT_AUDIT.md) §3).
+  - At h1 the down has one scale per weight: about 4.5 bytes per weight instead of 0.5.
+  - At h8 the scales of the down cost 0.5 bytes per weight.
+- **What is lost.** PEER (Tab. 1) beats dense and MoE at equal FLOPs with one-neuron experts. Krajewski (arXiv
+  2402.07871) finds returns of fine granularity that converge to a constant, with the cost of routing already dominating
+  at G = 16.
+  - Here h8 is G = 128 relative to the dense MLP.
+  - The quality of h1 at equal parameters is not measured.
+- **What would refute the choice:** a D-0 FAIL at h8.
+  - The only positive evidence so far is at h128 top-8 (Probe-4, rung-1). Before closing the program, the FAIL brings an
+    h128 top-8 arm at the size of m64 (E = 512, one seed, about 25 h).
+  - The report says that h1 with product keys has not been tried.
 
-## 3. La precisione, dall'audit della fase 0
+## 3. Precision, from the phase 0 audit
 
-- **Banca e MLP:** pesi ternari con scala per riga (absmean) e attivazioni del motore (`act_quant=engine`, F0 §4):
-  - interi in [-63, 63], una scala absmax per gruppo, arrotondamento al pari;
-  - gruppi: x per token su D, uguale per tutti gli esperti del token (A1); l'hidden pesato per (token, esperto) su h
-    (A2); per la MLP densa l'hidden per token su 1.024 (A3);
-  - prodotto intero prima, scale dopo, in fp32 (W1). I prodotti girano in fp32 pieno con TF32 spento, quindi la somma
-    di interi e esatta. Sulla 3060 costa come il TF32.
-- **Router e nucleo:** il router legge x non quantizzato, come `engine.c:289`. Il nucleo resta in virgola mobile (bf16).
-- **Fin dal primo passo:** tutti i bracci partono da zero gia ternari, come BitNet b1.58 (arXiv 2402.17764). Niente
-  rampa alpha, quindi il controllo W2 dell'export non serve: alpha vale sempre 1.
-- **Selftest:** lo strato denso e la banca coincidono con una replica numpy di `quant_i8` e del prodotto intero (per la
-  banca, un ciclo per token sugli esperti scelti), entro 4e-7 relativo.
-- **Letture sulla precisione:**
-  - dense-fp contro dense: quanto costano pesi ternari piu attivazioni a 63 livelli. L'audit lo chiedeva prima di
-    scegliere la precisione, e nessuna fonte letta lo misura;
-  - dense contro m1: quanto pesa la grana della scala A2 rispetto ad A3.
+- **Bank and MLP:** ternary weights with a per-row scale (absmean) and engine activations (`act_quant=engine`, F0 §4):
+  - integers in [-63, 63], one absmax scale per group, round half to even;
+  - groups: x per token over D, the same for all the experts of the token (A1); the weighted hidden per (token, expert)
+    over h (A2); for the dense MLP the hidden per token over 1,024 (A3);
+  - integer product first, scales after, in fp32 (W1). The products run in full fp32 with TF32 off, so the sum
+    of integers is exact. On the 3060 it costs as much as TF32.
+- **Router and core:** the router reads x unquantized, as in `engine.c:289`. The core stays in floating point (bf16).
+- **From the first step:** all arms start from scratch already ternary, like BitNet b1.58 (arXiv 2402.17764). No
+  alpha ramp, so the W2 check of the export is not needed: alpha is always 1.
+- **Selftest:** the dense layer and the bank match a numpy replica of `quant_i8` and of the integer product (for the
+  bank, a per-token loop over the chosen experts), within 4e-7 relative.
+- **Readings on precision:**
+  - dense-fp against dense: how much ternary weights plus 63-level activations cost. The audit asked for it before
+    choosing the precision, and no source read measures it;
+  - dense against m1: how much the grain of the A2 scale weighs relative to A3.
 
-## 4. Le sonde: conoscenza e ragionamento
+## 4. The probes: knowledge and reasoning
 
-Dai compiti di Mixture of Parrots (arXiv 2410.19034 v2, §4.1): la rubrica (memorizzazione) e il cammino minimo su grafi
-orientati casuali (ragionamento). Sono scritti come righe Python e mescolati al codice: il 4% delle sequenze per K e il
-6% per R.
+From the tasks of Mixture of Parrots (arXiv 2410.19034 v2, §4.1): the phone book (memorization) and the shortest path on
+random directed graphs (reasoning). They are written as Python lines and mixed into the code: 4% of the sequences for K
+and 6% for R.
 
-- **K, la rubrica.**
-  - Tre rubriche fisse da 256, 2.048 e 16.384 voci, con la stessa quota di token ciascuna. Le esposizioni per voce sono
-    circa 222, 28 e 3,5, cosi almeno una rubrica cade nel tratto che discrimina.
-  - Riga: `tel["kqzvw"] = 48213907`, con nomi di 5 lettere e numeri di 8 cifre, tutti unici.
-  - Punteggio: le 8 cifre giuste con il prefisso dato, su voci di training (la memorizzazione e il compito). Le voci
-    valutate sono 256, 2.048 e 4.096 (un campione fisso della terza rubrica).
-  - **K primaria** = media delle tre accuratezze.
-- **R, il cammino minimo.**
-  - Grafi nuovi a ogni uso, con 6 o 9 vertici e probabilita di arco 2,8/n.
-  - La domanda ha un unico cammino minimo, lungo L ∈ {1, 2, 3, 4}. Testo: `g = {0: [3, 5], ...}`, poi
+- **K, the phone book.**
+  - Three fixed phone books of 256, 2,048 and 16,384 entries, with the same share of tokens each. The exposures per
+    entry are about 222, 28 and 3.5, so at least one phone book falls in the range that discriminates.
+  - Line: `tel["kqzvw"] = 48213907`, with 5-letter names and 8-digit numbers, all unique.
+  - Score: the 8 correct digits given the prefix, on training entries (memorization is the task). The entries
+    evaluated are 256, 2,048 and 4,096 (a fixed sample of the third phone book).
+  - **Primary K** = mean of the three accuracies.
+- **R, the shortest path.**
+  - New graphs at each use, with 6 or 9 vertices and edge probability 2.8/n.
+  - The question has a unique shortest path, of length L ∈ {1, 2, 3, 4}. Text: `g = {0: [3, 5], ...}`, then
     `assert path(g, 4, 7) == [4, 2, 7]`.
-  - Test: 500 istanze per cella (n, L), escluse dal training per costruzione.
-  - Punteggio: il cammino esatto, cioe ogni token come argmax dato il prefisso (equivale alla decodifica greedy).
-  - **R primaria** = le celle n9 L3 e n9 L4 (1.000 item): le uniche che una regola locale non risolve quasi sempre
-    (revisore, obiezione 6). Le altre celle si riportano.
-  - **Cella mai allenata,** n12 L5 (500 item): una procedura appresa vi si estende, frammenti memorizzati no. E una
-    lettura, non un gate.
-- **Contesto in valutazione:** come nel training. La finestra si riempie di righe della stessa sonda (per K, di tutte e
-  tre le rubriche), senza padding: lo scorer rifiuta un contesto piu corto della finestra (selftest).
-- **Modi noti di fallire** (Parrots):
-  - il legame fra memorizzazione e ragionamento e detto "suggestive";
-  - e provato solo con routing top-2;
-  - i compiti sintetici sono allenati da soli, non mescolati.
-  - Qui la miscela e una scelta nostra (§8).
-  - Il nucleo e piccolo, quindi R puo restare al livello delle regole locali: per questo c'e la condizione "R non
-    misurabile" (§6).
+  - Test: 500 instances per cell (n, L), excluded from training by construction.
+  - Score: the exact path, i.e. every token as argmax given the prefix (equivalent to greedy decoding).
+  - **Primary R** = the cells n9 L3 and n9 L4 (1,000 items): the only ones that a local rule does not solve almost always
+    (reviewer, objection 6). The other cells are reported.
+  - **Never-trained cell,** n12 L5 (500 items): a learned procedure extends to it, memorized fragments do not. It is a
+    reading, not a gate.
+- **Context in evaluation:** as in training. The window is filled with lines of the same probe (for K, of all three
+  phone books), without padding: the scorer refuses a context shorter than the window (selftest).
+- **Known failure modes** (Parrots):
+  - the link between memorization and reasoning is called "suggestive";
+  - it is tested only with top-2 routing;
+  - the synthetic tasks are trained alone, not mixed.
+  - Here the mix is our choice (§8).
+  - The core is small, so R can stay at the level of local rules: this is why there is the "R not measurable"
+    condition (§6).
 
-## 5. Metriche e controlli banali
+## 5. Metrics and trivial controls
 
-- **BPB:** sui primi 2 M token della parte tenuta da parte del corpus, ogni byte contato una volta; accanto si riporta
-  sempre l'accuratezza top-1. P62 e una lettura, se il file c'e.
-- **Controllo banale del BPB, la temperatura:** una temperatura scalare scelta sulla prima meta del val, BPB sulla
-  seconda. Se il guadagno di D-0 sopravvive solo a T = 1, il BPB non decide da solo.
+- **BPB:** on the first 2 M tokens of the held-out part of the corpus, each byte counted once; next to it the top-1
+  accuracy is always reported. P62 is a reading, if the file is there.
+- **Trivial control of the BPB, the temperature:** a scalar temperature chosen on the first half of val, BPB on the
+  second. If the D-0 gain survives only at T = 1, the BPB does not decide alone.
 - **K:**
-  - fa da **positivo piantato**: con la banca deve salire (Parrots, Fig. 4a). Se non sale, la banca non memorizza e la
-    lettura di D-R non vale;
-  - 2.048 nomi mai visti servono solo da verifica dello scorer (indovinare 8 cifre ha probabilita 1e-8), non da
-    controllo.
-- **Controlli di R,** sulle celle primarie (n9 L3 e L4, dai 500 item di test per cella):
-  - le stesse domande con la lista di archi di un'altra istanza (grafo scambiato), punteggio sul cammino vero;
-  - tre regole senza modello:
-    - primo arco in lista: 0,14 e 0,08;
-    - cammino casuale senza ritorni: 0,35 e 0,27;
-    - la regola locale piu forte, che va a t se e adiacente, altrimenti a un vicino adiacente a t: 0,61 e 0,52.
-- **Banca usata:** su 262k token di val, per strato, il numero effettivo di esperti (esponenziale dell'entropia del
-  carico) diviso per E.
+  - acts as a **planted positive**: with the bank it must rise (Parrots, Fig. 4a). If it does not rise, the bank does
+    not memorize and the D-R reading is not valid;
+  - 2,048 never-seen names serve only as a check of the scorer (guessing 8 digits has probability 1e-8), not as a
+    control.
+- **Controls of R,** on the primary cells (n9 L3 and L4, from the 500 test items per cell):
+  - the same questions with the edge list of another instance (swapped graph), scored on the true path;
+  - three rules without a model:
+    - first edge in the list: 0.14 and 0.08;
+    - random walk without returns: 0.35 and 0.27;
+    - the strongest local rule, which goes to t if it is adjacent, otherwise to a neighbor adjacent to t: 0.61 and 0.52.
+- **Bank used:** on 262k val tokens, per layer, the effective number of experts (exponential of the entropy of the
+  load) divided by E.
 
-## 6. Esiti e cosa decidono
+## 6. Outcomes and what they decide
 
-- **σ_BPB:** la deviazione fra i due seed, messa in comune sui quattro bracci del gate, mai sotto 0,005 (la
-  calibrazione R1).
-- **σ_K e σ_R:** la deviazione fra seed, mai sotto l'errore standard della differenza appaiata sugli stessi item, ne
-  sotto quello binomiale di un braccio.
+- **σ_BPB:** the deviation between the two seeds, pooled over the four gate arms, never below 0.005 (the
+  R1 calibration).
+- **σ_K and σ_R:** the deviation between seeds, never below the standard error of the paired difference on the same
+  items, nor below the binomial one of one arm.
 
-| Esito | Condizione | Decisione (PLAN §5) |
+| Outcome | Condition | Decision (PLAN §5) |
 |---|---|---|
-| VOID | un run mancante, da commit diversi, non pushato o con modifiche; valori non finiti; in uno strato di m4, m16 o m64 gli esperti effettivi sono meno del 25% di E; la verifica dello scorer K sopra l'1% | si corregge e si ripete |
-| **D-0 PASS** | il BPB medio scende da m1 a m64 (nessun passo sale di oltre 1σ), il guadagno m1 → m64 e ≥ 4σ, e resta ≥ 4σ dopo la temperatura | si va avanti |
-| FERMO PER FUTILITA | dopo m1 s0 e m64 s0, BPB(m64) > BPB(m1) − 0,005 (§10) | si scrive il risultato; vale la decisione di D-0 FAIL |
-| D-0 FAIL | altrimenti | prima di chiudere, un braccio h128 top-8 a m64 (§2); poi il rapporto |
-| **D-R VIVA** | K sale (m64 − m1 > 2σ_K), R e misurabile, e R(m64) − R(m1) ≥ 2σ_R | le fasi 3 e 4 la rimisurano a banche piu grandi |
-| D-R PIATTA | K sale, R misurabile, la differenza resta sotto 2σ_R | "non mostrato" a questa scala (nucleo 4,6 M, 60 M token): la domanda sul ragionamento non si chiude. Il programma va avanti con il metodo (fase 3), e K e R restano letture nelle fasi 3 e 4 |
-| R NON MISURABILE | ne m1 ne m64 superano di 0,05 il controllo piu forte di R, oppure m1 e ≥ 0,95 | la fase 3 puo partire per il metodo; prima della fase 4 serve una sonda R nuova |
-| D-R NON LEGGIBILE | K non sale | la banca non memorizza: si guarda prima D-0 e il routing |
+| VOID | a run missing, from different commits, not pushed or with modifications; non-finite values; in a layer of m4, m16 or m64 the effective experts are fewer than 25% of E; the K scorer check above 1% | fix and repeat |
+| **D-0 PASS** | the mean BPB goes down from m1 to m64 (no step rises by more than 1σ), the gain m1 → m64 is ≥ 4σ, and stays ≥ 4σ after the temperature | go ahead |
+| STOPPED FOR FUTILITY | after m1 s0 and m64 s0, BPB(m64) > BPB(m1) − 0.005 (§10) | the result is written; the decision of D-0 FAIL applies |
+| D-0 FAIL | otherwise | before closing, an h128 top-8 arm at m64 (§2); then the report |
+| **D-R ALIVE** | K rises (m64 − m1 > 2σ_K), R is measurable, and R(m64) − R(m1) ≥ 2σ_R | phases 3 and 4 measure it again at larger banks |
+| D-R PIATTA | K rises, R measurable, the difference stays below 2σ_R | "not shown" at this scale (core 4.6 M, 60 M tokens): the question on reasoning is not closed. The program goes on with the method (phase 3), and K and R remain readings in phases 3 and 4 |
+| R NOT MEASURABLE | neither m1 nor m64 beats the strongest control of R by 0.05, or m1 is ≥ 0.95 | phase 3 can start for the method; before phase 4 a new R probe is needed |
+| D-R NOT READABLE | K does not rise | the bank does not memorize: look first at D-0 and the routing |
 
-**Letture che non sono gate:**
-- accanto al guadagno di D-0, i parametri attivi di ogni braccio, router compreso (da 11,2 M a m1 a 27,8 M a m64): il
-  verdetto li stampa nella tabella e nella riga di D-0;
-- top-1 e P62;
-- la curva del BPB ogni 1.000 passi;
-- K per rubrica, R per cella con i controlli, la cella n12 L5;
-- le due letture sulla precisione (§3);
-- gli esperti effettivi;
-- le ore per braccio, che entrano nel gate di ritmo della fase 3.
+**Readings that are not gates:**
+- next to the D-0 gain, the active parameters of each arm, router included (from 11.2 M at m1 to 27.8 M at m64): the
+  verdict prints them in the table and in the D-0 line;
+- top-1 and P62;
+- the BPB curve every 1,000 steps;
+- K per phone book, R per cell with the controls, the n12 L5 cell;
+- the two readings on precision (§3);
+- the effective experts;
+- the hours per arm, which enter the pace gate of phase 3.
 
-## 7. Predizione (registrata)
+## 7. Prediction (registered)
 
-- **D-0 PASS:** da m1 a m64 la banca abbassa il BPB del codice di 0,03-0,08, oltre 6σ. Indizi: Probe-4, dove E32
-  batte il denso a 22,5 M, e la letteratura MoE a pari attivi.
-- **K:** sale molto con la banca, soprattutto sulla rubrica da 2.048 voci.
-- **D-R PIATTA:** R non si muove oltre 2σ, come in Parrots (§4.3: "increasing the number of experts does not
-  consistently improve"). Il ragionamento segue i parametri attivi, qui fissi a parte il router.
-- **Rischio dichiarato:** R puo restare al livello della regola locale (0,57 sulle celle primarie). Allora l'esito e
-  NON MISURABILE.
-- **Precisione:** dense-fp sotto dense di 0,02-0,05 BPB; dense e m1 entro 0,02.
-- **La predizione e contro lo scopo di D-R (regola 5).** La decisione che cambia e scritta nel piano: con D-R PIATTA il
-  programma va avanti con il metodo, e D-R resta aperta come "non mostrato a questa scala". K e R restano letture nelle
-  fasi 3 e 4, dove la banca e piu grande.
+- **D-0 PASS:** from m1 to m64 the bank lowers the code BPB by 0.03-0.08, beyond 6σ. Hints: Probe-4, where E32
+  beats the dense at 22.5 M, and the MoE literature at equal active parameters.
+- **K:** rises a lot with the bank, especially on the 2,048-entry phone book.
+- **D-R PIATTA:** R does not move beyond 2σ, as in Parrots (§4.3: "increasing the number of experts does not
+  consistently improve"). Reasoning follows the active parameters, fixed here apart from the router.
+- **Declared risk:** R can stay at the level of the local rule (0.57 on the primary cells). Then the outcome is
+  NOT MEASURABLE.
+- **Precision:** dense-fp below dense by 0.02-0.05 BPB; dense and m1 within 0.02.
+- **The prediction is against the purpose of D-R (rule 5).** The decision that changes is written in the plan: with D-R
+  PIATTA the program goes on with the method, and D-R stays open as "not shown at this scale". K and R remain readings
+  in phases 3 and 4, where the bank is larger.
 
-## 8. Cosa toglie al design
+## 8. What it removes from the design
 
-| Elemento | Qui | Perche, e in che verso puo sbagliare |
+| Element | Here | Why, and in which direction it can be wrong |
 |---|---|---|
-| E2048 × h128 del piano (256 volte la MLP) | fino a m64 (64 volte), a h8 | con Adam la banca da 256 volte non entra nei 12 GB. Il guadagno di D-0 e un limite inferiore di quello a 256. h128 entra solo dopo un FAIL (§2) |
-| Il denso come base, come nel piano | base m1; il denso e una lettura con un seed | il denso ha una quantizzazione piu grossa (§1): come base gonfierebbe il guadagno |
-| Parametri attivi fissi | fisso il calcolo degli esperti; il router cresce con E (16,8 M a m64) | un PASS misura banca piu router, non la sola banca. Non c'e un braccio a router congelato: il router e un costo della banca, ma la sua parte del guadagno non si separa |
-| h1 e chiavi prodotto (PEER) | non provati | §2. Puo far perdere qualita alla banca |
-| Calcolo solo attivi, streaming | calcolo denso su GPU con selezione | stessa matematica e stessi gradienti (selftest), costo E/k volte in FLOP. Il ritmo vero e quello del metodo, nella fase 3 |
-| Router a basso costo | scansione piena su E | a m64 costa 2,7 volte gli esperti attivi in FLOP; nella fase 4 va cambiato |
-| Curriculum del rung-1 (C → D → E → F, upcycle, recall, KD) | tutto da zero, gia ternario | una sola variabile, la banca. Il rung-1 e un'altra ricetta, e i numeri non si confrontano |
-| lr piatto del rung-1 | coseno fino al 10% | il punto finale ha meno rumore di seed. Uguale per tutti i bracci |
-| "Monotono" del piano | nessun passo sale di oltre 1σ | con due seed un passo piatto puo salire per rumore. Il guadagno totale resta a 4σ |
-| Stesso micro-batch | m64 a 4, gli altri a 16 | la perdita di bilanciamento di m64 vede 2.048 token invece di 8.192: un coefficiente piu rumoroso, non una distorsione, a peso 0,01. Uguagliarla costerebbe circa 47 h |
-| Compiti di Parrots da soli | mescolati al codice al 10% | la conoscenza e il ragionamento devono crescere nello stesso addestramento della banca. Toglie token al codice in modo uguale in tutti i bracci |
-| Grafi di Parrots (25-55 vertici, lunghezza media 3,5) | 6 e 9 vertici, L ≤ 4, primarie n9 L3-L4 | il nucleo e piccolo e la finestra di attenzione e di 128 token. La cella n12 L5 legge l'estensione |
-| Adagrad per riga, bf16 (piu veloci nel metodo, 1b) | Adam fp32 | servono i gate di qualita (b) e (c); la fase 2 non li mescola con D-0 |
-| Token "Chinchilla" per il nucleo (~220 M) | 60 M | budget (§10). Ogni esperto di m64 vede comunque 0,94 M token, sopra la soglia del piano (10⁵) |
-| Formato del motore sotto h32 | non esiste | la fase 5 lo scrive (F0 §3); qui conta solo la matematica dei 63 livelli |
+| E2048 × h128 of the plan (256 times the MLP) | up to m64 (64 times), at h8 | with Adam the 256-times bank does not fit in 12 GB. The D-0 gain is a lower bound of the one at 256. h128 enters only after a FAIL (§2) |
+| The dense as baseline, as in the plan | baseline m1; the dense is a reading with one seed | the dense has a coarser quantization (§1): as a baseline it would inflate the gain |
+| Fixed active parameters | the expert compute is fixed; the router grows with E (16.8 M at m64) | a PASS measures bank plus router, not the bank alone. There is no frozen-router arm: the router is a cost of the bank, but its part of the gain is not separated |
+| h1 and product keys (PEER) | not tried | §2. It can make the bank lose quality |
+| Active-only compute, streaming | dense compute on GPU with selection | same math and same gradients (selftest), cost E/k times in FLOPs. The true pace is that of the method, in phase 3 |
+| Low-cost router | full scan over E | at m64 it costs 2.7 times the active experts in FLOPs; in phase 4 it must be changed |
+| Curriculum of the rung-1 (C → D → E → F, upcycle, recall, KD) | everything from scratch, already ternary | one variable only, the bank. The rung-1 is another recipe, and the numbers do not compare |
+| Flat lr of the rung-1 | cosine down to 10% | the final point has less seed noise. The same for all arms |
+| "Monotone" of the plan | no step rises by more than 1σ | with two seeds a flat step can rise by noise. The total gain stays at 4σ |
+| Same micro-batch | m64 at 4, the others at 16 | the balancing loss of m64 sees 2,048 tokens instead of 8,192: a noisier coefficient, not a distortion, at weight 0.01. Equalizing it would cost about 47 h |
+| Parrots tasks alone | mixed into the code at 10% | knowledge and reasoning must grow in the same training as the bank. It takes tokens away from the code equally in all arms |
+| Parrots graphs (25-55 vertices, mean length 3.5) | 6 and 9 vertices, L ≤ 4, primary n9 L3-L4 | the core is small and the attention window is 128 tokens. The n12 L5 cell reads the extension |
+| Per-row Adagrad, bf16 (faster in the method, 1b) | Adam fp32 | the quality gates (b) and (c) are needed; phase 2 does not mix them with D-0 |
+| "Chinchilla" tokens for the core (~220 M) | 60 M | budget (§10). Each m64 expert still sees 0.94 M tokens, above the threshold of the plan (10⁵) |
+| Engine format below h32 | does not exist | phase 5 writes it (F0 §3); here only the math of the 63 levels counts |
 
-## 9. Revisore indipendente
+## 9. Independent reviewer
 
-Un revisore senza la conversazione ha letto il piano, la tesi, questo protocollo e il codice, prima dei run, e ha
-sollevato 13 obiezioni.
+A reviewer without the conversation read the plan, the thesis, this protocol and the code, before the runs, and
+raised 13 objections.
 
-| # | Obiezione | Risposta |
+| # | Objection | Answer |
 |---|---|---|
-| 1 | Il verdetto scartava i run densi (glob `f2_[!d]*`): sempre VOID | Corretto: tutte le cartelle `f2_*` tranne i dry; ogni run deve essere RUN, pushato, pulito, a 7.324 passi |
-| 2 | La banca quantizza l'hidden su 8 valori, il denso su 1.024: il guadagno mescola precisione e capacita | Corretto: base del gate m1 (stessa banca, nessuna capacita in piu). Il denso diventa una lettura |
-| 3 | La down della banca, inizializzata ×128, impara 128 volte piu piano con AdamW | Corretto: down alla scala del denso, fattore k sui pesi del gating; forward identico all'inizio (selftest) |
-| 4 | Il router (16,8 M a m64) e calcolo e parametri in piu | Dichiarato in §8 e nello scopo di D-0: banca piu router. m1 ha lo stesso gating pesato; manca un braccio a router congelato |
-| 5 | Un FAIL a h8 top-128 chiuderebbe il programma su una forma mai provata | Corretto: il FAIL porta un braccio h128 top-8 prima del rapporto (§2, §6) |
-| 6 | R e quasi tutto una consultazione a un passo; il controllo usato era debole | Corretto: primarie n9 L3-L4, controlli "regola locale" e cammino casuale, cella n12 L5 mai allenata |
-| 7 | Lo scorer riempiva la finestra con il token 0, mai visto in training | Corretto: contesto di righe della sonda, e lo scorer rifiuta il padding |
-| 8 | "Esperto usato" con un solo token non scatta mai | Corretto: esperti effettivi (entropia del carico), VOID sotto il 25% |
-| 9 | σ_R binomiale di un braccio, non appaiato; σ_K senza pavimento | Corretto: errore appaiato sugli stessi item, pavimento binomiale anche per K |
-| 10 | Il controllo sui nomi mai visti non puo fallire | Accettato: e una verifica dello scorer; il controllo vero e K come positivo piantato |
-| 11 | Il contesto di K in valutazione differisce dal training | Corretto con la 7 |
-| 12 | La perdita di bilanciamento dipende dal micro-batch | Dichiarato in §8 (rumore, non distorsione; uguagliarla costa circa 47 h) |
-| 13 | Le ore si azzeravano alla ripresa; "monotono" allentato; durata mancante | Ore cumulative nel checkpoint; 1σ dichiarato in §8; durata in §10 |
+| 1 | The verdict discarded the dense runs (glob `f2_[!d]*`): always VOID | Fixed: all `f2_*` folders except the dry ones; each run must be RUN, pushed, clean, at 7,324 steps |
+| 2 | The bank quantizes the hidden over 8 values, the dense over 1,024: the gain mixes precision and capacity | Fixed: gate baseline m1 (same bank, no extra capacity). The dense becomes a reading |
+| 3 | The down of the bank, initialized ×128, learns 128 times slower with AdamW | Fixed: down at the dense scale, factor k on the gating weights; identical forward at the start (selftest) |
+| 4 | The router (16.8 M at m64) is extra compute and parameters | Declared in §8 and in the scope of D-0: bank plus router. m1 has the same weighted gating; a frozen-router arm is missing |
+| 5 | A FAIL at h8 top-128 would close the program on a shape never tried | Fixed: the FAIL brings an h128 top-8 arm before the report (§2, §6) |
+| 6 | R is almost entirely a one-step lookup; the control used was weak | Fixed: primary n9 L3-L4, "local rule" and random walk controls, never-trained n12 L5 cell |
+| 7 | The scorer filled the window with token 0, never seen in training | Fixed: a context of probe lines, and the scorer refuses padding |
+| 8 | "Expert used" with a single token never triggers | Fixed: effective experts (entropy of the load), VOID below 25% |
+| 9 | σ_R binomial of one arm, not paired; σ_K without a floor | Fixed: paired error on the same items, binomial floor for K too |
+| 10 | The control on never-seen names cannot fail | Accepted: it is a check of the scorer; the true control is K as a planted positive |
+| 11 | The K context in evaluation differs from training | Fixed with 7 |
+| 12 | The balancing loss depends on the micro-batch | Declared in §8 (noise, not distortion; equalizing it costs about 47 h) |
+| 13 | Hours were reset on resume; "monotone" loosened; duration missing | Cumulative hours in the checkpoint; 1σ declared in §8; duration in §10 |
 
-## 10. Esecuzione
+## 10. Execution
 
-- **Dove:** sulla 3060, un run alla volta. I run non chiedono la macchina scarica: il ritmo e una lettura.
-- **Prima:** la fase 1a (E: collegato) secondo il piano, perche il pacchetto `m0` sta li o su Kaggle.
-- **Comando:** `python benchmarks/sparse_capacity/sc2_train.py --run --arm <braccio> --seed <s> --data-dir <pacchetto m0>`.
-  - Il runner rifiuta se l'apparato ha modifiche non committate, se HEAD non e pushato, se la GPU non e la 3060 o se il
-    selftest fallisce (15 controlli). Stampa e salva il CONFIG.
-  - Si ferma su un valore non finito.
-  - Salva ogni 30 minuti; dopo un blocco si riparte con `--resume`.
-- **Ordine:** m1 s0, m64 s0, m4 s0, m16 s0, poi lo stesso con s1, e per ultimi dense e dense-fp.
-- **Regola di futilita** (aggiunta con il via, prima dei run): dopo m1 s0 e m64 s0, se BPB(m64 s0) > BPB(m1 s0) − 0,005,
-  ci si ferma e si scrive il risultato senza lanciare il resto. Altrimenti si continua fino alla fine.
-  - La applica `sc2_verdict.py --futility`, chiamato dalla catena (`sc2_chain.py`). Se si continua, non stampa nessun
-    numero.
-  - E l'unica lettura intermedia. Le curve si registrano ma non si interpretano.
-  - La soglia e il pavimento di σ (R1). La predizione (§7) e un guadagno di 0,03-0,08, quindi la regola non dovrebbe
-    scattare.
-  - Se scatta: D-0 non e mostrato, con un seed e due bracci. Il risultato segue la riga D-0 FAIL del §6 (h128 top-8
-    prima di chiudere) e nulla parte senza via.
-- **Durata:** dai dry run (12 passi, forme vere, sulla 3060).
+- **Where:** on the 3060, one run at a time. The runs do not ask for an idle machine: the pace is a reading.
+- **Before:** phase 1a (E: connected) according to the plan, because the `m0` package is there or on Kaggle.
+- **Command:** `python benchmarks/sparse_capacity/sc2_train.py --run --arm <braccio> --seed <s> --data-dir <pacchetto m0>`.
+  - The runner refuses if the apparatus has uncommitted modifications, if HEAD is not pushed, if the GPU is not the
+    3060 or if the selftest fails (15 checks). It prints and saves the CONFIG.
+  - It stops on a non-finite value.
+  - It saves every 30 minutes; after a crash one restarts with `--resume`.
+- **Order:** m1 s0, m64 s0, m4 s0, m16 s0, then the same with s1, and last dense and dense-fp.
+- **Futility rule** (added with the go-ahead, before the runs): after m1 s0 and m64 s0, if
+  BPB(m64 s0) > BPB(m1 s0) − 0.005, one stops and writes the result without launching the rest. Otherwise one continues
+  to the end.
+  - It is applied by `sc2_verdict.py --futility`, called by the chain (`sc2_chain.py`). If it continues, it prints no
+    number.
+  - It is the only intermediate reading. The curves are logged but not interpreted.
+  - The threshold is the floor of σ (R1). The prediction (§7) is a gain of 0.03-0.08, so the rule should not
+    trigger.
+  - If it triggers: D-0 is not shown, with one seed and two arms. The result follows the D-0 FAIL row of §6 (h128 top-8
+    before closing) and nothing starts without the go-ahead.
+- **Duration:** from the dry runs (12 steps, real shapes, on the 3060).
 
-  | Braccio | dense | dense-fp | m1 | m4 | m16 | m64 |
+  | Arm | dense | dense-fp | m1 | m4 | m16 | m64 |
   |---|---|---|---|---|---|---|
-  | token/s | 2.555 | 2.593 | 2.340 | 1.741 | 1.323 | 660 |
-  | ore per run (60 M token) | 6,5 | 6,4 | 7,1 | 9,6 | 12,6 | 25,3 |
+  | tokens/s | 2,555 | 2,593 | 2,340 | 1,741 | 1,323 | 660 |
+  | hours per run (60 M tokens) | 6.5 | 6.4 | 7.1 | 9.6 | 12.6 | 25.3 |
 
-  In tutto circa 122 h di 3060 piu le valutazioni: circa 5 giorni e mezzo.
-- **Verdetto:** `python benchmarks/sparse_capacity/sc2_verdict.py`.
-- **Artefatti:** `results/sparse_capacity/f2_<braccio>_s<seed>/` (`config.json`, `train.jsonl`, `result.json`) si
-  committano. I pesi finali restano fuori da git, con percorso e SHA-256 nel log.
+  In all about 122 h of 3060 plus the evaluations: about five and a half days.
+- **Verdict:** `python benchmarks/sparse_capacity/sc2_verdict.py`.
+- **Artifacts:** `results/sparse_capacity/f2_<braccio>_s<seed>/` (`config.json`, `train.jsonl`, `result.json`) are
+  committed. The final weights stay out of git, with path and SHA-256 in the log.

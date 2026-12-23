@@ -1,67 +1,68 @@
-# D-R a D256: la prova in due tempi, il risultato
+# D-R at D256: the two-stage test, the result
 
-2026-12-17. Domanda **D-R** del [piano](PLAN.md). Protocollo: [DR2_PROTOCOL.md](DR2_PROTOCOL.md) (registrato
-`5ee98d0`). Numeri: `results/sparse_capacity/dr2_t2_e2k_s0/` (`result.json`, `train.jsonl`, `plog.npy`), dry in
-`dr2_*_dry/`, verdetto in `results/sparse_capacity/dr2_verdict_measurable.txt`, catena in `dr2_chain.jsonl` e
+2026-12-17. Question **D-R** of the [plan](PLAN.md). Protocol: [DR2_PROTOCOL.md](DR2_PROTOCOL.md) (registered
+`5ee98d0`). Numbers: `results/sparse_capacity/dr2_t2_e2k_s0/` (`result.json`, `train.jsonl`, `plog.npy`), dry in
+`dr2_*_dry/`, verdict in `results/sparse_capacity/dr2_verdict_measurable.txt`, chain in `dr2_chain.jsonl` and
 `results/sparse_capacity/dr2_logs/`.
 
-## 1. Verdetto: NON MISURABILE (POSITIVO), la catena si ferma prima di e32k
+## 1. Verdict: NOT MEASURABLE (POSITIVE), the chain stops before e32k
 
-| Lettura, e2k s0 a fine tempo 2 | Valore | Regola |
+| Reading, e2k s0 at the end of stage 2 | Value | Rule |
 |---|---|---|
-| Dry 300 passi: esplicita aff | 0,526 | ≥ 0,5: la catena prosegue |
-| Passi, ore | 5.500 su 5.500, 9,63 h (tetto 16 h non toccato) | - |
-| Esplicita aff (2.048 coppie mai allenate) = c | **0,929** | ≥ 0,5: l'esecuzione resta |
-| Esplicita della fase 4 | 0,981 | lettura |
-| Positivo con nome (256), domande nuove, esatte | **0,001** ± 0,001 | sopra 0,023 + 0,10 e 4 SE: **no** |
-| Controllo piu forte (esclusione con parita) | 0,023 | - |
-| Rubriche 1.024 / 2.048 / 4.096, domande nuove | 0,003 / 0,003 / 0,001 | banda [0,05; 0,465]: nessuna dentro |
+| Dry 300 steps: explicit aff | 0.526 | ≥ 0.5: the chain continues |
+| Steps, hours | 5,500 of 5,500, 9.63 h (16 h ceiling not reached) | - |
+| Explicit aff (2,048 never-trained pairs) = c | **0.929** | ≥ 0.5: the execution remains |
+| Phase 4 explicit probe | 0.981 | reading |
+| Named positive (256), new questions, exact | **0.001** ± 0.001 | above 0.023 + 0.10 and 4 SE: **no** |
+| Strongest control (exclusion with parity) | 0.023 | - |
+| Phone books 1,024 / 2,048 / 4,096, new questions | 0.003 / 0.003 / 0.001 | band [0.05; 0.465]: none inside |
 
-- La causa e POSITIVO: anche con 172 righe per nome, il modello non applica la mappa con nome alle cifre mai viste.
-  Per regola la catena si ferma qui, e i tempi di e32k non si spendono.
-- **Conduzione.** Dry ~3,2 h, tempo 2 di e2k 10,7 h con le letture finali. In tutto ~14 h contro le ~45-62 della catena
-  intera.
-- La curva delle domande nuove resta a 0,000-0,006 su tutte le rubriche a ogni lettura (1.000-5.000 passi). L'esplicita
-  aff sale da 0,66 a 0,87.
+- The cause is POSITIVE: even with 172 rows per name, the model does not apply the named map to the never-seen digits.
+  By rule the chain stops here, and the stages of e32k are not spent.
+- **Conduct.** Dry ~3.2 h, stage 2 of e2k 10.7 h with the final readings. In all ~14 h against the ~45-62 of the full
+  chain.
+- The curve of the new questions stays at 0.000-0.006 on all phone books at every reading (1,000-5,000 steps). The
+  explicit aff rises from 0.66 to 0.87.
 
-## 2. Visti contro nuovi: ha imparato le coppie, non la regola
+## 2. Seen against new: it learned the pairs, not the rule
 
-| Rubrica | Righe per nome | Visti, esatte | Visti, per cifra | Nuovi, per cifra | Quota di uscite gia viste |
+| Phone book | Rows per name | Seen, exact | Seen, per digit | New, per digit | Share of outputs already seen |
 |---|---|---|---|---|---|
-| 256 | 172 | 0,237 | 0,72 / 0,67 / 0,67 / 0,68 | 0,19 / 0,23 / 0,25 / 0,31 | 0,53 |
-| 1.024 | 102 | 0,077 | 0,52 / 0,45 / 0,52 / 0,53 | 0,19 / 0,22 / 0,26 / 0,28 | 0,49 |
-| 4.096 | 25 | 0,005 | 0,25 / 0,23 / 0,25 / 0,24 | 0,19 / 0,19 / 0,20 / 0,18 | 0,43 |
+| 256 | 172 | 0.237 | 0.72 / 0.67 / 0.67 / 0.68 | 0.19 / 0.23 / 0.25 / 0.31 | 0.53 |
+| 1,024 | 102 | 0.077 | 0.52 / 0.45 / 0.52 / 0.53 | 0.19 / 0.22 / 0.26 / 0.28 | 0.49 |
+| 4,096 | 25 | 0.005 | 0.25 / 0.23 / 0.25 / 0.24 | 0.19 / 0.19 / 0.20 / 0.18 | 0.43 |
 
-Basi calcolate per cifra sulle domande nuove: tabella 0,10, esclusione 0,195, esclusione con parita ~0,39. Nomi mai
-visti: 0,10-0,11.
+Baselines computed per digit on the new questions: table 0.10, exclusion 0.195, exclusion with parity ~0.39. Never-seen
+names: 0.10-0.11.
 
-- **Sui visti il modello ricorda le coppie**, e il ricordo scala con le esposizioni: esatte da 0,005 a 0,237, cifre da
-  0,25 a 0,72.
-- **Sui nuovi sta all'altezza dell'esclusione e sotto la parita.** Le cifre fanno 0,19-0,31, contro 0,195 di chi
-  sceglie a caso fra le uscite mai viste. Solo la quarta cifra della rubrica 256 sale a 0,31.
-- **La firma e quella del memorizzatore:** circa meta delle risposte nuove ripete un'uscita gia vista in quella
-  posizione, che non puo mai essere giusta. Chi esegue la regola avrebbe quota 0.
-- **Nello stesso modello la regola scritta e eseguita al 93%.** Quindi manca il passaggio da esempi a mappa, non
-  l'aritmetica.
+- **On the seen ones the model remembers the pairs**, and the recall scales with the exposures: exact from 0.005 to
+  0.237, digits from 0.25 to 0.72.
+- **On the new ones it sits at the level of the exclusion and below the parity.** The digits score 0.19-0.31, against
+  0.195 for whoever picks at random among the never-seen outputs. Only the fourth digit of phone book 256 rises to 0.31.
+- **The signature is that of the memorizer:** about half of the new answers repeat an output already seen in that
+  position, which can never be right. Whoever executes the rule would have share 0.
+- **In the same model the written rule is executed at 93%.** So what is missing is the step from examples to map, not
+  the arithmetic.
 
-## 3. Cosa dice
+## 3. What it says
 
-- **L'esito registrato (§6):** a D256, mappe con nome imparate da esempi su meta delle cifre per posizione non si
-  applicano all'altra meta, anche quando il nucleo esegue la regola scritta. D-R a D256 e chiusa in questo ambito e
-  va alla fase 6 con questa famiglia.
-- **La predizione era questa** ("sul positivo piu vicina al fallimento"): nel flusso niente premia la regola sopra una
-  tabella di ~20 coppie per nome. Il fallimento non separa quindi "il nucleo non puo indurre la mappa" da "il flusso
-  non la chiede". Resta una sola cosa nota: con questo flusso la banca riceve coppie, non procedure.
-- **Lettura di contorno:** dopo altri 5.500 passi l'esplicita aff passa da 0,566 a 0,929. Il tempo 1 della v2 si fermava
-  a meta salita.
+- **The registered outcome (§6):** at D256, named maps learned from examples on half of the digits per position are not
+  applied to the other half, even when the core executes the written rule. D-R at D256 is closed in this scope and
+  goes to phase 6 with this family.
+- **The prediction was this** ("on the positive closer to failure"): in the stream nothing rewards the rule over a
+  table of ~20 pairs per name. The failure therefore does not separate "the core cannot induce the map" from "the stream
+  does not ask for it". Only one known thing remains: with this stream the bank receives pairs, not procedures.
+- **Side reading:** after another 5,500 steps the explicit aff goes from 0.566 to 0.929. Stage 1 of the v2 stopped
+  halfway up the climb.
 
-## 4. Raccomandazione
+## 4. Recommendation
 
-Passare al confronto dei nuclei della fase 6, gia deciso: ibrido di oggi, sola attenzione e SSM tipo Mamba-2. Accanto al
-testo, per ogni nucleo, la rubrica con nome 256 come lettura, con la ricetta di queste due prove. Su e2k i due tempi
-costano ~20 h per nucleo: il costo vero va stimato nel protocollo.
+Move to the phase 6 core comparison, already decided: today's hybrid, attention only and a Mamba-2-type SSM. Beside the
+text, for each core, the named phone book 256 as a reading, with the recipe of these two tests. On e2k the two stages
+cost ~20 h per core: the true cost must be estimated in the protocol.
 
-Va con la pagina sulla leva dello scan: ciclo sequenziale con ricalcolo per blocco, e le ore che toglie alla fase 6.
+It goes with the page on the scan lever: sequential loop with per-block recomputation, and the hours it removes from
+phase 6.
 
-**Cosa la smentirebbe:** un nucleo che sulla rubrica 256 sta sopra l'esclusione con parita sulle cifre nuove. Allora
-il limite era del nucleo D256, non del flusso, e D-R andrebbe misurata con quel nucleo prima della scelta.
+**What would refute it:** a core that on phone book 256 sits above the exclusion with parity on the new digits. Then
+the limit was the D256 core's, not the stream's, and D-R would have to be measured with that core before the choice.

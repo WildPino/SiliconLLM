@@ -1,56 +1,57 @@
-# F6, emendamento 1: il seed 1 del tempo 2 dell'ibrido
+# F6, amendment 1: seed 1 of stage 2 of the hybrid
 
-2026-12-22. Emendamento di [F6_CORES_PROTOCOL](F6_CORES_PROTOCOL.md), dopo [F6_CORES_RESULT](F6_CORES_RESULT.md), con il
-si del 2026-12-22. E una lettura per la scelta del nucleo della fase 6, alla domanda D-R.
+2026-12-22. Amendment of [F6_CORES_PROTOCOL](F6_CORES_PROTOCOL.md), after [F6_CORES_RESULT](F6_CORES_RESULT.md), with
+the go-ahead of 2026-12-22. It is a reading for the choice of the core of phase 6, for question D-R.
 
-**Cosa.** Il tempo 2 dell'ibrido si ripete con `--seed 1`, tag `f6c_t2_hybrid_s1`. Resta tutto uguale:
-- il checkpoint di partenza `f6c_t1_hybrid.pt`;
-- le rubriche EX, DEMO e UNDEMO, con i pool, le cifre tenute, i nomi mai visti e i contesti delle letture: dipendono
-  da seed fissi, non dal seed del run;
-- la ricetta, 5.500 passi, lr 3e-4 costante, e le quote del flusso;
-- il tetto di 14 h.
+**What.** Stage 2 of the hybrid is repeated with `--seed 1`, tag `f6c_t2_hybrid_s1`. Everything else stays the same:
+- the starting checkpoint `f6c_t1_hybrid.pt`;
+- the EX, DEMO and UNDEMO phone books, with the pools, the held-out digits, the never-seen names and the contexts of
+  the readings: they depend on fixed seeds, not on the seed of the run;
+- the recipe, 5,500 steps, constant lr 3e-4, and the shares of the stream;
+- the ceiling of 14 h.
 
-Cambia solo l'ordine dei dati: il flusso della fase 4 (60 + seed), lo stream aff (7400 + seed), gli usi (6100 + seed),
-le definizioni (6200 + seed) e l'estrazione delle quote (8400 + seed).
+Only the order of the data changes: the phase 4 stream (60 + seed), the aff stream (7400 + seed), the uses (6100 +
+seed), the definitions (6200 + seed) and the draw of the shares (8400 + seed).
 
-**Codice:**
-- `sc_dr3_named.py`: `--seed` accetta 0 o 1, e il seed 1 vale solo per l'ibrido;
-- `sc6_verdict.py --induce_s1`: la stessa regola di INDUCE del protocollo. EX sulle cifre mai viste deve stare sopra il
-  piu alto dei suoi controlli (copia, 64 regole alla cieca, nomi mai visti, esclusione con parita) di almeno 0,10 e 4 SE
-  per funzione, con l'esplicita aff >= 0,5. Selftest 21/21.
+**Code:**
+- `sc_dr3_named.py`: `--seed` accepts 0 or 1, and seed 1 is valid only for the hybrid;
+- `sc6_verdict.py --induce_s1`: the same INDUCES rule as the protocol. EX on the never-seen digits must lie above the
+  highest of its controls (copy, 64 blind rules, never-seen names, exclusion with parity) by at least 0.10 and 4 SE
+  per function, with explicit aff >= 0.5. Selftest 21/21.
 
-**Lettura.** Il verdetto stampa REGGE o NON REGGE e tutte le letture per nucleo del protocollo, accanto allo s0
-(0,161 contro 0,023).
+**Reading.** The verdict prints HOLDS or DOES NOT HOLD and all the per-core readings of the protocol, beside s0
+(0.161 against 0.023).
 
-**Regola della scelta (cambia §4 del protocollo).** La riga "se INDUCE regge, ibrido" non si applica da sola. La scelta
-del nucleo della fase 6 torna all'utente, e aspetta due cose:
-- questo seed;
-- la pagina sulle leve del passo (kernel di scan fuso, sblocco dei tensor core, `torch.compile`), su Windows e su Linux.
+**Choice rule (changes §4 of the protocol).** The line "if INDUCES holds, hybrid" does not apply by itself. The choice
+of the phase 6 core goes back to the user, and waits for two things:
+- this seed;
+- the page on the step levers (fused scan kernel, unlocking of the tensor cores, `torch.compile`), on Windows and on
+  Linux.
 
-Se il seed 1 regge e le leve non chiudono il divario delle ore fra ibrido e m2h, la scelta si presenta con le ore della
-fase 6 e i token al mese che ogni nucleo darebbe al modello finale.
+If seed 1 holds and the levers do not close the gap in hours between hybrid and m2h, the choice is presented with the
+hours of phase 6 and the tokens per month that each core would give to the final model.
 
-**Conduzione.** Prima il dry del tempo 2 (20 passi), poi il run e il verdetto, con la riga in PRENOTAZIONI. Circa 9 h di
-GPU. La GPU resta all'ibrido s1 per tutto il run; i timing della pagina sulle leve vengono dopo.
+**Conduct.** First the stage 2 dry (20 steps), then the run and the verdict, with the line in PRENOTAZIONI. About 9 h of
+GPU. The GPU stays with hybrid s1 for the whole run; the timings of the levers page come after.
 
-**Cosa toglie.** Un seed solo in piu, e solo per l'ibrido: m2h (0,001, con il 57% di uscite gia viste) e attn (0,051)
-non si ripetono. Lo s1 non separa le due cause possibili (decadimento su `A_log` tolto, usi raddoppiati rispetto a DR2).
-Misura solo se il segnale regge a un altro ordine dei dati.
+**What it removes.** Only one extra seed, and only for the hybrid: m2h (0.001, with 57% of outputs already seen) and
+attn (0.051) are not repeated. The s1 does not separate the two possible causes (decay on `A_log` removed, uses doubled
+with respect to DR2). It only measures whether the signal holds under another order of the data.
 
-## Risultato (2026-12-22)
+## Result (2026-12-22)
 
-**INDUCE REGGE.** Verdetto in `results/sparse_capacity/f6c_logs/induce_s1_verdict.log`; run in
-`results/sparse_capacity/f6c_t2_hybrid_s1/` (5.500 passi, 8,35 h, non al tetto).
+**INDUCES HOLDS.** Verdict in `results/sparse_capacity/f6c_logs/induce_s1_verdict.log`; run in
+`results/sparse_capacity/f6c_t2_hybrid_s1/` (5,500 steps, 8.35 h, not at the ceiling).
 
-| Lettura | s0 | s1 | controllo |
+| Reading | s0 | s1 | control |
 |---|---|---|---|
-| esplicita aff (2.048 coppie) | 0,973 | 0,958 | soglia 0,5 |
-| **EX, cifre mai viste** | **0,161** (8,8 SE) | **0,160** (8,8 SE) | 0,023 (esclusione con parita) |
-| cifre di EX | 0,59-0,64 | 0,59-0,64 | 0,39 |
-| uscite gia viste (EX) | 0,23 | 0,23 | |
-| DEMO meno EX | +0,028 (1,3 SE) | −0,022 (−1,0 SE) | porta ≥ 0,10 e 4 SE: no |
-| UNDEMO richiamo | 0,992 | 0,996 | 0,000 |
-| UNDEMO solo nome | 0,000 | 0,000 | |
+| explicit aff (2,048 pairs) | 0.973 | 0.958 | threshold 0.5 |
+| **EX, never-seen digits** | **0.161** (8.8 SE) | **0.160** (8.8 SE) | 0.023 (exclusion with parity) |
+| digits of EX | 0.59-0.64 | 0.59-0.64 | 0.39 |
+| outputs already seen (EX) | 0.23 | 0.23 | |
+| DEMO minus EX | +0.028 (1.3 SE) | −0.022 (−1.0 SE) | gate ≥ 0.10 and 4 SE: no |
+| UNDEMO recall | 0.992 | 0.996 | 0.000 |
+| UNDEMO name only | 0.000 | 0.000 | |
 
-L'induzione dell'ibrido si ripete a un altro ordine dei dati con lo stesso valore. La scelta del nucleo torna
-all'utente, come registrato.
+The induction of the hybrid repeats under another order of the data with the same value. The choice of the core goes
+back to the user, as registered.

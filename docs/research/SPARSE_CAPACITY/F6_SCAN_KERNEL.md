@@ -1,79 +1,80 @@
-# F6: lo scan fuso di Mamba-1 e la scelta del nucleo
+# F6: the fused scan of Mamba-1 and the choice of the core
 
-2026-12-22. Fase 6 del [piano](PLAN.md). Pagina chiesta con il si al seed 1. Dice:
-- se il 2x dell'ibrido, che viene dal ciclo Python ([F6_SCAN_LEVER](F6_SCAN_LEVER.md)), si recupera;
-- le ore della fase 6 e i token al mese per nucleo, con la leva migliore di ciascuno;
-- la scelta del nucleo con la regola del piano: ibrido se le sue ore stanno entro il 15% di quelle di m2h.
+2026-12-22. Phase 6 of the [plan](PLAN.md). Page asked for with the go-ahead to seed 1. It says:
+- whether the hybrid's 2x, which comes from the Python loop ([F6_SCAN_LEVER](F6_SCAN_LEVER.md)), can be recovered;
+- the phase 6 hours and the tokens per month per core, with the best lever of each;
+- the choice of the core with the plan's rule: hybrid if its hours are within 15% of those of m2h.
 
-**Esito: il 2x si recupera e la regola sceglie l'ibrido.** Con lo scan fuso in Triton, a D512 il passo dell'ibrido
-sta al 2% da m2h con `torch.compile`. Le ore della fase 6 sono ~331 contro ~323 (+2,7%). I numeri di Linux
-([F6_LINUX](F6_LINUX.md)) rifanno il conto se la sessione si fa.
+**Outcome: the 2x is recovered and the rule picks the hybrid.** With the fused scan in Triton, at D512 the hybrid's step
+is 2% from m2h with `torch.compile`. The phase 6 hours are ~331 against ~323 (+2.7%). The Linux numbers
+([F6_LINUX](F6_LINUX.md)) redo the count if the session happens.
 
-## 1. Cosa esiste e cosa gira qui
+## 1. What exists and what runs here
 
-| Kernel | Su questo PC (Windows, RTX 3060) | Stato |
+| Kernel | On this PC (Windows, RTX 3060) | Status |
 |---|---|---|
-| `mamba_ssm.selective_scan_fn` (CUDA, Gu e Dao) | wheel solo per Linux; compilarlo qui chiede il toolkit CUDA e MSVC, assenti | non provato qui: e una leva della pagina Linux |
-| Triton (`triton-windows` 3.7.1) | gira con torch 2.11 cu128, installato isolato in `E:/SiliconLLM_Artifacts/tools/triton_windows_3.7.1` (niente nel sistema; il compilatore e il `tcc` incluso) | **scritto e misurato**: `sc6_scan_triton.py` (`adad3df`) |
-| `torch.compile` dei mixer | gira con lo stesso Triton | misurato per tutti e tre i nuclei |
+| `mamba_ssm.selective_scan_fn` (CUDA, Gu and Dao) | wheel only for Linux; compiling it here requires the CUDA toolkit and MSVC, which are absent | not tried here: it is a lever of the Linux page |
+| Triton (`triton-windows` 3.7.1) | runs with torch 2.11 cu128, installed isolated in `E:/SiliconLLM_Artifacts/tools/triton_windows_3.7.1` (nothing in the system; the compiler is the bundled `tcc`) | **written and measured**: `sc6_scan_triton.py` (`adad3df`) |
+| `torch.compile` of the mixers | runs with the same Triton | measured for all three cores |
 
-**Lo scan fuso** fa la stessa matematica di `phase55_ssm.SSMBlock` e di `mamba_ssm.selective_scan_ref`:
+**The fused scan** does the same math as `phase55_ssm.SSMBlock` and `mamba_ssm.selective_scan_ref`:
 a = exp(Δ A), h = a h + Δ x B, y = C·h + D x.
-- **In avanti:** un programma per (batch, 32 canali), con lo stato in registro; lo stato si salva ogni 64 passi.
-- **All'indietro:** blocchi a ritroso; si ricalcolano gli stati del blocco, poi la ricorrenza inversa.
+- **Forward:** one program per (batch, 32 channels), with the state in registers; the state is saved every 64 steps.
+- **Backward:** blocks in reverse; the block states are recomputed, then the reverse recurrence.
 
-**Parita** (selftest 10/10):
-- contro il ciclo di oggi, 1e-7 in fp64;
-- su un `SSMBlock` in fp32, gradienti entro 2,5e-7;
-- in bf16 lo scarto e uguale a quello della leva a blocchi (1,9e-3): e l'arrotondamento bf16, non il kernel.
+**Parity** (selftest 10/10):
+- against today's loop, 1e-7 in fp64;
+- on an `SSMBlock` in fp32, gradients within 2.5e-7;
+- in bf16 the gap is equal to that of the block lever (1.9e-3): it is bf16 rounding, not the kernel.
 
-## 2. Tempi
+## 2. Timings
 
-`sc6_time.py --kernel`, come la cella di F6_SCAN_LEVER: 3 passi di riscaldamento e 12 misurati, mediana, passo di
-16 x 512 token, carico CPU 0-9%. Le colonne "oggi" e "leva" sono di F6_SCAN_LEVER (17-12). File:
+`sc6_time.py --kernel`, like the F6_SCAN_LEVER cell: 3 warm-up steps and 12 measured, median, step of 16 x 512
+tokens, CPU load 0-9%. The "today" and "lever" columns are from F6_SCAN_LEVER (17-12). File:
 `results/sparse_capacity/f6_cores_time_kernel.json`.
 
-| Configurazione | Nucleo | Oggi | Leva a blocchi | **Scan fuso** | compile |
+| Configuration | Core | Today | Block lever | **Fused scan** | compile |
 |---|---|---|---|---|---|
-| D256 L8 e2k, banca su GPU | ibrido | 5,91 s | 4,94 s | **1,86 s** | 2,66 s |
-| | attn | 1,81 s | | | **1,68 s** |
-| | m2h | 1,87 s | | | **1,76 s** |
-| D512 L12 e2k, banca sull'host | ibrido | 17,39 s | 18,18 s | **9,28 s** | 11,50 s |
-| | attn | 8,80 s | | | **8,72 s** |
-| | m2h | 9,26 s | | | **9,09 s** |
-| D512 L12 e16k, banca sull'host | ibrido | 38,52 s | 30,98 s | **22,15 s** | 24,36 s |
-| | attn | 21,62 s | | | **21,37 s** |
-| | m2h | 21,65 s | | | **21,48 s** |
+| D256 L8 e2k, bank on GPU | hybrid | 5.91 s | 4.94 s | **1.86 s** | 2.66 s |
+| | attn | 1.81 s | | | **1.68 s** |
+| | m2h | 1.87 s | | | **1.76 s** |
+| D512 L12 e2k, bank on the host | hybrid | 17.39 s | 18.18 s | **9.28 s** | 11.50 s |
+| | attn | 8.80 s | | | **8.72 s** |
+| | m2h | 9.26 s | | | **9.09 s** |
+| D512 L12 e16k, bank on the host | hybrid | 38.52 s | 30.98 s | **22.15 s** | 24.36 s |
+| | attn | 21.62 s | | | **21.37 s** |
+| | m2h | 21.65 s | | | **21.48 s** |
 
-- **Il 2x era il ciclo Python.** A D512 e2k l'ibrido passa da 17,39 a 9,28 s, cioe da 1,9 a 1,02 volte m2h. A D256 lo
-  scan fuso fa 1,86 s, contro 1,76 di m2h con compile e 1,87 di oggi.
-- **compile da poco a tutti** (1-7%). Sull'ibrido compila lo scan a blocchi di 64 passi e resta dietro lo scan fuso.
-- A e16k il passo e dominato dalla banca sull'host. I tre nuclei stanno entro il 4%.
+- **The 2x was the Python loop.** At D512 e2k the hybrid goes from 17.39 to 9.28 s, that is from 1.9 to 1.02 times
+  m2h. At D256 the fused scan does 1.86 s, against 1.76 for m2h with compile and 1.87 for today's.
+- **compile gives little to all** (1-7%). On the hybrid it compiles the block scan of 64 steps and stays behind the
+  fused scan.
+- At e16k the step is dominated by the bank on the host. The three cores are within 4%.
 
-## 3. Ore della fase 6 e token al mese
+## 3. Phase 6 hours and tokens per month
 
-La bozza fa tre run a D512 da 240 M token (e2k s0, e2k s1, e16k), cioe 29.296 passi ciascuno.
-Ore = 29.296 x (2 x passo e2k + passo e16k) / 3.600. Token al mese = 8.192 / passo x 2.592.000 (30 giorni pieni).
+The draft does three runs at D512 of 240 M tokens (e2k s0, e2k s1, e16k), that is 29,296 steps each.
+Hours = 29,296 x (2 x e2k step + e16k step) / 3,600. Tokens per month = 8,192 / step x 2,592,000 (30 full days).
 
-| Nucleo, leva migliore | Ore della fase 6 | Token al mese, D512 e2k | D512 e16k | D256 e2k |
+| Core, best lever | Phase 6 hours | Tokens per month, D512 e2k | D512 e16k | D256 e2k |
 |---|---|---|---|---|
-| **ibrido, scan fuso** | **~331** (prima ~535) | 2,29 G | 0,96 G | 11,4 G |
-| m2h, compile | ~323 (prima ~327) | 2,34 G | 0,99 G | 12,1 G |
-| attn, compile | ~316 (prima ~319) | 2,44 G | 0,99 G | 12,6 G |
+| **hybrid, fused scan** | **~331** (before ~535) | 2.29 G | 0.96 G | 11.4 G |
+| m2h, compile | ~323 (before ~327) | 2.34 G | 0.99 G | 12.1 G |
+| attn, compile | ~316 (before ~319) | 2.44 G | 0.99 G | 12.6 G |
 
-**Regola del piano:** ore dell'ibrido / ore di m2h = 331 / 323 = 1,027, dentro il 15%. **Nucleo: ibrido.**
-- Sul testo i due sono pari ([F6_CORES_RESULT](F6_CORES_RESULT.md): 0,9215 contro 0,9154, sotto δ = 0,010).
-- L'induzione da esempi (EX 0,161 e 0,160 su due seed) e un vantaggio in piu, non il criterio.
-- **Lavoro sul motore:** il motore C della fase 5 esegue gia l'ibrido (Mamba-1 e attenzione a finestra), quindi la
-  riga "passo di decodifica tipo Mamba-2" del verdetto di F6_CORES cade.
+**The plan's rule:** hybrid hours / m2h hours = 331 / 323 = 1.027, within 15%. **Core: hybrid.**
+- On text the two are tied ([F6_CORES_RESULT](F6_CORES_RESULT.md): 0.9215 against 0.9154, below δ = 0.010).
+- Induction from examples (EX 0.161 and 0.160 on two seeds) is an extra advantage, not the criterion.
+- **Work on the engine:** the phase 5 C engine already executes the hybrid (Mamba-1 and windowed attention), so the
+  row "Mamba-2-style decoding step" of the F6_CORES verdict falls.
 
-## 4. Cosa non dice, e una condizione
+## 4. What it does not say, and one condition
 
-- **Lo scan fuso non ha mai allenato un modello.** La parita e per blocco; nel motore la parita del kernel non bastava
-  per quella del sistema (fase 60). Prima di usarlo in un run lungo serve un controllo di allenamento: 2.000 passi
-  dell'ibrido D256 e2k con lo scan fuso, dallo stesso seed e con lo stesso ordine dei dati del run di F6_CORES, contro
-  la sua curva (scarto del BPB delle curve entro 0,010, come G0 della fase 4). Costa ~1 h di GPU e va nel protocollo
-  del confronto Engram, che usa questo nucleo.
-- **Un PC in uso, una cella sola.** Le differenze sotto il 5% fra nuclei non pesano: la regola guarda il 15%.
-- **Linux puo spostare il conto:** gpu-unlock accelera i matmul bf16, non lo scan fuso in fp32. mamba_ssm puo
-  accelerare l'ibrido. Se la sessione si fa, la regola si riapplica con quei tempi.
+- **The fused scan has never trained a model.** Parity is per block; in the engine, kernel parity was not enough for
+  system parity (phase 60). Before using it in a long run a training check is needed: 2,000 steps of the hybrid D256
+  e2k with the fused scan, from the same seed and with the same data order as the F6_CORES run, against its curve (gap
+  of the curves' BPB within 0.010, like G0 of phase 4). It costs ~1 h of GPU and goes in the protocol of the Engram
+  comparison, which uses this core.
+- **A PC in use, a single cell.** Differences below 5% between cores carry no weight: the rule looks at 15%.
+- **Linux can move the count:** gpu-unlock speeds up the bf16 matmuls, not the fused scan in fp32. mamba_ssm can speed
+  up the hybrid. If the session happens, the rule is reapplied with those times.

@@ -1,262 +1,264 @@
-# F1b: magazzino contro officina, il protocollo
+# F1b: warehouse versus workshop, the protocol
 
-2026-11-17. Fase 1 del [piano](PLAN.md), prova 1b, domanda **D-M**. Codice in `benchmarks/sparse_capacity/`. Il runner
-stampa solo numeri; il verdetto lo calcola `sc1b_verdict.py` con le regole del §6, scritte qui prima del run.
+2026-11-17. Phase 1 of the [plan](PLAN.md), test 1b, question **D-M**. Code in `benchmarks/sparse_capacity/`. The runner
+prints only numbers; the verdict is computed by `sc1b_verdict.py` with the rules of §6, written here before the run.
 
-**La domanda.** Sul 3600X con la 3060, sotto quanti token per esperto per passo (r\*) costa meno addestrare un esperto
-sulla CPU (forward, backward e aggiornamento) invece di portarne i pesi sulla GPU e riportarne il gradiente?
+**The question.** On the 3600X with the 3060, below how many tokens per expert per step (r\*) is it cheaper to train an
+expert on the CPU (forward, backward and update) than to bring its weights to the GPU and bring its gradient back?
 
-**Riga sulla tesi.** La misura e alla scala della tesi di D-M: questo PC; una fetta da 201 M parametri (805 MB in fp32,
-25 volte la L3) della banca di uno strato; passi da 16k token. Non e un test di meccanismo. Pero la predizione (§3) e
-che, anche se r\* esce ≥ 2, alla scala voluta il guadagno sul passo sia piccolo:
-- **la banca:** 3-30 G parametri in 60 GB;
-- **la r media:** da 3 a 24 con l'instradamento uniforme, che lascia pochi esperti sotto r\*;
-- **il guadagno sul passo:** ≤ 2% a h8 e zero a h1.
+**Line on the thesis.** The measurement is at the scale of the D-M thesis: this PC; a 201 M-parameter slice (805 MB in
+fp32, 25 times the L3) of the bank of one layer; steps of 16k tokens. It is not a mechanism test. But the prediction
+(§3) is that, even if r\* comes out ≥ 2, at the intended scale the gain on the step is small:
+- **the bank:** 3-30 G parameters in 60 GB;
+- **the mean r:** from 3 to 24 with uniform routing, which leaves few experts below r\*;
+- **the gain on the step:** ≤ 2% at h8 and zero at h1.
 
-Il valore della misura sta altrove:
-- **le curve,** che la fase 3 compone per l'instradamento vero, sbilanciato, dove gli esperti freddi sono di piu;
-- **la possibilita di chiudere D-M,** se la CPU perde ovunque.
+The value of the measurement lies elsewhere:
+- **the curves,** which phase 3 composes for the real, unbalanced routing, where the cold experts are more numerous;
+- **the possibility of closing D-M,** if the CPU loses everywhere.
 
-## 1. Cosa si cronometra
+## 1. What is timed
 
-Un passo di addestramento della fetta di banca: E esperti, ognuno con esattamente r token. Il tempo diviso per i
-parametri della fetta da i ns per parametro per passo.
-- **Esperto:** dReLU con gate, `relu(Wg·x) * relu(Wu·x)`, poi la down; D = 256, h ∈ {128, 8, 1}.
-- **Fetta e attivi fissi:** 201.326.592 parametri, quindi E = 2.048, 32.768 e 262.144. Gli attivi per token sono fissi
-  a k·h = 1.024 come nel rung-1.
-- **Token:** le E·r assegnazioni pescano da un passo di T = max(16.384, E·r·h/1.024) token, arrotondato alla potenza di
-  2. I token di un esperto sono distinti e sparsi, e le righe dei token stanno in DRAM come nel regime.
-- **Costi fissi dello strato:** trasferimento delle attivazioni, azzeramento e riduzione degli accumulatori per
-  thread. Si cronometrano a parte e si addebitano alla fetta in proporzione alle sue assegnazioni: f = E·r·h / (T·1.024).
-  Il tempo grezzo si registra accanto.
-- **Percorso CPU** (bracci C):
-  - x e dy passano dalla GPU all'host, y e dx tornano (bf16);
-  - una passata di forward, poi una di backward con aggiornamento;
-  - 6 thread, uno per core fisico, fissati; il pool di torch e a 1 thread, `OMP_WAIT_POLICY=PASSIVE`.
-- **Percorso streaming** (bracci S):
-  - pesi bf16 dall'host alla GPU a blocchi di 32 MiB su tre stream CUDA, con quattro slot;
-  - forward e backward in bf16 sulla GPU;
-  - gradiente bf16 indietro e aggiornamento sulla CPU, sovrapposto ai blocchi successivi. Fa eccezione S3, che
-    aggiorna sulla GPU e riporta il master.
-  - **I pesi passano due volte sul PCIe,** una nel forward e una nel backward. La banca non entra nella VRAM, quindi
-    non resta nulla fra le due passate.
-  - Il tempo di GPU occupata si registra per passata con eventi CUDA.
-- **Stato dell'ottimizzatore:** si confrontano solo coppie con lo **stesso formato, lo stesso stato e la stessa
-  densita**. Ogni aggiornamento e cronometrato su tutti e due i lati.
+One training step of the bank slice: E experts, each with exactly r tokens. The time divided by the parameters of the
+slice gives the ns per parameter per step.
+- **Expert:** gated dReLU, `relu(Wg·x) * relu(Wu·x)`, then the down; D = 256, h ∈ {128, 8, 1}.
+- **Fixed slice and active units:** 201,326,592 parameters, hence E = 2,048, 32,768 and 262,144. The active units per
+  token are fixed at k·h = 1,024 as in rung-1.
+- **Tokens:** the E·r assignments draw from a step of T = max(16,384, E·r·h/1,024) tokens, rounded to the power of
+  2. The tokens of an expert are distinct and scattered, and the token rows sit in DRAM as in the regime.
+- **Fixed costs of the layer:** transfer of the activations, zeroing and reduction of the per-thread accumulators. They
+  are timed separately and charged to the slice in proportion to its assignments: f = E·r·h / (T·1,024). The raw time
+  is recorded alongside.
+- **CPU path** (C arms):
+  - x and dy go from the GPU to the host, y and dx come back (bf16);
+  - one forward pass, then one backward pass with update;
+  - 6 threads, one per physical core, pinned; the torch pool is at 1 thread, `OMP_WAIT_POLICY=PASSIVE`.
+- **Streaming path** (S arms):
+  - bf16 weights from the host to the GPU in 32 MiB blocks on three CUDA streams, with four slots;
+  - forward and backward in bf16 on the GPU;
+  - bf16 gradient back and update on the CPU, overlapped with the following blocks. The exception is S3, which
+    updates on the GPU and brings the master back.
+  - **The weights cross the PCIe twice,** once in the forward and once in the backward. The bank does not fit in
+    VRAM, so nothing stays between the two passes.
+  - The GPU busy time is recorded per pass with CUDA events.
+- **Optimizer state:** only pairs with the **same format, the same state and the same density** are compared. Every
+  update is timed on both sides.
 
-| Braccio | Percorso | Pesi | Ottimizzatore | Note |
+| Arm | Path | Weights | Optimizer | Notes |
 |---|---|---|---|---|
-| C1 | CPU | fp32 | SGD | come autograd: gradiente denso scritto, poi una passata di aggiornamento |
-| C2 | CPU | fp32 | SGD | (a) backward e aggiornamento fusi |
-| C3, C3s, C3d | CPU | fp32 | Adagrad per riga, fuso | (b) un float di stato per riga; densita primaria / 0,065 / 1 |
-| C4 | CPU | fp32 | Adam denso, fuso | lo stato di OOM (master e momenti fp32) |
-| C5 | CPU | bf16 + arrotondamento stocastico | Adagrad per riga, fuso | (c) |
-| C6 | CPU | ternario (codici del motore) + latente fp32 | Adagrad per riga, fuso | (c) attivazioni a 63 livelli; forward con la LUT pshufb di `engine.c` a h128, LUT scalare a h8 e h1 (§8) |
-| S1 / S2, S2s, S2d / S3 / S4 | streaming | come C4 / C3 / C5 / C6 | idem | coppie del §4 |
+| C1 | CPU | fp32 | SGD | like autograd: dense gradient written, then one update pass |
+| C2 | CPU | fp32 | SGD | (a) fused backward and update |
+| C3, C3s, C3d | CPU | fp32 | row-wise Adagrad, fused | (b) one float of state per row; primary density / 0.065 / 1 |
+| C4 | CPU | fp32 | dense Adam, fused | the OOM state (fp32 master and moments) |
+| C5 | CPU | bf16 + stochastic rounding | row-wise Adagrad, fused | (c) |
+| C6 | CPU | ternary (engine codes) + fp32 latent | row-wise Adagrad, fused | (c) 63-level activations; forward with the pshufb LUT of `engine.c` at h128, scalar LUT at h8 and h1 (§8) |
+| S1 / S2, S2s, S2d / S3 / S4 | streaming | as C4 / C3 / C5 / C6 | same | pairs of §4 |
 
-**Densita.** Un'unita nascosta senza token attivi (g > 0 e u > 0) ha gradiente zero.
-- SGD e Adagrad per riga la saltano in modo esatto, e cosi fanno C e S2/S4 nell'aggiornamento sulla CPU.
-- Adam denso no: i suoi momenti si muovono lo stesso.
-- **Densita primaria:** 0,5 a h128 e h8; **1 a h1**, perche un micro-esperto instradato e acceso sui suoi token (un
-  neurone PEER non ha mai gradiente zero). 0,065 e quella misurata sul rung denso addestrato (E3,
+**Density.** A hidden unit with no active tokens (g > 0 and u > 0) has zero gradient.
+- SGD and row-wise Adagrad skip it exactly, and so do C and S2/S4 in the update on the CPU.
+- Dense Adam does not: its moments move anyway.
+- **Primary density:** 0.5 at h128 and h8; **1 at h1**, because a routed micro-expert is on for its tokens (a
+  PEER neuron never has zero gradient). 0.065 is the one measured on the trained dense rung (E3,
   `docs/ENGINE_PLAN.md`).
-- **Come si imposta:** con uno scostamento sulla colonna 0 dei pesi gate e up (x₀ = 1). Per i ternari si imposta dal
-  token (x₀ = |MU|·√(0,69·255)), perche il quantizzatore absmean schiaccia lo scostamento a una scala.
-- **Si misura** in ogni cella e si riporta. Nel collaudo i ternari danno 0,49 e 0,998, uguali in C6 e S4.
+- **How it is set:** with an offset on column 0 of the gate and up weights (x₀ = 1). For the ternary arms it is set
+  from the token (x₀ = |MU|·√(0.69·255)), because the absmean quantizer squashes the offset to a scale.
+- **It is measured** in every cell and reported. In the shakedown the ternary arms give 0.49 and 0.998, equal in C6 and
+  S4.
 
-## 2. Letteratura dei bracci, con i modi noti di fallire
+## 2. Literature of the arms, with the known failure modes
 
-- **(a) Fusione.** LOMO (arXiv 2306.09782, §3.2): "update the parameter immediately when its gradient is computed".
-  - Modo di fallire (§3.3.1): "cannot directly compute the gradient norm". Il clipping per norma costa un secondo
-    backward, e LOMO usa SGD semplice.
-  - FBGEMM TBE (documentazione): "The backward operator is fused with optimizer".
-- **(b) Stato compatto.** `EXACT_ROWWISE_ADAGRAD` di FBGEMM tiene `momentum1 (rowwise)`.
-  - Adafactor (arXiv 1804.04235) fattorizza il secondo momento in O(n+m).
-  - Modo di fallire (§5-6): instabilita senza warmup con β2 alto, curata dal clipping dell'update.
-  - Adam sparso o "lazy" non entra: cambia la semantica dei momenti.
-- **(c) bf16.** Zamirai et al. (arXiv 2010.06192, §3.1): l'arrotondamento al piu vicino "cancels small model updates";
-  quello stocastico "is not a silver bullet".
-- **(c) Ternario.** Pesi latenti e STE (BitNet b1.58, arXiv 2402.17764); semantica del motore in
+- **(a) Fusion.** LOMO (arXiv 2306.09782, §3.2): "update the parameter immediately when its gradient is computed".
+  - Failure mode (§3.3.1): "cannot directly compute the gradient norm". Norm clipping costs a second backward, and
+    LOMO uses plain SGD.
+  - FBGEMM TBE (documentation): "The backward operator is fused with optimizer".
+- **(b) Compact state.** FBGEMM's `EXACT_ROWWISE_ADAGRAD` keeps `momentum1 (rowwise)`.
+  - Adafactor (arXiv 1804.04235) factors the second moment in O(n+m).
+  - Failure mode (§5-6): instability without warmup with high β2, cured by update clipping.
+  - Sparse or "lazy" Adam is not included: it changes the semantics of the moments.
+- **(c) bf16.** Zamirai et al. (arXiv 2010.06192, §3.1): round-to-nearest "cancels small model updates"; stochastic
+  rounding "is not a silver bullet".
+- **(c) Ternary.** Latent weights and STE (BitNet b1.58, arXiv 2402.17764); engine semantics in
   [`F0_QUANT_AUDIT.md`](F0_QUANT_AUDIT.md).
-- **Streaming.** OOM (arXiv 2611.11364, §4.1, §7.1): master fp32 e momenti sull'host, pesi bf16 alla GPU, AdamW sulla
-  CPU.
-  - Quante volte i pesi passano sul PCIe in un passo non e scritto: il "due volte" del §1 e derivato, non letto.
-  - Non tratta la scelta CPU/GPU per esperto.
-- **La qualita di (b) e (c) non si misura qui.** Se la fase 3 li adotta, servono prima i loro gate di qualita.
+- **Streaming.** OOM (arXiv 2611.11364, §4.1, §7.1): fp32 master and moments on the host, bf16 weights to the GPU,
+  AdamW on the CPU.
+  - How many times the weights cross the PCIe in a step is not written: the "twice" of §1 is derived, not read.
+  - It does not treat the per-expert CPU/GPU choice.
+- **The quality of (b) and (c) is not measured here.** If phase 3 adopts them, their quality gates are needed first.
 
-## 3. Byte per parametro, e la predizione a tavolino
+## 3. Bytes per parameter, and the desk prediction
 
-**I byte.** Byte per parametro per passo, solo pesi, densita 0,5, con a(r) = 1 − 0,5^r unita attive.
-- **Lato CPU, r = 1 / r = 8:** C1 21,3 / 24; C2 e C3 7,3 / 12; C4 27,3 / 28; C5 3,7 / 6; C6 4,7 / 9.
-- **Lato streaming:**
-  - PCIe in andata 2+2 (forward, backward) e in ritorno 2; per S4 0,5+0,5 e 2.
-  - RAM: S1 34; S2 12 / 18; S3 6; S4 8,3 / 13,5.
-- **Il conto ingenuo di LITERATURE §3 cambia per tre ragioni:**
-  - lo streaming paga anche l'aggiornamento sulla CPU: per S1 sono 32 byte di RAM contro 6 di PCIe;
-  - i pesi vanno sulla GPU due volte;
-  - la CPU salta le unita spente.
-- **I micro-esperti pagano le attivazioni.** Ogni coppia (esperto, token) muove circa 7 vettori D sulla CPU, cioe
-  9,3/h byte per parametro per token: a h1 sono piu dei pesi gia a r = 1.
-- **Lo streaming ideale** (riferimento del gate, §4): bande di picco misurate, nessun calcolo sulla GPU, e nel backward
-  solo le righe attive in tutti e due i versi (Adam denso escluso).
+**The bytes.** Bytes per parameter per step, weights only, density 0.5, with a(r) = 1 − 0.5^r active units.
+- **CPU side, r = 1 / r = 8:** C1 21.3 / 24; C2 and C3 7.3 / 12; C4 27.3 / 28; C5 3.7 / 6; C6 4.7 / 9.
+- **Streaming side:**
+  - PCIe outbound 2+2 (forward, backward) and return 2; for S4 0.5+0.5 and 2.
+  - RAM: S1 34; S2 12 / 18; S3 6; S4 8.3 / 13.5.
+- **The naive count of LITERATURE §3 changes for three reasons:**
+  - streaming also pays the update on the CPU: for S1 that is 32 bytes of RAM against 6 of PCIe;
+  - the weights go to the GPU twice;
+  - the CPU skips the units that are off.
+- **Micro-experts pay for the activations.** Every (expert, token) pair moves about 7 D-vectors on the CPU, i.e.
+  9.3/h bytes per parameter per token: at h1 that is more than the weights already at r = 1.
+- **The ideal streaming** (reference of the gate, §4): measured peak bandwidths, no compute on the GPU, and in the
+  backward only the active rows in both directions (dense Adam excluded).
 
-**La predizione (registrata).**
-- **Ipotesi:**
-  - RAM 30 GB/s, CPU 200 GFLOP/s efficaci, (4 + 14·densita)/3 FLOP per parametro per token;
-  - "add" = memoria + calcolo, "ovl" = il massimo dei due;
-  - PCIe 4.0 a 25 GB/s per verso, 20 in tutti e due i versi insieme.
-- **Desk 2:** il runner ripete la tabella con le bande misurate prima dei bracci. Nel collaudo: RAM 31, PCIe 26 per
-  verso e 13 in tutti e due i versi insieme, link gen 4 x16.
+**The prediction (registered).**
+- **Assumptions:**
+  - RAM 30 GB/s, CPU 200 effective GFLOP/s, (4 + 14·density)/3 FLOP per parameter per token;
+  - "add" = memory + compute, "ovl" = the maximum of the two;
+  - PCIe 4.0 at 25 GB/s per direction, 20 in both directions together.
+- **Desk 2:** the runner repeats the table with the bandwidths measured before the arms. In the shakedown: RAM 31,
+  PCIe 26 per direction and 13 in both directions together, link gen 4 x16.
 
-| Coppia (r\* add · contro lo streaming ideale · ovl) | h128 | h8 | h1 (densita 1) |
+| Pair (r\* add · against the ideal streaming · ovl) | h128 | h8 | h1 (density 1) |
 |---|---|---|---|
-| fp32 + Adam (C4/S1) | 10 · 10 · 55 | **3,8 · 3,8** · 20 | < 1 · < 1 · 3,4 |
-| fp32 + Adagrad per riga (C3/S2) | 10 · 10 · 30 | **3,6 · 3,3** · 11 | < 1 · < 1 · 1,8 |
-| bf16 + Adagrad per riga (C5/S3) | 2,2 · 1,1 · 10 | 1,3 · < 1 · 3,7 | < 1 |
-| ternario (C6/S4) | 7,4 · 7,3 · 22 | **2,5 · 2,1** · 7,9 | < 1 · < 1 · 1,3 |
+| fp32 + Adam (C4/S1) | 10 · 10 · 55 | **3.8 · 3.8** · 20 | < 1 · < 1 · 3.4 |
+| fp32 + row-wise Adagrad (C3/S2) | 10 · 10 · 30 | **3.6 · 3.3** · 11 | < 1 · < 1 · 1.8 |
+| bf16 + row-wise Adagrad (C5/S3) | 2.2 · 1.1 · 10 | 1.3 · < 1 · 3.7 | < 1 |
+| ternary (C6/S4) | 7.4 · 7.3 · 22 | **2.5 · 2.1** · 7.9 | < 1 · < 1 · 1.3 |
 
-- **Con PCIe 3.0** (12 e 10) gli r\* "add" salgono a 14 / 5,3 / < 1 (Adam), 8,1 / 3,2 / < 1 (bf16) e 8,4 / 2,9 / < 1
-  (ternario).
-- **Verdetto previsto: ANGOLO CPU, solo a h8.** A h1 la CPU perde gia a r = 1: muovere le attivazioni costa piu dei
-  pesi.
-- **Guadagno sul passo previsto** (lettura, §4), con la r media del regime e l'instradamento uniforme:
-  - h8: 0,1% (fp32 + Adagrad per riga), 1,8% (bf16), 0,1% (ternario), 0 (Adam);
+- **With PCIe 3.0** (12 and 10) the "add" r\* rise to 14 / 5.3 / < 1 (Adam), 8.1 / 3.2 / < 1 (bf16) and 8.4 / 2.9 / < 1
+  (ternary).
+- **Predicted verdict: ANGOLO CPU (CPU corner), only at h8.** At h1 the CPU already loses at r = 1: moving the
+  activations costs more than the weights.
+- **Predicted gain on the step** (reading, §4), with the mean r of the regime and uniform routing:
+  - h8: 0.1% (fp32 + row-wise Adagrad), 1.8% (bf16), 0.1% (ternary), 0 (Adam);
   - h1: 0;
-  - a 128k token per passo: 0 ovunque.
+  - at 128k tokens per step: 0 everywhere.
 
-**La r del regime.** Banca che sta in 60 GB, 8 strati, instradamento uniforme: r = T · 3AD / parametri per strato. Non
-dipende da h.
+**The r of the regime.** A bank that fits in 60 GB, 8 layers, uniform routing: r = T · 3AD / parameters per layer. It
+does not depend on h.
 
-| Formato (byte per parametro con lo stato) | Parametri | T = 16k | T = 128k |
+| Format (bytes per parameter with the state) | Parameters | T = 16k | T = 128k |
 |---|---|---|---|
-| fp32 + Adam (14) | 4,3 G | 24 | 192 |
-| fp32 + Adagrad per riga (6) | 10 G | 10 | 82 |
-| bf16 + Adagrad per riga (2) | 30 G | 3,4 | 28 |
-| ternario, latente fp32 (4,5) | 13 G | 7,7 | 62 |
+| fp32 + Adam (14) | 4.3 G | 24 | 192 |
+| fp32 + row-wise Adagrad (6) | 10 G | 10 | 82 |
+| bf16 + row-wise Adagrad (2) | 30 G | 3.4 | 28 |
+| ternary, fp32 latent (4.5) | 13 G | 7.7 | 62 |
 
-## 4. La metrica
+## 4. The metric
 
-- **r\*(coppia, h):** il piu piccolo r a cui la mediana del braccio C supera quella del braccio S, interpolato in log r
-  sulla griglia r ∈ {1, 2, 4, …, 128}.
-  - Vale "< 1" se la CPU perde gia a r = 1, "> 128" se vince ovunque.
-- **Intervallo [lo, hi]:**
-  - lo: la CPU al suo peggio (il massimo dei 12 campioni) contro lo streaming al suo meglio, cioe il minore fra il
-    minimo misurato e lo streaming ideale del §3 calcolato con la densita misurata;
-  - hi: la CPU al suo meglio contro lo streaming misurato al suo peggio.
-  - Si riporta anche lo con il solo streaming misurato.
-- **Coppie:**
-  - del gate: fp32-adam, fp32-rowada, bf16-rowada, tern-rowada;
-  - di sensibilita: rowada a densita 0,065 e 1 (a h1 la densita 1 e gia la primaria).
-- **Curve complete:** si riporta, per ogni braccio, h e r, la mediana, il minimo, il massimo e i tempi di forward,
-  backward, costi fissi e GPU occupata.
-- **Lettura, non gate:** il guadagno sul passo della banca, calcolato da `sc1b_verdict.py`:
-  - ogni esperto riceve r di Poisson con la media del regime (§3, T = 16k e 128k);
-  - va dove costa meno;
-  - il guadagno e uno meno il costo cosi ottenuto diviso il costo tutto in streaming.
-  - La fase 3 rifa lo stesso conto con la distribuzione del router vero.
+- **r\*(pair, h):** the smallest r at which the median of the C arm exceeds that of the S arm, interpolated in log r
+  on the grid r ∈ {1, 2, 4, …, 128}.
+  - It is "< 1" if the CPU already loses at r = 1, "> 128" if it wins everywhere.
+- **Interval [lo, hi]:**
+  - lo: the CPU at its worst (the maximum of the 12 samples) against the streaming at its best, i.e. the smaller of
+    the measured minimum and the ideal streaming of §3 computed with the measured density;
+  - hi: the CPU at its best against the measured streaming at its worst.
+  - lo with the measured streaming alone is also reported.
+- **Pairs:**
+  - gate pairs: fp32-adam, fp32-rowada, bf16-rowada, tern-rowada;
+  - sensitivity pairs: rowada at density 0.065 and 1 (at h1 density 1 is already the primary).
+- **Full curves:** for every arm, h and r, the median, the minimum, the maximum and the times of forward, backward,
+  fixed costs and GPU busy are reported.
+- **Reading, not a gate:** the gain on the step of the bank, computed by `sc1b_verdict.py`:
+  - every expert receives a Poisson r with the mean of the regime (§3, T = 16k and 128k);
+  - it goes where it costs less;
+  - the gain is one minus the cost so obtained divided by the all-streaming cost.
+  - Phase 3 redoes the same calculation with the distribution of the real router.
 
-## 5. Controlli
+## 5. Controls
 
-- **Banali (all'inizio, e RAM e FMA anche alla fine):**
-  - RAM a 6 thread: lettura, scrittura non temporale, scrittura, lettura-modifica-scrittura;
-  - PCIe con memoria pinned: andata, ritorno, i due versi insieme, e la pageable come riferimento;
-  - generazione e larghezza del link lette **durante** una copia.
-- **Pavimento:** un tempo sotto 0,9 volte i byte dei pesi divisi per la banda di picco misurata e una misura sbagliata,
-  e la cella diventa VOID.
-  - Scatta su un positivo noto: nel dry run la banca da 12 MB sta nella L3 e lo fa scattare.
-  - Non ha termini di calcolo ne di attivazioni, e lo streaming lo usa a densita zero: prende gli errori grossolani di
-    cronometro, non un braccio rotto. Per quello servono i piantati e il selftest.
-- **Piantati:** sono la precondizione; il runner si ferma se escono dalla banda.
-  - (P-cpu) il braccio C2 vero con nessuna unita attiva. Deve leggere le righe gate e up una volta (8/3 byte per
-    parametro) e nient'altro, quindi il tempo atteso si ricava dal controllo di lettura RAM. Banda 0,8-1,5.
-    - Nel collaudo a piena taglia: 1,21-1,39 su 5 chiamate. La banda 0,8-1,25 scritta prima del collaudo sarebbe
-      scattata a caso.
-  - (P-str) lo streaming senza calcolo ne aggiornamento: fra 0,8 e 1,3 volte quanto prevede il controllo PCIe (1,01
-    nel collaudo).
-  - FMA a 6 thread: frequenza implicita fra 2,8 e 4,7 GHz. Si ripete prima di ogni gruppo (giro, h): una deriva oltre
-    il 10% rispetto all'inizio, anche a meta run, rende il run VOID.
-- **Correttezza (selftest, all'inizio del run):** ogni braccio C e S contro un riferimento fp64 (y, dx e
-  l'aggiornamento), piu il kernel LUT bit a bit contro il prodotto intero. 710 controlli. Copre:
-  - h ∈ {128, 32, 8, 1} e r ∈ {1, 2, 3, 4, 9};
-  - token pescati da un pool e un ultimo blocco di streaming parziale;
-  - un secondo passo per i bracci fp32, per l'accumulo di Adagrad e la correzione di Adam;
-  - per il ternario anche i codici riscritti.
-- **Pesi non finiti:** fermano il run (PLAN §3).
+- **Trivial (at the start, and RAM and FMA also at the end):**
+  - RAM at 6 threads: read, non-temporal write, write, read-modify-write;
+  - PCIe with pinned memory: outbound, return, both directions together, and pageable as the reference;
+  - link generation and width read **during** a copy.
+- **Floor:** a time below 0.9 times the weight bytes divided by the measured peak bandwidth is a wrong measurement,
+  and the cell becomes VOID.
+  - It fires on a known positive: in the dry run the 12 MB bank fits in the L3 and makes it fire.
+  - It has no compute or activation terms, and streaming uses it at zero density: it catches gross timing errors, not
+    a broken arm. For that, the planted controls and the selftest are needed.
+- **Planted:** they are the precondition; the runner stops if they fall outside the band.
+  - (P-cpu) the real C2 arm with no active unit. It must read the gate and up rows once (8/3 bytes per
+    parameter) and nothing else, so the expected time is derived from the RAM read control. Band 0.8-1.5.
+    - In the full-size shakedown: 1.21-1.39 over 5 calls. The band 0.8-1.25 written before the shakedown would
+      have fired at random.
+  - (P-str) streaming with no compute or update: between 0.8 and 1.3 times what the PCIe control predicts (1.01
+    in the shakedown).
+  - FMA at 6 threads: implied frequency between 2.8 and 4.7 GHz. It is repeated before every group (round, h): a drift
+    beyond 10% from the start, even mid-run, makes the run VOID.
+- **Correctness (selftest, at the start of the run):** every C and S arm against an fp64 reference (y, dx and
+  the update), plus the LUT kernel bit for bit against the integer product. 710 checks. It covers:
+  - h ∈ {128, 32, 8, 1} and r ∈ {1, 2, 3, 4, 9};
+  - tokens drawn from a pool and a partial last streaming block;
+  - a second step for the fp32 arms, for the Adagrad accumulation and the Adam correction;
+  - for the ternary arm also the rewritten codes.
+- **Non-finite weights:** they stop the run (PLAN §3).
 
-## 6. Esiti e cosa decidono
+## 6. Outcomes and what they decide
 
-Il gate legge le quattro coppie del gate a h ∈ {8, 1}, con lo calcolato contro lo streaming ideale (§4).
+The gate reads the four gate pairs at h ∈ {8, 1}, with lo computed against the ideal streaming (§4).
 
-| Esito | Condizione | Decisione |
+| Outcome | Condition | Decision |
 |---|---|---|
-| VOID | un controllo fuori banda, una cella sotto il pavimento, campioni mancanti, pesi non finiti | si corregge e si ripete; nessuna lettura |
-| **ANGOLO CPU** | in almeno una coppia e una h micro, r\*_lo ≥ 2 | la fase 3 sceglie il posto per esperto con queste curve. Prima di costruirlo, il suo protocollo calcola il guadagno sul passo con la distribuzione di r del router vero, e si va avanti solo se il guadagno supera la dispersione |
-| **STREAMING** | in tutte le coppie a h8 e h1, la CPU al suo meglio perde contro lo streaming misurato al suo peggio gia a r = 1 | il metodo e lo streaming (OOM); D-M diventa ingegneria e si decide se il programma continua per D-R |
-| GRIGIO | altrimenti | come STREAMING; le curve restano per la fase 3 |
+| VOID | a control out of band, a cell below the floor, missing samples, non-finite weights | it is fixed and repeated; no reading |
+| **ANGOLO CPU** | in at least one pair and one micro h, r\*_lo ≥ 2 | phase 3 chooses the place per expert with these curves. Before building it, its protocol computes the gain on the step with the r distribution of the real router, and it goes ahead only if the gain exceeds the dispersion |
+| **STREAMING** | in all pairs at h8 and h1, the CPU at its best loses against the measured streaming at its worst already at r = 1 | the method is streaming (OOM); D-M becomes engineering and it is decided whether the program continues for D-R |
+| GRIGIO (grey) | otherwise | as STREAMING; the curves remain for phase 3 |
 
-**Letture che non sono gate:**
+**Readings that are not gates:**
 - h128;
-- la sensibilita alla densita;
-- il guadagno sul passo;
-- la quota di GPU occupata nello streaming;
-- quale formato vince: decide quale gate di qualita (b o c) deve precedere la fase 3;
-- h8 contro h1: entra nella scelta di granularita rinviata dal piano.
+- the sensitivity to density;
+- the gain on the step;
+- the share of GPU busy time in streaming;
+- which format wins: it decides which quality gate (b or c) must precede phase 3;
+- h8 against h1: it enters the granularity choice deferred by the plan.
 
-## 7. Dispersione
+## 7. Dispersion
 
-- **Ripetizioni:** 3 giri; in ogni giro, per cella, 1 passo di riscaldamento e 4 cronometrati. Sono 12 campioni per
-  cella, riportati come mediana e minimo-massimo.
-- **Ordine:** dentro una coppia C e S si alternano cella per cella, e l'ordine si inverte a ogni r e a ogni giro, cosi
-  le due meta di un confronto stanno a pochi secondi l'una dall'altra. L'ordine dei gruppi ruota a ogni giro.
-- **Banca e token:** stessi pesi iniziali e stessi token per i due bracci di una coppia a ogni (h, r).
+- **Repetitions:** 3 rounds; in every round, per cell, 1 warm-up step and 4 timed. That is 12 samples per
+  cell, reported as median and minimum-maximum.
+- **Order:** within a pair, C and S alternate cell by cell, and the order is reversed at every r and at every round, so
+  the two halves of a comparison are a few seconds apart. The order of the groups rotates at every round.
+- **Bank and tokens:** same initial weights and same tokens for the two arms of a pair at every (h, r).
 
-## 8. Cosa toglie al design
+## 8. What it removes from the design
 
-| Elemento | Qui | Perche, e in che verso puo sbagliare |
+| Element | Here | Why, and in which direction it can be wrong |
 |---|---|---|
-| Nucleo, router e attenzione sulla GPU | non cronometrati | uguali nei due percorsi |
-| CPU e GPU in parallelo durante il passo | ogni percorso e cronometrato da solo | in un passo vero la CPU lavora mentre la GPU fa il nucleo (a favore della CPU), ma i due percorsi si dividono la RAM (contro). Il costo del sistema misto e della fase 3 |
-| Instradamento sbilanciato | ogni esperto ha esattamente r token | servono le curve per r; la composizione e della fase 3 |
-| Costi fissi della CPU in un sistema misto | addebitati in proporzione alle assegnazioni | se sulla CPU va solo la coda fredda, le attivazioni di tutti i token che la toccano costano di piu per esperto. Il tempo grezzo e registrato |
-| Densita dReLU di un modello vero | imposta, tre livelli; 1 a h1 | 0,5 e un'ipotesi; 0,065 viene da un modello denso |
-| Peso di instradamento | non applicato | e un prodotto per scalare |
-| Esperto PEER (un neurone u·σ(v·x), 2D parametri, chiavi prodotto) | dReLU con gate a h1 (3D parametri), senza chiavi prodotto | la stessa famiglia dei bracci h128 e h8; la densita 1 ne copre il gradiente mai nullo |
-| Ternario: forward con la LUT pshufb del motore a ogni h | LUT pshufb solo a h128; a h8 e h1 LUT scalare, una per token, 2 KB | i blocchi da 32 righe del motore non esistono sotto h32 (F0 §3). Svantaggia C6 proprio a h8 e h1: il ternario CPU e un limite inferiore |
-| Ternario: down con la LUT e scala per uscita | riga della down spacchettata in fp32, scala per riga di WdT | i byte letti restano 0,5 per parametro |
-| S4 con attivazioni quantizzate | x in bf16 sulla GPU | conta i byte, non la numerica |
-| Streaming scritto bene | PyTorch semplice (gather, bmm, index_add, SR in piu passate) | svantaggia lo streaming, soprattutto S3, S4 e h1. Per questo il gate lo legge contro lo streaming ideale |
-| Adam sparso, Adam a 8 bit | esclusi | cambiano la semantica o la qualita; si aggiungono solo con un gate di qualita |
-| Clipping per norma globale con l'aggiornamento fuso | assente | LOMO: serve un secondo backward. Costo per la fase 3 |
-| Esperti residenti in VRAM (OOM) | assenti | valgono uguale per i due percorsi |
-| Orologio e temperatura per campione | no (Windows, senza strumenti) | sostituiti dalla sonda FMA prima di ogni gruppo |
+| Core, router and attention on the GPU | not timed | equal in the two paths |
+| CPU and GPU in parallel during the step | each path is timed alone | in a real step the CPU works while the GPU does the core (in favor of the CPU), but the two paths share the RAM (against). The cost of the mixed system belongs to phase 3 |
+| Unbalanced routing | every expert has exactly r tokens | the curves per r are needed; the composition belongs to phase 3 |
+| Fixed CPU costs in a mixed system | charged in proportion to the assignments | if only the cold tail goes to the CPU, the activations of all the tokens that touch it cost more per expert. The raw time is recorded |
+| dReLU density of a real model | set, three levels; 1 at h1 | 0.5 is an assumption; 0.065 comes from a dense model |
+| Routing weight | not applied | it is a product by a scalar |
+| PEER expert (a neuron u·σ(v·x), 2D parameters, product keys) | gated dReLU at h1 (3D parameters), without product keys | the same family as the h128 and h8 arms; density 1 covers its never-zero gradient |
+| Ternary: forward with the engine's pshufb LUT at every h | pshufb LUT only at h128; at h8 and h1 scalar LUT, one per token, 2 KB | the engine's 32-row blocks do not exist below h32 (F0 §3). It penalizes C6 precisely at h8 and h1: the CPU ternary is a lower bound |
+| Ternary: down with the LUT and per-output scale | down row unpacked into fp32, per-row scale of WdT | the bytes read stay 0.5 per parameter |
+| S4 with quantized activations | x in bf16 on the GPU | it counts the bytes, not the numerics |
+| Well-written streaming | plain PyTorch (gather, bmm, index_add, SR in several passes) | it penalizes streaming, above all S3, S4 and h1. That is why the gate reads it against the ideal streaming |
+| Sparse Adam, 8-bit Adam | excluded | they change the semantics or the quality; they are added only with a quality gate |
+| Global norm clipping with the fused update | absent | LOMO: a second backward is needed. Cost for phase 3 |
+| Experts resident in VRAM (OOM) | absent | they count the same for the two paths |
+| Clock and temperature per sample | no (Windows, without tools) | replaced by the FMA probe before every group |
 
-## 9. Revisore indipendente
+## 9. Independent reviewer
 
-Un sotto-agente fresco ha letto la tesi, il piano, la letteratura, il protocollo e il codice. Dieci obiezioni,
-quattro bloccanti. Tutte e quattro potevano dare un falso ANGOLO CPU.
+A fresh sub-agent read the thesis, the plan, the literature, the protocol and the code. Ten objections,
+four blocking. All four could have given a false ANGOLO CPU.
 
-| # | Obiezione | Risposta |
+| # | Objection | Answer |
 |---|---|---|
-| 1 (B) | Le celle del gate avevano 256-512 token: attivazioni e accumulatori stavano in cache, non nel regime da 16k | corretta: token da un passo di ≥ 16k (§1), costi fissi a parte e addebitati in proporzione |
-| 2 (B) | AVX2 a mano contro PyTorch semplice, e nessun controllo che lo streaming stia al limite del trasferimento | GPU occupata registrata per passata; il gate legge lo contro lo streaming ideale |
-| 3 (B) | Solo la CPU salta le unita spente; lo streaming muove ogni riga nel backward | lo streaming ideale muove solo le righe attive; il gate lo usa |
-| 4 (B) | h1 letto a densita 0,5, che non vale per esperti PEER | h1 a densita 1 per tutte le coppie del gate; per i ternari via x₀ (verificato: 0,998) |
-| 5 | Gli esiti cambiano poco: alla r del regime l'angolo vale meno dell'1% | accolta come lettura: il guadagno sul passo e calcolato e predetto (§3-4). GRIGIO porta alla stessa domanda su D-R. Spostare il gate dal r\* al guadagno cambierebbe il piano: proposta, non applicata |
-| 6 | C6 a h8 e h1 non usa il kernel pshufb | dichiarata (§8): il ternario CPU e un limite inferiore |
-| 7 | Il P-cpu non poteva fallire (stessi kernel del controllo RAM) | sostituito dal braccio C2 vero a densita zero |
-| 8 | Il selftest scopriva r = 2 e ≥ 4, il secondo passo e il blocco parziale | aggiunti (§5) |
-| 9 | Deriva termica: C e S di una coppia a minuti di distanza; FMA solo a inizio e fine; due runtime OpenMP | C e S alternati cella per cella; FMA prima di ogni gruppo; torch a 1 thread e attesa passiva, stampati nel CONFIG |
-| 10 | Il pavimento non scatta mai nel run vero | dichiarato (§5) |
+| 1 (B) | The gate cells had 256-512 tokens: activations and accumulators sat in cache, not in the 16k regime | fixed: tokens from a step of ≥ 16k (§1), fixed costs separate and charged in proportion |
+| 2 (B) | Hand-written AVX2 against plain PyTorch, and no check that the streaming is at the transfer limit | GPU busy recorded per pass; the gate reads lo against the ideal streaming |
+| 3 (B) | Only the CPU skips the units that are off; streaming moves every row in the backward | the ideal streaming moves only the active rows; the gate uses it |
+| 4 (B) | h1 read at density 0.5, which does not hold for PEER experts | h1 at density 1 for all the gate pairs; for the ternary arms via x₀ (verified: 0.998) |
+| 5 | The outcomes change little: at the r of the regime the corner is worth less than 1% | accepted as a reading: the gain on the step is computed and predicted (§3-4). GRIGIO leads to the same question on D-R. Moving the gate from r\* to the gain would change the plan: proposed, not applied |
+| 6 | C6 at h8 and h1 does not use the pshufb kernel | declared (§8): the CPU ternary is a lower bound |
+| 7 | The P-cpu could not fail (same kernels as the RAM control) | replaced by the real C2 arm at zero density |
+| 8 | The selftest left r = 2 and ≥ 4, the second step and the partial block uncovered | added (§5) |
+| 9 | Thermal drift: C and S of a pair minutes apart; FMA only at start and end; two OpenMP runtimes | C and S alternated cell by cell; FMA before every group; torch at 1 thread and passive wait, printed in the CONFIG |
+| 10 | The floor never fires in the real run | declared (§5) |
 
-## 10. Esecuzione
+## 10. Execution
 
-- **Dove e come:** dalla radice del worktree, a macchina scarica:
+- **Where and how:** from the root of the worktree, on an idle machine:
   - `python benchmarks/sparse_capacity/sc1b.py --run`
-  - si rifiuta se l'apparato ha modifiche non committate, se HEAD non e pushato, se la CPU e occupata oltre il 15%,
-    se i thread non si fissano, se la GPU non e la 3060, se il selftest fallisce o se un piantato esce di banda.
-- **Dopo un blocco:** `--run --resume <cartella>`.
-- **Verdetto:** `python benchmarks/sparse_capacity/sc1b_verdict.py <cartella>`.
-- **Durata:** stima a tavolino 1,9 h piu le sonde, quindi 2-2,5 h; tetto 3,5 h.
-  - La cella piu pesante (h1, r = 128, CPU) fa circa 9 s a passo, in linea con il tavolino.
-- **Artefatti:** `results/sparse_capacity/f1b_<data>/`, cioe `config.json`, `controls.jsonl` e `cells.jsonl`. Sono
-  piccoli e si committano con il risultato.
+  - it refuses if the apparatus has uncommitted changes, if HEAD is not pushed, if the CPU is busy beyond 15%,
+    if the threads do not pin, if the GPU is not the 3060, if the selftest fails or if a planted control goes out of
+    band.
+- **After a halt:** `--run --resume <cartella>`.
+- **Verdict:** `python benchmarks/sparse_capacity/sc1b_verdict.py <cartella>`.
+- **Duration:** desk estimate 1.9 h plus the probes, hence 2-2.5 h; cap 3.5 h.
+  - The heaviest cell (h1, r = 128, CPU) takes about 9 s per step, in line with the desk estimate.
+- **Artifacts:** `results/sparse_capacity/f1b_<data>/`, i.e. `config.json`, `controls.jsonl` and `cells.jsonl`. They
+  are small and are committed with the result.

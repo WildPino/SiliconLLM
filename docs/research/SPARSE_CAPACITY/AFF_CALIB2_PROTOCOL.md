@@ -1,115 +1,117 @@
-# D-R a D256: la taratura dell'esplicita v2 (flusso a tre parti), il protocollo
+# D-R at D256: the calibration of the explicit probe v2 (three-part stream), the protocol
 
-2026-12-14. Domanda **D-R** del [piano](PLAN.md). E l'esperimento che manca prima di chiudere D-R a nucleo D256.
+2026-12-14. Question **D-R** of the [plan](PLAN.md). It is the experiment that is missing before closing D-R at the
+D256 core.
 
-- La taratura AFF ([AFF_CALIB_RESULT](AFF_CALIB_RESULT.md)) e finita NON SA; D-R a D256 e stata chiusa.
-- Il test di meccanismo ([ATTN_MECH_RESULT](ATTN_MECH_RESULT.md)) ha trovato perche aff non si impara da sole regole
-  piene: y = a·x + b e uniforme dato ogni sottoinsieme senza x e b insieme (struttura delle parita). Con righe in tre
-  parti (b = 0, a = 1, piena) il controllo rope e passato a 1,000 ([ATTN_MECH_EM1_RESULT](ATTN_MECH_EM1_RESULT.md)).
-- La stessa diagnosi vale per la taratura AFF: la caduta a D256 puo venire dal flusso e non dal nucleo. Il test di
-  meccanismo non l'ha separato, perche gli ibridi da zero non hanno imparato nemmeno a copiare (registrato INCOMPLETO).
-  Il nucleo della fase 4 e sano: residuo sotto ~150 a ogni strato.
+- The AFF calibration ([AFF_CALIB_RESULT](AFF_CALIB_RESULT.md)) ended DOES NOT KNOW; D-R at D256 was closed.
+- The mechanism test ([ATTN_MECH_RESULT](ATTN_MECH_RESULT.md)) found why aff is not learned from full rules alone:
+  y = a·x + b is uniform given every subset without x and b together (parity structure). With rows in three
+  parts (b = 0, a = 1, full) the rope control passed at 1.000 ([ATTN_MECH_EM1_RESULT](ATTN_MECH_EM1_RESULT.md)).
+- The same diagnosis holds for the AFF calibration: the drop at D256 may come from the stream and not from the core.
+  The mechanism test did not separate it, because the hybrids from scratch did not learn even to copy (registered
+  INCOMPLETE). The phase 4 core is healthy: residual below ~150 at every layer.
 
-Codice:
-- `benchmarks/sparse_capacity/sc_aff_calib2.py`: il run, selftest PASS (10/10 famiglie + 10/10 run);
-- `sc_aff_verdict2.py`: la regola, selftest 9/9.
+Code:
+- `benchmarks/sparse_capacity/sc_aff_calib2.py`: the run, selftest PASS (10/10 families + 10/10 runs);
+- `sc_aff_verdict2.py`: the rule, selftest 9/9.
 
-**Stato: REGISTRATO** il 2026-12-14 (commit con `REGISTERED = True`), dopo il revisore (§4). Si lancia a GPU libera da
-S3G: dry di 300 passi, run, verdetto.
+**Status: REGISTERED** on 2026-12-14 (commit with `REGISTERED = True`), after the reviewer (§4). It is launched once
+S3G frees the GPU: 300-step dry run, run, verdict.
 
-**Domanda.** Con le parti facili nel flusso, il nucleo D256 della fase 4 esegue aff, scritta per esteso nella
-chiamata?
+**Question.** With the easy parts in the stream, does the phase 4 D256 core execute aff, written out in full in the
+call?
 
-**Riga sulla tesi.** E un test di meccanismo, con il budget della prima taratura (≤ 11 h). Decide se D-R a D256 e
-chiusa per il nucleo o per il flusso.
+**Line on the thesis.** It is a mechanism test, with the budget of the first calibration (≤ 11 h). It decides whether
+D-R at D256 is closed because of the core or because of the stream.
 
-## 1. Cosa cambia rispetto alla taratura AFF
+## 1. What changes with respect to the AFF calibration
 
-| Voce | Taratura AFF | v2 |
+| Item | AFF calibration | v2 |
 |---|---|---|
-| Righe aff | solo regole piene | per riga, a caso: b = 0 (y = a·x), a = 1 (y = x + b), piena |
-| Famiglie | affperm 25%, aff 25% | aff 50% (le due righe di affperm su 8 vanno ad aff) |
-| Token di aff | 11,3 M, tutti pieni | 22,5 M, ~7,5 M pieni |
-| Letture | esatte, token, nome sbagliato, copia, K, BPB | le stesse, piu l'esatta per cifra (anche col nome sbagliato) |
+| aff rows | full rules only | per row, at random: b = 0 (y = a·x), a = 1 (y = x + b), full |
+| Families | affperm 25%, aff 25% | aff 50% (the two affperm rows out of 8 go to aff) |
+| aff tokens | 11.3 M, all full | 22.5 M, ~7.5 M full |
+| Readings | exact, token, wrong name, copy, K, BPB | the same, plus the exact per digit (also with the wrong name) |
 
-- **Il resto e uguale:**
-  - partenza da e2k s0 della fase 4 (passo 29.296, pesi e AdamW);
-  - 5.500 passi da 16 × 512 token (45 M);
-  - esplicita della fase 4 al 12,5% e flusso della fase 4 al 37,5% come replay, in quote esatte per gruppo di 8 righe;
-  - learning rate costante a 3e-4;
-  - le stesse 2.048 coppie di test aff (regola piena, input), mai emesse dal flusso, escluse anche dopo la
-    trasformazione in parte;
-  - curve ogni 500 passi sulle prime 256 coppie e sull'esplicita della fase 4 (512 coppie).
-- **Tetto: 11 h** di orologio (la prima taratura ha fatto 5.500 passi in 9,92 h). Al tetto il run si ferma e fa le
-  letture finali dove e arrivato.
-- **Perche solo aff:**
-  - con affperm le righe piene di aff sarebbero la meta, ~3,75 M token: e l'obiezione bloccante del revisore del test
-    di meccanismo;
-  - la caduta da capire e quella di aff. Nella prima taratura aff e affperm erano uguali (0,007); l'ultima cifra era
-    sempre giusta, le altre ~0,21.
+- **The rest is the same:**
+  - start from e2k s0 of phase 4 (step 29,296, weights and AdamW);
+  - 5,500 steps of 16 × 512 tokens (45 M);
+  - explicit probe of phase 4 at 12.5% and stream of phase 4 at 37.5% as replay, in exact shares per group of 8 rows;
+  - constant learning rate at 3e-4;
+  - the same 2,048 aff test pairs (full rule, input), never emitted by the stream, excluded also after the
+    transformation into a part;
+  - curves every 500 steps on the first 256 pairs and on the explicit probe of phase 4 (512 pairs).
+- **Ceiling: 11 h** of wall clock (the first calibration did 5,500 steps in 9.92 h). At the ceiling the run stops and
+  does the final readings where it got to.
+- **Why only aff:**
+  - with affperm the full aff rows would be half, ~3.75 M tokens: it is the blocking objection of the reviewer of the
+    mechanism test;
+  - the drop to understand is that of aff. In the first calibration aff and affperm were equal (0.007); the last digit
+    was always right, the others ~0.21.
 
-## 2. La regola (scritta prima)
+## 2. The rule (written before)
 
-- **Controllo positivo:** l'esplicita della fase 4, a fine run, sopra 0,7. Altrimenti **VOID**: lo strumento non legge e
-  il run non decide niente.
-- **Esegue** se aff fa esatte ≥ 0,5 sulle 2.048 coppie mai allenate (esatta = ogni token della risposta, come nella
-  prima taratura).
-- **Prima del run, un dry di 300 passi** (non una misura): se l'esplicita della fase 4 sulle sue 512 coppie non resta
-  sopra 0,7, la catena si ferma prima del run.
-- **Se non passa, conta la forma della curva**, con la regola della prima taratura (emendamento del 2026-12-11):
-  - y¾ = esatta all'ultima curva entro 3/4 dei passi fatti (passo 4.000), sulle prime 256 coppie; y_fine = esatta
-    finale sulle 2.048; Δ = y_fine − y¾;
-  - margine M = max(0,02; 3 · √(y¾(1 − y¾)/256 + y_fine(1 − y_fine)/2.048); 3 · s_e4), con s_e4 la deviazione standard
-    dell'esplicita della fase 4 alle curve dal passo 2.500 al 5.000;
-  - **in piu (v2):** la media delle cifre 1-3, con lo stesso y¾, y_fine e lo stesso margine (errore standard per
-    item, 256 e 2.048). L'esatta e circa il prodotto delle cifre: le cifre 1-3 da 0,21 a 0,33 la muovono di ~0,027,
-    sotto il margine della prima taratura;
-  - **"Non ancora"** se l'esatta o la media delle cifre 1-3 sale di almeno il suo margine; **"Non sa"** se nessuna
-    delle due sale.
-- **Esiti per D-R** (li stampa `sc_aff_verdict2.py`):
-  - **esegue:** la chiusura di D-R a D256 diventa "chiusa per il flusso, non per il nucleo". Si propone all'utente una
-    prova D-R economica dai checkpoint e2k ed e32k della fase 4, con le parti facili nel flusso, con le ore. Nessun
-    run senza il via;
-  - **non sa:** D-R a D256 resta chiusa, anche con il flusso a tre parti; D-R va alla fase 6;
-  - **non ancora:** D-R a D256 non e decisa; si propone il costo di un prolungamento, con una sua regola scritta prima;
-  - **VOID:** non decide niente.
-- **Letture, non condizioni:**
-  - esatta per cifra, anche con il nome sbagliato;
-  - esatta sulle coppie di test la cui regola il flusso non ha mai emesso (con un altro input succede a ~7% delle
-    regole);
-  - token, nome sbagliato, K, BPB di validazione; la quota delle coppie di test con y = x (non una lettura del
-    modello).
-- **Ambito di un NON PASSA:** lr costante 3e-4, 45 M token, ripresa di e2k. **Ambito di un PASSA:** cambiano tre cose
-  insieme (le parti, aff da 25% a 50%, niente affperm); la prova D-R che segue le riproduce tutte e tre, o dice perche
-  no.
+- **Positive control:** the explicit probe of phase 4, at the end of the run, above 0.7. Otherwise **VOID**: the
+  instrument does not read and the run decides nothing.
+- **Executes** if aff scores exact ≥ 0.5 on the 2,048 never-trained pairs (exact = every token of the answer, as in
+  the first calibration).
+- **Before the run, a 300-step dry run** (not a measurement): if the phase 4 explicit probe on its 512 pairs does not
+  stay above 0.7, the chain stops before the run.
+- **If it does not pass, the shape of the curve counts**, with the rule of the first calibration (amendment of
+  2026-12-11):
+  - y¾ = exact at the last curve within 3/4 of the steps done (step 4,000), on the first 256 pairs; y_fine = final
+    exact on the 2,048; Δ = y_fine − y¾;
+  - margin M = max(0.02; 3 · √(y¾(1 − y¾)/256 + y_fine(1 − y_fine)/2,048); 3 · s_e4), with s_e4 the standard deviation
+    of the phase 4 explicit probe at the curves from step 2,500 to 5,000;
+  - **in addition (v2):** the mean of digits 1-3, with the same y¾, y_fine and the same margin (standard error per
+    item, 256 and 2,048). The exact is roughly the product of the digits: digits 1-3 going from 0.21 to 0.33 move it
+    by ~0.027, below the margin of the first calibration;
+  - **"Not yet"** if the exact or the mean of digits 1-3 rises by at least its margin; **"Does not know"** if neither
+    of the two rises.
+- **Outcomes for D-R** (printed by `sc_aff_verdict2.py`):
+  - **executes:** the closing of D-R at D256 becomes "closed because of the stream, not because of the core". A cheap
+    D-R test from the e2k and e32k checkpoints of phase 4 is proposed to the user, with the easy parts in the stream,
+    with the hours. No run without the go-ahead;
+  - **does not know:** D-R at D256 stays closed, even with the three-part stream; D-R goes to phase 6;
+  - **not yet:** D-R at D256 is not decided; the cost of an extension is proposed, with its own rule written
+    beforehand;
+  - **VOID:** decides nothing.
+- **Readings, not conditions:**
+  - exact per digit, also with the wrong name;
+  - exact on the test pairs whose rule the stream never emitted (with another input this happens to ~7% of the
+    rules);
+  - token, wrong name, K, validation BPB; the share of test pairs with y = x (not a reading of the model).
+- **Scope of a DOES NOT PASS:** constant lr 3e-4, 45 M tokens, resume from e2k. **Scope of a PASSES:** three things
+  change together (the parts, aff from 25% to 50%, no affperm); the D-R test that follows reproduces all three, or
+  says why not.
 
-## 3. Cosa toglie
+## 3. What it removes
 
-| Elemento | Qui | Perche |
+| Element | Here | Why |
 |---|---|---|
-| affperm | no | Dimezzerebbe le righe piene di aff (§1). Se aff esegue, l'indirezione si prova nella prova D-R che segue |
-| Secondo seed | no | Test di meccanismo; una soglia di 0,5 contro 0,007 della prima taratura non dipende dal seed |
-| e32k | no | L'esecuzione e del nucleo, uguale nei due bracci |
-| Pilota sulle cifre | no | Al suo posto il dry di 300 passi sul controllo (§2). La regola delle cifre 1-3 legge il progresso a fine run |
-| Righe in parti nel test | no | Il test resta sulle sole regole piene, come nella prima taratura |
+| affperm | no | It would halve the full aff rows (§1). If aff executes, the indirection is tested in the D-R test that follows |
+| Second seed | no | Mechanism test; a threshold of 0.5 against the 0.007 of the first calibration does not depend on the seed |
+| e32k | no | Execution belongs to the core, the same in the two arms |
+| Pilot on the digits | no | In its place the 300-step dry run on the control (§2). The digits 1-3 rule reads the progress at the end of the run |
+| Rows in parts in the test | no | The test stays on full rules only, as in the first calibration |
 
-**Predizione: incerta.**
-- **A favore:** nella prima taratura l'ultima cifra era gia a 1,000 e le altre ~0,21, sopra il caso. Con b = 0 il
-  gradiente ha un termine basso da cui partire, come nel pilota rope (0,969).
-- **Contro:** il braccio del test di meccanismo piu vicino all'attenzione del nucleo (attn: senza codifica di
-  posizione, stesso flusso a tre parti) ha fatto 0,007, ~0,27 per cifra. Ha eseguito solo il braccio con RoPE.
-- **Cosa decide un NON SA** (regola 5): D-R a D256 resta chiusa anche con il flusso corretto, e D-R va alla fase 6. Alla
-  scelta del nucleo della fase 6 si propone di leggere aff, con il flusso a tre parti, su ogni nucleo del confronto sul
-  testo, e di provare l'attenzione con la codifica di posizione.
+**Prediction: uncertain.**
+- **For:** in the first calibration the last digit was already at 1.000 and the others ~0.21, above chance. With
+  b = 0 the gradient has a low term to start from, as in the rope pilot (0.969).
+- **Against:** the arm of the mechanism test closest to the attention of the core (attn: no position encoding, same
+  three-part stream) did 0.007, ~0.27 per digit. Only the arm with RoPE executed.
+- **What a DOES NOT KNOW decides** (rule 5): D-R at D256 stays closed even with the corrected stream, and D-R goes to
+  phase 6. At the choice of the phase 6 core it is proposed to read aff, with the three-part stream, on every core of
+  the text comparison, and to test attention with position encoding.
 
-## 4. Revisore (sotto-agente fresco, 2026-12-14)
+## 4. Reviewer (fresh sub-agent, 2026-12-14)
 
-| # | Obiezione | Risposta |
+| # | Objection | Answer |
 |---|---|---|
-| 1 | **Bloccante.** La regola della curva puo chiudere mentre il nucleo impara: l'esatta e circa il prodotto delle cifre (0,21³ ≈ 0,009 contro 0,007 letta), e le cifre 1-3 da 0,21 a 0,33 la muovono di ~0,027 < M = 0,033 | Accolta: "non ancora" anche se la media delle cifre 1-3 sale del suo margine (§2), con due casi nel selftest |
-| 2 | **Bloccante** (regola 5). La predizione "passa" viene dal pilota rope; il braccio attn (senza posizione, come l'attenzione del nucleo) ha fatto 0,007; NON PASSA lascia tutto com'e | Accolta: predizione incerta, e un NON SA ora porta una proposta per la fase 6 (§3). Il pilota da 1,8 h non e stato preso: la regola delle cifre legge lo stesso progresso a fine run |
-| 3 | Tre cambi insieme (parti, quota di aff, niente affperm); NON PASSA vale solo per lr 3e-4 e 45 M token | Accolta: ambiti in §2 |
-| 4 | L'esposizione (~7,5 M token pieni) non e un difetto: rope ne ha usati ~3,4 M; togliere affperm e coerente con la prima taratura | Nessun cambio |
-| 5 | L'esclusione e per coppia, non per regola (~7% delle regole di test compare con un altro input); `ctl_copy` e una quota del test, non un controllo | Accolta: lettura dell'esatta sulle regole mai emesse; `ctl_copy` rinominata `base_y_eq_x` |
-| 6 | Il controllo non ha pilota; i contesti di test hanno solo regole piene | Accolta: dry di 300 passi con soglia 0,7 sul controllo prima del run (§2) |
-| 7 | Codice: quote, parti, esclusione, ripristino, DIGIT_POS, esatta, soglie, percorsi e REGISTERED corretti | Nessun cambio |
+| 1 | **Blocking.** The curve rule can close while the core is learning: the exact is roughly the product of the digits (0.21³ ≈ 0.009 against 0.007 read), and digits 1-3 going from 0.21 to 0.33 move it by ~0.027 < M = 0.033 | Accepted: "not yet" also if the mean of digits 1-3 rises by its margin (§2), with two cases in the selftest |
+| 2 | **Blocking** (rule 5). The "passes" prediction comes from the rope pilot; the attn arm (no position, like the attention of the core) did 0.007; DOES NOT PASS leaves everything as it is | Accepted: uncertain prediction, and a DOES NOT KNOW now brings a proposal for phase 6 (§3). The 1.8 h pilot was not taken: the digits rule reads the same progress at the end of the run |
+| 3 | Three changes together (parts, aff share, no affperm); DOES NOT PASS holds only for lr 3e-4 and 45 M tokens | Accepted: scopes in §2 |
+| 4 | The exposure (~7.5 M full tokens) is not a flaw: rope used ~3.4 M; removing affperm is consistent with the first calibration | No change |
+| 5 | The exclusion is per pair, not per rule (~7% of the test rules appear with another input); `ctl_copy` is a share of the test, not a control | Accepted: reading of the exact on the rules never emitted; `ctl_copy` renamed `base_y_eq_x` |
+| 6 | The control has no pilot; the test contexts have only full rules | Accepted: 300-step dry run with threshold 0.7 on the control before the run (§2) |
+| 7 | Code: shares, parts, exclusion, restore, DIGIT_POS, exact, thresholds, paths and REGISTERED correct | No change |

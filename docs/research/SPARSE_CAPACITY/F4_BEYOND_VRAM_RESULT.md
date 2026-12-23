@@ -1,110 +1,110 @@
-# F4: oltre la VRAM, il risultato
+# F4: beyond VRAM, the result
 
-2026-12-07. Fase 4 del [piano](PLAN.md), domanda **D-M** e gate di fase su log E. Protocollo:
-[`F4_BEYOND_VRAM_PROTOCOL.md`](F4_BEYOND_VRAM_PROTOCOL.md) (registrato `e0d50f3`, letture aggiunte prima dei run
-`4325d82`). Verdetto di `sc4_verdict.py`, in `results/sparse_capacity/f4_verdict.txt`. Catena `sc4_chain.py` dal 28-11
-14:17 al 07-12 16:20, tutti i run al commit `4325d82`, nessuna regola di arresto scattata.
-- e2k e stato ripreso due volte dal checkpoint del passo 11.282, dopo un riavvio e uno spegnimento della macchina.
-- La ripresa e uguale bit a bit (§3 del protocollo). Nel log di e2k i passi 11.282-11.600 compaiono due volte.
+2026-12-07. Phase 4 of the [plan](PLAN.md), question **D-M** and phase gate on log E. Protocol:
+[`F4_BEYOND_VRAM_PROTOCOL.md`](F4_BEYOND_VRAM_PROTOCOL.md) (registered `e0d50f3`, readings added before the runs
+`4325d82`). Verdict of `sc4_verdict.py`, in `results/sparse_capacity/f4_verdict.txt`. Chain `sc4_chain.py` from 28-11
+14:17 to 07-12 16:20, all runs at commit `4325d82`, no stop rule triggered.
+- e2k was resumed twice from the checkpoint of step 11,282, after a restart and a shutdown of the machine.
+- The resume is identical bit for bit (§3 of the protocol). In the e2k log steps 11,282-11,600 appear twice.
 
-**Esito: D-M PASS (G0 e G1); gate di fase G2 PASS, sulla soglia.** Una banca di 1,61 G parametri, con 25,8 GB di stato
-sull'host, si allena su questo PC con la matematica del solo-GPU, al 71% del ritmo dello stesso codice sulla GPU. Il
-BPB scende ancora da 8 k a 32 k esperti, di 0,0052 contro una soglia di 0,005.
+**Outcome: D-M PASS (G0 and G1); phase gate G2 PASS, on the threshold.** A bank of 1.61 G parameters, with 25.8 GB of
+state on the host, trains on this PC with the math of the GPU-only run, at 71% of the pace of the same code on the GPU.
+The BPB still goes down from 8 k to 32 k experts, by 0.0052 against a threshold of 0.005.
 
-**Riga sulla tesi.** E il risultato minimo del piano (§2): un metodo misurato che allena oltre la VRAM su un PC
-consumer. Il costo dell'host cresce linearmente con la banca. Sul ragionamento (D-R) non porta nessun segnale (§3).
+**Line on the thesis.** It is the minimum result of the plan (§2): a measured method that trains beyond VRAM on a
+consumer PC. The cost of the host grows linearly with the bank. On reasoning (D-R) it brings no signal (§3).
 
-## 1. Gate
+## 1. Gates
 
-| Gate | Misura | Soglia | Esito |
+| Gate | Measurement | Threshold | Outcome |
 |---|---|---|---|
-| G0, equivalenza lunga (e2k-h − e2k, BPB delle curve) | passo 2.000 +0,0053; passo 4.000 −0,0008 | ≤ 0,010 | PASS |
-| G1, ritmo (e32k / il piu veloce fra e2k ed e8k) | 926 / 1.306 token/s = 0,709 | ≥ 0,5 | PASS |
-| G2, monotonia del BPB val | e2k 0,9230 > e8k 0,9139 > e32k 0,9087 | monotono | si |
-| G2, ultimo passo e8k → e32k | +0,0052 | ≥ 0,005 | si |
-| G2, controllo banale: meta B del val alla temperatura della meta A | +0,0062 (temperatura scelta 1,0) | ≥ 0,005 | si |
+| G0, long equivalence (e2k-h − e2k, BPB of the curves) | step 2,000 +0.0053; step 4,000 −0.0008 | ≤ 0.010 | PASS |
+| G1, pace (e32k / the fastest of e2k and e8k) | 926 / 1,306 tokens/s = 0.709 | ≥ 0.5 | PASS |
+| G2, monotonicity of the val BPB | e2k 0.9230 > e8k 0.9139 > e32k 0.9087 | monotone | yes |
+| G2, last step e8k → e32k | +0.0052 | ≥ 0.005 | yes |
+| G2, trivial control: half B of val at the temperature of half A | +0.0062 (temperature chosen 1.0) | ≥ 0.005 | yes |
 
-- **Top-1 sul val:** 0,6442, 0,6472, 0,6494. Sale con E come il BPB.
-- **Cosa regge un seed solo.** Il guadagno e8k → e32k vale 1,9 σ della differenza (σ ≈ 0,0027). Con guadagno vero
-  zero, G2 passa circa 3 volte su 100; con guadagno vero 0,005, una volta su due (protocollo §4).
-- **Il distacco e8k − e32k nelle curve:** +0,0032 al passo 14.000 e +0,0039 alla fine, cioe +0,0007 contro le 0,002
-  della regola. Non cresce piu: con questi token il guadagno da 8 k a 32 k esperti e quello misurato. Fra e2k ed e8k
-  il distacco cresce ancora (+0,0035 → +0,0088).
-- **Predizioni:**
-  - G1 (0,6-0,8; contro m1 0,35-0,45) e G2 (0,003-0,012) erano giuste;
-  - G0 era "entro 0,005" ed e uscito a 0,0053 al passo 2.000.
+- **Top-1 on val:** 0.6442, 0.6472, 0.6494. It rises with E like the BPB.
+- **What a single seed supports.** The gain e8k → e32k is 1.9 σ of the difference (σ ≈ 0.0027). With a true gain of
+  zero, G2 passes about 3 times in 100; with a true gain of 0.005, once in two (protocol §4).
+- **The e8k − e32k gap in the curves:** +0.0032 at step 14,000 and +0.0039 at the end, i.e. +0.0007 against the 0.002
+  of the rule. It no longer grows: with these tokens the gain from 8 k to 32 k experts is the one measured. Between e2k
+  and e8k the gap still grows (+0.0035 → +0.0088).
+- **Predictions:**
+  - G1 (0.6-0.8; against m1 0.35-0.45) and G2 (0.003-0.012) were right;
+  - G0 was "within 0.005" and came out at 0.0053 at step 2,000.
 
-## 2. Letture (non gate)
+## 2. Readings (not gates)
 
-- **Il ritmo:**
-  - contro m1 della fase 2 e 0,374. Gia e2k, tutto sulla GPU, fa 0,528: buona parte della distanza da m1 la paga il
-    calcolo sparso;
-  - il costo dell'host esposto e di 0,81 s su un passo di 8,85 s;
-  - **ritmo proiettato** con il calcolo sparso al costo del banco denso di m1: 3,31 + 0,61 (routing) + 0,81 (host) =
-    4,73 s a passo, cioe **0,70 di m1**. Il limite, con tutto l'aggiornamento dell'host esposto (2,39 s), e 0,52;
-  - nel run, mediana delle finestre: e32k 921, e2k 1.310 token/s, cioe 0,70. La cella di ritmo regge per tutto il run.
-- **Ore di run:** e2k 55,8, e8k 65,5, e32k 75,4, e2k-h ~6,5. In tutto circa 205 h contro le ~220 stimate.
-- **RAM dell'host di e32k:** durante il run il trainer occupava molto piu dei 25,8 GB di stato stimati. La causa si
-  cerca all'inizio della fase 5; i numeri si riportano quando sono spiegati. Il run e finito senza errori.
-- **Uso degli esperti** (eff_min finale): 0,940, 0,847, 0,694. In e32k e rimasto fra 0,69 e 0,74 per tutto il run,
-  sopra il pavimento di 0,5. Il carico massimo sulla media: 2,5, 4,1, 8,3.
-- **K, la rubrica** (memorizzazione; rubriche da 256, 2.048 e 16.384 voci):
+- **The pace:**
+  - against m1 of phase 2 it is 0.374. Already e2k, all on the GPU, does 0.528: a good part of the distance from m1 is
+    paid by the sparse compute;
+  - the exposed host cost is 0.81 s on a step of 8.85 s;
+  - **projected pace** with the sparse compute at the cost of the dense bank of m1: 3.31 + 0.61 (routing) + 0.81 (host) =
+    4.73 s per step, i.e. **0.70 of m1**. The bound, with the whole host update exposed (2.39 s), is 0.52;
+  - in the run, median of the windows: e32k 921, e2k 1,310 tokens/s, i.e. 0.70. The pace cell holds for the whole run.
+- **Run hours:** e2k 55.8, e8k 65.5, e32k 75.4, e2k-h ~6.5. In all about 205 h against the ~220 estimated.
+- **Host RAM of e32k:** during the run the trainer occupied much more than the 25.8 GB of estimated state. The cause is
+  looked for at the start of phase 5; the numbers are reported when they are explained. The run finished without errors.
+- **Use of the experts** (final eff_min): 0.940, 0.847, 0.694. In e32k it stayed between 0.69 and 0.74 for the whole run,
+  above the floor of 0.5. The maximum load over the mean: 2.5, 4.1, 8.3.
+- **K, the phone book** (memorization; phone books of 256, 2,048 and 16,384 entries):
 
-  | Braccio | K256 | K2048 | K16384 | K primaria |
+  | Arm | K256 | K2048 | K16384 | Primary K |
   |---|---|---|---|---|
-  | e2k | 1,000 | 0,921 | 0,006 | 0,642 |
-  | e8k | 1,000 | 0,953 | 0,054 | 0,669 |
-  | e32k | 1,000 | 0,964 | 0,160 | 0,708 |
+  | e2k | 1.000 | 0.921 | 0.006 | 0.642 |
+  | e8k | 1.000 | 0.953 | 0.054 | 0.669 |
+  | e32k | 1.000 | 0.964 | 0.160 | 0.708 |
 
-  K16384 si legge su 4.096 voci, con un errore standard di circa 0,006: la banca grande memorizza molto di piu. Il
-  BPB misura un guadagno piccolo, K uno grande.
-- **Esposizioni per voce** (ricontate il 2026-12-23 da `results/sparse_capacity/f4_e32k_s0/result.json`, `counts.k` =
-  18.889 finestre K da 513 token, ~18,8 token per voce, rubrica scelta a caso fra tre): K16384 ~10,5, K2048 ~84, K256
-  ~670. DR2 e DR_PROC_BIG riportano 14 e 111, circa un terzo di piu.
-- **P62** (BPB, top-1): e2k 0,9696 e 0,6105; e8k 0,9623 e 0,6134; e32k 0,9614 e 0,6144.
+  K16384 is read on 4,096 entries, with a standard error of about 0.006: the large bank memorizes much more. The
+  BPB measures a small gain, K a large one.
+- **Exposures per entry** (recounted on 2026-12-23 from `results/sparse_capacity/f4_e32k_s0/result.json`, `counts.k` =
+  18,889 K windows of 513 tokens, ~18.8 tokens per entry, phone book chosen at random among three): K16384 ~10.5, K2048
+  ~84, K256 ~670. DR2 and DR_PROC_BIG report 14 and 111, about a third more.
+- **P62** (BPB, top-1): e2k 0.9696 and 0.6105; e8k 0.9623 and 0.6134; e32k 0.9614 and 0.6144.
 
 ## 3. D-R
 
-- **Il ripiego registrato:** la rubrica esplicita in e32k vale 0,924, contro 0,043 del controllo piu forte, con un
-  margine di 0,881 (195 errori standard). Passa: **D-R e misurabile a nucleo D256** e la fase dedicata con un nucleo
-  piu grande non si apre.
-  - L'esplicita passa anche in e2k (0,876) e in e8k (0,850), contro +0,020 in m1 nella seconda taratura. A misurarla
-    e il nuovo regime (router a chiavi prodotto, 4 volte i token della fase 2), non la banca grande.
-- **La regola su P con nome:** NESSUN SEGNALE.
+- **The registered fallback:** the explicit phone book in e32k is at 0.924, against 0.043 for the strongest control,
+  with a margin of 0.881 (195 standard errors). It passes: **D-R is measurable at core D256** and the dedicated phase
+  with a larger core does not open.
+  - The explicit probe passes also in e2k (0.876) and in e8k (0.850), against +0.020 in m1 in the second calibration.
+    What makes it measurable is the new regime (product-key router, 4 times the tokens of phase 2), not the large bank.
+- **The rule on named P:** NO SIGNAL.
 
-  | Rubrica | e2k | e8k | e32k | Controllo piu forte | e32k − e2k |
+  | Phone book | e2k | e8k | e32k | Strongest control | e32k − e2k |
   |---|---|---|---|---|---|
-  | P64 (n 256) | 1,000 | 1,000 | 1,000 | 0,090 | 0,000 |
-  | P512 (n 2.048) | 0,998 | 0,999 | 0,977 | 0,047 | −0,021 (−6,2 errori standard) |
+  | P64 (n 256) | 1.000 | 1.000 | 1.000 | 0.090 | 0.000 |
+  | P512 (n 2,048) | 0.998 | 0.999 | 0.977 | 0.047 | −0.021 (−6.2 standard errors) |
 
-  - **P64 e saturata** in tutti i bracci: con queste rubriche la regola non poteva mostrare un guadagno su P64.
-  - Su P512 e32k sta sotto e2k di 0,021, cioe di 6,2 errori standard.
-  - Il segnale registrato e assente. Le rubriche che i bracci imparano tutti non distinguono le banche.
+  - **P64 is saturated** in all arms: with these phone books the rule could not show a gain on P64.
+  - On P512 e32k is below e2k by 0.021, i.e. by 6.2 standard errors.
+  - The registered signal is absent. Phone books that the arms all learn do not distinguish the banks.
 
-## 4. Cosa dice
+## 4. What it says
 
-- **Il metodo regge alla taglia della fase 4.**
-  - Equivalenza su 4.000 passi entro la tolleranza delle curve.
-  - Un ritmo al 71% dello stesso codice sulla GPU.
-  - L'host costa 0,81 s esposti a passo.
-  - Con un calcolo sparso veloce quanto il banco denso, il ritmo resterebbe a 0,52-0,70 di m1.
-- **log E paga ancora, poco sul BPB e molto sulla memoria.**
-  - e8k → e32k vale 0,0052 sul BPB, con un seed solo, e il distacco non cresce piu.
-  - Sulla rubrica K da 16.384 voci la banca grande e quasi 3 volte e8k (0,160 contro 0,054).
-  - E il quadro della letteratura sui MoE (§4 del piano): la banca porta conoscenza.
-- **Sul ragionamento non si vede niente.** Le sonde con nome sono sature o a sfavore della banca grande.
+- **The method holds at the size of phase 4.**
+  - Equivalence over 4,000 steps within the tolerance of the curves.
+  - A pace at 71% of the same code on the GPU.
+  - The host costs 0.81 s exposed per step.
+  - With a sparse compute as fast as the dense bank, the pace would stay at 0.52-0.70 of m1.
+- **log E still pays, a little on the BPB and a lot on memory.**
+  - e8k → e32k is worth 0.0052 on the BPB, with a single seed, and the gap no longer grows.
+  - On the 16,384-entry K phone book the large bank is almost 3 times e8k (0.160 against 0.054).
+  - It is the picture of the MoE literature (§4 of the plan): the bank brings knowledge.
+- **On reasoning nothing is seen.** The named probes are saturated or against the large bank.
 
-## 5. Raccomandazione
+## 5. Recommendation
 
-**La fase 5 del piano, nel motore, con e8k ed e32k come le due taglie di banca.**
-- Export dei due checkpoint finali nel motore C, parita dei logit con PyTorch, tok/s in inferenza.
-- Le due banche sono gia allenate, con lo stesso nucleo e gli stessi token. I checkpoint finali (passo 29.296) sono in
-  `E:/SiliconLLM_Artifacts/sparse_capacity/f4/<braccio>/last.pt`, con questo SHA-256:
-  - e2k: `677fe0a7d27f341cf1bcdfa307931441e9cb45d043a9e465d9daf229f21ccdb4` (1,27 GB);
-  - e8k: `7902950768aa8b0760c0d4f9cef3ab017b81ce5919421fcbcf9f1061846480be` (4,89 GB);
-  - e32k: `d61083d2b7a87730574818f0ffad1932e6a64a808bced317629507cb917a6389` (19,4 GB).
-- D-R resta "non mostrato" a questa scala: le letture di questa fase sono registrate. Una sonda di ragionamento che
-  non saturi va disegnata, ma non blocca la fase 5.
+**Phase 5 of the plan, in the engine, with e8k and e32k as the two bank sizes.**
+- Export of the two final checkpoints into the C engine, logit parity with PyTorch, tok/s in inference.
+- The two banks are already trained, with the same core and the same tokens. The final checkpoints (step 29,296) are in
+  `E:/SiliconLLM_Artifacts/sparse_capacity/f4/<braccio>/last.pt`, with this SHA-256:
+  - e2k: `677fe0a7d27f341cf1bcdfa307931441e9cb45d043a9e465d9daf229f21ccdb4` (1.27 GB);
+  - e8k: `7902950768aa8b0760c0d4f9cef3ab017b81ce5919421fcbcf9f1061846480be` (4.89 GB);
+  - e32k: `d61083d2b7a87730574818f0ffad1932e6a64a808bced317629507cb917a6389` (19.4 GB).
+- D-R stays "not shown" at this scale: the readings of this phase are registered. A reasoning probe that does not
+  saturate must be designed, but it does not block phase 5.
 
-**Cosa la smentirebbe:** se un secondo seed di e8k ed e32k desse un guadagno sotto 0,005. Ma K16384 (0,054 → 0,160)
-sta molto fuori dal rumore e indica la stessa direzione.
+**What would refute it:** a second seed of e8k and e32k giving a gain below 0.005. But K16384 (0.054 → 0.160) is far
+outside the noise and points in the same direction.

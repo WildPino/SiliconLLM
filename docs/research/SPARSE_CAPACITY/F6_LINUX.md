@@ -1,104 +1,105 @@
-# F6: le leve del passo in una sessione Linux (pagina da approvare prima di ogni cambio di sistema)
+# F6: the step levers in a Linux session (page to be approved before any system change)
 
-2026-12-22. Per la scelta del nucleo della fase 6 ([F6_CORES_EM1](F6_CORES_EM1.md)): ore della fase 6 e token al mese
-per nucleo, con le leve che su Windows non ci sono. Accanto c'e [F6_SCAN_KERNEL](F6_SCAN_KERNEL.md), che copre il
-kernel fuso su Windows.
+2026-12-22. For the choice of the phase 6 core ([F6_CORES_EM1](F6_CORES_EM1.md)): phase 6 hours and tokens per month
+per core, with the levers that do not exist on Windows. Next to it is [F6_SCAN_KERNEL](F6_SCAN_KERNEL.md), which covers
+the fused kernel on Windows.
 
-**Stato:** script pronti, niente eseguito. **Nessun cambio di sistema** (installazione di gpu-unlock, riga di comando
-del kernel, impostazioni di Windows) finche questa pagina non e approvata.
+**Status:** scripts ready, nothing run. **No system change** (installation of gpu-unlock, kernel command line,
+Windows settings) until this page is approved.
 
-## Le leve, ognuna da sola
+## The levers, each on its own
 
-| Leva | Cos'e (dalle fonti lette) | Dove agisce nel nostro passo |
+| Lever | What it is (from the sources read) | Where it acts in our step |
 |---|---|---|
-| **gpu-unlock** (Zagitta/gpu-unlock) | Modulo del kernel Linux, "neither a UEFI application nor a patched NVIDIA driver": al boot, prima del driver, scrive i selettori di velocita ("SS0 `0x88888888` ... full BF16 rate"), poi un FLR. Solo Linux. Ampere "Stable, 100+ user reports". Issue #193 (3060 12 GB LHR, 10de:2504, driver 580.178.04): BF16 23,93 -> 44,39 TFLOPS (+85,5%), FP16 +86,4%, TF32 +91,0%, FP32 di controllo +4,0%. L'autore: "Outputs are bit-identical before and after; only the speed changes", senza un test | Le matmul sotto autocast bf16 (accumulo FP32): proiezioni, attenzione, MLP, banda. Non lo scan di Mamba-1, che e elementwise in fp32 |
-| **mamba_ssm** (state-spaces/mamba 2.3.2.post1) | `selective_scan_fn` CUDA. "Core requirements: Linux"; wheel `cu12torch2.10 ... cp312 linux_x86_64` pubblicato (con causal-conv1d 1.7.0) | Lo scan dell'ibrido (stessa matematica di oggi: `selective_scan_ref` ha la stessa discretizzazione) |
-| **torch.compile** | Inductor con Triton (su Linux nel wheel di torch) | I mixer di tutti e tre i nuclei; per l'ibrido lo scan compilato a blocchi di 64 passi |
-| scan fuso in Triton (`sc6_scan_triton.py`) | Scritto qui, parita in [F6_SCAN_KERNEL](F6_SCAN_KERNEL.md) | Lo scan dell'ibrido |
-| leva a blocchi | [F6_SCAN_LEVER](F6_SCAN_LEVER.md) | Lo scan dell'ibrido |
+| **gpu-unlock** (Zagitta/gpu-unlock) | Linux kernel module, "neither a UEFI application nor a patched NVIDIA driver": at boot, before the driver, it writes the speed selectors ("SS0 `0x88888888` ... full BF16 rate"), then an FLR. Linux only. Ampere "Stable, 100+ user reports". Issue #193 (3060 12 GB LHR, 10de:2504, driver 580.178.04): BF16 23.93 -> 44.39 TFLOPS (+85.5%), FP16 +86.4%, TF32 +91.0%, FP32 as a control +4.0%. The author: "Outputs are bit-identical before and after; only the speed changes", without a test | The matmuls under bf16 autocast (FP32 accumulation): projections, attention, MLP, bank. Not the Mamba-1 scan, which is elementwise in fp32 |
+| **mamba_ssm** (state-spaces/mamba 2.3.2.post1) | `selective_scan_fn` CUDA. "Core requirements: Linux"; wheel `cu12torch2.10 ... cp312 linux_x86_64` published (with causal-conv1d 1.7.0) | The scan of the hybrid (same math as today: `selective_scan_ref` has the same discretization) |
+| **torch.compile** | Inductor with Triton (on Linux in the torch wheel) | The mixers of all three cores; for the hybrid, the scan compiled in blocks of 64 steps |
+| fused scan in Triton (`sc6_scan_triton.py`) | Written here, parity in [F6_SCAN_KERNEL](F6_SCAN_KERNEL.md) | The scan of the hybrid |
+| chunked lever | [F6_SCAN_LEVER](F6_SCAN_LEVER.md) | The scan of the hybrid |
 
-## Cosa misura lo script
+## What the script measures
 
-`benchmarks/sparse_capacity/sc6_linux_setup.sh` prepara un venv in `$HOME/.venvs/sc6`:
-- torch 2.10.0 cu128 e i due wheel di mamba_ssm e causal-conv1d;
-- niente nel sistema.
+`benchmarks/sparse_capacity/sc6_linux_setup.sh` prepares a venv in `$HOME/.venvs/sc6`:
+- torch 2.10.0 cu128 and the two wheels of mamba_ssm and causal-conv1d;
+- nothing in the system.
 
-Poi lancia `sc6_linux.py`, che scrive tutto su `results/sparse_capacity/linux/<stock|unlock>/` del disco comune. Ogni
-stadio riprende da dove era rimasto.
+Then it launches `sc6_linux.py`, which writes everything to `results/sparse_capacity/linux/<stock|unlock>/` on the shared
+disk. Each stage resumes from where it stopped.
 
 1. **info:**
-   - driver, clock, limite di potenza, versioni;
-   - la riga di comando del kernel e lo stato del modulo `gpu_unlock` (`/sys/module`, `journalctl -k`), che danno
-     l'etichetta del boot.
-2. **matmul:** GEMM 8192^3 in FP16, BF16, TF32 e FP32 (3 di riscaldamento, mediana di 5), come nell'issue #193. Dice se
-   lo sblocco e attivo e quanto da su questa scheda.
-3. **parita** (il controllo dello sblocco):
-   - 20 passi di addestramento di ogni nucleo a D256, con seme e dati fissi;
-   - per ogni passo, loss esatte in esadecimale e sha256 di tutti i parametri;
-   - due processi per boot: il pavimento dello stesso boot.
-   - Il report confronta i due boot bit a bit. Se gia due processi dello stesso boot differiscono, il confronto fra i
-     boot si legge contro quel pavimento.
-   - Leve dello scan contro lo scan di oggi, su un SSMBlock D256 (stessa prova di Windows: fp32 entro 1e-5, bf16 entro
-     il pavimento della leva):
-     - Triton fuso;
+   - driver, clocks, power limit, versions;
+   - the kernel command line and the state of the `gpu_unlock` module (`/sys/module`, `journalctl -k`), which give
+     the label of the boot.
+2. **matmul:** GEMM 8192^3 in FP16, BF16, TF32 and FP32 (3 warmup, median of 5), as in issue #193. It says whether
+   the unlock is active and how much it gives on this card.
+3. **parity** (the check of the unlock):
+   - 20 training steps of each core at D256, with fixed seed and data;
+   - for each step, exact losses in hexadecimal and sha256 of all the parameters;
+   - two processes per boot: the floor of the same boot.
+   - The report compares the two boots bit for bit. If two processes of the same boot already differ, the comparison
+     between the boots is read against that floor.
+   - Scan levers against today's scan, on an SSMBlock D256 (the same test as on Windows: fp32 within 1e-5, bf16 within
+     the floor of the lever):
+     - fused Triton;
      - mamba_ssm;
      - compile.
-4. **tempi:** il passo di 16 x 512 token (`sc6_time.one`, lo stesso di Windows) per ogni nucleo e leva:
-   - ibrido: oggi, a blocchi, Triton, compile, mamba_ssm;
-   - attn e m2h: oggi, compile;
-   - a D256 e2k, D512 e2k e D512 e16k (banca sull'host, ~60 GB di RAM).
-5. **report** (`--report`, dopo i due boot):
-   - le ore della fase 6 sui tre bracci della bozza: 29.296 x (2 t_e2k + t_e16k);
-   - i token al mese per nucleo e leva, a D512 e2k e e16k;
-   - l'identita bit a bit fra i boot.
+4. **times:** the step of 16 x 512 tokens (`sc6_time.one`, the same as on Windows) for each core and lever:
+   - hybrid: today, chunked, Triton, compile, mamba_ssm;
+   - attn and m2h: today, compile;
+   - at D256 e2k, D512 e2k and D512 e16k (bank on the host, ~60 GB of RAM).
+5. **report** (`--report`, after the two boots):
+   - the phase 6 hours on the three arms of the draft: 29,296 x (2 t_e2k + t_e16k);
+   - the tokens per month per core and lever, at D512 e2k and e16k;
+   - the bit-for-bit identity between the boots.
 
-## Procedura
+## Procedure
 
-**0. Requisiti della sessione Linux.**
-- Driver NVIDIA proprietario della distribuzione, `gcc`, `python3.12` oppure `uv`.
-- I dischi D: ed E: montati in scrittura. Se Windows ha l'avvio rapido o l'ibernazione, NTFS si monta in sola lettura
-  e lo script si ferma. Togliere l'avvio rapido e un cambio di sistema: si decide tu.
+**0. Requirements of the Linux session.**
+- The proprietary NVIDIA driver of the distribution, `gcc`, `python3.12` or `uv`.
+- Disks D: and E: mounted read-write. If Windows has fast startup or hibernation, NTFS is mounted read-only
+  and the script stops. Turning off fast startup is a system change: you decide.
 
-**1. Boot senza sblocco (`stock`):**
+**1. Boot without the unlock (`stock`):**
 
 ```
 bash benchmarks/sparse_capacity/sc6_linux_setup.sh
 ```
 
-Circa 3 h: e16k e compile sono i pezzi lunghi.
+About 3 h: e16k and compile are the long pieces.
 
-**2. Solo dopo il si a questa pagina, lo sblocco.** I comandi sono quelli del README di gpu-unlock:
+**2. Only after the go-ahead on this page, the unlock.** The commands are those of the gpu-unlock README:
 - `git clone https://github.com/Zagitta/gpu-unlock`, `cd gpu-unlock`, `make install`;
-- `gpu_unlock.targets=all` nella riga di comando del kernel;
-- riavvio, poi la verifica con `journalctl -k -b | grep gpu_unlock`.
+- `gpu_unlock.targets=all` in the kernel command line;
+- reboot, then the check with `journalctl -k -b | grep gpu_unlock`.
 
-Dopo, lo stesso comando del punto 1 (~3 h, etichetta `unlock` rilevata da sola).
+After that, the same command as in point 1 (~3 h, label `unlock` detected automatically).
 
-**3. Il report:**
+**3. The report:**
 
 ```
 bash benchmarks/sparse_capacity/sc6_linux_setup.sh --report
 ```
 
-**Per tornare indietro** (dal README): togliere `gpu_unlock.targets=` dalla riga di comando; disinstallare il pacchetto
-toglie modulo e drop-in dell'initramfs.
+**To go back** (from the README): remove `gpu_unlock.targets=` from the command line; uninstalling the package
+removes the module and the initramfs drop-in.
 
-**Rischi dichiarati dall'autore:**
-- il modulo e fuori albero e "taints kernel";
-- se il firmware non si ferma, "Power off before trying again";
-- danni alla GPU "very unlikely", con throttling e gestione della potenza intatti.
+**Risks declared by the author:**
+- the module is out of tree and "taints kernel";
+- if the firmware does not stop, "Power off before trying again";
+- damage to the GPU "very unlikely", with throttling and power management intact.
 
-Garanzia e Secure Boot non sono trattati nel README. Nell'issue #193 la stessa scheda va, con Secure Boot attivo e il
-modulo firmato con una chiave MOK propria.
+Warranty and Secure Boot are not covered in the README. In issue #193 the same card works, with Secure Boot on and the
+module signed with one's own MOK key.
 
-## Cosa toglie
+## What it removes
 
-- **Versioni diverse.** Torch e 2.10 su Linux contro 2.11 su Windows. Ogni leva si confronta con lo scan di oggi nello
-  stesso boot Linux, non con i numeri di Windows.
-- **La qualita.** La parita e di 20 passi, non un run: dice se lo sblocco cambia i numeri, non se cambia il risultato.
-- **Il compile** prende solo i mixer, non banca, router e testa. E la parte che separa i nuclei.
-- **Le combinazioni.** Le leve si misurano una per volta. Nel boot `unlock` ogni leva e misurata sopra lo sblocco, e la
-  combinazione migliore per nucleo esce dal report.
-- **I token al mese** sono del passo di addestramento alle taglie della bozza (D512 e2k e e16k), non di una taglia
-  finale, che non e fissata.
-- **Tempi indicativi.** Il PC e dedicato alla sessione, ma non e un benchmark sotto controllo.
+- **Different versions.** Torch is 2.10 on Linux against 2.11 on Windows. Each lever is compared with today's scan in
+  the same Linux boot, not with the Windows numbers.
+- **Quality.** The parity is 20 steps, not a run: it says whether the unlock changes the numbers, not whether it changes
+  the result.
+- **The compile** takes only the mixers, not bank, router and head. It is the part that separates the cores.
+- **Combinations.** The levers are measured one at a time. In the `unlock` boot each lever is measured on top of the
+  unlock, and the best combination per core comes out of the report.
+- **The tokens per month** are those of the training step at the sizes of the draft (D512 e2k and e16k), not of a final
+  size, which is not fixed.
+- **Indicative times.** The PC is dedicated to the session, but it is not a controlled benchmark.

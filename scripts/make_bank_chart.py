@@ -1,7 +1,7 @@
 """Bank size against recall and CPU speed, for the README.
 
 Numbers are copied from the result write-ups on branch research/sparse-capacity:
-- recall: docs/research/SPARSE_CAPACITY/F4_BEYOND_VRAM_RESULT.md, table "K, la rubrica", column K16384
+- recall: docs/research/SPARSE_CAPACITY/F4_BEYOND_VRAM_RESULT.md, table "K, the phone book", column K16384
   (exact 8-digit recall on 4,096 of the 16,384 phone-book entries);
 - speed: docs/research/SPARSE_CAPACITY/F5_ENGINE_RESULT.md, section 2, tok/s at 1 thread (median of 5 runs,
   4,096 validation tokens one at a time, Ryzen 5 3600X).
