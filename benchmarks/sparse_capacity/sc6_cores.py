@@ -31,6 +31,17 @@ sys.path.insert(0, HERE); sys.path.insert(0, os.path.join(HERE, "..", "phase55")
 import phase55_ssm as P55   # noqa: E402
 
 CORES = ("hybrid", "attn", "m2h")
+# F6_ENGRAM_PROTOCOL.md: the hybrid core with the fused Triton scan (sc6_scan_triton) in place of the lever, as
+#   hybrid_fused   the hybrid e2k model unchanged (the training check of the fused scan: same init, data and lr as the
+#                  F6_CORES hybrid run, the first CHECK_STEPS steps)
+#   hybrid_engram  every bank replaced by the dense ternary MLP of the active width (sc2_model.DenseMLP, 1,024 hidden =
+#                  128 experts x 8) and two Engram-style tables at the e2k bank's parameters (sc6_engram)
+#   hybrid_empty   the same module with one row per head: no n-gram information, the same active parameters
+#                  (projections, gate, conv): the no-memory control (reviewer, objection 3)
+MEM_CORES = ("hybrid_fused", "hybrid_engram", "hybrid_empty")
+TABLE_CORES = ("hybrid_engram", "hybrid_empty")
+ALL_CORES = CORES + MEM_CORES
+CHECK_STEPS = 4000
 ATTN_INNER = lambda D: 13 * D // 8
 M2 = dict(P=64, N=96, expand=2, conv=4, chunk=64, dt_min=1e-3, dt_max=0.1, a_min=1.0, a_max=16.0)
 
@@ -185,8 +196,8 @@ class WideRoPESWA(nn.Module):
 def swap_core(m, core, seed=0):
     """Replace the mixers of a built phase-4 model (sc4_model.build / sc2_model.Student). The new mixers draw from their
     own generator state (torch.manual_seed(20000 + seed)), after the rest of the model was built as in phase 4."""
-    assert core in CORES, core
-    if core == "hybrid":
+    assert core in ALL_CORES, core
+    if core == "hybrid" or core in MEM_CORES:
         return [kind(b.mix) for b in m.blocks]
     D = m.blocks[0].norm.w.numel(); H = 8
     torch.manual_seed(20_000 + seed)
@@ -198,10 +209,11 @@ def swap_core(m, core, seed=0):
     return [kind(b.mix) for b in m.blocks]
 
 
-MB_CORE = {"hybrid": 16, "attn": 16, "m2h": 16}   # micro-batch of the D256 e2k step (16 x 512, no accumulation): the
+MB_CORE = {"hybrid": 16, "attn": 16, "m2h": 16, "hybrid_fused": 16, "hybrid_engram": 16, "hybrid_empty": 16}   # micro-batch of the D256 e2k step (16 x 512, no accumulation): the
                                                  # hybrid fits at 16 with the lever (time cell: 3.6 GB, 4.94 s)
 CKPT_ROOT = "E:/SiliconLLM_Artifacts/sparse_capacity/f6c"
 REGISTERED = True             # F6_CORES_PROTOCOL registered (the phase-6 runs of the three cores)
+REGISTERED_ENGRAM = True     # F6_ENGRAM_PROTOCOL: set to True only in the commit that registers it
 
 
 def no_decay(name):
@@ -209,11 +221,18 @@ def no_decay(name):
     return name.endswith("A_log") or name.endswith("Dskip") or name.endswith("bias")
 
 
-def make_opt(m, lr):
+def make_opt(m, lr, table_mult=None):
+    """AdamW with the reference grouping; the Engram tables (if any) in a third group without decay and with lr_mult
+    (sc4_train.train_step sets lr x lr_mult per group)."""
     import sc2_train as T
-    dec = [p for n, p in m.named_parameters() if not no_decay(n)]; nod = [p for n, p in m.named_parameters() if no_decay(n)]
-    return torch.optim.AdamW([dict(params=dec, weight_decay=T.WD), dict(params=nod, weight_decay=0.0)], lr=lr,
-                             betas=T.BETAS, fused=True)
+    tab = {n for n, p in m.named_parameters() if n.endswith(".table")}
+    dec = [p for n, p in m.named_parameters() if not no_decay(n) and n not in tab]
+    nod = [p for n, p in m.named_parameters() if no_decay(n) and n not in tab]
+    groups = [dict(params=dec, weight_decay=T.WD), dict(params=nod, weight_decay=0.0)]
+    if tab:
+        assert table_mult is not None, "the tables need their lr multiplier"
+        groups.append(dict(params=[p for n, p in m.named_parameters() if n in tab], weight_decay=0.0, lr_mult=float(table_mult)))
+    return torch.optim.AdamW(groups, lr=lr, betas=T.BETAS, fused=True)
 
 
 def enable_lever(T_chunk=64):
@@ -221,15 +240,28 @@ def enable_lever(T_chunk=64):
     P55.SSMBlock.forward = lambda s, x: m1_forward_chunked(s, x, T_chunk)
 
 
-def apply_core(m, hws, core, seed, dev, lr):
+def apply_core(m, hws, core, seed, dev, lr, bpe=None, table_mult=None):
     """The phase-6 recipe after sc4_train.build_arm: swap the mixers, rebuild the optimizer with the reference
-    grouping (make_opt), and the lever for the hybrid."""
+    grouping (make_opt), and the lever for the hybrid. MEM_CORES: the fused scan; hybrid_engram and hybrid_empty replace
+    the banks (their own generator, 30000 + seed, the same for the two) and add the modules, with the e2k tables or
+    with one row per head (bpe: the run's BPE, for the canonical map)."""
     import sc4_host as H4
     kinds = swap_core(m, core, seed)
     if core == "hybrid":
         enable_lever()
+    elif core in MEM_CORES:
+        import sc6_scan_triton as ST
+        ST.enable_fused()
+        if core != "hybrid_fused":
+            import sc2_model as SM, sc6_engram as EG
+            assert not hws, "the memory arms keep everything on the GPU"
+            D = m.blocks[0].norm.w.numel(); V = m.head.weight.shape[0]
+            torch.manual_seed(30_000 + seed)
+            for b in m.blocks:
+                b.mlp = SM.DenseMLP(D, SM.ACTIVE)
+            EG.attach(m, bpe.exp_bytes, V, EG.ROWS if core == "hybrid_engram" else 1)
     m.to(dev)
-    opt = make_opt(m, lr)
+    opt = make_opt(m, lr, table_mult)
     m.updater = H4.Updater(hws); m._opt = opt
     return opt, kinds
 

@@ -30,18 +30,18 @@ import sc6_cores as C6      # noqa: E402
 
 ROOT = T.ROOT
 CKPT_DIR = C6.CKPT_ROOT
-SRC = {c: (f"{C6.CKPT_ROOT}/f6c_t1_{c}.pt", f"f6c_t1_{c}") for c in C6.CORES}
+SRC = {c: (f"{C6.CKPT_ROOT}/f6c_t1_{c}.pt", f"f6c_t1_{c}") for c in C6.CORES + ("hybrid_engram",)}
 REGISTERED = True             # F6_CORES_PROTOCOL registered
 SEQ, MB = S4.SEQ, S4.MB
 S4_F4_STEPS = 29296           # phase 4's steps (both arms)
 STEPS = 5500
-CAP_H = {"hybrid": 14.0, "attn": 8.0, "m2h": 8.0}   # wall time, ~1.5 x the measured step plus the readings
+CAP_H = {"hybrid": 14.0, "attn": 8.0, "m2h": 8.0, "hybrid_engram": 8.0}   # wall time, ~1.5 x the measured step plus the readings
 KINDS = ["aff"] * 2 + ["use"] + ["def"] + ["e4"] + ["replay"] * 3   # per group of 8 rows
 LR0 = 3e-4
 CURVE_EVERY, CURVE_FN, CURVE_AFF, CKPT_MIN = 1000, 64, 256, 60
 SRCS = ("sc2_model.py", "sc2_train.py", "sc4_model.py", "sc4_host.py", "sc4_adamw.py", "sc4_train.py", "sc_proc.py",
         "sc_rt_train.py", "sc_aff.py", "sc_aff_calib2.py", "sc_dr2_books.py", "sc_dr3_def.py", "sc_dr3_named.py",
-        "sc6_cores.py", "../phase55/phase55_ssm.py", "sc_attn_mech.py")
+        "sc6_cores.py", "../phase55/phase55_ssm.py", "sc_attn_mech.py", "sc6_engram.py", "sc6_scan_triton.py")
 
 
 def lr_const(i, steps):
@@ -221,11 +221,11 @@ def main():
     g = ap.add_mutually_exclusive_group(required=True)
     g.add_argument("--selftest", action="store_true"); g.add_argument("--dry", action="store_true"); g.add_argument("--run", action="store_true")
     ap.add_argument("--data-dir", required=True); ap.add_argument("--resume", action="store_true"); ap.add_argument("--dry-steps", type=int, default=20)
-    ap.add_argument("--core", choices=C6.CORES, required=False, default="hybrid"); ap.add_argument("--seed", type=int, choices=(0, 1), default=0)   # 1: F6_CORES_EM1 (the hybrid only)
+    ap.add_argument("--core", choices=C6.CORES + ("hybrid_engram",), required=False, default="hybrid"); ap.add_argument("--seed", type=int, choices=(0, 1), default=0)   # 1: F6_CORES_EM1 (the hybrid only)
     a = ap.parse_args()
     if a.selftest:
         sys.exit(0 if selftest(a.data_dir) else 1)
-    if a.run and not REGISTERED:
+    if a.run and not (C6.REGISTERED_ENGRAM if a.core in C6.MEM_CORES else REGISTERED):
         sys.exit("REFUSED: the run is not registered yet")
     dev = torch.device("cuda")
     torch.backends.cuda.matmul.allow_tf32 = False; torch.backends.cudnn.allow_tf32 = False
@@ -241,7 +241,8 @@ def main():
     dirty = T.git("status", "--porcelain", "--", *[os.path.normpath(os.path.join("benchmarks", "sparse_capacity", f)) for f in SRCS])
     skey = src_key(); data = DataN(a.data_dir, a.seed); arm = dict(S4.ARMS["e2k"], mb=C6.MB_CORE[a.core])
     m, opt, hws = S4.build_arm(arm, data.d4.V, a.seed, dev)
-    opt, kinds = C6.apply_core(m, hws, a.core, a.seed, dev, LR0)
+    opt, kinds = C6.apply_core(m, hws, a.core, a.seed, dev, LR0, bpe=data.d4.d.bpe,
+                               table_mult=1.0 if a.core == "hybrid_engram" else None)   # lr_mult: the checkpoint's group
     resumed = a.resume and os.path.exists(ckpt_path) and not a.dry
     cap_h = CAP_H[a.core]
     cfg = dict(mode="DRY (not a measurement)" if a.dry else "RUN", core=a.core, mixers=kinds, arm="e2k", seed=a.seed, micro_batch=arm["mb"],

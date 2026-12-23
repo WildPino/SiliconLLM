@@ -6,6 +6,7 @@ in al massimo 300 caratteri. Il piano e in [`PLAN.md`](PLAN.md).
 | Data | Fase | Documento | Esito, contro le domande |
 |---|---|---|---|
 | 2026-11-17 | 0 | [`F0_QUANT_AUDIT.md`](F0_QUANT_AUDIT.md) | Per la fase 2: pesi ternari e scale per riga gia uguali al motore; mancano le attivazioni a 63 livelli (ingresso FFN e ingresso down, per esperto) e la scala fp32 dopo il prodotto. Il motore non ha un percorso per esperti sotto h32. |
+| 2026-12-23 | 6, (d) | [`F6_ENGRAM_PROTOCOL.md`](F6_ENGRAM_PROTOCOL.md) | Banca contro tabella stile Engram pura a pari parametri, D256, ~14 h; tabella in FP8, controllo a tabella vuota, scan fuso appaiato alla leva. Revisore: 10 obiezioni, 1 bloccante, accolte. Predizione: BANCA o PARI. |
 | 2026-12-22 | 6 | [`F6_SCAN_KERNEL.md`](F6_SCAN_KERNEL.md) | Scan fuso in Triton: il 2x dell'ibrido era il ciclo Python (D512 e2k 9,28 s contro 9,09 di m2h). Ore della fase 6 ~331 contro ~323 (+2,7%): la regola del 15% sceglie l'ibrido. Prima di un run lungo, 2.000 passi di controllo. |
 | 2026-12-22 | 6, D-R | [`F6_CORES_EM1.md`](F6_CORES_EM1.md) (risultato) | Seed 1 dell'ibrido: INDUCE REGGE, EX 0,160 contro 0,023 (8,8 SE), come s0 (0,161); definizioni tenute (0,996), porta DEMO no. La scelta del nucleo torna all'utente. |
 | 2026-12-22 | 6, D-R | [`F6_CORES_EM1.md`](F6_CORES_EM1.md) | Emendamento 1: seed 1 del tempo 2 dell'ibrido (stesso checkpoint, rubriche e soglie, ~9 h). La scelta del nucleo torna all'utente dopo lo s1 e la pagina sulle leve del passo (kernel di scan, sblocco, compile). |

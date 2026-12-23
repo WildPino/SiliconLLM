@@ -41,10 +41,10 @@ ARM_RUN = {"e2k": dict(f4=F4_CKPT, ckpt_dir=CKPT_DIR, tag="aff_calib2", cap={550
                         ckpt_dir="E:/SiliconLLM_Artifacts/sparse_capacity/dr2", tag="dr2_t1_e32k",
                         cap={5500: 24.0, 8000: 34.0}, ckpt_min=180),
            **{f"f6_{c}": dict(f4=f"{C6.CKPT_ROOT}/f6c_{c}_e2k_s0/last.pt", ckpt_dir=C6.CKPT_ROOT, tag=f"f6c_t1_{c}",
-                              cap={5500: 12.0 if c == "hybrid" else 6.0}, ckpt_min=60, core=c) for c in C6.CORES}}
+                              cap={5500: 12.0 if c == "hybrid" else 6.0}, ckpt_min=60, core=c) for c in C6.CORES + ("hybrid_engram",)}}
 REGISTERED = True             # set to True only in the commit that registers the run (e2k: AFF_CALIB2_PROTOCOL)
 REGISTERED_E32K = True        # DR2_PROTOCOL stage 1: set to True only in the commit that registers DR2
-REGISTERED_F6C = True         # F6_CORES_PROTOCOL registered
+REGISTERED_F6C = True         # F6_CORES_PROTOCOL registered (hybrid_engram: C6.REGISTERED_ENGRAM, F6_ENGRAM_PROTOCOL)
 F4_STEPS = 29296
 SEQ, MB = S4.SEQ, S4.MB
 STEPS, CAP_H = 5500, 11.0
@@ -55,7 +55,7 @@ DIGIT_POS = (1, 3, 5, 7)          # answer tokens: '"' d ' ' d ' ' d ' ' d '"' '
 LR0 = 3e-4                    # constant: phase 4's final value (the two pilots, AFF_CALIB_PROTOCOL.md section 2)
 CURVE_EVERY, CURVE_N, CKPT_MIN = 500, 256, 60
 SRCS = ("sc2_model.py", "sc2_train.py", "sc4_model.py", "sc4_host.py", "sc4_adamw.py", "sc4_train.py", "sc_proc.py",
-        "sc_rt_train.py", "sc_aff.py", "sc_aff_calib2.py", "sc6_cores.py", "sc_attn_mech.py", "../phase55/phase55_ssm.py")
+        "sc_rt_train.py", "sc_aff.py", "sc_aff_calib2.py", "sc6_cores.py", "sc_attn_mech.py", "../phase55/phase55_ssm.py", "sc6_engram.py", "sc6_scan_triton.py")
 
 
 def lr_calib(i, steps):
@@ -241,7 +241,7 @@ def main():
     if a.selftest:
         sys.exit(0 if selftest(a.data_dir) else 1)
     core = run_cfg.get("core")                                                # None: phase 4's core and recipe (e2k, e32k)
-    reg = REGISTERED_F6C if core else (REGISTERED_E32K if a.arm == "e32k" else REGISTERED)
+    reg = (C6.REGISTERED_ENGRAM if core in C6.MEM_CORES else REGISTERED_F6C) if core else (REGISTERED_E32K if a.arm == "e32k" else REGISTERED)
     if a.run and not reg:
         sys.exit("REFUSED: the run is not registered yet")
     dev = torch.device("cuda")
@@ -257,7 +257,8 @@ def main():
     arm = S4.ARMS[a.arm] if not core else dict(S4.ARMS["e2k"], mb=C6.MB_CORE[core])
     m, opt, hws = S4.build_arm(arm, data.d4.V, 0, dev)
     if core:
-        opt, kinds = C6.apply_core(m, hws, core, 0, dev, LR0)
+        opt, kinds = C6.apply_core(m, hws, core, 0, dev, LR0, bpe=data.d4.d.bpe,
+                                   table_mult=1.0 if core == "hybrid_engram" else None)   # lr_mult: the checkpoint's group
     else:
         kinds = [C6.kind(b.mix) for b in m.blocks]
     resumed = a.resume and os.path.exists(ckpt_path) and not a.dry

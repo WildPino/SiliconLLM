@@ -227,6 +227,190 @@ def induce_s1(r=None, quiet=False):
     return ok
 
 
+# ------------------------------------------------------------------------------------------------------ F6_ENGRAM
+ENG_MULTS = (1.0, 5.0)        # the table lr multipliers of the pilot (5: the paper, section 4.1)
+CHECK_TOL = {2000: 0.010, 4000: 0.004}   # the fused scan's training check: curve BPB (G0 of phase 4; at 4,000 steps the
+                                         # sigma of a difference of phase 4, reviewer objection 2)
+LOSS_TOL = 0.010              # paired training losses over steps 2,000-4,000: mean difference and drift (half 2 - half 1)
+PARITY = ("f6e_parity_hybrid.json", "f6e_parity_hybrid_engram.json")   # fused/lever on the trained checkpoints
+SIG_K = (0.05, 4.0)           # a K difference counts at >= 0.05 and >= 4 SE (binomial, the two arms)
+INERT_BPB = 0.006             # the table is inert if it gains < 2 seed spreads (0.003, F6_CORES) over the empty table ...
+BITS = {"bank": "ternary, 2 bits stored per weight", "table": "FP8 e4m3, 8 bits per value plus a scale per row"}
+K_N = {"2048": 2048, "16384": 4096}
+
+
+def curves(path):
+    out = {}
+    if os.path.exists(path):
+        for l in open(path):
+            r = json.loads(l)
+            if r.get("kind") == "curve":
+                out[r["step"]] = r["bpb"]
+    return out
+
+
+def step_losses(path):
+    out = {}
+    if os.path.exists(path):
+        for l in open(path):
+            r = json.loads(l)
+            if r.get("kind") == "step":
+                out[r["step"]] = r["loss"]
+    return out
+
+
+def engram_check(ref=None, new=None, lref=None, lnew=None, quiet=False):
+    """F6_ENGRAM section 4, rule 1: the hybrid with the fused scan against the F6_CORES hybrid run (lever), same init,
+    data and lr: curve BPB within CHECK_TOL at steps 2,000 and 4,000, and the paired training losses logged over steps
+    2,000-4,000 (every 50) with a mean difference and a drift within LOSS_TOL."""
+    say = (lambda *x: None) if quiet else print
+    ref = ref if ref is not None else curves(os.path.join(RES, "f6c_hybrid_e2k_s0", "train.jsonl"))
+    new = new if new is not None else curves(os.path.join(RES, "f6c_hybrid_fused_e2k_s0", "train.jsonl"))
+    lref = lref if lref is not None else step_losses(os.path.join(RES, "f6c_hybrid_e2k_s0", "train.jsonl"))
+    lnew = lnew if lnew is not None else step_losses(os.path.join(RES, "f6c_hybrid_fused_e2k_s0", "train.jsonl"))
+    ok = True
+    for st in (0, 2000, 4000):
+        if st in ref and st in new:
+            d = new[st] - ref[st]; tol = CHECK_TOL.get(st)
+            say(f"  step {st}: fused {new[st]:.4f}, lever {ref[st]:.4f}, difference {d:+.4f}" + (f" (tolerance {tol})" if tol else ""))
+            if tol is not None and abs(d) > tol:
+                ok = False
+        elif st in CHECK_TOL:
+            say(f"  step {st}: missing"); ok = False
+    ks = sorted(k for k in lnew if 2000 <= k < 4000 and k in lref)
+    if len(ks) < 10:
+        say("  training losses 2,000-4,000: too few paired steps"); ok = False
+    else:
+        diff = [lnew[k] - lref[k] for k in ks]; h = len(diff) // 2
+        mean = sum(diff) / len(diff); drift = sum(diff[h:]) / (len(diff) - h) - sum(diff[:h]) / h
+        say(f"  training losses, {len(ks)} paired steps 2,000-4,000: mean difference {mean:+.4f}, drift {drift:+.4f} (tolerance {LOSS_TOL})")
+        ok = ok and abs(mean) <= LOSS_TOL and abs(drift) <= LOSS_TOL
+    say(f"FUSED SCAN CHECK: {'PASS' if ok else 'FAIL'}")
+    return ok
+
+
+def engram_pilot(res=None, quiet=False):
+    say = (lambda *x: None) if quiet else print
+    rows = {}
+    for tm in ENG_MULTS:
+        r = (res or {}).get(tm) if res is not None else load(os.path.join(RES, f"f6c_pilot_hybrid_engram_lr0.003_tm{tm:g}", "result.json"))
+        if r is not None and math.isfinite(r["mean_loss_last100"]):
+            rows[tm] = r["mean_loss_last100"]
+    if not rows:
+        say("PILOT TABLE MULT: NONE"); return None
+    tm = min(rows, key=rows.get)
+    say(f"PILOT TABLE MULT: {tm:g}  (mean loss of steps 900-999: {', '.join(f'{k:g} {v:.4f}' for k, v in rows.items())})")
+    return tm
+
+
+def _kdiff(a, b, size):
+    n = K_N[size]; pa, pb = a["k"][size], b["k"][size]
+    se = math.sqrt(pa * (1 - pa) / n + pb * (1 - pb) / n)
+    return pa - pb, se
+
+
+def _ksig(d, se):
+    return abs(d) >= SIG_K[0] and abs(d) >= SIG_K[1] * max(se, 1e-9)
+
+
+def engram(res=None, quiet=False):
+    """F6_ENGRAM section 4. res (tests): dict(bank=, table=, dense=, bank_t2=, table_t2=) of result dicts."""
+    say = (lambda *x: None) if quiet else print
+    def get(name, d):
+        if res is not None:
+            return res.get(name)
+        p = os.path.join(RES, d)
+        if name == "table" and os.path.exists(p + "_fb"):
+            p += "_fb"
+        if stopped(os.path.join(p, "train.jsonl")):
+            say(f"  {name}: VOID (stopped: {stopped(os.path.join(p, 'train.jsonl'))})"); return None
+        return load(os.path.join(p, "result.json"))
+    bank, table, dense = get("bank", "f6c_hybrid_e2k_s0"), get("table", "f6c_hybrid_engram_e2k_s0"), get("dense", "f6c_hybrid_empty_e2k_s0")
+    bt2, tt2 = get("bank_t2", "f6c_t2_hybrid_s0"), get("table_t2", "f6c_t2_hybrid_engram_s0")
+    if bank is None or table is None:
+        say("CLAIM (d) AT D256: NOT MEASURED (no valid bank or table run)"); return None
+    say(f"  storage: bank {BITS['bank']}; table {BITS['table']} (equal parameters, not equal bytes)")
+    par = (res or {}).get("parity") if res is not None else [load(os.path.join(RES, p)) for p in PARITY]
+    par_ok = par is not None and all(p is not None and p.get("ok") for p in par)
+    for p in par or []:
+        if p:
+            say(f"  fused/lever parity on the trained {p['core']}: BPB {p['d_bpb']:+.6f}, gradient cosine {p['grad_cos']:.5f} -> {'PASS' if p['ok'] else 'FAIL'}")
+    if not par_ok:
+        say("  fused/lever parity: missing or FAIL")
+    for nm, r in (("bank (e2k, F6_CORES)", bank), ("table (Engram-style)", table), ("empty table (no memory)", dense)):
+        if r is None:
+            say(f"  {nm}: no result"); continue
+        v = r["val"]; k = r["k"]
+        say(f"  {nm}: BPB {v['bpb']:.4f} (half B: T=1 {v.get('bpb_B_t1')}, fitted {v.get('bpb_B_tfit')}), top-1 {v['top1']:.4f};"
+            f" K256 {k['256']:.3f}, K2048 {k['2048']:.3f}, K16384 {k['16384']:.4f}; explicit (phase 4) {r['e']['acc']:.3f};"
+            f" train hours {r.get('train_hours', 0):.1f}" + (f"; gate {r['gate']}" if r.get("gate") else ""))
+    for k, lab in (("val_table_ternary", "table read in ternary"), ("val_table_off", "table output set to zero")):
+        if table.get(k):
+            say(f"  reading, {lab}: BPB {table[k]['bpb']:.4f} (fp8 {table['val']['bpb']:.4f})")
+    d = table["val"]["bpb"] - bank["val"]["bpb"]
+    dfit = None
+    if table["val"].get("bpb_B_tfit") is not None and bank["val"].get("bpb_B_tfit") is not None:
+        dfit = table["val"]["bpb_B_tfit"] - bank["val"]["bpb_B_tfit"]
+    r1 = "BANK" if d >= DELTA else "TABLE" if d <= -DELTA else "TIE"
+    if r1 != "TIE" and dfit is not None and math.copysign(1, d) * dfit < DELTA / 2:
+        say(f"  text: at the temperature fitted on half A, half B gives {dfit:+.4f} (< {DELTA / 2} in the direction of d): a calibration gap, TIE"); r1 = "TIE"
+    dt1 = table["val"]["top1"] - bank["val"]["top1"]
+    if (r1 == "BANK" and dt1 > TOP1_SPLIT) or (r1 == "TABLE" and -dt1 > TOP1_SPLIT):
+        say(f"  text: top-1 goes the other way by {abs(dt1):.4f} (> {TOP1_SPLIT}): TIE"); r1 = "TIE"
+    say(f"  R1 text: table - bank BPB {d:+.4f} (fitted, half B {dfit if dfit is None else round(dfit, 4)}), top-1 bank - table"
+        f" {bank['val']['top1'] - table['val']['top1']:+.4f} -> {r1}")
+    r2 = "TIE"; votes = {}
+    for size in ("2048", "16384"):
+        kd, se = _kdiff(bank, table, size)
+        sig = _ksig(kd, se)
+        say(f"  R2 memory K{size}: bank - table {kd:+.4f} ({kd / max(se, 1e-9):.1f} SE) -> {'counts' if sig else 'no'}")
+        if sig:
+            votes[size] = "BANK" if kd > 0 else "TABLE"
+    if len(set(votes.values())) > 1:
+        say(f"  R2: the two books disagree ({votes}): TIE"); r2 = "TIE"
+    elif votes:
+        r2 = list(votes.values())[0]
+    say(f"  R2 memory -> {r2}")
+    inert = None
+    if dense is not None:
+        gt = dense["val"]["bpb"] - table["val"]["bpb"]; gb = dense["val"]["bpb"] - bank["val"]["bpb"]
+        kup = []
+        for size in ("2048", "16384"):
+            kd, se = _kdiff(table, dense, size)
+            kup.append(kd > 0 and _ksig(kd, se))
+            say(f"  control K{size}: table - empty {kd:+.4f} ({kd / max(se, 1e-9):.1f} SE)")
+        inert = gt < INERT_BPB and not any(kup)
+        say(f"  control: gain over the empty table, bank {gb:+.4f} BPB, table {gt:+.4f} BPB -> table {'INERT' if inert else 'works'}")
+    if r1 != "TIE":
+        side = r1
+    else:
+        side = r2
+    if r1 != "TIE" and r2 != "TIE" and r1 != r2:
+        say(f"  conflict: text says {r1}, memory says {r2}; the text decides (primary), the conflict is reported")
+    if not par_ok:
+        verdict = "NOT DECIDED (the fused/lever parity on the trained checkpoints is missing or fails: the arms are not paired)"
+    elif inert is None:
+        verdict = "NOT DECIDED (no valid empty-table control)"
+    elif inert:
+        verdict = "NOT DECIDED (the table is inert at this scale: it does not show that the bank beats a working table)"
+    else:
+        verdict = {"BANK": "SHOWN (the bank beats a pure Engram-style table holding all the sparse capacity, at equal parameters; D256, code, V 2,048)",
+                   "TABLE": "AGAINST (the table beats the bank at equal parameters; the table has more bits per parameter: equal-bytes cell next)",
+                   "TIE": "TIE (equal on text and memory at equal parameters; the table has more bits per parameter: equal-bytes cell next)"}[side]
+    say(f"CLAIM (d) AT D256: {verdict}")
+    if bt2 is not None and tt2 is not None:
+        for nm, r in (("bank", bt2), ("table", tt2)):
+            ex = r["p"]["ex"]["apply"]
+            say(f"  reading, stage 2 {nm}: explicit aff {r['aff']['acc']:.3f}, EX {ex['acc']:.3f} (SE {ex['se_fn']:.3f}), digits {ex['digit']}")
+            dr_core(r, (lambda *x: None) if quiet else (lambda x: print("  " + x)))
+        e1, e2 = bt2["p"]["ex"]["apply"], tt2["p"]["ex"]["apply"]
+        say(f"  reading: EX bank - table {e1['acc'] - e2['acc']:+.3f} ({(e1['acc'] - e2['acc']) / max((e1['se_fn'] ** 2 + e2['se_fn'] ** 2) ** 0.5, 1e-9):.1f} SE)")
+    if res is None:
+        json.dump(dict(r1=r1, r2=r2, inert=inert, verdict=verdict, d_bpb=d, d_bpb_fit=dfit),
+                  open(os.path.join(RES, "f6e_verdict.json"), "w"), indent=1)
+    return verdict
+
+
 def selftest():
     res = []
     def check(name, c):
@@ -284,12 +468,38 @@ def selftest():
     o, row, _ = dr({"hybrid": R(0.001, 0.002, 0.001, 0.3, unr=0.25)}, "hybrid", True)
     check("dr: HOLDS against unseen names in the same definition context (B2)", o["hybrid"] == [] and row == 3)
     check("text: top-1 widening bounded at 2 delta (M6)", text({"hybrid": v(0.90, 0.640), "attn": v(0.925, 0.650)}, H, True) == "hybrid")
+    def er(bpb, k2048=0.9, k16=0.01, tfit=None):
+        return dict(val=dict(bpb=bpb, top1=0.64, bpb_B_t1=bpb, bpb_B_tfit=bpb if tfit is None else tfit),
+                    k={"256": 1.0, "2048": k2048, "16384": k16}, e=dict(acc=0.9), train_hours=1.0)
+    POK = [dict(core="hybrid", d_bpb=0.0, grad_cos=1.0, ok=True), dict(core="hybrid_engram", d_bpb=0.0, grad_cos=1.0, ok=True)]
+    E = lambda b, t, dn, par=POK: engram(dict(bank=b, table=t, dense=dn, parity=par), quiet=True)
+    check("engram: bank better by > delta, table works -> SHOWN", E(er(0.92), er(0.935), er(0.95)).startswith("SHOWN"))
+    check("engram: table inert -> NOT DECIDED", E(er(0.92), er(0.948), er(0.95)).startswith("NOT DECIDED"))
+    check("engram: table better -> AGAINST", E(er(0.935), er(0.92), er(0.95)).startswith("AGAINST"))
+    check("engram: text tie, memory bank -> SHOWN", E(er(0.925, 0.92), er(0.93, 0.80), er(0.95, 0.80)).startswith("SHOWN"))
+    check("engram: text tie, memory tie -> TIE", E(er(0.925), er(0.93), er(0.95)).startswith("TIE"))
+    check("engram: inert on BPB but K2048 up -> works", E(er(0.92), er(0.948, 0.95), er(0.95, 0.80)).startswith("SHOWN"))
+    check("engram: a calibration gap -> TIE", E(er(0.92, tfit=0.92), er(0.935, tfit=0.923), er(0.95)).startswith("TIE"))
+    L0 = {k: 2.0 for k in range(2000, 4000, 50)}; L1 = {k: 2.003 for k in L0}; L2 = {k: 2.0 + (0.03 if k >= 3000 else 0.0) for k in L0}
+    C0 = {0: 4.0, 2000: 1.187, 4000: 1.099}
+    check("engram check: within tolerance PASS; 2,000 beyond 0.010, 4,000 beyond 0.004, or a loss drift FAIL",
+          engram_check(C0, {0: 4.0, 2000: 1.19, 4000: 1.102}, L0, L1, True)
+          and not engram_check(C0, {0: 4.0, 2000: 1.20, 4000: 1.10}, L0, L1, True)
+          and not engram_check(C0, {0: 4.0, 2000: 1.19, 4000: 1.104}, L0, L1, True)
+          and not engram_check(C0, {0: 4.0, 2000: 1.19, 4000: 1.10}, L0, L2, True))
+    check("engram: parity FAIL -> NOT DECIDED", E(er(0.92), er(0.935), er(0.95), [dict(core="hybrid", d_bpb=0.01, grad_cos=0.9, ok=False)]).startswith("NOT DECIDED"))
+    check("engram: the sign of the fitted gap (d >= delta, fitted gap flips) -> TIE", E(er(0.92, tfit=0.93), er(0.935, tfit=0.92), er(0.95)).startswith("TIE"))
+    check("engram: top-1 the other way -> TIE", engram(dict(bank=dict(er(0.92), val=dict(bpb=0.92, top1=0.630, bpb_B_t1=0.92, bpb_B_tfit=0.92)),
+          table=er(0.935), dense=er(0.95), parity=POK), quiet=True).startswith("TIE"))
+    check("engram: the two books disagree -> TIE on memory", E(er(0.925, 0.92, 0.0), er(0.93, 0.80, 0.10), er(0.95, 0.80, 0.0)).startswith("TIE"))
+    check("engram: inert on BPB but K16384 up -> works", E(er(0.92, 0.9, 0.10), er(0.948, 0.9, 0.10), er(0.95, 0.9, 0.01)).startswith("SHOWN"))
+    check("engram pilot: the lower loss", engram_pilot({1.0: dict(mean_loss_last100=2.30), 5.0: dict(mean_loss_last100=2.28)}, True) == 5.0)
     print("SELFTEST (sc6_verdict)", "PASS" if all(res) else "FAIL", f"({sum(res)}/{len(res)})"); return all(res)
 
 
 def main():
     ap = argparse.ArgumentParser(); g = ap.add_mutually_exclusive_group(required=True)
-    for f in ("pilot", "text", "dr", "induce_s1", "selftest"):
+    for f in ("pilot", "text", "dr", "induce_s1", "engram_check", "engram_pilot", "engram", "selftest"):
         g.add_argument("--" + f, action="store_true")
     a = ap.parse_args()
     if a.selftest:
@@ -300,6 +510,12 @@ def main():
         sys.exit(0 if text() else 3)
     if a.induce_s1:
         sys.exit(0 if induce_s1() is not None else 3)
+    if a.engram_check:
+        sys.exit(0 if engram_check() else 3)
+    if a.engram_pilot:
+        sys.exit(0 if engram_pilot() is not None else 3)
+    if a.engram:
+        sys.exit(0 if engram() is not None else 3)
     dr()
 
 

@@ -29,6 +29,7 @@ import sc4_adamw as KA      # noqa: E402
 import sc_proc as PP        # noqa: E402
 import sc_rt_train as RT    # noqa: E402
 import sc6_cores as C6      # noqa: E402  (phase 6 core choice: --core; the hybrid is phase 4 unchanged)
+import sc6_engram as EG     # noqa: E402  (F6_ENGRAM_PROTOCOL: the Engram-style tables)
 
 ROOT = T.ROOT
 CKPT_ROOT = "E:/SiliconLLM_Artifacts/sparse_capacity/f4"
@@ -123,7 +124,7 @@ def train_step(m, opt, hws, xy, V, i, steps, timed=False, skip_host_layer=None, 
     accum = xy.shape[0] // mb
     assert accum * mb == xy.shape[0]
     lr = lr_at(i, steps)
-    for gp in opt.param_groups: gp["lr"] = lr
+    for gp in opt.param_groups: gp["lr"] = lr * gp.get("lr_mult", 1.0)          # lr_mult: the Engram tables (F6_ENGRAM)
     for hw in hws:
         hw.timed = timed; hw.t["grad_out"] = 0.0                            # gradients were zeroed by the last update
     if timed:
@@ -443,7 +444,9 @@ def main():
     ap.add_argument("--pace-n", type=int, default=200, help="measured steps of the pace cell (official only at 200)")
     ap.add_argument("--out", default=os.path.join(ROOT, "results", "sparse_capacity"))
     ap.add_argument("--resume", action="store_true")
-    ap.add_argument("--core", choices=C6.CORES, default=None, help="phase 6 core choice (F6_CORES_PROTOCOL.md): e2k, the f6 recipe")
+    ap.add_argument("--core", choices=C6.ALL_CORES, default=None, help="phase 6 core choice (F6_CORES_PROTOCOL.md): e2k, the f6 recipe; "
+                    "hybrid_fused / hybrid_engram / hybrid_empty: F6_ENGRAM_PROTOCOL.md")
+    ap.add_argument("--table-mult", type=float, default=None, help="F6_ENGRAM: the lr multiplier of the Engram tables")
     ap.add_argument("--lr", type=float, default=None, help="phase 6: the peak lr (from the pilots)")
     ap.add_argument("--fallback", action="store_true", help="phase 6: the one rerun at the other pilot lr after a spike (tag _fb)")
     ap.add_argument("--pilot", action="store_true", help="phase 6: the lr pilot, PILOT_STEPS steps of the run's schedule at --lr")
@@ -470,46 +473,61 @@ def main():
         if a.arm != "e2k" or a.lr is None:
             sys.exit("REFUSED: the core choice runs e2k with an explicit --lr")
         arm = dict(arm, mb=C6.MB_CORE[a.core]); T.LR = a.lr                # lr_at reads T.LR
+        if (a.core in C6.TABLE_CORES) != (a.table_mult is not None):
+            sys.exit("REFUSED: --table-mult goes with hybrid_engram and hybrid_empty, and only with them")
     steps = TOKENS // (SEQ * MB)
     if not a.core:
         tag = f"f4_{a.arm}_s{a.seed}" + ("_dry" if a.dry else "")
     else:
-        tag = (f"f6c_pilot_{a.core}_lr{a.lr:g}" if a.pilot else f"f6c_{a.core}_{a.arm}_s{a.seed}" + ("_fb" if a.fallback else "")) + ("_dry" if a.dry else "")
+        tm = f"_tm{a.table_mult:g}" if a.table_mult is not None else ""
+        tag = (f"f6c_pilot_{a.core}_lr{a.lr:g}{tm}" if a.pilot else f"f6c_{a.core}_{a.arm}_s{a.seed}" + ("_fb" if a.fallback else "")) + ("_dry" if a.dry else "")
     run_dir = os.path.join(a.out, tag); ckpt_dir = os.path.join(C6.CKPT_ROOT if a.core else CKPT_ROOT, tag)
     if (a.run or a.pilot) and os.path.exists(os.path.join(run_dir, "result.json")):
         sys.exit(f"REFUSED: {tag} is finished (result.json exists)")
-    if (a.run or a.pilot) and a.core and not C6.REGISTERED:
+    if (a.run or a.pilot) and a.core and not (C6.REGISTERED_ENGRAM if a.core in C6.MEM_CORES else C6.REGISTERED):
         sys.exit("REFUSED: the core choice is not registered yet")
     os.makedirs(run_dir, exist_ok=True); os.makedirs(ckpt_dir, exist_ok=True)
     ckpt_path = os.path.join(ckpt_dir, "last.pt")
     head, upstream = T.git("rev-parse", "HEAD"), T.git("rev-parse", "@{u}")
     src_files = ("sc2_model.py", "sc2_train.py", "sc4_model.py", "sc4_host.py", "sc4_adamw.py", "sc4_train.py", "sc_proc.py",
                  "sc_rt_train.py", os.path.join("csrc", "adamw_tern.c"), "sc6_cores.py", "sc_attn_mech.py",
-                 os.path.join("..", "phase55", "phase55_ssm.py"))
+                 os.path.join("..", "phase55", "phase55_ssm.py"), "sc6_engram.py", "sc6_scan_triton.py")
     if a.core:                                                               # phase 6: only the hashed sources (reviewer 2, M1)
         dirty = T.git("status", "--porcelain", "--", *[os.path.normpath(os.path.join("benchmarks", "sparse_capacity", f)) for f in src_files])
     else:
         dirty = T.git("status", "--porcelain", "--", "benchmarks/sparse_capacity", "docs/research/SPARSE_CAPACITY")
     srcs = {f: T.sha256(os.path.join(HERE, f)) for f in src_files}
-    reg_flag = C6.REGISTERED if a.core else REGISTERED
+    reg_flag = (C6.REGISTERED_ENGRAM if a.core in C6.MEM_CORES else C6.REGISTERED) if a.core else REGISTERED
+    memarm = a.core in C6.TABLE_CORES                                        # no bank: no expert usage, no router
     data = Data4(a.data_dir, a.seed)
     m, opt, hws = build_arm(arm, data.V, a.seed, dev)
     if a.core:
-        opt, kinds = C6.apply_core(m, hws, a.core, a.seed, dev, a.lr)
+        opt, kinds = C6.apply_core(m, hws, a.core, a.seed, dev, a.lr, bpe=data.d.bpe, table_mult=a.table_mult)
     else:
         kinds = [C6.kind(b.mix) for b in m.blocks]
-    key = [a.arm, a.seed, head] if not a.core else [a.arm, a.seed, head, a.core, a.lr]
-    cnt = M4.counts(m)
+    key = [a.arm, a.seed, head] if not a.core else [a.arm, a.seed, head, a.core, a.lr] + ([a.table_mult] if a.table_mult is not None else [])
+    if memarm:
+        tabs = sum(p.numel() for n, p in m.named_parameters() if n.endswith(".table"))
+        ntot = sum(p.numel() for p in m.parameters())
+        cnt = dict(total=ntot, tables=tabs, engram=sum(p.numel() for n, p in m.named_parameters() if n.startswith("engram.")),
+                   active=ntot - tabs, canonical_ids=getattr(m, "canon_V", None))
+    else:
+        cnt = M4.counts(m)
     cfg = dict(mode="DRY (not a measurement)" if a.dry else "RUN", arm=a.arm, seed=a.seed, git_head=head,
-               core=a.core, recipe="f6 (mamba_ssm no-decay grouping, lever for the hybrid)" if a.core else "phase 4",
+               core=a.core, recipe=("f6 (mamba_ssm no-decay grouping, fused Triton scan)" if a.core in C6.MEM_CORES else
+                                    "f6 (mamba_ssm no-decay grouping, lever for the hybrid)") if a.core else "phase 4",
+               table_mult=a.table_mult, engram=(dict(orders=EG.ORDERS, heads=EG.HEADS, dh=EG.DH, layers=EG.LAYERS,
+                                                     rows=EG.ROWS if a.core == "hybrid_engram" else 1, storage="FP8 e4m3, scale per row, STE")
+                                                if memarm else None),
                pilot=a.pilot, mixers=kinds, mixer_params=C6.mixer_params(m),
                pushed=(head == upstream), dirty_files=dirty.splitlines(), src_sha256=srcs, registered=reg_flag,
                python=sys.version.split()[0], torch=torch.__version__, gpu=torch.cuda.get_device_name(0),
                cpu=platform.processor(), E=arm["E"], bank_on_host=arm["host"], params=cnt,
                host_bytes=sum(hw.nbytes()["host"] for hw in hws), gpu_bank_bytes=sum(hw.nbytes()["gpu"] for hw in hws),
-               router="product keys, dk 128, n1 x n2 = %d x %d" % M4.pk_shape(arm["E"]), k=SM.ACTIVE // SM.H_EXP,
+               router=("none (dense MLP of %d hidden)" % SM.ACTIVE) if memarm else "product keys, dk 128, n1 x n2 = %d x %d" % M4.pk_shape(arm["E"]),
+               k=SM.ACTIVE // SM.H_EXP,
                micro_batch=arm["mb"], accum=MB // arm["mb"], tokens=steps * SEQ * MB, steps=steps, lr=T.LR, warmup=T.WARMUP,
-               opt_groups=[dict(n=len(g["params"]), weight_decay=g["weight_decay"]) for g in opt.param_groups],
+               opt_groups=[dict(n=len(g["params"]), weight_decay=g["weight_decay"], lr_mult=g.get("lr_mult", 1.0)) for g in opt.param_groups],
                lr_floor=T.LR_FLOOR, schedule="phase 2 (linear warmup, cosine to the floor)", wd=T.WD, betas=T.BETAS,
                eps=KA.EPS, clip=T.CLIP, shares=dict(k=S_K, p=S_P, e=S_E), p_books=P_BOOKS, p_digits_spaced=True,
                tokens_per_expert=steps * SEQ * MB * (SM.ACTIVE // SM.H_EXP) / arm["E"],
@@ -531,6 +549,8 @@ def main():
         steps_run = PILOT_STEPS
     else:
         steps_run = min(steps, arm.get("stop", steps))                      # e2k-h: the first 4,000 steps of e2k's schedule
+        if a.core == "hybrid_fused":
+            steps_run = C6.CHECK_STEPS                                       # F6_ENGRAM: the fused scan's training check
     start, prev_sec, blocks, blk = 0, 0.0, [], []                            # spike rule: 500-step block means
     torch.manual_seed(9000 + a.seed)
     if a.resume and os.path.exists(ckpt_path):
@@ -547,6 +567,7 @@ def main():
     t0 = time.time(); t_ck = time.time(); train_sec = lambda: prev_sec + (time.time() - t0)
     t_win, i_win, eval_win = time.time(), start, 0.0
     torch.cuda.reset_peak_memory_stats()
+    tab0 = m.engram["1"].table.detach().clone() if (a.dry and memarm) else None
     m.train()
     for i in range(start, steps_run):
         xy = data.batch(MB).to(dev, non_blocking=True)
@@ -554,6 +575,9 @@ def main():
         tot, gn, tm = train_step(m, opt, hws, xy, data.V, i, steps, timed, mb=arm["mb"])
         if not (math.isfinite(tot) and math.isfinite(gn)):
             T.emit(log, dict(kind="stop", why="nonfinite", step=i, loss=tot, gnorm=gn)); sys.exit(f"STOP: non-finite at step {i}")
+        if memarm and i == start:                                            # the table group runs at lr x table_mult (reviewer 8)
+            g3 = opt.param_groups[-1]
+            assert abs(g3["lr"] - lr_at(i, steps) * a.table_mult) < 1e-12 and g3.get("lr_mult") == a.table_mult, (g3["lr"], g3.get("lr_mult"))
         blk.append(tot)
         if len(blk) == SPIKE[0]:
             bm = float(np.mean(blk)); blk = []
@@ -562,29 +586,35 @@ def main():
                 sys.exit(f"STOP: loss spike at step {i} ({bm:.4f} against the best block {min(blocks):.4f})")
             blocks.append(bm)
         if timed:
-            us = [float(b.mlp.stats["used"]) for b in m.blocks]
+            us = [1.0] if memarm else [float(b.mlp.stats["used"]) for b in m.blocks]
             now = time.time()
             win = dict(steps=i - i_win, sec=now - t_win - eval_win,
                        tok_s=(i - i_win) * SEQ * MB / max(1e-9, now - t_win - eval_win)) if i > i_win else None
             t_win, i_win, eval_win = now, i, 0.0
             T.emit(log, dict(kind="step", step=i, loss=tot, gnorm=gn, lr=lr_at(i, steps), times=tm, host=dict(m.updater.last),
-                             window=win, counts=dict(data.counts), used_min=min(us), peak_gb=torch.cuda.max_memory_allocated() / 2**30))
+                             window=win, counts=dict(data.counts), used_min=min(us), peak_gb=torch.cuda.max_memory_allocated() / 2**30,
+                             **(dict(gate=EG.gate_stats(m), lr_groups=[g["lr"] for g in opt.param_groups]) if memarm else {})))
             print(f"step {i:6d}/{steps} loss {tot:.4f} gn {gn:.2f} " + " ".join(f"{k} {v:.3f}" for k, v in {**tm, **m.updater.last}.items())
                   + (f" tok/s {win['tok_s']:.0f}" if win else ""), flush=True)
         if not a.dry and not a.pilot and ((i + 1) % CURVE_EVERY == 0 or i == steps - 1):
             te = time.time()
-            us_ = T.expert_usage(m, val, dev, arm["mb"], EFF_TOK)
+            us_ = dict(eff_min=1.0, eff_by_layer=None, used_min=1.0) if memarm else T.expert_usage(m, val, dev, arm["mb"], EFF_TOK)
             T.emit(log, dict(kind="curve", step=i + 1, bpb=T.eval_stream(m, curve_val, data.el, dev, arm["mb"])["bpb"],
                              eff_min=us_["eff_min"], eff_by_layer=us_["eff_by_layer"], used_min=us_["used_min"],
                              **readings(m, data, dev, False, arm["mb"])))
             m.train(); eval_win += time.time() - te
-            if i + 1 >= SPIKE_FROM and us_["eff_min"] < EFF_MIN:
+            if not memarm and i + 1 >= SPIKE_FROM and us_["eff_min"] < EFF_MIN:
                 T.emit(log, dict(kind="stop", why="dead_bank", step=i + 1, eff_min=us_["eff_min"]))
                 sys.exit(f"STOP (VOID): expert usage eff_min {us_['eff_min']:.3f} < {EFF_MIN} at step {i + 1}")
         if not a.dry and not a.pilot and (time.time() - t_ck > CKPT_MIN[arm["host"]] * 60 or i == steps - 1):
             te = time.time(); save_ckpt(ckpt_path, m, opt, hws, i + 1, data, key, train_sec(),
                                         dict(blocks=blocks, blk=blk))
             t_ck = time.time(); eval_win += t_ck - te
+    if a.dry and memarm:                                                     # the table rows that were read have moved
+        moved = float((m.engram["1"].table.detach() != tab0).any(-1).float().mean())
+        print(f"DRY TABLE: rows moved {moved:.4f} of the first module's table")
+        if moved == 0.0:
+            sys.exit("REFUSED: the table did not move in the dry run")
     if a.dry:                                                                # one curve, one checkpoint round trip
         t1 = time.time(); bpb = T.eval_stream(m, curve_val, data.el, dev, arm["mb"])["bpb"]; rd = readings(m, data, dev, False, arm["mb"])
         t_curve = time.time() - t1
@@ -599,7 +629,8 @@ def main():
         T.emit(log, rec); print("DRY DONE", json.dumps({k: v for k, v in rec.items() if k != "readings"})); os.remove(ckpt_path); return
     if a.pilot:                                                              # phase 6: the lr pilot (sc6_verdict --pilot)
         losses = [json.loads(l)["loss"] for l in open(os.path.join(run_dir, "train.jsonl")) if '"kind": "step"' in l]
-        rec = dict(core=a.core, lr=a.lr, steps=steps_run, mean_loss_last100=float(np.mean(losses[-100:])), git_head=head, registered=C6.REGISTERED)
+        rec = dict(core=a.core, lr=a.lr, table_mult=a.table_mult, steps=steps_run, mean_loss_last100=float(np.mean(losses[-100:])), git_head=head,
+                   registered=C6.REGISTERED_ENGRAM if a.core in C6.MEM_CORES else C6.REGISTERED)
         json.dump(rec, open(os.path.join(run_dir, "result.json"), "w"), indent=1); print("PILOT DONE", json.dumps(rec)); return
     if steps_run < steps:                                                    # e2k-h: the equivalence arm stops here
         json.dump(dict(arm=a.arm, seed=a.seed, git_head=head, steps=steps_run, registered=reg_flag,
@@ -611,7 +642,15 @@ def main():
     res["val"] = T.eval_stream(m, val, data.el, dev, mb, temps=T.TEMPS)
     if data.p62 is not None:
         res["p62"] = T.eval_stream(m, data.p62, data.el, dev, mb)
-    res["usage"] = usage(m, val, dev, mb)
+    res["usage"] = None if memarm else usage(m, val, dev, mb)
+    if memarm:
+        T.eval_stream(m, val[:T.VAL_CURVE_TOK + 1], data.el, dev, mb); res["gate"] = EG.gate_stats(m)   # gate of the last val batch
+    if a.core == "hybrid_engram":                                            # readings (reviewer 1, 3): the table in ternary, Y = 0
+        for e in m.engram.values(): e.quant = "ternary"
+        res["val_table_ternary"] = T.eval_stream(m, val, data.el, dev, mb)
+        for e in m.engram.values(): e.quant = "fp8"; e.off = True
+        res["val_table_off"] = T.eval_stream(m, val, data.el, dev, mb)
+        for e in m.engram.values(): e.off = False
     res.update(readings(m, data, dev, True, mb))
     json.dump(res, open(os.path.join(run_dir, "result.json"), "w"), indent=1)
     T.emit(log, dict(kind="done", time=time.time()))
