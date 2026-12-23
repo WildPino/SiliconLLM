@@ -500,7 +500,7 @@ def selftest():
 def main():
     ap = argparse.ArgumentParser(); g = ap.add_mutually_exclusive_group(required=True)
     for f in ("pilot", "text", "dr", "induce_s1", "engram_check", "engram_pilot", "engram", "selftest"):
-        g.add_argument("--" + f, action="store_true")
+        g.add_argument("--" + f, *(["--" + f.replace("_", "-")] if "_" in f else []), action="store_true")   # both spellings
     a = ap.parse_args()
     if a.selftest:
         sys.exit(0 if selftest() else 1)

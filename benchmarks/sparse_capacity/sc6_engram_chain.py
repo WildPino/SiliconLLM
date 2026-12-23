@@ -71,9 +71,9 @@ def main():
             ok, _ = run("check_fused", tx + ["--run", "--resume", "--arm", "e2k", "--core", "hybrid_fused", "--lr", LR] + dd, True)
             if not ok:
                 note(kind="chain_stop", why="check run void"); return
-        ok, _ = run("check_verdict", vd + ["--engram-check"], False)
+        ok, tail = run("check_verdict", vd + ["--engram-check"], False)
         if not ok:
-            note(kind="chain_stop", why="FUSED SCAN CHECK: FAIL"); return
+            note(kind="chain_stop", why="FUSED SCAN CHECK: FAIL" if "FUSED SCAN CHECK: FAIL" in tail else "check verdict did not run"); return
         parity("hybrid", f"{CKPT}/f6c_hybrid_e2k_s0/last.pt")
     if on("pilots"):
         for tm in MULTS:
