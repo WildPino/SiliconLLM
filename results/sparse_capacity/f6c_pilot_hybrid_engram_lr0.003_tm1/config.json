@@ -1,0 +1,117 @@
+{
+ "mode": "RUN",
+ "arm": "e2k",
+ "seed": 0,
+ "git_head": "9244af7e166d0174847dc4ac79db43bb7bec7503",
+ "core": "hybrid_engram",
+ "recipe": "f6 (mamba_ssm no-decay grouping, fused Triton scan)",
+ "table_mult": 1.0,
+ "engram": {
+  "orders": [
+   2,
+   3
+  ],
+  "heads": 8,
+  "dh": 32,
+  "layers": [
+   1,
+   4
+  ],
+  "rows": 91948,
+  "storage": "FP8 e4m3, scale per row, STE"
+ },
+ "pilot": true,
+ "mixers": [
+  "m1",
+  "m1",
+  "m1",
+  "m1",
+  "m1",
+  "swa",
+  "m1",
+  "m1"
+ ],
+ "mixer_params": 3572192,
+ "pushed": true,
+ "dirty_files": [],
+ "src_sha256": {
+  "sc2_model.py": "a1f8f577a4c3d96a0a97950f57feddc337703e09e79f7fb4aaa7cde77e15f72d",
+  "sc2_train.py": "b3dc22f938af62f42c92da1e28f7c02c8b5a3b9dafee706abcdd856c6532c513",
+  "sc4_model.py": "46e82ab6e45366419ff776e57ef7e7d6ae916f92a65b8505fb17cb3aa8fe27d9",
+  "sc4_host.py": "cefbdf1c13bee5a9d7500e63a9927f143d4c9017570bf22b0725350ec0c6ab06",
+  "sc4_adamw.py": "9997531b914716633f804556a0b3ea53dd9bbd4cec130cb5d448c41d7a8398d6",
+  "sc4_train.py": "933ec61d1b9afd452afd9a360870f3e87c7dad75c5da2b8f7d472ee2205215b9",
+  "sc_proc.py": "22e6c8dc607adc8c9bf57e3f3ddb7f84f55dd2cf0a1d6ebaa47ed3e261b0d8c0",
+  "sc_rt_train.py": "c996d01902090f2cab9136c05ddf04b3dd2e891ef5ca460a08ff4cb21ad72620",
+  "csrc\\adamw_tern.c": "acb6e8c26e65fd90a529a456b24587a83668af0e01df4d580cda6853a71a016b",
+  "sc6_cores.py": "a3227bc70647b92f8b605356f210ba21db878f703fc4031bc279a4af7e88758a",
+  "sc_attn_mech.py": "0f618279e7fbe134692bbde2090b022226b7392f50415bc4fe9131e6115b35f1",
+  "..\\phase55\\phase55_ssm.py": "6b309fce85857cb6cdbc9547baed58713017af1982a63cd4cef0eb4995bd7742",
+  "sc6_engram.py": "2378dc2a93d3e51237f88fe7bb0468dc0ff1ad399d9000ce2d68888b8cd3153e",
+  "sc6_scan_triton.py": "f8339617c7e6bcf201bbd64742bc8384a5954f925ecda3ce2769d7e56ed5630c"
+ },
+ "registered": true,
+ "python": "3.12.10",
+ "torch": "2.11.0+cu128",
+ "gpu": "NVIDIA GeForce RTX 3060",
+ "cpu": "AMD64 Family 23 Model 113 Stepping 0, AuthenticAMD",
+ "E": 2048,
+ "bank_on_host": false,
+ "params": {
+  "total": 105585376,
+  "tables": 94140416,
+  "engram": 94668800,
+  "active": 11444960,
+  "canonical_ids": 1846
+ },
+ "host_bytes": 0,
+ "gpu_bank_bytes": 0,
+ "router": "none (dense MLP of 1024 hidden)",
+ "k": 128,
+ "micro_batch": 16,
+ "accum": 1,
+ "tokens": 239992832,
+ "steps": 29296,
+ "lr": 0.003,
+ "warmup": 200,
+ "opt_groups": [
+  {
+   "n": 99,
+   "weight_decay": 0.1,
+   "lr_mult": 1.0
+  },
+  {
+   "n": 30,
+   "weight_decay": 0.0,
+   "lr_mult": 1.0
+  },
+  {
+   "n": 2,
+   "weight_decay": 0.0,
+   "lr_mult": 1.0
+  }
+ ],
+ "lr_floor": 0.1,
+ "schedule": "phase 2 (linear warmup, cosine to the floor)",
+ "wd": 0.1,
+ "betas": [
+  0.9,
+  0.95
+ ],
+ "eps": 1e-08,
+ "clip": 1.0,
+ "shares": {
+  "k": 0.04,
+  "p": 0.12,
+  "e": 0.04
+ },
+ "p_books": [
+  64,
+  512
+ ],
+ "p_digits_spaced": true,
+ "tokens_per_expert": 14999552.0,
+ "data_dir": "E:/SiliconLLM_Artifacts/workspace/kaggle_rung1/main_run/data",
+ "ts_sha256_first256MiB": "ab2b0e8dd533d0f40a38af0f9e3ab380e66b30f825d7788014adf06d2cdec8f2",
+ "threads": 6
+}

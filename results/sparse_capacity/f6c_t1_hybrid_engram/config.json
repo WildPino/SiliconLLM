@@ -1,0 +1,60 @@
+{
+ "mode": "RUN",
+ "arm": "f6_hybrid_engram",
+ "core": "hybrid_engram",
+ "mixers": [
+  "m1",
+  "m1",
+  "m1",
+  "m1",
+  "m1",
+  "swa",
+  "m1",
+  "m1"
+ ],
+ "micro_batch": 16,
+ "bank_on_host": false,
+ "start_from": "E:/SiliconLLM_Artifacts/sparse_capacity/f6c/f6c_hybrid_engram_e2k_s0/last.pt",
+ "git_head": "44ae9496ba407e6adeb26b2e7ab9be95567bf431",
+ "pushed": true,
+ "dirty_sources": [],
+ "src_key": "94d4b501abc21ac2e0af3424b2f85dff5f8be14bffce07c89fdc51b5545eea52",
+ "registered": true,
+ "steps": 5500,
+ "tokens": 45056000,
+ "cap_hours": 6.0,
+ "shares": {
+  "aff": 0.5,
+  "e4": 0.125,
+  "replay": 0.375
+ },
+ "replay_shares_within": {
+  "k": 0.04,
+  "p": 0.12,
+  "e": 0.04
+ },
+ "lr": {
+  "constant": 0.0003
+ },
+ "families": [
+  "aff"
+ ],
+ "parts": [
+  "mul",
+  "add",
+  "full"
+ ],
+ "digit_pos": [
+  1,
+  3,
+  5,
+  7
+ ],
+ "test_pairs": 2048,
+ "curve_every": 500,
+ "curve_n": 256,
+ "gpu": "NVIDIA GeForce RTX 3060",
+ "torch": "2.11.0+cu128",
+ "python": "3.12.10",
+ "cpu": "AMD64 Family 23 Model 113 Stepping 0, AuthenticAMD"
+}

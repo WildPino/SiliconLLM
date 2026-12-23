@@ -197,7 +197,9 @@ The protocol replaces the arms and the baseline below (baseline m1 instead of th
      the references, the data and the size.
 - **Finish line approved on 2026-12-23 ([`F6_ARRIVO.md`](F6_ARRIVO.md)),** budget of 4 weeks. Before the
   protocol:
-  - the profile of the bank step at D384 (e2k, e16k), on an idle PC, with the lever measured if there is a strong one;
+  - the profile of the bank step at D384 (e2k, e16k), on an idle PC, with the lever measured if there is a strong one:
+    done ([`F6_PROFILE_RESULT.md`](F6_PROFILE_RESULT.md)), lever 1 (the bank out of the recompute) to be measured;
+  - the equal-bytes cell of F6_ENGRAM, AGAINST at equal parameters ([`F6_ENGRAM_RESULT.md`](F6_ENGRAM_RESULT.md) §5);
   - the Pythia check at the tokens of the size, from which the protocol chooses the size;
   - the bankless arm continues up to the hours of the small bank: it is a reading, with no threshold.
 
@@ -273,3 +275,6 @@ This plan starts from an initial charter. What it removes from it, and why:
 | 2026-12-22 | Core rule applied ([F6_SCAN_KERNEL](F6_SCAN_KERNEL.md)): with the fused scan in Triton the hybrid takes ~331 h of phase 6 against ~323 for m2h (+2.7%, within 15%): hybrid core. The engine already runs it. A check of 2,000 steps before a long run. |
 | 2026-12-23 | F6_ENGRAM protocol registered ([F6_ENGRAM_PROTOCOL](F6_ENGRAM_PROTOCOL.md)): e2k bank against a pure Engram-style table at equal parameters, D256, table in FP8; SHOWN brings (d) into the finish line, TIE or AGAINST an equal-bytes cell. |
 | 2026-12-23 | Finish line approved ([F6_ARRIVO](F6_ARRIVO.md)): budget of 4 weeks; before the protocol, profile of the bank step at D384 and the Pythia check, from which the size; the bankless arm continues at equal hours, as a reading. |
+| 2026-12-23 | Documents of the track in English (`44ae949`); the Italian originals, unchanged, in [archive_it](archive_it/README.md). |
+| 2026-12-23 | F6_ENGRAM result ([F6_ENGRAM_RESULT](F6_ENGRAM_RESULT.md)): AGAINST at equal parameters (text TIE, memory TABLE); the table takes 3.8x the bytes. Next, before the protocol: the equal-bytes cell, first with the table at 2 bits. |
+| 2026-12-23 | Profile of the bank step at D384 ([F6_PROFILE_RESULT](F6_PROFILE_RESULT.md)): 4.63 s and 9.16 s per step in a run; the bank's forward is recomputed in the backward (~23%). Lever 1, the bank out of the recompute, before the protocol. |

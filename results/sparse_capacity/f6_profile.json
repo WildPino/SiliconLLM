@@ -1,0 +1,168 @@
+{
+ "time": "2026-12-23 20:06:41",
+ "load_max": 10.0,
+ "rows": [
+  {
+   "D": 384,
+   "L": 10,
+   "E": 2048,
+   "core": "hybrid",
+   "lever": "fused Triton scan",
+   "mb": 16,
+   "cpu_load_before": 3,
+   "params": {
+    "bank": 188743680,
+    "router": 553920,
+    "core_and_router": 11738208,
+    "total": 200481888,
+    "active": 29432928,
+    "E": 2048
+   },
+   "mixers": [
+    "m1",
+    "m1",
+    "m1",
+    "m1",
+    "m1",
+    "swa",
+    "m1",
+    "m1",
+    "m1",
+    "m1"
+   ],
+   "step_pipelined_s": 4.626332599995658,
+   "step_serial_s": 4.847544249962084,
+   "step_serial_range": [
+    4.770785699947737,
+    4.93862489995081
+   ],
+   "segmented_step_s": 4.928499200032093,
+   "segments_per_step_s": {
+    "bank_bwd_total": 3.1435942000942303,
+    "bank_fwd_total": 1.0642996599432082,
+    "down_bwd": 0.7707408601650968,
+    "down_fwd": 1.0319494402501732,
+    "experts_sparse_fwd_total": 1.9766290802508593,
+    "gateup_bwd": 0.9822125599952415,
+    "gateup_fwd": 0.34984499984420836,
+    "layout_fwd": 0.3618702797917649,
+    "router_fwd": 0.09763559999410062,
+    "router_load_fwd": 0.006454439950175583,
+    "unpack_fwd": 0.03211524011567235
+   },
+   "host_per_step_s": {
+    "host_adam": 0.2447832401143387,
+    "host_update": 0.2927557600196451,
+    "upload_issue": 0.0019247599644586443,
+    "grad_out": 0.040679899882525204,
+    "fwd_bwd": 4.6210347400046885,
+    "update_issue": 0.2947152999928221
+   },
+   "parts_s": {
+    "routing": 0.46596031973604113,
+    "unpack_gpu": 0.03211524011567235,
+    "sparse_fwd": 1.3817944400943816,
+    "sparse_fwd_rest": 0.2329643603647128,
+    "sparse_bwd": 1.7529534201603383,
+    "grad_out_to_host": 0.040679899882525204,
+    "bank_bwd_rest": 1.3499608800513667,
+    "core_and_rest": 0.41314087996725,
+    "host_adamw_cpu": 0.2447832401143387,
+    "host_update_total": 0.2927557600196451,
+    "hidden_by_pipeline": 0.22121164996642584
+   },
+   "host_mem_after": {
+    "private_gb": 11.158171648,
+    "ws_gb": 5.38544128,
+    "peak_ws_gb": 5.38544128,
+    "peak_private_gb": 11.158171648,
+    "threads": 37
+   },
+   "cpu_load_after": 5,
+   "gpu_peak_gb": 2.983254016,
+   "void": false,
+   "wall_s": 142.81453466415405
+  },
+  {
+   "D": 384,
+   "L": 10,
+   "E": 16384,
+   "core": "hybrid",
+   "lever": "fused Triton scan",
+   "mb": 16,
+   "cpu_load_before": 3,
+   "params": {
+    "bank": 1509949440,
+    "router": 657920,
+    "core_and_router": 11842208,
+    "total": 1521791648,
+    "active": 29536928,
+    "E": 16384
+   },
+   "mixers": [
+    "m1",
+    "m1",
+    "m1",
+    "m1",
+    "m1",
+    "swa",
+    "m1",
+    "m1",
+    "m1",
+    "m1"
+   ],
+   "step_pipelined_s": 9.162422310002148,
+   "step_serial_s": 10.960645199986175,
+   "step_serial_range": [
+    10.744363300036639,
+    11.214484399999492
+   ],
+   "segmented_step_s": 10.915720999939367,
+   "segments_per_step_s": {
+    "bank_bwd_total": 6.079156040027738,
+    "bank_fwd_total": 2.223970879986882,
+    "down_bwd": 1.4971800599480047,
+    "down_fwd": 2.054318680474535,
+    "experts_sparse_fwd_total": 3.7355960799613968,
+    "gateup_bwd": 1.5119706200435759,
+    "gateup_fwd": 0.5638422597432509,
+    "layout_fwd": 0.7710594399599359,
+    "router_fwd": 0.34982377993874253,
+    "router_load_fwd": 0.006221360014751554,
+    "unpack_fwd": 0.2441807799274102
+   },
+   "host_per_step_s": {
+    "host_adam": 1.906142979953438,
+    "host_update": 2.2657176200067624,
+    "upload_issue": 0.0019260599045082926,
+    "grad_out": 0.2898792200256139,
+    "fwd_bwd": 8.735022599995137,
+    "update_issue": 2.2676943000173195
+   },
+   "parts_s": {
+    "routing": 1.1271045799134298,
+    "unpack_gpu": 0.2441807799274102,
+    "sparse_fwd": 2.618160940217786,
+    "sparse_fwd_rest": 0.346375699783675,
+    "sparse_bwd": 3.0091506799915804,
+    "grad_out_to_host": 0.2898792200256139,
+    "bank_bwd_rest": 2.780126140010543,
+    "core_and_rest": 0.43189567998051714,
+    "host_adamw_cpu": 1.906142979953438,
+    "host_update_total": 2.2657176200067624,
+    "hidden_by_pipeline": 1.798222889984027
+   },
+   "host_mem_after": {
+    "private_gb": 39.07411968,
+    "ws_gb": 29.07103232,
+    "peak_ws_gb": 29.07103232,
+    "peak_private_gb": 39.07411968,
+    "threads": 38
+   },
+   "cpu_load_after": 3,
+   "gpu_peak_gb": 5.12819712,
+   "void": false,
+   "wall_s": 303.4402093887329
+  }
+ ]
+}
