@@ -1,0 +1,200 @@
+{
+ "time": "2026-12-23 02:39:27",
+ "note": "not a benchmark: the user's PC may be in use; CPU load recorded",
+ "rows": [
+  {
+   "core": "hybrid_dense",
+   "D": 256,
+   "L": 8,
+   "H": 8,
+   "E": 1024,
+   "bank_on_host": false,
+   "lever": 2,
+   "lever_name": "fused Triton scan",
+   "lever_T": null,
+   "mixers": [
+    "m1",
+    "m1",
+    "m1",
+    "m1",
+    "m1",
+    "swa",
+    "m1",
+    "m1"
+   ],
+   "mixer_params": 3572192,
+   "cpu_load_before": 8,
+   "params": {
+    "total": 10916576
+   },
+   "mb16": {
+    "step_s_median": 0.38129019999178126,
+    "step_s_min": 0.37992570002097636,
+    "step_s_max": 0.3823724000249058,
+    "tok_s": 21484.947685979285,
+    "accum": 1,
+    "gpu_peak_gb": 1.117111808,
+    "gpu_reserved_gb": 1.411383296
+   },
+   "best_mb": 16,
+   "host_mem_after": {
+    "private_gb": 4.46019584,
+    "ws_gb": 1.886457856,
+    "peak_ws_gb": 1.886457856,
+    "peak_private_gb": 4.461768704,
+    "threads": 26
+   },
+   "cpu_load_after": 9,
+   "wall_s": 12.894710063934326
+  },
+  {
+   "core": "hybrid_dense",
+   "D": 384,
+   "L": 10,
+   "H": 8,
+   "E": 1024,
+   "bank_on_host": false,
+   "lever": 2,
+   "lever_name": "fused Triton scan",
+   "lever_T": null,
+   "mixers": [
+    "m1",
+    "m1",
+    "m1",
+    "m1",
+    "m1",
+    "swa",
+    "m1",
+    "m1",
+    "m1",
+    "m1"
+   ],
+   "mixer_params": 9603360,
+   "cpu_load_before": 6,
+   "params": {
+    "total": 28879008
+   },
+   "mb16": {
+    "step_s_median": 0.7558498000144027,
+    "step_s_min": 0.7542645999928936,
+    "step_s_max": 0.7580232999753207,
+    "tok_s": 10838.13212604396,
+    "accum": 1,
+    "gpu_peak_gb": 1.876450304,
+    "gpu_reserved_gb": 2.101346304
+   },
+   "best_mb": 16,
+   "host_mem_after": {
+    "private_gb": 5.419577344,
+    "ws_gb": 2.093195264,
+    "peak_ws_gb": 2.093195264,
+    "peak_private_gb": 5.420101632,
+    "threads": 26
+   },
+   "cpu_load_after": 2,
+   "wall_s": 19.000378370285034
+  },
+  {
+   "core": "hybrid_dense",
+   "D": 512,
+   "L": 12,
+   "H": 8,
+   "E": 1024,
+   "bank_on_host": false,
+   "lever": 2,
+   "lever_name": "fused Triton scan",
+   "lever_T": null,
+   "mixers": [
+    "m1",
+    "m1",
+    "m1",
+    "m1",
+    "m1",
+    "swa",
+    "m1",
+    "m1",
+    "m1",
+    "m1",
+    "m1",
+    "m1"
+   ],
+   "mixer_params": 20042848,
+   "cpu_load_before": 9,
+   "params": {
+    "total": 59901536
+   },
+   "mb16": {
+    "step_s_median": 1.3244436000240967,
+    "step_s_min": 1.3227747000055388,
+    "step_s_max": 1.326170100015588,
+    "tok_s": 6185.238842824984,
+    "accum": 1,
+    "gpu_peak_gb": 2.876308992,
+    "gpu_reserved_gb": 3.112173568
+   },
+   "best_mb": 16,
+   "host_mem_after": {
+    "private_gb": 6.330331136,
+    "ws_gb": 1.93738752,
+    "peak_ws_gb": 1.98825984,
+    "peak_private_gb": 6.387662848,
+    "threads": 26
+   },
+   "cpu_load_after": 7,
+   "wall_s": 27.78245210647583
+  },
+  {
+   "core": "hybrid_dense",
+   "D": 768,
+   "L": 16,
+   "H": 8,
+   "E": 1024,
+   "bank_on_host": false,
+   "lever": 2,
+   "lever_name": "fused Triton scan",
+   "lever_T": null,
+   "mixers": [
+    "m1",
+    "m1",
+    "m1",
+    "m1",
+    "m1",
+    "swa",
+    "m1",
+    "m1",
+    "m1",
+    "m1",
+    "m1",
+    "m1",
+    "m1",
+    "m1",
+    "m1",
+    "m1"
+   ],
+   "mixer_params": 58865376,
+   "cpu_load_before": 4,
+   "params": {
+    "total": 175282656
+   },
+   "mb16": {
+    "step_s_median": 2.9497301000519656,
+    "step_s_min": 2.9456171999918297,
+    "step_s_max": 2.95585020002909,
+    "tok_s": 2777.20324305457,
+    "accum": 1,
+    "gpu_peak_gb": 5.919263232,
+    "gpu_reserved_gb": 6.379536384
+   },
+   "best_mb": 16,
+   "host_mem_after": {
+    "private_gb": 9.707237376,
+    "ws_gb": 2.112704512,
+    "peak_ws_gb": 2.216480768,
+    "peak_private_gb": 9.82319104,
+    "threads": 26
+   },
+   "cpu_load_after": 7,
+   "wall_s": 53.74358129501343
+  }
+ ]
+}
