@@ -30,12 +30,12 @@ import sc6_cores as C6      # noqa: E402
 
 ROOT = T.ROOT
 CKPT_DIR = C6.CKPT_ROOT
-SRC = {c: (f"{C6.CKPT_ROOT}/f6c_t1_{c}.pt", f"f6c_t1_{c}") for c in C6.CORES + ("hybrid_engram",)}
+SRC = {c: (f"{C6.CKPT_ROOT}/f6c_t1_{c}.pt", f"f6c_t1_{c}") for c in C6.CORES + C6.STAGE_CORES}   # F6_MIXED: hybrid_engram2, hybrid_mixed
 REGISTERED = True             # F6_CORES_PROTOCOL registered
 SEQ, MB = S4.SEQ, S4.MB
 S4_F4_STEPS = 29296           # phase 4's steps (both arms)
 STEPS = 5500
-CAP_H = {"hybrid": 14.0, "attn": 8.0, "m2h": 8.0, "hybrid_engram": 8.0}   # wall time, ~1.5 x the measured step plus the readings
+CAP_H = {"hybrid": 14.0, "attn": 8.0, "m2h": 8.0, "hybrid_engram": 8.0, "hybrid_engram2": 8.0, "hybrid_mixed": 14.0}   # wall time, ~1.5 x the measured step plus the readings
 KINDS = ["aff"] * 2 + ["use"] + ["def"] + ["e4"] + ["replay"] * 3   # per group of 8 rows
 LR0 = 3e-4
 CURVE_EVERY, CURVE_FN, CURVE_AFF, CKPT_MIN = 1000, 64, 256, 60
@@ -221,11 +221,11 @@ def main():
     g = ap.add_mutually_exclusive_group(required=True)
     g.add_argument("--selftest", action="store_true"); g.add_argument("--dry", action="store_true"); g.add_argument("--run", action="store_true")
     ap.add_argument("--data-dir", required=True); ap.add_argument("--resume", action="store_true"); ap.add_argument("--dry-steps", type=int, default=20)
-    ap.add_argument("--core", choices=C6.CORES + ("hybrid_engram",), required=False, default="hybrid"); ap.add_argument("--seed", type=int, choices=(0, 1), default=0)   # 1: F6_CORES_EM1 (the hybrid only)
+    ap.add_argument("--core", choices=C6.CORES + C6.STAGE_CORES, required=False, default="hybrid"); ap.add_argument("--seed", type=int, choices=(0, 1), default=0)   # 1: F6_CORES_EM1 (the hybrid only)
     a = ap.parse_args()
     if a.selftest:
         sys.exit(0 if selftest(a.data_dir) else 1)
-    if a.run and not (C6.REGISTERED_ENGRAM if a.core in C6.MEM_CORES else REGISTERED):
+    if a.run and not C6.stage_registered(a.core, REGISTERED):
         sys.exit("REFUSED: the run is not registered yet")
     dev = torch.device("cuda")
     torch.backends.cuda.matmul.allow_tf32 = False; torch.backends.cudnn.allow_tf32 = False
@@ -239,15 +239,15 @@ def main():
     ckpt_path = os.path.join(CKPT_DIR, tag + ".pt")
     head, upstream = T.git("rev-parse", "HEAD"), T.git("rev-parse", "@{u}")
     dirty = T.git("status", "--porcelain", "--", *[os.path.normpath(os.path.join("benchmarks", "sparse_capacity", f)) for f in SRCS])
-    skey = src_key(); data = DataN(a.data_dir, a.seed); arm = dict(S4.ARMS["e2k"], mb=C6.MB_CORE[a.core])
+    skey = src_key(); data = DataN(a.data_dir, a.seed); arm = C6.arm_for(a.core, S4.ARMS["e2k"])
     m, opt, hws = S4.build_arm(arm, data.d4.V, a.seed, dev)
     opt, kinds = C6.apply_core(m, hws, a.core, a.seed, dev, LR0, bpe=data.d4.d.bpe,
-                               table_mult=1.0 if a.core == "hybrid_engram" else None)   # lr_mult: the checkpoint's group
+                               table_mult=1.0 if a.core in C6.TABLE_CORES else None)   # lr_mult: the checkpoint's group
     resumed = a.resume and os.path.exists(ckpt_path) and not a.dry
     cap_h = CAP_H[a.core]
     cfg = dict(mode="DRY (not a measurement)" if a.dry else "RUN", core=a.core, mixers=kinds, arm="e2k", seed=a.seed, micro_batch=arm["mb"],
                start_from=src_path, git_head=head, pushed=(head == upstream), dirty_sources=dirty.splitlines(), src_key=skey,
-               registered=REGISTERED, steps=STEPS, tokens=STEPS * SEQ * MB, cap_hours=cap_h, kinds_per_8=KINDS, lr=dict(constant=LR0),
+               registered=C6.stage_registered(a.core, REGISTERED), steps=STEPS, tokens=STEPS * SEQ * MB, cap_hours=cap_h, kinds_per_8=KINDS, lr=dict(constant=LR0),
                books={b: len(v) for b, v in data.bk.items()}, unseen=len(data.unseen), templates=len(D3.TEMPLATES),
                use_share_ex=D3.USE_SHARE_EX, test_undemo=D3.TEST_UNDEMO, pool=NB.POOL, test_per_fn=NB.TEST_PER_FN,
                curve_every=CURVE_EVERY, curve_fn=CURVE_FN, curve_aff=CURVE_AFF, explicit_test_pairs=A.E_TEST, digit_pos=NB.DIGIT_POS,
@@ -332,7 +332,7 @@ def main():
                    dlog_lines=len(data.dlog), peak_gpu_gb=torch.cuda.max_memory_allocated() / 2**30, wall_h=wall() / 3600)
         T.emit(log, rec); print("DRY DONE", json.dumps(rec)); return
     save(done_steps)
-    res = dict(core=a.core, mixers=kinds, seed=a.seed, git_head=head, src_key=skey, registered=REGISTERED, src_info=src_info, steps=done_steps,
+    res = dict(core=a.core, mixers=kinds, seed=a.seed, git_head=head, src_key=skey, registered=C6.stage_registered(a.core, REGISTERED), src_info=src_info, steps=done_steps,
                capped=capped, wall_hours=wall() / 3600, counts=dict(data.counts), parts=dict(data.parts), plog_lines=len(data.plog) // 2,
                dlog_lines=len(data.dlog))
     res.update(readings(m, data, dev, arm["mb"], True))

@@ -445,7 +445,8 @@ def main():
     ap.add_argument("--out", default=os.path.join(ROOT, "results", "sparse_capacity"))
     ap.add_argument("--resume", action="store_true")
     ap.add_argument("--core", choices=C6.ALL_CORES, default=None, help="phase 6 core choice (F6_CORES_PROTOCOL.md): e2k, the f6 recipe; "
-                    "hybrid_fused / hybrid_engram / hybrid_empty: F6_ENGRAM_PROTOCOL.md; hybrid_engram2: F6_ENGRAM_EM1.md")
+                    "hybrid_fused / hybrid_engram / hybrid_empty: F6_ENGRAM_PROTOCOL.md; hybrid_engram2: F6_ENGRAM_EM1.md; "
+                    "hybrid_mixed / hybrid_dense: F6_MIXED_PROTOCOL.md")
     ap.add_argument("--table-mult", type=float, default=None, help="F6_ENGRAM: the lr multiplier of the Engram tables")
     ap.add_argument("--lr", type=float, default=None, help="phase 6: the peak lr (from the pilots)")
     ap.add_argument("--fallback", action="store_true", help="phase 6: the one rerun at the other pilot lr after a spike (tag _fb)")
@@ -472,9 +473,9 @@ def main():
     if a.core:
         if a.arm != "e2k" or a.lr is None:
             sys.exit("REFUSED: the core choice runs e2k with an explicit --lr")
-        arm = dict(arm, mb=C6.MB_CORE[a.core]); T.LR = a.lr                # lr_at reads T.LR
+        arm = C6.arm_for(a.core, arm); T.LR = a.lr                         # lr_at reads T.LR; E: the mix's 1,536
         if (a.core in C6.TABLE_CORES) != (a.table_mult is not None):
-            sys.exit("REFUSED: --table-mult goes with the table cores (hybrid_engram, hybrid_empty, hybrid_engram2), and only with them")
+            sys.exit("REFUSED: --table-mult goes with the table cores (%s), and only with them" % ", ".join(C6.TABLE_CORES))
     steps = TOKENS // (SEQ * MB)
     if not a.core:
         tag = f"f4_{a.arm}_s{a.seed}" + ("_dry" if a.dry else "")
@@ -498,7 +499,8 @@ def main():
         dirty = T.git("status", "--porcelain", "--", "benchmarks/sparse_capacity", "docs/research/SPARSE_CAPACITY")
     srcs = {f: T.sha256(os.path.join(HERE, f)) for f in src_files}
     reg_flag = C6.registered(a.core) if a.core else REGISTERED
-    memarm = a.core in C6.TABLE_CORES                                        # no bank: no expert usage, no router
+    memarm = a.core in C6.TABLE_CORES                                        # Engram tables (the mix too)
+    nobank = a.core in C6.NOBANK_CORES                                       # no bank: no expert usage, no router
     data = Data4(a.data_dir, a.seed)
     m, opt, hws = build_arm(arm, data.V, a.seed, dev)
     if a.core:
@@ -506,18 +508,32 @@ def main():
     else:
         kinds = [C6.kind(b.mix) for b in m.blocks]
     key = [a.arm, a.seed, head] if not a.core else [a.arm, a.seed, head, a.core, a.lr] + ([a.table_mult] if a.table_mult is not None else [])
-    if memarm:
+    if nobank:
         tabs = sum(p.numel() for n, p in m.named_parameters() if n.endswith(".table"))
         ntot = sum(p.numel() for p in m.parameters())
         cnt = dict(total=ntot, tables=tabs, engram=sum(p.numel() for n, p in m.named_parameters() if n.startswith("engram.")),
                    active=ntot - tabs, canonical_ids=getattr(m, "canon_V", None))
+    elif memarm:                                                             # the mix: bank plus tables (F6_MIXED)
+        c4 = M4.counts(m); tabs = sum(p.numel() for n, p in m.named_parameters() if n.endswith(".table"))
+        cnt = dict(total=c4["total"], bank=c4["bank"], router=c4["router"], tables=tabs,
+                   engram=sum(p.numel() for n, p in m.named_parameters() if n.startswith("engram.")),
+                   active=c4["active"] - tabs, E=c4["E"], share=tabs / (tabs + c4["bank"]), canonical_ids=getattr(m, "canon_V", None),
+                   bytes=EG.bytes_mixed(m))
     else:
         cnt = M4.counts(m)
+    aux0 = None
+    if memarm and not nobank:                                                # the mix keeps the bank's load term (F6_MIXED)
+        m.eval()
+        with torch.no_grad():
+            _, aux0 = m(torch.zeros(2, 64, dtype=torch.long, device=dev)); aux0 = float(aux0)
+        m.train()
+        for b in m.blocks:
+            b.mlp.count_acc = None
     cfg = dict(mode="DRY (not a measurement)" if a.dry else "RUN", arm=a.arm, seed=a.seed, git_head=head,
                core=a.core, recipe=("f6 (mamba_ssm no-decay grouping, fused Triton scan)" if a.core in C6.MEM_CORES else
                                     "f6 (mamba_ssm no-decay grouping, lever for the hybrid)") if a.core else "phase 4",
                table_mult=a.table_mult, engram=(dict(orders=EG.ORDERS, heads=EG.HEADS, dh=EG.DH, layers=EG.LAYERS,
-                                                     rows=1 if a.core == "hybrid_empty" else EG.ROWS,
+                                                     rows={"hybrid_empty": 1, "hybrid_mixed": EG.MIX_ROWS}.get(a.core, EG.ROWS),
                                                      table_rows_module1=int(m.engram["1"].table.shape[0]), storage=EG.STORAGE[m.engram["1"].quant])
                                                 if memarm else None),
                pilot=a.pilot, mixers=kinds, mixer_params=C6.mixer_params(m),
@@ -525,7 +541,8 @@ def main():
                python=sys.version.split()[0], torch=torch.__version__, gpu=torch.cuda.get_device_name(0),
                cpu=platform.processor(), E=arm["E"], bank_on_host=arm["host"], params=cnt,
                host_bytes=sum(hw.nbytes()["host"] for hw in hws), gpu_bank_bytes=sum(hw.nbytes()["gpu"] for hw in hws),
-               router=("none (dense MLP of %d hidden)" % SM.ACTIVE) if memarm else "product keys, dk 128, n1 x n2 = %d x %d" % M4.pk_shape(arm["E"]),
+               router=("none (dense MLP of %d hidden)" % SM.ACTIVE) if nobank else "product keys, dk 128, n1 x n2 = %d x %d" % M4.pk_shape(arm["E"]),
+               aux_at_init=aux0,
                k=SM.ACTIVE // SM.H_EXP,
                micro_batch=arm["mb"], accum=MB // arm["mb"], tokens=steps * SEQ * MB, steps=steps, lr=T.LR, warmup=T.WARMUP,
                opt_groups=[dict(n=len(g["params"]), weight_decay=g["weight_decay"], lr_mult=g.get("lr_mult", 1.0)) for g in opt.param_groups],
@@ -540,6 +557,10 @@ def main():
     if head != upstream and not a.dry: refuse.append("HEAD is not pushed")
     if "3060" not in cfg["gpu"]: refuse.append("not the RTX 3060")
     if PP.check_tokens(data.enc): refuse.append("P digits are not one token each with this BPE")
+    if a.core == "hybrid_mixed":                                             # F6_MIXED section 5
+        if abs(cnt["total"] / C6.E2K_TOTAL - 1) > 1e-3: refuse.append(f"the mix's total {cnt['total']:,} is more than 0.1% from {C6.E2K_TOTAL:,}")
+        if not (aux0 and aux0 > 0): refuse.append("the mix's forward drops the bank's load term")
+        if not cnt["bytes"]["ok"]: refuse.append("the mix's sparse codes or scales exceed the e2k bank's")
     if not a.dry and not selftest(dev): refuse.append("selftest failed")
     if refuse:
         sys.exit("REFUSED: " + "; ".join(refuse))
@@ -587,7 +608,7 @@ def main():
                 sys.exit(f"STOP: loss spike at step {i} ({bm:.4f} against the best block {min(blocks):.4f})")
             blocks.append(bm)
         if timed:
-            us = [1.0] if memarm else [float(b.mlp.stats["used"]) for b in m.blocks]
+            us = [1.0] if nobank else [float(b.mlp.stats["used"]) for b in m.blocks]
             now = time.time()
             win = dict(steps=i - i_win, sec=now - t_win - eval_win,
                        tok_s=(i - i_win) * SEQ * MB / max(1e-9, now - t_win - eval_win)) if i > i_win else None
@@ -599,12 +620,12 @@ def main():
                   + (f" tok/s {win['tok_s']:.0f}" if win else ""), flush=True)
         if not a.dry and not a.pilot and ((i + 1) % CURVE_EVERY == 0 or i == steps - 1):
             te = time.time()
-            us_ = dict(eff_min=1.0, eff_by_layer=None, used_min=1.0) if memarm else T.expert_usage(m, val, dev, arm["mb"], EFF_TOK)
+            us_ = dict(eff_min=1.0, eff_by_layer=None, used_min=1.0) if nobank else T.expert_usage(m, val, dev, arm["mb"], EFF_TOK)
             T.emit(log, dict(kind="curve", step=i + 1, bpb=T.eval_stream(m, curve_val, data.el, dev, arm["mb"])["bpb"],
                              eff_min=us_["eff_min"], eff_by_layer=us_["eff_by_layer"], used_min=us_["used_min"],
                              **readings(m, data, dev, False, arm["mb"])))
             m.train(); eval_win += time.time() - te
-            if not memarm and i + 1 >= SPIKE_FROM and us_["eff_min"] < EFF_MIN:
+            if not nobank and i + 1 >= SPIKE_FROM and us_["eff_min"] < EFF_MIN:
                 T.emit(log, dict(kind="stop", why="dead_bank", step=i + 1, eff_min=us_["eff_min"]))
                 sys.exit(f"STOP (VOID): expert usage eff_min {us_['eff_min']:.3f} < {EFF_MIN} at step {i + 1}")
         if not a.dry and not a.pilot and (time.time() - t_ck > CKPT_MIN[arm["host"]] * 60 or i == steps - 1):
@@ -643,16 +664,18 @@ def main():
     res["val"] = T.eval_stream(m, val, data.el, dev, mb, temps=T.TEMPS)
     if data.p62 is not None:
         res["p62"] = T.eval_stream(m, data.p62, data.el, dev, mb)
-    res["usage"] = None if memarm else usage(m, val, dev, mb)
+    res["usage"] = None if nobank else usage(m, val, dev, mb)
     if memarm:
         T.eval_stream(m, val[:T.VAL_CURVE_TOK + 1], data.el, dev, mb); res["gate"] = EG.gate_stats(m)   # gate of the last val batch
-    if a.core in ("hybrid_engram", "hybrid_engram2"):                         # readings (reviewer 1, 3): the FP8 table in ternary, Y = 0
+    if a.core in ("hybrid_engram", "hybrid_engram2", "hybrid_mixed"):         # readings (reviewer 1, 3): the FP8 table in ternary, Y = 0
         q0 = m.engram["1"].quant
         if q0 == "fp8":
             EG.set_quant(m, "ternary"); res["val_table_ternary"] = T.eval_stream(m, val, data.el, dev, mb)
         EG.set_quant(m, q0)
         for e in m.engram.values(): e.off = True
         res["val_table_off"] = T.eval_stream(m, val, data.el, dev, mb)
+        if a.core == "hybrid_mixed":                                         # F6_MIXED section 4: the table inert in the mix
+            res["k_table_off"] = RT.eval_k(m, data, dev, mb)
         for e in m.engram.values(): e.off = False
     res.update(readings(m, data, dev, True, mb))
     json.dump(res, open(os.path.join(run_dir, "result.json"), "w"), indent=1)

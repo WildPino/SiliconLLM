@@ -425,6 +425,138 @@ def engram(res=None, quiet=False, form="fp8"):
     return verdict
 
 
+# ------------------------------------------------------------------------------------------------------ F6_MIXED
+# F6_MIXED_PROTOCOL.md section 4: the mix (bank of 1,536 experts plus the 2-bit table at 24.6% of the sparse
+# parameters) against the bank (F6_CORES) and the 2-bit table (EM1); the bankless arm gives the module's own effect
+MIX_SCOPE = "D256, code, at 24.6%"
+K_RANGE = (0.05, 0.95)        # a K book counts only where each of the three arms is inside (saturation, reviewer 2)
+MIX_PARITY = ("f6e_parity_hybrid.json", "f6e_parity_hybrid_engram2.json", "f6e_parity_hybrid_mixed.json")
+
+
+def _text_vs(mix, other, margin):
+    """The mix against one arm on text: MIXED if BPB(mix) <= BPB(other) - margin, OTHER if BPB(mix) >= BPB(other) +
+    DELTA, else TIE. The guards of F6_ENGRAM section 4 turn a side into a TIE: the gap at the temperature fitted on half
+    A, read on half B, below DELTA / 2 in the direction of the raw gap; top-1 the other way by more than TOP1_SPLIT."""
+    d = mix["val"]["bpb"] - other["val"]["bpb"]
+    tf, to = mix["val"].get("bpb_B_tfit"), other["val"].get("bpb_B_tfit")
+    dfit = tf - to if tf is not None and to is not None else None
+    r = "MIXED" if d <= -margin else "OTHER" if d >= DELTA else "TIE"
+    why = ""
+    if r != "TIE" and dfit is not None and math.copysign(1, d) * dfit < DELTA / 2:
+        r, why = "TIE", f"calibration gap (half B at the fitted temperature {dfit:+.4f})"
+    dt1 = mix["val"]["top1"] - other["val"]["top1"]
+    if (r == "MIXED" and -dt1 > TOP1_SPLIT) or (r == "OTHER" and dt1 > TOP1_SPLIT):
+        r, why = "TIE", f"top-1 the other way by {abs(dt1):.4f}"
+    return r, d, dfit, why
+
+
+def mixed(res=None, quiet=False):
+    """F6_MIXED section 4. res (tests): dict(bank=, table=, mix=, empty=, dense=, parity=, ...) of result dicts."""
+    say = (lambda *x: None) if quiet else print
+    def get(name, d):
+        if res is not None:
+            return res.get(name)
+        p = os.path.join(RES, d)
+        if name in ("mix", "table") and os.path.exists(p + "_fb"):
+            p += "_fb"
+        why = stopped(os.path.join(p, "train.jsonl"))
+        if why:
+            say(f"  {name}: VOID (stopped: {why})"); return None
+        return load(os.path.join(p, "result.json"))
+    bank, table, mix = get("bank", "f6c_hybrid_e2k_s0"), get("table", "f6c_hybrid_engram2_e2k_s0"), get("mix", "f6c_hybrid_mixed_e2k_s0")
+    empty, dense = get("empty", "f6c_hybrid_empty_e2k_s0"), get("dense", "f6c_hybrid_dense_e2k_s0")
+    def out(verdict, **kw):
+        say(f"MIXED CELL ({MIX_SCOPE}): {verdict}")
+        if res is None:
+            json.dump(dict(verdict=verdict, **kw), open(os.path.join(RES, "f6m_verdict.json"), "w"), indent=1)
+        return verdict
+    if bank is None or table is None or mix is None:
+        return out("NOT DECIDED (VOID: no valid bank, table or mix run; the cause is fixed and the step repeated)")
+    if empty is None or dense is None:
+        return out("NOT DECIDED (no valid empty-table or bankless arm: the module's own effect is not measured)")
+    par = (res or {}).get("parity") if res is not None else [load(os.path.join(RES, p)) for p in MIX_PARITY]
+    par_ok = par is not None and len(par) == len(MIX_PARITY) and all(p is not None and p.get("ok") for p in par)
+    for p in par or []:
+        if p:
+            say(f"  fused/lever parity on the trained {p['core']}: BPB {p['d_bpb']:+.6f}, gradient cosine {p['grad_cos']:.5f} -> {'PASS' if p['ok'] else 'FAIL'}")
+    for nm, r in (("bank (e2k, F6_CORES)", bank), ("table (2-bit, EM1)", table), ("mix (bank 1,536 + 2-bit table)", mix),
+                  ("empty table", empty), ("bankless", dense)):
+        v = r["val"]; k = r["k"]
+        say(f"  {nm}: BPB {v['bpb']:.4f} (half B: T=1 {v.get('bpb_B_t1')}, fitted {v.get('bpb_B_tfit')}), top-1 {v['top1']:.4f};"
+            f" K256 {k['256']:.3f}, K2048 {k['2048']:.3f}, K16384 {k['16384']:.4f}; explicit (phase 4) {r['e']['acc']:.3f};"
+            f" train hours {r.get('train_hours', 0):.1f}" + (f"; gate {r['gate']}" if r.get("gate") else "")
+            + (f"; expert usage eff_min {r['usage']['eff_min']:.3f}" if r.get("usage") else ""))
+    eff = dense["val"]["bpb"] - empty["val"]["bpb"]
+    m_bank = DELTA + max(0.0, eff)
+    say(f"  the module's own effect without memory: bankless - empty table {eff:+.4f} BPB -> margin against the bank {m_bank:.4f}")
+    t_tab = _text_vs(mix, table, DELTA); t_bnk = _text_vs(mix, bank, m_bank)
+    for nm, (r, d, dfit, why), mg in (("table", t_tab, DELTA), ("bank", t_bnk, m_bank)):
+        say(f"  text, mix - {nm}: BPB {d:+.4f} (fitted, half B {dfit if dfit is None else round(dfit, 4)}; margin {mg:.4f})"
+            f" -> {r}" + (f" ({why})" if why else ""))
+    books = [b for b in ("2048", "16384") if all(K_RANGE[0] <= x["k"][b] <= K_RANGE[1] for x in (bank, table, mix))]
+    votes = {}
+    for b in ("2048", "16384"):
+        if b not in books:
+            say(f"  K{b}: does not count (an arm outside {K_RANGE[0]}-{K_RANGE[1]}: bank {bank['k'][b]:.4f}, table {table['k'][b]:.4f}, mix {mix['k'][b]:.4f})")
+            continue
+        for nm, o in (("table", table), ("bank", bank)):
+            kd, se = _kdiff(mix, o, b); sig = _ksig(kd, se)
+            votes[(b, nm)] = ("MIXED" if kd > 0 else "OTHER") if sig else "TIE"
+            say(f"  K{b}: mix - {nm} {kd:+.4f} ({kd / max(se, 1e-9):.1f} SE) -> {votes[(b, nm)]}")
+    against = any(v == "OTHER" for v in votes.values())
+    ahead = lambda nms: bool(books) and all(votes[(b, n)] == "MIXED" for b in books for n in nms)
+    text_both = t_tab[0] == "MIXED" and t_bnk[0] == "MIXED"
+    text_tie = not text_both and "OTHER" not in (t_tab[0], t_bnk[0])
+    both = not against and (text_both or (text_tie and ahead(("table", "bank"))))
+    only_table = not both and not any(votes.get((b, "table")) == "OTHER" for b in books) and (
+        t_tab[0] == "MIXED" or (t_tab[0] == "TIE" and ahead(("table",))))
+    off = mix.get("val_table_off"); koff = mix.get("k_table_off")
+    inert = None
+    if off is not None:
+        g = off["bpb"] - mix["val"]["bpb"]; falls = []
+        for b in books:
+            if koff is not None:
+                kd, se = _kdiff(mix, dict(k=koff), b); falls.append(kd > 0 and _ksig(kd, se))
+        inert = g < INERT_BPB and not any(falls)
+        say(f"  table output set to zero in the mix: BPB {off['bpb']:.4f} ({g:+.4f}); K with the table off {koff and {b: round(koff[b], 4) for b in ('2048', '16384')}}"
+            f" -> table {'INERT' if inert else 'works'} in the mix")
+    t2 = {nm: (res or {}).get(nm + "_t2") if res is not None else load(os.path.join(RES, f"f6c_t2_{c}_s0", "result.json"))
+          for nm, c in (("bank", "hybrid"), ("table", "hybrid_engram2"), ("mix", "hybrid_mixed"))}
+    if t2["mix"] is not None:
+        em = t2["mix"]["p"]["ex"]["apply"]
+        for nm in ("bank", "table"):
+            if t2[nm] is not None:
+                eo = t2[nm]["p"]["ex"]["apply"]; se = (em["se_fn"] ** 2 + eo["se_fn"] ** 2) ** 0.5
+                say(f"  reading, EX of stage 2: mix {em['acc']:.3f} - {nm} {eo['acc']:.3f} = {em['acc'] - eo['acc']:+.3f} ({(em['acc'] - eo['acc']) / max(se, 1e-9):.1f} SE)")
+    if res is None:                                                          # equal hours, from the logged curves (a reading)
+        cm, ct = curves(os.path.join(RES, "f6c_hybrid_mixed_e2k_s0", "train.jsonl")), curves(os.path.join(RES, "f6c_hybrid_engram2_e2k_s0", "train.jsonl"))
+        if cm and ct and mix.get("train_hours") and table.get("train_hours"):
+            st = min((s_ for s_ in cm if s_ > 0), key=lambda s_: abs(s_ - table["train_hours"] / mix["train_hours"] * F6_STEPS))
+            fin = max(ct)
+            say(f"  reading, equal hours: the mix at step {st} (~{table['train_hours']:.1f} h) curve BPB {cm[st]:.4f}, the table at the end"
+                f" {ct[fin]:.4f}; the table's own gain from step {st} to the end {ct.get(st, float('nan')) - ct[fin]:+.4f}")
+        cfg = load(os.path.join(RES, "f6c_hybrid_mixed_e2k_s0", "config.json"))
+        if cfg:
+            say(f"  reading, bytes of the mix: {cfg.get('params', {}).get('bytes')}")
+        cpu = load(os.path.join(RES, "f6m_cpu_read.json"))
+        say(f"  reading, CPU read of the table: {cpu.get('summary') if cpu else 'not measured yet'}")
+    kw = dict(text_table=t_tab[0], text_bank=t_bnk[0], books=books, votes={f"{b} {n}": v for (b, n), v in votes.items()}, inert=inert,
+              module_effect=eff, margin_bank=m_bank, d_table=t_tab[1], d_bank=t_bnk[1])
+    if not par_ok:
+        return out("NOT DECIDED (the fused/lever parity on the trained checkpoints is missing or fails)", **kw)
+    if inert is None:
+        return out("NOT DECIDED (no reading with the table output at zero)", **kw)
+    if inert:
+        return out("NOT DECIDED (the table is inert in the mix at 24.6%: the mix was not tested)", **kw)
+    if t_bnk[1] >= DELTA:
+        return out("CONSISTENCY CHECK (the mix is worse than the bank by delta: aux, router, gate and pilot are inspected for a defect before any reading)", **kw)
+    if both:
+        return out("BETTER THAN BOTH (at 24.6%: proposal, phase 6 with the mix at this share, with the equal-hours and CPU readings)", **kw)
+    if only_table:
+        return out("BETTER THAN THE TABLE ONLY (at 24.6%: the mix beats the 2-bit table but not the bank by its margin; the choice goes back to the user)", **kw)
+    return out("EQUAL TO THE TABLE OR WORSE (at 24.6%: proposal, phase 6 with the table, with the equal-hours and CPU readings)", **kw)
+
+
 def selftest():
     res = []
     def check(name, c):
@@ -514,12 +646,44 @@ def selftest():
     check("equal bytes (EM1): tie -> TIE AT EQUAL BYTES", B(er(0.925), er(0.93), er(0.95)).startswith("TIE AT EQUAL BYTES"))
     check("equal bytes (EM1): inert 2-bit table -> NOT DECIDED, the FP8 form", "FP8 table with ~25 M" in B(er(0.92), er(0.948), er(0.95)))
     check("equal bytes (EM1): parity FAIL -> NOT DECIDED", B(er(0.92), er(0.935), er(0.95), [dict(core="hybrid", d_bpb=0.01, grad_cos=0.9, ok=False)]).startswith("NOT DECIDED"))
+    PM = [dict(core=c, d_bpb=0.0, grad_cos=1.0, ok=True) for c in ("hybrid", "hybrid_engram2", "hybrid_mixed")]
+    def mr(bpb, k2048=0.99, k16=0.03, off=None, koff=None, tfit=None, top1=0.64):
+        r = er(bpb, k2048, k16, tfit); r["val"]["top1"] = top1
+        if off is not None:
+            r["val_table_off"] = dict(bpb=off)
+        if koff is not None:
+            r["k_table_off"] = koff
+        return r
+    BK, TB, EM, DN = er(0.9215, 0.923, 0.006), er(0.9290, 0.996, 0.036), er(0.9659, 0.905, 0.002), er(0.9700, 0.90, 0.002)
+    M = lambda mix, bank=BK, table=TB, dense=DN, par=PM: mixed(dict(bank=bank, table=table, mix=mix, empty=EM, dense=dense, parity=par), quiet=True)
+    check("mixed: below both by the margins, table not inert -> BETTER THAN BOTH", M(mr(0.9050, off=0.95)).startswith("BETTER THAN BOTH"))
+    check("mixed: tied with the table and the bank -> EQUAL TO THE TABLE OR WORSE", M(mr(0.9240, off=0.95)).startswith("EQUAL TO THE TABLE"))
+    check("mixed: worse than the bank by delta -> CONSISTENCY CHECK", M(mr(0.9330, off=0.96)).startswith("CONSISTENCY CHECK"))
+    check("mixed: the table off costs < 0.006 -> NOT DECIDED, inert", "inert in the mix" in M(mr(0.9100, off=0.9140)))
+    check("mixed: parity FAIL -> NOT DECIDED", M(mr(0.9100, off=0.95), par=PM[:2] + [dict(core="hybrid_mixed", d_bpb=0.01, grad_cos=0.9, ok=False)]).startswith("NOT DECIDED"))
+    check("mixed: no reading with the table off -> NOT DECIDED", M(mr(0.9100)).startswith("NOT DECIDED"))
+    check("mixed: the module's own effect raises the margin against the bank (0.012 below it, effect 0.005) -> BETTER THAN THE TABLE ONLY",
+          M(mr(0.9095, off=0.95), dense=er(0.9709, 0.9, 0.002)).startswith("BETTER THAN THE TABLE ONLY"))
+    check("mixed: the same without the module's effect -> BETTER THAN BOTH", M(mr(0.9095, off=0.95), dense=er(0.9600, 0.9, 0.002)).startswith("BETTER THAN BOTH"))
+    check("mixed: text against the table, not the bank, saturated books do not count (inheritance, reviewer 2) -> BETTER THAN THE TABLE ONLY",
+          M(mr(0.9180, k2048=0.999, k16=0.20, off=0.95)).startswith("BETTER THAN THE TABLE ONLY"))
+    BK2, TB2 = er(0.9215, 0.60, 0.10), er(0.9230, 0.70, 0.20)
+    check("mixed: a book that counts, the mix ahead of both, text tied -> BETTER THAN BOTH",
+          M(mr(0.9220, k2048=0.85, k16=0.30, off=0.95, koff={"2048": 0.6, "16384": 0.1}), bank=BK2, table=TB2).startswith("BETTER THAN BOTH"))
+    check("mixed: a book that counts against the mix blocks BETTER THAN BOTH",
+          not M(mr(0.9000, k2048=0.50, k16=0.30, off=0.95, koff={"2048": 0.4, "16384": 0.1}), bank=BK2, table=TB2).startswith("BETTER THAN BOTH"))
+    check("mixed: a calibration gap against the table -> not better than both",
+          not M(mr(0.9000, off=0.95, tfit=0.9270), table=er(0.9290, 0.996, 0.036, tfit=0.9300)).startswith("BETTER THAN BOTH"))
+    check("mixed: inert by BPB but a counting book falls with the table off -> works",
+          M(mr(0.9100, k2048=0.85, k16=0.30, off=0.9120, koff={"2048": 0.40, "16384": 0.30}), bank=BK2, table=TB2).startswith("BETTER THAN BOTH"))
+    check("mixed pilot: the lower loss", engram_pilot({1.0: dict(mean_loss_last100=2.20), 5.0: dict(mean_loss_last100=2.25)}, True, core="hybrid_mixed") == 1.0)
     print("SELFTEST (sc6_verdict)", "PASS" if all(res) else "FAIL", f"({sum(res)}/{len(res)})"); return all(res)
 
 
 def main():
     ap = argparse.ArgumentParser(); g = ap.add_mutually_exclusive_group(required=True)
-    for f in ("pilot", "text", "dr", "induce_s1", "engram_check", "engram_pilot", "engram", "engram2_pilot", "engram_bytes", "selftest"):
+    for f in ("pilot", "text", "dr", "induce_s1", "engram_check", "engram_pilot", "engram", "engram2_pilot", "engram_bytes", "mixed_pilot", "mixed",
+              "selftest"):
         g.add_argument("--" + f, *(["--" + f.replace("_", "-")] if "_" in f else []), action="store_true")   # both spellings
     a = ap.parse_args()
     if a.selftest:
@@ -540,6 +704,10 @@ def main():
         sys.exit(0 if engram_pilot(core="hybrid_engram2") is not None else 3)
     if a.engram_bytes:
         sys.exit(0 if engram(form="2bit") is not None else 3)
+    if a.mixed_pilot:
+        sys.exit(0 if engram_pilot(core="hybrid_mixed") is not None else 3)
+    if a.mixed:
+        v = mixed(); sys.exit(0 if v and not v.startswith("NOT DECIDED") else 3)
     dr()
 
 

@@ -199,7 +199,9 @@ The protocol replaces the arms and the baseline below (baseline m1 instead of th
   protocol:
   - the profile of the bank step at D384 (e2k, e16k), on an idle PC, with the lever measured if there is a strong one:
     done ([`F6_PROFILE_RESULT.md`](F6_PROFILE_RESULT.md)), lever 1 (the bank out of the recompute) to be measured;
-  - the equal-bytes cell of F6_ENGRAM, AGAINST at equal parameters ([`F6_ENGRAM_RESULT.md`](F6_ENGRAM_RESULT.md) §5);
+  - the equal-bytes cell of F6_ENGRAM, AGAINST at equal parameters ([`F6_ENGRAM_RESULT.md`](F6_ENGRAM_RESULT.md) §5):
+    AGAINST AT EQUAL BYTES ([`F6_ENGRAM_EM1_RESULT.md`](F6_ENGRAM_EM1_RESULT.md)); then the mixed cell
+    ([`F6_MIXED_PROTOCOL.md`](F6_MIXED_PROTOCOL.md)), registered on 2026-12-27;
   - the Pythia check at the tokens of the size, from which the protocol chooses the size;
   - the bankless arm continues up to the hours of the small bank: it is a reading, with no threshold.
 
@@ -280,3 +282,5 @@ This plan starts from an initial charter. What it removes from it, and why:
 | 2026-12-23 | Profile of the bank step at D384 ([F6_PROFILE_RESULT](F6_PROFILE_RESULT.md)): 4.63 s and 9.16 s per step in a run; the bank's forward is recomputed in the backward (~23%). Lever 1, the bank out of the recompute, before the protocol. |
 | 2026-12-23 | Equal-bytes cell registered ([F6_ENGRAM_EM1](F6_ENGRAM_EM1.md)): the table of F6_ENGRAM trained at 2 bits, fewer bytes than the bank; the same rules. Then, without launching, the page of a mixed cell (core, bank and table). |
 | 2026-12-23 | Mixed cell written, not launched ([F6_MIXED_PROTOCOL](F6_MIXED_PROTOCOL.md)): core, bank and table at 24.6%. Reviewer said no as written; the page now judges the mix against the better arm and counts only unsaturated K books. |
+| 2026-12-27 | Equal-bytes cell ([F6_ENGRAM_EM1_RESULT](F6_ENGRAM_EM1_RESULT.md)): AGAINST AT EQUAL BYTES, text TIE (+0.0075 BPB), memory TABLE (K2048 0.996 against 0.923). (d) written as against in F6_ARRIVO. |
+| 2026-12-27 | Mixed cell registered and launched ([F6_MIXED_PROTOCOL](F6_MIXED_PROTOCOL.md)): chain sc6_mixed_chain.py, ~30 h of GPU; the CPU reading of the table read after it, on an idle PC. Then lever 1 of the profile. |

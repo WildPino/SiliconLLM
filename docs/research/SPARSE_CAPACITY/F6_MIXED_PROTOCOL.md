@@ -1,8 +1,9 @@
-# F6: core, bank and table together at D256 (protocol, not registered)
+# F6: core, bank and table together at D256 (protocol)
 
-2026-12-23. **Status: written, not launched.** It runs only if the equal-bytes cell ([F6_ENGRAM_EM1](F6_ENGRAM_EM1.md))
-gives AGAINST AT EQUAL BYTES, and only after the user's go. Phase 6, prediction (d) of the [finish line](F6_ARRIVO.md),
-widened. The question: at 24.6% of the sparse parameters, is a table plus a bank better than either alone?
+2026-12-23, **registered 2026-12-27.** The equal-bytes cell gave AGAINST AT EQUAL BYTES
+([F6_ENGRAM_EM1_RESULT](F6_ENGRAM_EM1_RESULT.md)) and the user gave the go. Phase 6, prediction (d) of the
+[finish line](F6_ARRIVO.md), widened. The question: at 24.6% of the sparse parameters, is a table plus a bank better
+than either alone?
 
 **Line on the thesis.** It is a comparison test at D256, on code, with V = 2,048: 105.6 M total parameters, ~11.8 M
 active, 240 M tokens. It says whether at the first rung a mix of bank and table uses the same parameters better than
@@ -35,19 +36,19 @@ The mix reads the most per token. Budget: ~30 h of GPU and ~1 h of CPU, so it go
 
 | Arm | What | Total parameters | Active | Step |
 |---|---|---|---|---|
-| **mixed** (`hybrid_mixed`, new) | the bank with 1,536 experts per layer instead of 2,048 (k = 128, h = 8), plus the two Engram-style modules of F6_ENGRAM at blocks 1 and 4, ~24,068 rows per head | 105,600,480 within 0.1% | ~11.76 M | ~2.05 s (estimate) |
+| **mixed** (`hybrid_mixed`, new) | the bank with 1,536 experts per layer instead of 2,048 (k = 128, h = 8), plus the two Engram-style modules of F6_ENGRAM at blocks 1 and 4, 24,068 rows per head | 105,592,800 (−0.007%) | 11.75 M | 2.07 s (dry) |
 | **bank** | `f6c_hybrid_e2k_s0`, already done | 105,600,480 | 11.23 M | 2.03 s |
 | **table** | the 2-bit table of EM1 (`hybrid_engram2`), already done | 105,585,376 | 11.44 M | 0.40 s |
-| **bankless** (new) | the D256 hybrid with the dense ternary MLP and no module | ~10.9 M | ~10.9 M | 0.38 s |
+| **bankless** (new, `hybrid_dense`) | the D256 hybrid with the dense ternary MLP and no module | 10,916,576 | 10.92 M | 0.38 s (dry) |
 
-- **The share:** the table holds 24,645,760 of the 100.1 M sparse parameters (24.6%); the bank holds 75,497,472.
-- **Bytes of the sparse codes and scales** (2-bit form):
-  - codes 18.87 + 6.16 = 25.04 MB, against the bank arm's 25.17 MB;
-  - scales 3,342,336 + ~770,176 = ~4.11 M, against 4,456,448.
-  - The module's 524 thousand full-precision projection weights (~1 MB at fp16) are outside this count; the CONFIG
+- **The share:** the table holds 24,638,080 of the 100.1 M sparse parameters (24.60%; the rows are primes near
+  24,068); the bank holds 75,497,472.
+- **Bytes of the sparse codes and scales** (2-bit form, `sc6_engram.bytes_mixed`, printed by the CONFIG):
+  - codes 18.87 + 6.16 = 25.03 MB, against the bank arm's 25.17 MB;
+  - scales 3,342,336 + 769,940 = 4,112,276, against 4,456,448.
+  - The module's 524,288 full-precision projection weights (1.05 MB at fp16) are outside this count; the CONFIG
     prints them.
-- **The form of the table:** 2 bits under the launch condition. If the user launches it after an INERT 2-bit table,
-  the form is FP8: its comparator is the FP8 table of F6_ENGRAM, with the scope "equal parameters, not equal bytes".
+- **The form of the table:** 2 bits (the launch condition held: the 2-bit table is not INERT).
 - **Everything else as in the arms of F6_ENGRAM:** the data and their order, lr 3e-3, seed 0, the f6 recipe, the
   fused scan, the init generators.
 - **Its own pilot** of the table multiplier (rule 2, 1 and 5): each row is shared by ~4 times the n-grams, beside a
@@ -64,10 +65,12 @@ The mix reads the most per token. Budget: ~30 h of GPU and ~1 h of CPU, so it go
 
 ## 3. Chain and costs
 
+Chain `sc6_mixed_chain.py` (steps 0 and 2-8); step 1 runs after it.
+
 | Step | What | Hours |
 |---|---|---|
 | 0 | selftests: router, total, bytes, the forward with the table at zero, the planted controls of the module | 0.2 |
-| 1 | CPU reading of the table on the 3600X (bench, no GPU): 32 random 2-bit rows per token, the table at 24.6% and at 100% of D384 e16k, 1 and 6 threads, with and without prefetch from the token ids, beside the bank's share of the token time | ~1 (CPU) |
+| 1 | CPU reading of the table on the 3600X (bench, no GPU, after the chain on an idle machine): 32 random 2-bit rows per token, the table at 24.6% and at 100% of D384 e16k, 1 and 6 threads, with and without prefetch from the token ids, beside the bank's share of the token time | ~1 (CPU) |
 | 2 | stages 1 and 2 of the D-R readings for the 2-bit table, as for the FP8 one | ~1.5 |
 | 3 | the bankless arm: dry and text run | ~3.1 |
 | 4 | pilot of the multiplier on the mix, 1 and 5, 1,000 steps each | ~1.1 |
@@ -79,9 +82,18 @@ The mix reads the most per token. Budget: ~30 h of GPU and ~1 h of CPU, so it go
 - **Total ~30 h of GPU.** Stages 1 and 2 of the mix take the bank's hours (8.1 and 8.2 h with the block lever at
   ~5.3 s per step), scaled to the fused scan's ~2.1 s.
 - **If lever 1 of the [profile](F6_PROFILE_RESULT.md) is used:** it is used only after its bitwise one-step parity on
-  the bank checkpoint, and the CONFIG prints the path.
+  the bank checkpoint, and the CONFIG prints the path. This chain does not use it.
+- **Before the launch (2026-12-27, outside the results):**
+  - selftests: `sc4_model` 48/48 (the router at E = 1,536 at k = 128 and 16), `sc6_engram` 26/26, `sc6_verdict`
+    54/54, `sc6_cores` 14/14;
+  - with the table at zero, the mix's logits and aux equal those of the E = 1,536 bank model bitwise;
+  - dry of the mix: 2.07 s per step, 0.909 of the rows moved, aux 0.174 at init, 3.4 GB of GPU, exact checkpoint
+    round trip. Dry of the bankless arm: 0.38 s per step;
+  - the dries of the four stages and the parity on the mix pass from checkpoints built for the test (stage 1 of the
+    2-bit table from its own run);
+  - `--engram` and `--engram-bytes` give the verdicts already written.
 
-## 4. Rules (`sc6_verdict --mixed`, to be written)
+## 4. Rules (`sc6_verdict --mixed`, file `f6m_verdict.json`)
 
 Every label carries the scope "D256, code, at 24.6%".
 
@@ -90,12 +102,16 @@ Every label carries the scope "D256, code, at 24.6%".
   - BPB(mixed) ≤ BPB(table) − δ, with δ = 0.010;
   - BPB(mixed) ≤ BPB(bank) − δ − the effect of the module (§2), when that effect is positive.
   - TIE otherwise; a mix above the bank by δ goes to the consistency row of §6.
-- **Memory:** a K book counts only where each of the three arms is between 0.05 and 0.95. Today none qualifies (K2048 of the FP8 table is 1.000, K16384 of the bank is 0.006).
+- **Memory:** a K book counts only where each of the three arms is between 0.05 and 0.95. Today none qualifies
+  (K2048 of the 2-bit table is 0.996, K16384 of the bank is 0.0063).
   - On such a book, the mix against each of the two by the K rule (0.05 and 4 SE).
-- **BETTER THAN BOTH:** MIXED on text, or a TIE on text with the mix ahead of both on every K book that counts (at
-  least one); and no book that counts goes against the mix.
+- **BETTER THAN BOTH:** MIXED on text against both, or no text comparison against the mix and the mix ahead of both
+  on every K book that counts (at least one); and no book that counts goes against the mix.
+- **BETTER THAN THE TABLE ONLY:** not BETTER THAN BOTH; MIXED on text against the table, or a TIE against it and
+  ahead of it on every K book that counts (at least one), and no book that counts goes against the mix in that
+  comparison.
 - **Table inert in the mix:** with the table output at zero, the mix loses less than 0.006 BPB and no book that
-  counts falls by the K rule.
+  counts falls by the K rule (the trainer reads K with the table off, `k_table_off`).
 - **Parity (rule 1c)** on the mixed checkpoint; without it, NOT DECIDED.
 - **Readings, not gates:**
   - top-1, K256, the explicit probe of phase 4;
@@ -137,7 +153,8 @@ Every label carries the scope "D256, code, at 24.6%".
 | Outcome | Action |
 |---|---|
 | **BETTER THAN BOTH (at 24.6%)** | proposal: phase 6 with the mix at this share, with the equal-hours reading and the CPU reading beside it |
-| **EQUAL TO THE TABLE OR WORSE** (not better than both, table not inert) | proposal: phase 6 with the table, with the same readings |
+| **BETTER THAN THE TABLE ONLY** | the choice goes back to the user, with the readings: the registered actions cover only the mix better than both and the mix equal to the table |
+| **EQUAL TO THE TABLE OR WORSE** (none of the above, table not inert) | proposal: phase 6 with the table, with the same readings |
 | **Mix worse than the bank** (BPB(mixed) ≥ BPB(bank) + δ) | consistency check first: aux, router, gate and pilot are inspected for a defect before any reading |
 | **TABLE INERT IN THE MIX** | NOT DECIDED: the mix was not tested |
 | **NOT DECIDED** (parity) or **VOID** (a stop for expert usage, a non-finite loss, a crash without resume) | the cause is fixed and the step repeated; no reading |

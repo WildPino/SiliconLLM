@@ -24,6 +24,9 @@
 #   - the equal-bytes cell (F6_ENGRAM_EM1.md): the same table trained with quant = "ternary", the bank's quantizer
 #     (sc2_model.w_q: absmean scale per row, straight-through gradient), here per row of DH = 32 values. Codes at 2 bits
 #     per value and one scale per row: fewer code bits and fewer scales than the e2k bank (bytes_equal, selftest)
+#   - the mixed cell (F6_MIXED_PROTOCOL.md): the same 2-bit modules with MIX_ROWS rows per head beside a bank of 1,536
+#     experts per layer; attach keeps the bank's load term in the forward (aux), so the mix trains its router as the
+#     bank arm does (selftest: with the table output at zero, logits and aux equal those of the bank model)
 import math, os, sys, unicodedata
 
 import numpy as np
@@ -38,6 +41,9 @@ DH = 32                       # per head: 2 orders x 8 heads x 32 = 512 per toke
 LAYERS = (1, 4)
 ROWS = 91_948                 # per head (the primes nearest to it, half below and half above): the two modules hold the e2k bank's
                               # parameters (rows_for_budget; selftest: total within 0.1% of the e2k model's 105,600,480)
+E_MIX = 1536                  # F6_MIXED: the mix's experts per layer (sc6_cores.E_CORE)
+MIX_ROWS = 24_068             # per head: the two modules fill the 25,174,144 parameters that 2,048 -> 1,536 experts free
+                              # (rows_for_budget; selftest: the mix's total within 0.1% of the e2k model's)
 TABLE_LR_MULT = 5.0
 STORAGE = {"fp8": "FP8 e4m3, scale per row, STE", "ternary": "ternary (absmean per row of 32 values), 2 bits stored per value, STE"}
 HASH_SEED = 20260112
@@ -162,8 +168,9 @@ class EngramModule(nn.Module):
 
 
 def attach(m, exp_bytes, V, rows):
-    """Engram modules on the blocks LAYERS of a sc2_model.Student built with M=0 (DenseMLP in every block); replaces the
-    forward with one that adds Y to the residual before each of those blocks and returns aux = 0."""
+    """Engram modules on the blocks LAYERS of a sc2_model.Student; replaces the forward with one that adds Y to the
+    residual before each of those blocks. aux: the sum of the blocks' load terms (the mix's banks), as Student.forward;
+    0 when no block has one (DenseMLP)."""
     import torch.utils.checkpoint as ckpt
     canon, Vc = canonical_map(exp_bytes, V)
     D = m.emb.weight.shape[1]
@@ -176,7 +183,8 @@ def attach(m, exp_bytes, V, rows):
             if str(i) in m.engram:
                 x = x + m.engram[str(i)](x, idx)
             x = ckpt.checkpoint(b, x, use_reentrant=False) if (m.training and m.use_ckpt) else b(x)
-        return m.head(m.norm_f(x)), x.new_zeros((), dtype=torch.float32)
+        auxs = [b.mlp.aux for b in m.blocks if getattr(b.mlp, "aux", None) is not None]
+        return m.head(m.norm_f(x)), (sum(auxs) if auxs else x.new_zeros((), dtype=torch.float32))
     m.forward = forward
     return m
 
@@ -221,6 +229,32 @@ def bytes_equal(m_table, m_bank):
         bv += 3 * E * h * D; bs += 2 * E * h + E * D
     return dict(table_code_bytes=tv * 2 / 8, table_scales=ts, bank_code_bytes=bv * 2 / 8, bank_scales=bs,
                 ok=(tv <= bv and ts <= bs))
+
+
+def bank_codes(m):
+    """Code values and w_q scales of a model's banks (0, 0 without banks)."""
+    bv = bs = 0
+    for b in m.blocks:
+        if hasattr(b.mlp, "E"):
+            E, h, D = b.mlp.E, b.mlp.h, b.mlp.D
+            bv += 3 * E * h * D; bs += 2 * E * h + E * D
+    return bv, bs
+
+
+E2K_BANK = (2048, 8, 256, 8)  # the e2k bank arm: experts per layer, expert hidden, D, layers
+
+
+def bytes_mixed(m_mix, ref=E2K_BANK):
+    """F6_MIXED: the mix's sparse codes and scales (its 2-bit tables plus its bank) against the e2k bank's (ref). The
+    projections (wk, wv: full precision) are outside this count and printed apart."""
+    tv = sum(p.numel() for n, p in m_mix.named_parameters() if n.endswith(".table"))
+    ts = sum(p.shape[0] for n, p in m_mix.named_parameters() if n.endswith(".table"))
+    mv, ms = bank_codes(m_mix)
+    E, h, D, L = ref; bv, bs = 3 * E * h * D * L, (2 * E * h + E * D) * L
+    proj = sum(p.numel() for n, p in m_mix.named_parameters() if n.startswith("engram.") and (".wk." in n or ".wv." in n))
+    return dict(mix_code_bytes=(tv + mv) * 2 / 8, mix_scales=ts + ms, table_code_bytes=tv * 2 / 8, mix_bank_code_bytes=mv * 2 / 8,
+                bank_code_bytes=bv * 2 / 8, bank_scales=bs, share=tv / (tv + mv), projections=proj, projections_fp16_bytes=proj * 2,
+                ok=(tv + mv <= bv and ts + ms <= bs))
 
 
 def selftest():
@@ -283,6 +317,38 @@ def selftest():
           f"codes {be['table_code_bytes'] / 1e6:.2f} against {be['bank_code_bytes'] / 1e6:.2f} MB, scales {be['table_scales']:,} against {be['bank_scales']:,}")
     # planted positive: a stream whose next token is a fixed function of the two before it; embedding + one module +
     # head learns it, embedding + head alone (a bigram) cannot
+    # F6_MIXED: the mix's total, its share and bytes, and its forward with the table off = the bank model's
+    torch.manual_seed(0); mm = M4.build(2048, E_MIX, None, 0); nb = sum(p.numel() for p in mm.parameters())
+    check("mixed: rows_for_budget of the parameters that 2,048 -> 1,536 experts free gives MIX_ROWS", rows_for_budget(ne - nb, 256) == MIX_ROWS,
+          f"{rows_for_budget(ne - nb, 256):,} rows, budget {ne - nb:,}")
+    attach(mm, [bytes([t % 256]) for t in range(2048)], 2048, MIX_ROWS); set_quant(mm, "ternary")
+    nm = sum(p.numel() for p in mm.parameters())
+    check("mixed: total within 0.1% of the e2k model's", abs(nm / ne - 1) < 1e-3, f"{nm:,} against {ne:,}")
+    bm = bytes_mixed(mm)
+    check("mixed: the e2k reference of bytes_mixed is the e2k model's banks", bank_codes(me) == (3 * 2048 * 8 * 256 * 8, (2 * 2048 * 8 + 2048 * 256) * 8))
+    check("mixed: table share of the sparse parameters in 20-25%", 0.20 <= bm["share"] <= 0.25, f"{bm['share']:.4f}")
+    check("mixed: sparse codes and scales at most the e2k bank's (2-bit form)", bm["ok"],
+          f"codes {bm['mix_code_bytes'] / 1e6:.2f} against {bm['bank_code_bytes'] / 1e6:.2f} MB, scales {bm['mix_scales']:,} against "
+          f"{bm['bank_scales']:,}; projections {bm['projections']:,} ({bm['projections_fp16_bytes'] / 1e6:.2f} MB at fp16, apart)")
+    if torch.cuda.is_available():
+        dv = torch.device("cuda")
+        torch.manual_seed(0); mb_ = M4.build(2048, E_MIX, None, 0).to(dv)
+        torch.manual_seed(0); mx_ = M4.build(2048, E_MIX, None, 0)
+        attach(mx_, [bytes([t % 256]) for t in range(2048)], 2048, MIX_ROWS); mx_ = mx_.to(dv); set_quant(mx_, "ternary")
+        for e_ in mx_.engram.values(): e_.off = True
+        idx = torch.randint(0, 2048, (2, 64), device=dv)
+        with torch.no_grad():
+            l0, a0 = mb_(idx); l1, a1 = mx_(idx)
+        check("mixed, table output at zero: logits and aux equal the E = 1,536 bank model's (bitwise)",
+              bool(torch.equal(l0, l1)) and bool(torch.equal(a0, a1)) and float(a1) > 0, f"aux {float(a1):.5f}")
+        for e_ in mx_.engram.values(): e_.off = False
+        mx_.train(); lg_, ax_ = mx_(idx); (lg_.float().logsumexp(-1).mean() + ax_).backward()
+        gr = mx_.blocks[0].mlp.router.K1.grad; gt = mx_.engram["1"].table.grad
+        check("mixed, table on: aux > 0 and gradients reach the router keys and the table",
+              float(ax_) > 0 and gr is not None and float(gr.abs().sum()) > 0 and gt is not None and float(gt.abs().sum()) > 0)
+        del mb_, mx_; torch.cuda.empty_cache()
+    else:
+        check("mixed: the forward checks need CUDA", False)
     print("  planted control (CPU, ~1 min) ...", flush=True)
     ok_on, acc_on = planted(True); ok_off, acc_off = planted(False)
     check("planted: with the module the trigram rule is learned (> 0.9), without it not (< 0.3)", acc_on > 0.9 and acc_off < 0.3,
@@ -337,7 +403,7 @@ def parity(core, ckpt, data_dir, out):
     dev = torch.device("cuda")
     torch.backends.cuda.matmul.allow_tf32 = False; torch.backends.cudnn.allow_tf32 = False
     data = S4.Data4(data_dir, 0)
-    m, opt, hws = S4.build_arm(dict(S4.ARMS["e2k"], mb=16), data.V, 0, dev)
+    m, opt, hws = S4.build_arm(C6.arm_for(core, S4.ARMS["e2k"]) if core in C6.ALL_CORES else dict(S4.ARMS["e2k"], mb=16), data.V, 0, dev)
     opt, _ = C6.apply_core(m, hws, core, 0, dev, 3e-3, bpe=data.d.bpe, table_mult=1.0 if core in C6.TABLE_CORES else None)
     ck = torch.load(ckpt, map_location="cpu", weights_only=False, mmap=True)
     m.load_state_dict({k: v.to(dev) for k, v in ck["model"].items()})

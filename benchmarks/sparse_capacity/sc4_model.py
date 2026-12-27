@@ -28,8 +28,14 @@ CHUNK_ELEMS = 1 << 26        # padded elements per batched matmul (x4 bytes): bo
 torch.backends.cuda.matmul.allow_bf16_reduced_precision_reduction = False    # the exact integer sums need fp32 reductions
 
 
+PK_SHAPES = {1536: (48, 32)}  # F6_MIXED_PROTOCOL: the mix's bank, 1,536 experts per layer (n1 not a power of two)
+
+
 def pk_shape(E):
-    """n1 x n2 = E, n1 >= n2, both powers of two."""
+    """n1 x n2 = E, n1 >= n2: both powers of two, or a registered shape (PK_SHAPES). The top-k over E stays exact for
+    any n1 x n2 (PKM section 3.1: the top k of s1_i + s2_j lies among the top-k1 x top-k2 candidates)."""
+    if E in PK_SHAPES:
+        return PK_SHAPES[E]
     b = int(math.log2(E)); assert 1 << b == E
     return 1 << ((b + 1) // 2), 1 << (b // 2)
 
@@ -312,21 +318,24 @@ def selftest(dev):
     torch.backends.cuda.matmul.allow_tf32 = False
     torch.backends.cuda.matmul.allow_bf16_reduced_precision_reduction = False
     # 1. router: exact top-k against the brute force over all E; gating and load loss against phase 2's formulas
-    for E in (128, 2048, 32768):
+    # E = 1,536 (48 x 32, F6_MIXED): at k = 128 the candidates (48 x 32) are all the experts, so the test is also run at
+    # k = 16, where the candidates (16 x 16) are a sixth of them
+    for E, kk in ((128, 128), (2048, 128), (32768, 128), (1536, 128), (1536, 16)):
         r = PKRouter(256, E).to(dev); xf = torch.randn(512, 256, device=dev)
-        topi, topw, (p1, p2) = r(xf, 128)
+        topi, topw, (p1, p2) = r(xf, kk)
         with torch.no_grad():
             q = r.q(xf); s1 = q[:, :64] @ r.K1.T + r.b1; s2 = q[:, 64:] @ r.K2.T + r.b2
             full = (s1[:, :, None] + s2[:, None, :]).reshape(512, -1)
-            ref = full.topk(128, dim=-1).indices
+            ref = full.topk(kk, dim=-1).indices
         same = float((torch.sort(topi, 1).values != torch.sort(ref, 1).values).any(1).float().mean())
-        check(f"E={E}: product-key top-k equals the brute-force top-k (fraction of tokens differing)", same, 0)
+        check(f"E={E} ({r.n1} x {r.n2}), k={kk}: product-key top-k equals the brute-force top-k (fraction of tokens differing)", same, 0)
+        check(f"E={E}, k={kk}: expert ids inside 0..E-1 (count outside)", float(((topi < 0) | (topi >= E)).sum()), 0)
         probs = torch.softmax(full, -1)
-        tv = probs.gather(1, topi); w2 = tv / tv.sum(-1, keepdim=True) * 128
-        check(f"E={E}: weights = phase 2's renormalized top-k of the full softmax (max rel)", float(((topw - w2).abs() / w2).max()), 1e-4)
-        load, cnt = r.load(topi, p1, p2, 128)
-        ref_load = E * ((cnt / (512 * 128)) * probs.mean(0)).sum()
-        check(f"E={E}: load loss = phase 2's on the full softmax (rel)", float((load - ref_load).abs() / ref_load), 1e-5)
+        tv = probs.gather(1, topi); w2 = tv / tv.sum(-1, keepdim=True) * kk
+        check(f"E={E}, k={kk}: weights = phase 2's renormalized top-k of the full softmax (max rel)", float(((topw - w2).abs() / w2).max()), 1e-4)
+        load, cnt = r.load(topi, p1, p2, kk)
+        ref_load = E * ((cnt / (512 * kk)) * probs.mean(0)).sum()
+        check(f"E={E}, k={kk}: load loss = phase 2's on the full softmax (rel)", float((load - ref_load).abs() / ref_load), 1e-5)
         if E == 2048:
             r.zero_grad(); x1 = xf.clone().requires_grad_(True)
             ti, tw, (q1_, q2_) = r(x1, 128); (tw.pow(2).sum() + r.load(ti, q1_, q2_, 128)[0]).backward()

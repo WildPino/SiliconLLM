@@ -40,8 +40,18 @@ CORES = ("hybrid", "attn", "m2h")
 #                  (projections, gate, conv): the no-memory control (reviewer, objection 3)
 #   hybrid_engram2 the equal-bytes cell (F6_ENGRAM_EM1.md): hybrid_engram with the tables trained in ternary (2 bits per
 #                  value, absmean scale per row, straight-through: the bank's quantizer)
-MEM_CORES = ("hybrid_fused", "hybrid_engram", "hybrid_empty", "hybrid_engram2")
-TABLE_CORES = ("hybrid_engram", "hybrid_empty", "hybrid_engram2")
+# F6_MIXED_PROTOCOL.md (core, bank and table together):
+#   hybrid_mixed   the bank with 1,536 experts per layer (n1 x n2 = 48 x 32, k = 128) plus the two modules of hybrid_engram2
+#                  (2-bit tables) with sc6_engram.MIX_ROWS rows per head: the e2k model's total within 0.1%, the table at
+#                  24.6% of the sparse parameters; the forward keeps the bank's load term (sc6_engram.attach)
+#   hybrid_dense   the bankless arm: hybrid_engram's dense ternary MLP (the same generator) and no module: the effect of the
+#                  module's active parameters without memory is BPB(hybrid_dense) - BPB(hybrid_empty)
+MEM_CORES = ("hybrid_fused", "hybrid_engram", "hybrid_empty", "hybrid_engram2", "hybrid_mixed", "hybrid_dense")
+TABLE_CORES = ("hybrid_engram", "hybrid_empty", "hybrid_engram2", "hybrid_mixed")       # with Engram tables (--table-mult)
+NOBANK_CORES = ("hybrid_engram", "hybrid_empty", "hybrid_engram2", "hybrid_dense")      # dense MLP: no router, no usage
+STAGE_CORES = ("hybrid_engram", "hybrid_engram2", "hybrid_mixed")                       # the table cores with D-R stages
+E_CORE = {"hybrid_mixed": 1536}                                                           # experts per layer (default e2k)
+E2K_TOTAL = 105_600_480       # the e2k bank arm's parameters (F6_CORES): the mix refuses a total more than 0.1% away
 ALL_CORES = CORES + MEM_CORES
 CHECK_STEPS = 4000
 ATTN_INNER = lambda D: 13 * D // 8
@@ -211,19 +221,37 @@ def swap_core(m, core, seed=0):
     return [kind(b.mix) for b in m.blocks]
 
 
-MB_CORE = {"hybrid": 16, "attn": 16, "m2h": 16, "hybrid_fused": 16, "hybrid_engram": 16, "hybrid_empty": 16, "hybrid_engram2": 16}   # micro-batch of the D256 e2k step (16 x 512, no accumulation): the
+MB_CORE = {"hybrid": 16, "attn": 16, "m2h": 16, "hybrid_fused": 16, "hybrid_engram": 16, "hybrid_empty": 16, "hybrid_engram2": 16,
+           "hybrid_mixed": 16, "hybrid_dense": 16}   # micro-batch of the D256 e2k step (16 x 512, no accumulation): the
                                                  # hybrid fits at 16 with the lever (time cell: 3.6 GB, 4.94 s)
 CKPT_ROOT = "E:/SiliconLLM_Artifacts/sparse_capacity/f6c"
 REGISTERED = True             # F6_CORES_PROTOCOL registered (the phase-6 runs of the three cores)
 REGISTERED_ENGRAM = True     # F6_ENGRAM_PROTOCOL: set to True only in the commit that registers it
 REGISTERED_BYTES = True      # F6_ENGRAM_EM1 (the equal-bytes cell): set to True only in the commit that registers it
+REGISTERED_MIXED = True      # F6_MIXED_PROTOCOL: set to True only in the commit that registers it
 
 
 def registered(core):
-    """The registration flag of a phase-6 core's protocol."""
+    """The registration flag of a phase-6 core's protocol (the text runs and the pilots)."""
+    if core in ("hybrid_mixed", "hybrid_dense"):
+        return REGISTERED_MIXED
     if core == "hybrid_engram2":
         return REGISTERED_BYTES
     return REGISTERED_ENGRAM if core in MEM_CORES else REGISTERED
+
+
+def stage_registered(core, f6c_flag):
+    """The registration flag of the D-R stages (sc_aff_calib2, sc_dr3_named) from a core's text run: the three cores
+    under F6_CORES (f6c_flag, the stage script's own), hybrid_engram under F6_ENGRAM, hybrid_engram2 and hybrid_mixed
+    under F6_MIXED (EM1 ran no stages)."""
+    if core in ("hybrid_engram2", "hybrid_mixed"):
+        return REGISTERED_MIXED
+    return REGISTERED_ENGRAM if core in MEM_CORES else f6c_flag
+
+
+def arm_for(core, base):
+    """The e2k arm dict of a phase-6 core: its micro-batch and its experts per layer."""
+    return dict(base, mb=MB_CORE[core], E=E_CORE.get(core, base["E"]))
 
 
 def no_decay(name):
@@ -267,10 +295,15 @@ def apply_core(m, hws, core, seed, dev, lr, bpe=None, table_mult=None):
             assert not hws, "the memory arms keep everything on the GPU"
             D = m.blocks[0].norm.w.numel(); V = m.head.weight.shape[0]
             torch.manual_seed(30_000 + seed)
-            for b in m.blocks:
-                b.mlp = SM.DenseMLP(D, SM.ACTIVE)
-            EG.attach(m, bpe.exp_bytes, V, 1 if core == "hybrid_empty" else EG.ROWS)
-            EG.set_quant(m, "ternary" if core == "hybrid_engram2" else "fp8")
+            if core in NOBANK_CORES:
+                for b in m.blocks:
+                    b.mlp = SM.DenseMLP(D, SM.ACTIVE)
+            else:                                                            # hybrid_mixed: the E_CORE bank of build_arm
+                assert all(b.mlp.E == E_CORE[core] for b in m.blocks), [b.mlp.E for b in m.blocks]
+            if core in TABLE_CORES:
+                rows = {"hybrid_empty": 1, "hybrid_mixed": EG.MIX_ROWS}.get(core, EG.ROWS)
+                EG.attach(m, bpe.exp_bytes, V, rows)
+                EG.set_quant(m, "ternary" if core in ("hybrid_engram2", "hybrid_mixed") else "fp8")
     m.to(dev)
     opt = make_opt(m, lr, table_mult)
     m.updater = H4.Updater(hws); m._opt = opt
