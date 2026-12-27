@@ -24,6 +24,10 @@ A model with a small core and a bank of micro-experts in RAM, trained on this PC
 | **c** | Reasoning does not fall below a model without a bank with the same active parameters and tokens | The suite: HellaSwag, ARC-E, ARC-C, PIQA, WinoGrande, LAMBADA, SciQ, OBQA. Reading alongside: the same bankless arm at equal hours | Non-inferiority: mean(bank) − mean(no bank) ≥ −margin, with the margin calibrated on the spread between two seeds. A task counts only if the model without a bank is above chance by 4 SE: a task at chance would pass by itself |
 | **d** | The bank does better than an Engram-style table at equal parameters | [F6_ENGRAM](F6_ENGRAM_PROTOCOL.md) at D256, code, V = 2,048 | The rules of F6_ENGRAM, with its outcome-action table (§6): SHOWN, (d) with that scope and no table arm in phase 6; TIE or AGAINST, first the equal-bytes cell; NOT DECIDED, a table arm in phase 6 |
 
+- **Outcome of (d), 2026-12-27: AGAINST** at D256, code, V = 2,048, at equal parameters ([F6_ENGRAM_RESULT](F6_ENGRAM_RESULT.md))
+  and at equal bytes ([F6_ENGRAM_EM1_RESULT](F6_ENGRAM_EM1_RESULT.md)): the table ties the bank on text and holds more
+  in the K phone books. The mixed cell ([F6_MIXED_PROTOCOL](F6_MIXED_PROTOCOL.md)) runs next; its outcomes are
+  proposals to revise this page.
 - **MMLU and GSM8K** are readings: at these sizes they are at chance.
 - **Next to each task:** the BPB and the top-1 on our held-out text, the chance level and a trivial control. For
   multiple choice, the answer with the highest likelihood without the question; for the questions, the most common
