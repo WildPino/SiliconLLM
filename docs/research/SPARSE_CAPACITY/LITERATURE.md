@@ -258,3 +258,20 @@ has done it". The parts read only from the excerpt and the works outside arXiv m
     the full table at 2 bits, before a table with fewer rows in FP8. The ternary reading of §4.7 is already close to
     that form.
 - **Many Sites, Rich Gates,** §6 (excerpt, not verified): the tables are kept in FP8, as in F6_ENGRAM.
+
+## Additions of 2026-12-29: kernels for sparse expert banks (F6_BANK_KERNEL)
+
+Read on the arXiv HTML text, for [F6_BANK_KERNEL](F6_BANK_KERNEL.md) §1.
+
+- **ScatterMoE** (Tan et al., arXiv 2403.08245):
+  - it sorts the indices instead of padding the data, and fuses the grouped GEMM with scattered reads and writes
+    (`scatter2scatter`);
+  - the sum over the k experts of a token is a separate bmm (Algorithm 1);
+  - weight gradients: grouping, then `groupXTY` ("scatterXTY ... slower", footnote 5);
+  - 38.1% faster than Megablocks and 66.2% of its memory, on a 1.5 B model and A100s. Precision not stated.
+- **Memory Layers at Scale** (Berges et al., arXiv 2412.09764, §3.1.4):
+  - custom EmbeddingBag: 3 TB/s forward on an H100, against less than 400 GB/s for PyTorch's;
+  - backward with atomics up to 5 times PyTorch;
+  - "lock" and "reverse_indices" are faster above dimension 128 if balanced; 6 times end to end.
+- **PEER** (He, arXiv 2407.04153): gathers and einsum only; "an efficient implementation may require specialized
+  hardware kernels".
