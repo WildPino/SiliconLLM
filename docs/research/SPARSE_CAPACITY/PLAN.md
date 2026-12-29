@@ -198,13 +198,20 @@ The protocol replaces the arms and the baseline below (baseline m1 instead of th
 - **Finish line approved on 2026-12-23 ([`F6_ARRIVO.md`](F6_ARRIVO.md)),** budget of 4 weeks. Before the
   protocol:
   - the profile of the bank step at D384 (e2k, e16k), on an idle PC, with the lever measured if there is a strong one:
-    done ([`F6_PROFILE_RESULT.md`](F6_PROFILE_RESULT.md)), lever 1 (the bank out of the recompute) to be measured;
+    done ([`F6_PROFILE_RESULT.md`](F6_PROFILE_RESULT.md)). The bank kernel comes before the protocol: lever 1 (the
+    bank out of the recompute), then lever 2 (the down and the backward of the gate-up without the pairs x D
+    buffer), in bf16 with fp32 accumulation. Its step is given as a fraction of the step of the bankless model at the
+    same active parameters (0.76 s at D384). The Linux sessions of [`F6_LINUX.md`](F6_LINUX.md) come after it;
   - the equal-bytes cell of F6_ENGRAM, AGAINST at equal parameters ([`F6_ENGRAM_RESULT.md`](F6_ENGRAM_RESULT.md) §5):
     AGAINST AT EQUAL BYTES ([`F6_ENGRAM_EM1_RESULT.md`](F6_ENGRAM_EM1_RESULT.md)); then the mixed cell
     ([`F6_MIXED_PROTOCOL.md`](F6_MIXED_PROTOCOL.md)), registered on 2026-12-27: BETTER THAN THE TABLE ONLY
-    ([`F6_MIXED_RESULT.md`](F6_MIXED_RESULT.md)), the choice for phase 6 goes back to the user;
+    ([`F6_MIXED_RESULT.md`](F6_MIXED_RESULT.md)). **Decision of 2026-12-29: phase 6 with the bank alone.** Seed 1 of
+    stage 2 for the table and the mix: [`F6_MIXED_EM1.md`](F6_MIXED_EM1.md). The CPU reading of the table is not
+    run;
   - the Pythia check at the tokens of the size, from which the protocol chooses the size;
   - the bankless arm continues up to the hours of the small bank: it is a reading, with no threshold.
+  - in phase 6, EX and the seen-output share in both bank arms, a reading and not a gate. Before the run the
+    protocol writes the prediction: the large bank, which recalls more, may induce less than the small one.
 
 ## 6. Rules against drift
 
@@ -286,3 +293,5 @@ This plan starts from an initial charter. What it removes from it, and why:
 | 2026-12-27 | Equal-bytes cell ([F6_ENGRAM_EM1_RESULT](F6_ENGRAM_EM1_RESULT.md)): AGAINST AT EQUAL BYTES, text TIE (+0.0075 BPB), memory TABLE (K2048 0.996 against 0.923). (d) written as against in F6_ARRIVO. |
 | 2026-12-27 | Mixed cell registered and launched ([F6_MIXED_PROTOCOL](F6_MIXED_PROTOCOL.md)): chain sc6_mixed_chain.py, ~30 h of GPU; the CPU reading of the table read after it, on an idle PC. Then lever 1 of the profile. |
 | 2026-12-29 | Mixed cell ([F6_MIXED_RESULT](F6_MIXED_RESULT.md)): BETTER THAN THE TABLE ONLY (text MIXED against the table, TIE against the bank, no K book counts). The choice goes back to the user; recommended: phase 6 with the bank alone. |
+| 2026-12-29 | Decision: phase 6 with the bank alone. Before its protocol, the bank kernel (lever 1, then lever 2, bf16 with fp32 accumulation) and Pythia; the Linux sessions after the kernel. Seed 1 of stage 2 for the table and the mix registered ([F6_MIXED_EM1](F6_MIXED_EM1.md)). |
+| 2026-12-29 | F6_MIXED_RESULT corrected: the table's 0.18 is the recall among use lines (a reading); among definitions, as in training (the label), the three arms are at 0.97-1.00. |

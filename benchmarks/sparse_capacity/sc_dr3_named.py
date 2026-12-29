@@ -39,6 +39,7 @@ CAP_H = {"hybrid": 14.0, "attn": 8.0, "m2h": 8.0, "hybrid_engram": 8.0, "hybrid_
 KINDS = ["aff"] * 2 + ["use"] + ["def"] + ["e4"] + ["replay"] * 3   # per group of 8 rows
 LR0 = 3e-4
 CURVE_EVERY, CURVE_FN, CURVE_AFF, CKPT_MIN = 1000, 64, 256, 60
+S1_CORES = ("hybrid", "hybrid_engram2", "hybrid_mixed")   # seed 1 of stage 2: F6_CORES_EM1, F6_MIXED_EM1
 SRCS = ("sc2_model.py", "sc2_train.py", "sc4_model.py", "sc4_host.py", "sc4_adamw.py", "sc4_train.py", "sc_proc.py",
         "sc_rt_train.py", "sc_aff.py", "sc_aff_calib2.py", "sc_dr2_books.py", "sc_dr3_def.py", "sc_dr3_named.py",
         "sc6_cores.py", "../phase55/phase55_ssm.py", "sc_attn_mech.py", "sc6_engram.py", "sc6_scan_triton.py")
@@ -221,7 +222,7 @@ def main():
     g = ap.add_mutually_exclusive_group(required=True)
     g.add_argument("--selftest", action="store_true"); g.add_argument("--dry", action="store_true"); g.add_argument("--run", action="store_true")
     ap.add_argument("--data-dir", required=True); ap.add_argument("--resume", action="store_true"); ap.add_argument("--dry-steps", type=int, default=20)
-    ap.add_argument("--core", choices=C6.CORES + C6.STAGE_CORES, required=False, default="hybrid"); ap.add_argument("--seed", type=int, choices=(0, 1), default=0)   # 1: F6_CORES_EM1 (the hybrid only)
+    ap.add_argument("--core", choices=C6.CORES + C6.STAGE_CORES, required=False, default="hybrid"); ap.add_argument("--seed", type=int, choices=(0, 1), default=0)   # 1: F6_CORES_EM1 (hybrid), F6_MIXED_EM1 (S1_CORES)
     a = ap.parse_args()
     if a.selftest:
         sys.exit(0 if selftest(a.data_dir) else 1)
@@ -232,8 +233,8 @@ def main():
     torch.backends.cuda.matmul.allow_bf16_reduced_precision_reduction = False
     S4.lr_at = lr_const
     src_path, src_tag = SRC[a.core]
-    if a.seed == 1 and a.core != "hybrid":
-        sys.exit("REFUSED: seed 1 is registered for the hybrid only (F6_CORES_EM1)")
+    if a.seed == 1 and a.core not in S1_CORES:
+        sys.exit(f"REFUSED: seed 1 is registered for {', '.join(S1_CORES)} only (F6_CORES_EM1, F6_MIXED_EM1)")
     tag = f"f6c_t2_{a.core}_s{a.seed}" + ("_dry" if a.dry else "")
     run_dir = os.path.join(ROOT, "results", "sparse_capacity", tag); os.makedirs(run_dir, exist_ok=True); os.makedirs(CKPT_DIR, exist_ok=True)
     ckpt_path = os.path.join(CKPT_DIR, tag + ".pt")

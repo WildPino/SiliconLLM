@@ -44,7 +44,8 @@ choice goes back to the user.
 |---|---|---|---|
 | EX: apply a function known only from examples, on held-out digits | 0.161 | 0.073 | **0.002** |
 | DEMO: apply a function given by a definition and examples | 0.189 | 0.083 | 0.001 |
-| Recall of the definition by name, DEMO / UNDEMO | 0.934 / 0.957 | **0.184 / 0.164** | 0.922 / 0.938 |
+| Recall of the definition among definitions, as in training (the label), DEMO / UNDEMO | 1.000 / 0.992 | 0.996 / 0.988 | 0.973 / 0.977 |
+| Recall of the definition among use lines (a reading), DEMO / UNDEMO | 0.934 / 0.957 | **0.184 / 0.164** | 0.922 / 0.938 |
 | Explicit twin (the rule written in the call) | 0.999 | 0.989 | 0.998 |
 | Seen-output share, EX (about 0.5 by chance) | 0.232 | 0.287 | **0.633** |
 | BPB after stage 2 | 0.9595 | 0.9642 | 0.9444 |
@@ -76,10 +77,11 @@ choice goes back to the user.
 - **It says:**
   - at D256 and 24.6%, the mix is the best of the three on text: it clears the margin against the table and stays
     inside it against the bank;
-  - it keeps the bank's recall by name and loses the bank's application from examples, with the signature of a pair
-    memoriser;
-  - the table alone loses recall by name;
-  - the bank is the only arm that keeps the text, recall by name and application from examples.
+  - all three arms recall the definitions by name among definitions, as in training (0.97-1.00);
+  - the mix keeps the bank's recall among use lines and loses the bank's application from examples, with the signature
+    of a pair memoriser;
+  - the table alone induces less than the bank (EX 0.073 against 0.161, −4.6 SE) and recalls among use lines at 0.18;
+  - the bank is the only arm that keeps the text, the application from examples and the recall in both contexts.
 - **The predictions of §6:**
   - text TIE against the better arm: held;
   - no K book counts: held;
@@ -95,10 +97,16 @@ choice goes back to the user.
 - **The choice goes back to the user.** The registered actions cover only BETTER THAN BOTH and EQUAL TO THE TABLE.
 - **Recommendation: phase 6 with the bank alone, as the finish line is written.**
   - On text, the mix's lead over the bank is inside the margin, and the mix loses EX (0.002 against 0.161).
-  - The table alone loses recall by name (0.18 against 0.93).
+  - The table alone induces less (EX 0.073 against 0.161) and recalls among use lines at 0.18 against 0.93.
   - The bank keeps (a)-(c) and D-M as written, and the engine needs no table path.
 - **What it gives up:**
   - the table's 5 times shorter step (at equal hours the table leads by 0.17 in curve BPB);
   - the table's lead on the K books, which here do not count.
-- **What would refute it:** in the D-R stages at the phase 6 size, the bank's EX and recall falling to the table's
-  level. Then the bank would keep nothing over the table and would cost 5 times its step.
+- **Decision, 2026-12-29: phase 6 with the bank alone.** Seed 1 of stage 2 for the table and the mix:
+  [F6_MIXED_EM1](F6_MIXED_EM1.md).
+- **What would refute it:** in the D-R stages at the phase 6 size, the bank's EX and its recall among use lines
+  falling to the table's level. Then the bank would keep nothing over the table and would cost 5 times its step.
+
+**Correction, 2026-12-29.** The first version of this page (`ddf7258`) gave the recall among use lines as "the recall
+of the definition by name". The label of F6_CORES §4 is the recall among definitions, as in training: there the three
+arms are at 0.97-1.00. The table's 0.18 is the recall among use lines.

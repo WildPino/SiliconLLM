@@ -557,6 +557,45 @@ def mixed(res=None, quiet=False):
     return out("EQUAL TO THE TABLE OR WORSE (at 24.6%: proposal, phase 6 with the table, with the equal-hours and CPU readings)", **kw)
 
 
+S2_ARMS = (("bank", "hybrid"), ("table", "hybrid_engram2"), ("mix", "hybrid_mixed"))
+
+
+def stage2_seeds(res=None, quiet=False):
+    """F6_MIXED_EM1: the D-R stage 2 readings of the bank, the 2-bit table and the mix at seeds 0 and 1 (a reading, no
+    rule). res (tests): {(arm, seed): result dict}. Returns {arm: {seed: readings}} and writes f6m_stage2_seeds.json."""
+    say = (lambda *x: None) if quiet else print
+    out = {}
+    for nm, core in S2_ARMS:
+        for sd in (0, 1):
+            r = res.get((nm, sd)) if res is not None else load(os.path.join(RES, f"f6c_t2_{core}_s{sd}", "result.json"))
+            if r is None:
+                say(f"  {nm} s{sd}: not run"); continue
+            p, o = r["p"], r.get("oracle", {})
+            ex, de, un = p["ex"], p["demo"], p["undemo"]
+            rd = dict(ex=ex["apply"]["acc"], ex_se=ex["apply"]["se_fn"], ex_digits=ex["apply"].get("digit"),
+                      demo=de["apply"]["acc"], undemo=un["apply"]["acc"], explicit=ex["explicit"]["acc"],
+                      recall_d=(de["recall_d"]["acc"], un["recall_d"]["acc"]), recall_use=(de["recall"]["acc"], un["recall"]["acc"]),
+                      seen=(o.get("ex", {}).get("model_seen_output_share"), o.get("demo", {}).get("model_seen_output_share")),
+                      bpb=r["val"]["bpb"], top1=r["val"]["top1"], k2048=r.get("k", {}).get("2048"))
+            out.setdefault(nm, {})[sd] = rd
+            say(f"  {nm} s{sd}: EX {rd['ex']:.3f} (SE {rd['ex_se']:.3f}), DEMO {rd['demo']:.3f}, UNDEMO {rd['undemo']:.3f}, explicit twin {rd['explicit']:.3f};"
+                f" recall among definitions DEMO/UNDEMO {rd['recall_d'][0]:.3f}/{rd['recall_d'][1]:.3f}, among use lines {rd['recall_use'][0]:.3f}/{rd['recall_use'][1]:.3f};"
+                f" seen-output share EX/DEMO {rd['seen'][0]}/{rd['seen'][1]}; BPB {rd['bpb']:.4f}, top-1 {rd['top1']:.4f}, K2048 {rd['k2048']}")
+    for nm in out:
+        if 0 in out[nm] and 1 in out[nm]:
+            a, b = out[nm][0], out[nm][1]; se = (a["ex_se"] ** 2 + b["ex_se"] ** 2) ** 0.5
+            say(f"  {nm}: EX s1 - s0 {b['ex'] - a['ex']:+.3f} ({(b['ex'] - a['ex']) / max(se, 1e-9):+.1f} SE); mean of the two seeds {(a['ex'] + b['ex']) / 2:.3f}")
+    for x, y in (("mix", "bank"), ("mix", "table"), ("table", "bank")):
+        for sd in (0, 1):
+            if sd in out.get(x, {}) and sd in out.get(y, {}):
+                a, b = out[x][sd], out[y][sd]; se = (a["ex_se"] ** 2 + b["ex_se"] ** 2) ** 0.5
+                say(f"  EX {x} - {y}, s{sd}: {a['ex'] - b['ex']:+.3f} ({(a['ex'] - b['ex']) / max(se, 1e-9):+.1f} SE)")
+    if res is None:
+        json.dump({nm: {str(sd): v for sd, v in d.items()} for nm, d in out.items()}, open(os.path.join(RES, "f6m_stage2_seeds.json"), "w"), indent=1)
+    return out
+
+
+
 def selftest():
     res = []
     def check(name, c):
@@ -677,13 +716,21 @@ def selftest():
     check("mixed: inert by BPB but a counting book falls with the table off -> works",
           M(mr(0.9100, k2048=0.85, k16=0.30, off=0.9120, koff={"2048": 0.40, "16384": 0.30}), bank=BK2, table=TB2).startswith("BETTER THAN BOTH"))
     check("mixed pilot: the lower loss", engram_pilot({1.0: dict(mean_loss_last100=2.20), 5.0: dict(mean_loss_last100=2.25)}, True, core="hybrid_mixed") == 1.0)
+    def s2(ex, rec_use):
+        return dict(p=dict(ex=dict(apply=dict(acc=ex, se_fn=0.01, digit=[0.5] * 4), explicit=dict(acc=0.99)),
+                           demo=dict(apply=dict(acc=ex), recall=dict(acc=rec_use), recall_d=dict(acc=0.99)),
+                           undemo=dict(apply=dict(acc=0.0), recall=dict(acc=rec_use), recall_d=dict(acc=0.99))),
+                    oracle=dict(ex=dict(model_seen_output_share=0.3), demo=dict(model_seen_output_share=0.3)), val=dict(bpb=0.95, top1=0.64), k={"2048": 0.9})
+    o2 = stage2_seeds({("bank", 0): s2(0.16, 0.93), ("bank", 1): s2(0.16, 0.95), ("mix", 0): s2(0.002, 0.92)}, True)
+    check("stage2 seeds: arms and seeds read, a missing run left out", set(o2) == {"bank", "mix"} and set(o2["bank"]) == {0, 1}
+          and set(o2["mix"]) == {0} and o2["mix"][0]["ex"] == 0.002 and o2["bank"][1]["recall_use"] == (0.95, 0.95))
     print("SELFTEST (sc6_verdict)", "PASS" if all(res) else "FAIL", f"({sum(res)}/{len(res)})"); return all(res)
 
 
 def main():
     ap = argparse.ArgumentParser(); g = ap.add_mutually_exclusive_group(required=True)
     for f in ("pilot", "text", "dr", "induce_s1", "engram_check", "engram_pilot", "engram", "engram2_pilot", "engram_bytes", "mixed_pilot", "mixed",
-              "selftest"):
+              "stage2_seeds", "selftest"):
         g.add_argument("--" + f, *(["--" + f.replace("_", "-")] if "_" in f else []), action="store_true")   # both spellings
     a = ap.parse_args()
     if a.selftest:
@@ -706,6 +753,8 @@ def main():
         sys.exit(0 if engram(form="2bit") is not None else 3)
     if a.mixed_pilot:
         sys.exit(0 if engram_pilot(core="hybrid_mixed") is not None else 3)
+    if a.stage2_seeds:
+        sys.exit(0 if stage2_seeds() else 3)
     if a.mixed:
         v = mixed(); sys.exit(0 if v and not v.startswith("NOT DECIDED") else 3)
     dr()

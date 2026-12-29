@@ -27,7 +27,9 @@ A model with a small core and a bank of micro-experts in RAM, trained on this PC
 - **Outcome of (d), 2026-12-27: AGAINST** at D256, code, V = 2,048, at equal parameters ([F6_ENGRAM_RESULT](F6_ENGRAM_RESULT.md))
   and at equal bytes ([F6_ENGRAM_EM1_RESULT](F6_ENGRAM_EM1_RESULT.md)): the table ties the bank on text and holds more
   in the K phone books. The mixed cell gave BETTER THAN THE TABLE ONLY ([F6_MIXED_RESULT](F6_MIXED_RESULT.md)):
-  the choice of bank, table or mix for phase 6 goes back to the user.
+  **phase 6 with the bank alone** (decision of 2026-12-29).
+- **EX and the seen-output share** are read in both bank arms of phase 6. They are a reading, not a gate. Before
+  the run the protocol writes the prediction: the large bank, which recalls more, may induce less than the small one.
 - **MMLU and GSM8K** are readings: at these sizes they are at chance.
 - **Next to each task:** the BPB and the top-1 on our held-out text, the chance level and a trivial control. For
   multiple choice, the answer with the highest likelihood without the question; for the questions, the most common
