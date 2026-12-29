@@ -84,8 +84,9 @@ so it's the core for the next phase.
 ## What this isn't yet
 
 It isn't a model you'd want to use. The core is tiny, the data is code only, and most results come from one seed.
-The protocols and results on the branch are written in Italian. The numbers are in `results/sparse_capacity/` as
-JSON, and the commit history shows each protocol was pushed before its run.
+The protocols and results on the branch are in English; the Italian originals are kept under
+`docs/research/SPARSE_CAPACITY/archive_it/`. The numbers are in `results/sparse_capacity/` as JSON, and the commit
+history shows each protocol was pushed before its run.
 
 ## Next
 
