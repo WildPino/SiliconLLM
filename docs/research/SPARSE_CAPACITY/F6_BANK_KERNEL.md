@@ -126,3 +126,59 @@ They read the expert's 2-bit codes and fp32 scales on the GPU, without the unpac
 | fp16 weights or scales | no: 2-bit codes and fp32 scales, as the engine reads them | the forward stays the engine's maths |
 | `torch.compile` of the bank | no | a written kernel fixes the order of the sums; on the mixers compile gave 1-7% ([F6_SCAN_KERNEL](F6_SCAN_KERNEL.md)) |
 | The GPU-master banks of D256 | lever 2 only for the banks on the host | phase 6 has its banks on the host |
+
+## 6. Result (2026-12-29)
+
+Sources: `results/sparse_capacity/f6_bank_parity.json` (17:07-17:41, topk at 18:19) and `f6_bank_time.json`
+(`sc6_time --bank` at `1c9032e`, idle PC, 17:42-18:19, 14 rows), commit `6f99eed`.
+
+**Test 2, parity at D384 L10 e2k on real data:**
+- **Lever 1:** the digests of 3 steps are equal: bitwise, as at D256.
+- **Lever 2, one step:**
+  - the loss moves by +3.8e-6;
+  - the GPU gradients are at 1.4e-3 relative over all parameters, 1.5e-2 at most (`blocks.9.norm2.w`);
+  - the host gradients go from 1.6e-3 at layers 0-2 to 6.6e-3 at layer 5 and 1.5e-2 at layer 9.
+- **The growth with depth** (`--part topk`):
+  - the bank's input is equal at layer 0, 4.3e-6 apart at layer 1 and 2.2e-3 at layer 9;
+  - the share of tokens that choose another set of k experts is 0 up to layer 1, 3.0% at layer 5 and 19.7% at layer
+    9, while only 0.12% of the (token, expert) pairs change at layer 9.
+  - The forward differences at fp32 rounding grow through the bf16 core and move top-k choices at the boundary. The
+    bf16 operands alone give the 1.6e-3 of the first layers.
+- **A/B over 300 steps:**
+  - BPB 1.9230 today and 1.9201 with lever 2 (−0.0029);
+  - top-1 0.3343 and 0.3316 (−0.0027);
+  - mean loss over the last 50 steps +2.4e-5.
+  - The gap is inside the 0.005 of §4 and the two readings go opposite ways: not refuted.
+
+**Test 3, the step on an idle PC** (median of 12 steps at micro-batch 16; fraction of the bankless step):
+
+| Size | Today | Lever 1 | Lever 2 | GPU peak today / lever 1 / lever 2 |
+|---|---|---|---|---|
+| D384 L10 e2k | 4.81 s (16%) | 3.87 s (20%) | **1.76 s (43%)** | 3.0 / 6.3 / 3.9 GB |
+| D384 L10 e16k | 10.99 s (6.9%) | 9.63 s (7.8%) | **4.49 s (17%)** | 5.1 / 8.3 / 5.7 GB |
+| D512 L12 e2k | 9.18 s (14%) | 7.57 s (17%) | **2.95 s (45%)** | 4.1 / 9.7 / 6.0 GB |
+| D512 L12 e16k | 22.08 s (6.0%) | out of memory down to micro-batch 2; 44.2 s at 1 | **7.20 s (18%)** | 6.9 / 11.7 / 8.6 GB |
+
+- **The bankless step in the same session** is 0.755 s at D384 and 1.323 s at D512, against the reference's 0.756 and
+  1.324 s. Today's rows are within 1% of F6_ARRIVO §4 (4.82, 11.04, 9.28, 22.15 s).
+- **Each row's min..max** is within 3% of its median.
+- **The CPU load** around the rows is 0-12%, except after the bankless D384 row (21%), around D512 e2k lever 2 (21% and
+  25%; its steps 2.94-2.96 s) and before D512 e16k today (20%).
+
+**Against §4:**
+- **Lever 1** takes D384 e2k from 4.81 to 3.87 s (−20%; the desk said ~3.6 s). Its saved tensors do not fit at D512
+  e16k: refuted by its first clause. It is not used alone.
+- **Lever 2** is at 1.76 s at D384 e2k: above the desk's 1.2-1.6 s, below the 2.5 s that would refute it. It fits at
+  D512 e16k. Not refuted.
+
+**What changes** ([F6_ARRIVO](F6_ARRIVO.md) §4, one set of arms = 3 steps of the small bank plus one of the large, 4
+weeks):
+
+| Core | Tokens per arm, today | Tokens per arm, lever 2 | Bankless at equal hours, lever 2 |
+|---|---|---|---|
+| D384 L10 | 0.78 G | **2.03 G** | 4.72 G |
+| D512 L12 | 0.40 G | **1.24 G** | 2.75 G |
+
+- 2.03 G sits at Pythia's step 1,000 (2.10 G); 1.24 G between steps 512 (1.07 G) and 1,000. These are the checkpoints
+  that the Pythia check reads before the protocol chooses the size.
+- The Linux sessions of [F6_LINUX](F6_LINUX.md) measure the same step with and without the unlock (stage `time6`).
