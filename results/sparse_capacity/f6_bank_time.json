@@ -1,0 +1,806 @@
+{
+ "time": "2026-12-29 18:18:19",
+ "note": "timing on an idle PC, no other job on the machine; CPU load recorded",
+ "rows": [
+  {
+   "core": "hybrid_dense",
+   "D": 384,
+   "L": 10,
+   "H": 8,
+   "E": 1024,
+   "bank_on_host": false,
+   "lever": 2,
+   "lever_name": "fused Triton scan",
+   "lever_T": null,
+   "bank_lever": 0,
+   "bank_lever_name": "today",
+   "mixers": [
+    "m1",
+    "m1",
+    "m1",
+    "m1",
+    "m1",
+    "swa",
+    "m1",
+    "m1",
+    "m1",
+    "m1"
+   ],
+   "mixer_params": 9603360,
+   "cpu_load_before": 1,
+   "params": {
+    "total": 28879008
+   },
+   "mb16": {
+    "step_s_median": 0.7545026500010863,
+    "step_s_min": 0.7539593000255991,
+    "step_s_max": 0.756391499977326,
+    "tok_s": 10857.483403124172,
+    "accum": 1,
+    "gpu_peak_gb": 1.876450304,
+    "gpu_reserved_gb": 2.101346304
+   },
+   "best_mb": 16,
+   "host_mem_after": {
+    "private_gb": 5.417373696,
+    "ws_gb": 2.092560384,
+    "peak_ws_gb": 2.092560384,
+    "peak_private_gb": 5.419339776,
+    "threads": 26
+   },
+   "cpu_load_after": 21,
+   "wall_s": 19.84329581260681
+  },
+  {
+   "core": "hybrid_dense",
+   "D": 512,
+   "L": 12,
+   "H": 8,
+   "E": 1024,
+   "bank_on_host": false,
+   "lever": 2,
+   "lever_name": "fused Triton scan",
+   "lever_T": null,
+   "bank_lever": 0,
+   "bank_lever_name": "today",
+   "mixers": [
+    "m1",
+    "m1",
+    "m1",
+    "m1",
+    "m1",
+    "swa",
+    "m1",
+    "m1",
+    "m1",
+    "m1",
+    "m1",
+    "m1"
+   ],
+   "mixer_params": 20042848,
+   "cpu_load_before": 6,
+   "params": {
+    "total": 59901536
+   },
+   "mb16": {
+    "step_s_median": 1.3233973499882268,
+    "step_s_min": 1.3211460000020452,
+    "step_s_max": 1.3249496000062209,
+    "tok_s": 6190.128762214068,
+    "accum": 1,
+    "gpu_peak_gb": 2.876308992,
+    "gpu_reserved_gb": 3.112173568
+   },
+   "best_mb": 16,
+   "host_mem_after": {
+    "private_gb": 6.353956864,
+    "ws_gb": 1.95571712,
+    "peak_ws_gb": 2.006614016,
+    "peak_private_gb": 6.414159872,
+    "threads": 26
+   },
+   "cpu_load_after": 2,
+   "wall_s": 27.83928418159485
+  },
+  {
+   "core": "hybrid",
+   "D": 384,
+   "L": 10,
+   "H": 8,
+   "E": 2048,
+   "bank_on_host": true,
+   "lever": 2,
+   "lever_name": "fused Triton scan",
+   "lever_T": null,
+   "bank_lever": 0,
+   "bank_lever_name": "today",
+   "mixers": [
+    "m1",
+    "m1",
+    "m1",
+    "m1",
+    "m1",
+    "swa",
+    "m1",
+    "m1",
+    "m1",
+    "m1"
+   ],
+   "mixer_params": 9603360,
+   "cpu_load_before": 2,
+   "params": {
+    "bank": 188743680,
+    "router": 553920,
+    "core_and_router": 11738208,
+    "total": 200481888,
+    "active": 29432928,
+    "E": 2048
+   },
+   "mb16": {
+    "step_s_median": 4.8094469500065316,
+    "step_s_min": 4.764673400000902,
+    "step_s_max": 4.897480099985842,
+    "tok_s": 1703.3143488543676,
+    "accum": 1,
+    "gpu_peak_gb": 2.981640192,
+    "gpu_reserved_gb": 3.823108096
+   },
+   "best_mb": 16,
+   "host_mem_after": {
+    "private_gb": 11.102707712,
+    "ws_gb": 5.374050304,
+    "peak_ws_gb": 5.374107648,
+    "peak_private_gb": 11.1028224,
+    "threads": 39
+   },
+   "cpu_load_after": 3,
+   "bank_path_seen": [
+    "today"
+   ],
+   "wall_s": 80.90254259109497
+  },
+  {
+   "core": "hybrid",
+   "D": 384,
+   "L": 10,
+   "H": 8,
+   "E": 2048,
+   "bank_on_host": true,
+   "lever": 2,
+   "lever_name": "fused Triton scan",
+   "lever_T": null,
+   "bank_lever": 1,
+   "bank_lever_name": "bank out of the recompute, weights rebuilt in the backward",
+   "mixers": [
+    "m1",
+    "m1",
+    "m1",
+    "m1",
+    "m1",
+    "swa",
+    "m1",
+    "m1",
+    "m1",
+    "m1"
+   ],
+   "mixer_params": 9603360,
+   "cpu_load_before": 3,
+   "params": {
+    "bank": 188743680,
+    "router": 553920,
+    "core_and_router": 11738208,
+    "total": 200481888,
+    "active": 29432928,
+    "E": 2048
+   },
+   "mb16": {
+    "step_s_median": 3.870183849998284,
+    "step_s_min": 3.862564899987774,
+    "step_s_max": 3.9297331999987364,
+    "tok_s": 2116.695308933097,
+    "accum": 1,
+    "gpu_peak_gb": 6.32047872,
+    "gpu_reserved_gb": 7.103053824
+   },
+   "best_mb": 16,
+   "host_mem_after": {
+    "private_gb": 14.39821824,
+    "ws_gb": 5.377867776,
+    "peak_ws_gb": 5.377908736,
+    "peak_private_gb": 14.398332928,
+    "threads": 39
+   },
+   "cpu_load_after": 3,
+   "bank_path_seen": [
+    "rebuild"
+   ],
+   "wall_s": 66.89317297935486
+  },
+  {
+   "core": "hybrid",
+   "D": 384,
+   "L": 10,
+   "H": 8,
+   "E": 2048,
+   "bank_on_host": true,
+   "lever": 2,
+   "lever_name": "fused Triton scan",
+   "lever_T": null,
+   "bank_lever": 2,
+   "bank_lever_name": "bank out of the recompute, Triton kernels on the 2-bit codes",
+   "mixers": [
+    "m1",
+    "m1",
+    "m1",
+    "m1",
+    "m1",
+    "swa",
+    "m1",
+    "m1",
+    "m1",
+    "m1"
+   ],
+   "mixer_params": 9603360,
+   "cpu_load_before": 3,
+   "params": {
+    "bank": 188743680,
+    "router": 553920,
+    "core_and_router": 11738208,
+    "total": 200481888,
+    "active": 29432928,
+    "E": 2048
+   },
+   "mb16": {
+    "step_s_median": 1.7574568000127329,
+    "step_s_min": 1.7524751999881119,
+    "step_s_max": 1.7612062000262085,
+    "tok_s": 4661.281005564773,
+    "accum": 1,
+    "gpu_peak_gb": 3.895172608,
+    "gpu_reserved_gb": 4.58227712
+   },
+   "best_mb": 16,
+   "host_mem_after": {
+    "private_gb": 11.804246016,
+    "ws_gb": 5.320208384,
+    "peak_ws_gb": 5.320208384,
+    "peak_private_gb": 11.805478912,
+    "threads": 42
+   },
+   "cpu_load_after": 3,
+   "bank_path_seen": [
+    "kernel"
+   ],
+   "wall_s": 34.90329599380493
+  },
+  {
+   "core": "hybrid",
+   "D": 384,
+   "L": 10,
+   "H": 8,
+   "E": 16384,
+   "bank_on_host": true,
+   "lever": 2,
+   "lever_name": "fused Triton scan",
+   "lever_T": null,
+   "bank_lever": 0,
+   "bank_lever_name": "today",
+   "mixers": [
+    "m1",
+    "m1",
+    "m1",
+    "m1",
+    "m1",
+    "swa",
+    "m1",
+    "m1",
+    "m1",
+    "m1"
+   ],
+   "mixer_params": 9603360,
+   "cpu_load_before": 2,
+   "params": {
+    "bank": 1509949440,
+    "router": 657920,
+    "core_and_router": 11842208,
+    "total": 1521791648,
+    "active": 29536928,
+    "E": 16384
+   },
+   "mb16": {
+    "step_s_median": 10.991328199976124,
+    "step_s_min": 10.825001699995482,
+    "step_s_max": 11.1429912999738,
+    "tok_s": 745.3148382938647,
+    "accum": 1,
+    "gpu_peak_gb": 5.127602688,
+    "gpu_reserved_gb": 5.88251136
+   },
+   "best_mb": 16,
+   "host_mem_after": {
+    "private_gb": 39.026798592,
+    "ws_gb": 29.0709504,
+    "peak_ws_gb": 29.0709504,
+    "peak_private_gb": 39.026798592,
+    "threads": 37
+   },
+   "cpu_load_after": 3,
+   "bank_path_seen": [
+    "today"
+   ],
+   "wall_s": 182.99789953231812
+  },
+  {
+   "core": "hybrid",
+   "D": 384,
+   "L": 10,
+   "H": 8,
+   "E": 16384,
+   "bank_on_host": true,
+   "lever": 2,
+   "lever_name": "fused Triton scan",
+   "lever_T": null,
+   "bank_lever": 1,
+   "bank_lever_name": "bank out of the recompute, weights rebuilt in the backward",
+   "mixers": [
+    "m1",
+    "m1",
+    "m1",
+    "m1",
+    "m1",
+    "swa",
+    "m1",
+    "m1",
+    "m1",
+    "m1"
+   ],
+   "mixer_params": 9603360,
+   "cpu_load_before": 2,
+   "params": {
+    "bank": 1509949440,
+    "router": 657920,
+    "core_and_router": 11842208,
+    "total": 1521791648,
+    "active": 29536928,
+    "E": 16384
+   },
+   "mb16": {
+    "step_s_median": 9.630034700006945,
+    "step_s_min": 9.534678399999393,
+    "step_s_max": 9.901454800012289,
+    "tok_s": 850.6719087932354,
+    "accum": 1,
+    "gpu_peak_gb": 8.344314368,
+    "gpu_reserved_gb": 9.906946048
+   },
+   "best_mb": 16,
+   "host_mem_after": {
+    "private_gb": 43.06026496,
+    "ws_gb": 29.071388672,
+    "peak_ws_gb": 29.071396864,
+    "peak_private_gb": 43.060297728,
+    "threads": 37
+   },
+   "cpu_load_after": 2,
+   "bank_path_seen": [
+    "rebuild"
+   ],
+   "wall_s": 164.0247232913971
+  },
+  {
+   "core": "hybrid",
+   "D": 384,
+   "L": 10,
+   "H": 8,
+   "E": 16384,
+   "bank_on_host": true,
+   "lever": 2,
+   "lever_name": "fused Triton scan",
+   "lever_T": null,
+   "bank_lever": 2,
+   "bank_lever_name": "bank out of the recompute, Triton kernels on the 2-bit codes",
+   "mixers": [
+    "m1",
+    "m1",
+    "m1",
+    "m1",
+    "m1",
+    "swa",
+    "m1",
+    "m1",
+    "m1",
+    "m1"
+   ],
+   "mixer_params": 9603360,
+   "cpu_load_before": 2,
+   "params": {
+    "bank": 1509949440,
+    "router": 657920,
+    "core_and_router": 11842208,
+    "total": 1521791648,
+    "active": 29536928,
+    "E": 16384
+   },
+   "mb16": {
+    "step_s_median": 4.4897446499962825,
+    "step_s_min": 4.434956099983538,
+    "step_s_max": 4.53216390000307,
+    "tok_s": 1824.602653072215,
+    "accum": 1,
+    "gpu_peak_gb": 5.744794624,
+    "gpu_reserved_gb": 6.383730688
+   },
+   "best_mb": 16,
+   "host_mem_after": {
+    "private_gb": 39.393214464,
+    "ws_gb": 28.9651712,
+    "peak_ws_gb": 28.965224448,
+    "peak_private_gb": 39.393329152,
+    "threads": 39
+   },
+   "cpu_load_after": 0,
+   "bank_path_seen": [
+    "kernel"
+   ],
+   "wall_s": 88.06919956207275
+  },
+  {
+   "core": "hybrid",
+   "D": 512,
+   "L": 12,
+   "H": 8,
+   "E": 2048,
+   "bank_on_host": true,
+   "lever": 2,
+   "lever_name": "fused Triton scan",
+   "lever_T": null,
+   "bank_lever": 0,
+   "bank_lever_name": "today",
+   "mixers": [
+    "m1",
+    "m1",
+    "m1",
+    "m1",
+    "m1",
+    "swa",
+    "m1",
+    "m1",
+    "m1",
+    "m1",
+    "m1",
+    "m1"
+   ],
+   "mixer_params": 20042848,
+   "cpu_load_before": 2,
+   "params": {
+    "bank": 301989888,
+    "router": 861312,
+    "core_and_router": 23014112,
+    "total": 325004000,
+    "active": 60762848,
+    "E": 2048
+   },
+   "mb16": {
+    "step_s_median": 9.177376649997314,
+    "step_s_min": 9.110783500014804,
+    "step_s_max": 9.310941500007175,
+    "tok_s": 892.6298126820803,
+    "accum": 1,
+    "gpu_peak_gb": 4.092905984,
+    "gpu_reserved_gb": 6.652166144
+   },
+   "best_mb": 16,
+   "host_mem_after": {
+    "private_gb": 18.46841344,
+    "ws_gb": 6.99072512,
+    "peak_ws_gb": 7.021891584,
+    "peak_private_gb": 18.502709248,
+    "threads": 37
+   },
+   "cpu_load_after": 1,
+   "bank_path_seen": [
+    "today"
+   ],
+   "wall_s": 147.6016435623169
+  },
+  {
+   "core": "hybrid",
+   "D": 512,
+   "L": 12,
+   "H": 8,
+   "E": 2048,
+   "bank_on_host": true,
+   "lever": 2,
+   "lever_name": "fused Triton scan",
+   "lever_T": null,
+   "bank_lever": 1,
+   "bank_lever_name": "bank out of the recompute, weights rebuilt in the backward",
+   "mixers": [
+    "m1",
+    "m1",
+    "m1",
+    "m1",
+    "m1",
+    "swa",
+    "m1",
+    "m1",
+    "m1",
+    "m1",
+    "m1",
+    "m1"
+   ],
+   "mixer_params": 20042848,
+   "cpu_load_before": 6,
+   "params": {
+    "bank": 301989888,
+    "router": 861312,
+    "core_and_router": 23014112,
+    "total": 325004000,
+    "active": 60762848,
+    "E": 2048
+   },
+   "mb16": {
+    "step_s_median": 7.564645550010027,
+    "step_s_min": 7.453218799986644,
+    "step_s_max": 7.603690999996616,
+    "tok_s": 1082.932431644354,
+    "accum": 1,
+    "gpu_peak_gb": 9.693470208,
+    "gpu_reserved_gb": 12.087984128
+   },
+   "best_mb": 16,
+   "host_mem_after": {
+    "private_gb": 22.885126144,
+    "ws_gb": 6.991597568,
+    "peak_ws_gb": 7.198949376,
+    "peak_private_gb": 23.935328256,
+    "threads": 39
+   },
+   "cpu_load_after": 12,
+   "bank_path_seen": [
+    "rebuild"
+   ],
+   "wall_s": 122.82264184951782
+  },
+  {
+   "core": "hybrid",
+   "D": 512,
+   "L": 12,
+   "H": 8,
+   "E": 2048,
+   "bank_on_host": true,
+   "lever": 2,
+   "lever_name": "fused Triton scan",
+   "lever_T": null,
+   "bank_lever": 2,
+   "bank_lever_name": "bank out of the recompute, Triton kernels on the 2-bit codes",
+   "mixers": [
+    "m1",
+    "m1",
+    "m1",
+    "m1",
+    "m1",
+    "swa",
+    "m1",
+    "m1",
+    "m1",
+    "m1",
+    "m1",
+    "m1"
+   ],
+   "mixer_params": 20042848,
+   "cpu_load_before": 21,
+   "params": {
+    "bank": 301989888,
+    "router": 861312,
+    "core_and_router": 23014112,
+    "total": 325004000,
+    "active": 60762848,
+    "E": 2048
+   },
+   "mb16": {
+    "step_s_median": 2.949453799999901,
+    "step_s_min": 2.9368410000170115,
+    "step_s_max": 2.9613251000118908,
+    "tok_s": 2777.463406953611,
+    "accum": 1,
+    "gpu_peak_gb": 5.979620864,
+    "gpu_reserved_gb": 6.43825664
+   },
+   "best_mb": 16,
+   "host_mem_after": {
+    "private_gb": 18.185117696,
+    "ws_gb": 6.968475648,
+    "peak_ws_gb": 7.01243392,
+    "peak_private_gb": 18.237636608,
+    "threads": 42
+   },
+   "cpu_load_after": 25,
+   "bank_path_seen": [
+    "kernel"
+   ],
+   "wall_s": 57.503823041915894
+  },
+  {
+   "core": "hybrid",
+   "D": 512,
+   "L": 12,
+   "H": 8,
+   "E": 16384,
+   "bank_on_host": true,
+   "lever": 2,
+   "lever_name": "fused Triton scan",
+   "lever_T": null,
+   "bank_lever": 0,
+   "bank_lever_name": "today",
+   "mixers": [
+    "m1",
+    "m1",
+    "m1",
+    "m1",
+    "m1",
+    "swa",
+    "m1",
+    "m1",
+    "m1",
+    "m1",
+    "m1",
+    "m1"
+   ],
+   "mixer_params": 20042848,
+   "cpu_load_before": 20,
+   "params": {
+    "bank": 2415919104,
+    "router": 986112,
+    "core_and_router": 23138912,
+    "total": 2439058016,
+    "active": 60887648,
+    "E": 16384
+   },
+   "mb16": {
+    "step_s_median": 22.084158399986336,
+    "step_s_min": 21.845192500011763,
+    "step_s_max": 22.417438300006324,
+    "tok_s": 370.94463151491743,
+    "accum": 1,
+    "gpu_peak_gb": 6.889894912,
+    "gpu_reserved_gb": 11.09393408
+   },
+   "best_mb": 16,
+   "host_mem_after": {
+    "private_gb": 57.584480256,
+    "ws_gb": 41.743982592,
+    "peak_ws_gb": 41.743982592,
+    "peak_private_gb": 57.584705536,
+    "threads": 38
+   },
+   "cpu_load_after": 4,
+   "bank_path_seen": [
+    "today"
+   ],
+   "wall_s": 358.26392126083374
+  },
+  {
+   "core": "hybrid",
+   "D": 512,
+   "L": 12,
+   "H": 8,
+   "E": 16384,
+   "bank_on_host": true,
+   "lever": 2,
+   "lever_name": "fused Triton scan",
+   "lever_T": null,
+   "bank_lever": 1,
+   "bank_lever_name": "bank out of the recompute, weights rebuilt in the backward",
+   "mixers": [
+    "m1",
+    "m1",
+    "m1",
+    "m1",
+    "m1",
+    "swa",
+    "m1",
+    "m1",
+    "m1",
+    "m1",
+    "m1",
+    "m1"
+   ],
+   "mixer_params": 20042848,
+   "cpu_load_before": 0,
+   "params": {
+    "bank": 2415919104,
+    "router": 986112,
+    "core_and_router": 23138912,
+    "total": 2439058016,
+    "active": 60887648,
+    "E": 16384
+   },
+   "mb16": "OOM",
+   "mb8": "OOM",
+   "mb4": "OOM",
+   "mb2": "OOM",
+   "mb1": {
+    "step_s_median": 44.210985100013204,
+    "step_s_min": 43.97307480001473,
+    "step_s_max": 44.536881400010316,
+    "tok_s": 185.29331525792114,
+    "accum": 16,
+    "gpu_peak_gb": 11.700406272,
+    "gpu_reserved_gb": 11.981029376
+   },
+   "best_mb": 1,
+   "host_mem_after": {
+    "private_gb": 55.925161984,
+    "ws_gb": 41.73479936,
+    "peak_ws_gb": 42.24770048,
+    "peak_private_gb": 59.16043264,
+    "threads": 37
+   },
+   "cpu_load_after": 1,
+   "bank_path_seen": [
+    "rebuild"
+   ],
+   "wall_s": 696.8110897541046
+  },
+  {
+   "core": "hybrid",
+   "D": 512,
+   "L": 12,
+   "H": 8,
+   "E": 16384,
+   "bank_on_host": true,
+   "lever": 2,
+   "lever_name": "fused Triton scan",
+   "lever_T": null,
+   "bank_lever": 2,
+   "bank_lever_name": "bank out of the recompute, Triton kernels on the 2-bit codes",
+   "mixers": [
+    "m1",
+    "m1",
+    "m1",
+    "m1",
+    "m1",
+    "swa",
+    "m1",
+    "m1",
+    "m1",
+    "m1",
+    "m1",
+    "m1"
+   ],
+   "mixer_params": 20042848,
+   "cpu_load_before": 1,
+   "params": {
+    "bank": 2415919104,
+    "router": 986112,
+    "core_and_router": 23138912,
+    "total": 2439058016,
+    "active": 60887648,
+    "E": 16384
+   },
+   "mb16": {
+    "step_s_median": 7.196785399995861,
+    "step_s_min": 7.184206500009168,
+    "step_s_max": 7.208334199996898,
+    "tok_s": 1138.2859908542932,
+    "accum": 1,
+    "gpu_peak_gb": 8.59383808,
+    "gpu_reserved_gb": 9.302966272
+   },
+   "best_mb": 16,
+   "host_mem_after": {
+    "private_gb": 55.627730944,
+    "ws_gb": 41.617747968,
+    "peak_ws_gb": 41.632710656,
+    "peak_private_gb": 55.64616704,
+    "threads": 38
+   },
+   "cpu_load_after": 2,
+   "bank_path_seen": [
+    "kernel"
+   ],
+   "wall_s": 132.98235988616943
+  }
+ ]
+}
