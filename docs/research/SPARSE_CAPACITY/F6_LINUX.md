@@ -65,14 +65,21 @@ disk. Each stage resumes from where it stopped.
 bash benchmarks/sparse_capacity/sc6_linux_setup.sh
 ```
 
-About 3 h: e16k and compile are the long pieces.
+About 4-5 h: e16k, compile and the phase 6 step (`time6`, added on 2026-12-29 with the bank kernel) are the long
+pieces. The operational page for the Linux session is outside the repository; it has the user run every command that
+needs sudo, and the run under `gnome-session-inhibit` and `systemd-inhibit` (no suspend), with E: read-only.
 
 **2. Only after the go-ahead on this page, the unlock.** The commands are those of the gpu-unlock README:
 - `git clone https://github.com/Zagitta/gpu-unlock`, `cd gpu-unlock`, `make install`;
-- `gpu_unlock.targets=all` in the kernel command line;
+- `gpu_unlock.targets=<the 3060's PCI address>` in the kernel command line (the address, not `all`, so that only that
+  card is touched);
 - reboot, then the check with `journalctl -k -b | grep gpu_unlock`.
 
-After that, the same command as in point 1 (~3 h, label `unlock` detected automatically).
+After that, from a powered-off PC (a card already initialised by a driver is refused, README), the same command as in
+point 1 (~4-5 h). The label `unlock` needs the module loaded, the targets on the command line and the kernel's
+`gpu_unlock: unlocked` line; with only part of the three the script stops. After the matmul stage, BF16 must be above
+35 TFLOPS in `unlock` and below 30 in `stock` (issue #193: 44.39 and 23.93), or the script stops. After the session the
+PC is powered off, not restarted, before Windows.
 
 **3. The report:**
 

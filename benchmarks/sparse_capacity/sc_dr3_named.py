@@ -42,7 +42,8 @@ CURVE_EVERY, CURVE_FN, CURVE_AFF, CKPT_MIN = 1000, 64, 256, 60
 S1_CORES = ("hybrid", "hybrid_engram2", "hybrid_mixed")   # seed 1 of stage 2: F6_CORES_EM1, F6_MIXED_EM1
 SRCS = ("sc2_model.py", "sc2_train.py", "sc4_model.py", "sc4_host.py", "sc4_adamw.py", "sc4_train.py", "sc_proc.py",
         "sc_rt_train.py", "sc_aff.py", "sc_aff_calib2.py", "sc_dr2_books.py", "sc_dr3_def.py", "sc_dr3_named.py",
-        "sc6_cores.py", "../phase55/phase55_ssm.py", "sc_attn_mech.py", "sc6_engram.py", "sc6_scan_triton.py")
+        "sc6_cores.py", "../phase55/phase55_ssm.py", "sc_attn_mech.py", "sc6_engram.py", "sc6_scan_triton.py",
+        "sc6_bank_kernel.py")
 
 
 def lr_const(i, steps):

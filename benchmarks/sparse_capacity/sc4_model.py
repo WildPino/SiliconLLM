@@ -139,7 +139,7 @@ def _pad_rows(t):
 class _GateUp(torch.autograd.Function):
     """gi, ui (N, k, h): integer sums qx[n] . qg[e, j] over the selected pairs (exact in fp32 in any order)."""
     @staticmethod
-    def forward(ctx, qx, W, Wb, lay):
+    def forward(ctx, qx, W, Wb, lay, rebuild=None):
         # Operands are integers (|qx| <= 63, ternary weights): exact in bf16, and the products are summed in fp32 with
         # an fp32 output (out_dtype; reduced-precision reductions off), so the sums are the exact integers, bitwise
         # those of phase 2's fp32 product (selftest), with half the memory traffic and the tensor cores.
@@ -153,13 +153,20 @@ class _GateUp(torch.autograd.Function):
                 X = xz[lay.tok[idx]]                                          # (m, C, D) bf16
                 out[idx.reshape(-1)] = torch.bmm(X, Wb[ex].transpose(1, 2), out_dtype=torch.float32).reshape(-1, 2 * h)
         out[lay.P] = 0
-        ctx.lay = lay; ctx.save_for_backward(qx, W); ctx.h = h
+        ctx.lay = lay; ctx.h = h; ctx.rebuild = rebuild
+        # rebuild (F6_BANK_KERNEL lever 1): W is not saved; the backward makes it again from the ternary codes, with the
+        # same operations as the forward (bitwise the same tensor)
+        ctx.save_for_backward(qx) if rebuild is not None else ctx.save_for_backward(qx, W)
         o = out[:lay.P].view(lay.N, lay.k, 2 * h)
         return o[..., :h].contiguous(), o[..., h:].contiguous()
 
     @staticmethod
     def backward(ctx, dgi, dui):
-        qx, W = ctx.saved_tensors; lay = ctx.lay; h = ctx.h
+        if ctx.rebuild is not None:
+            (qx,) = ctx.saved_tensors; W = ctx.rebuild("W")
+        else:
+            qx, W = ctx.saved_tensors
+        lay = ctx.lay; h = ctx.h
         dG = _pad_rows(torch.cat([dgi, dui], -1).reshape(lay.P, 2 * h).float())
         xz = _pad_rows(qx)
         dW = torch.zeros_like(W)
@@ -171,25 +178,30 @@ class _GateUp(torch.autograd.Function):
                 dW[ex] = torch.bmm(g.transpose(1, 2), X)                      # (m, 2h, D)
                 dpair[idx.reshape(-1)] = torch.bmm(g, W[ex]).reshape(-1, qx.shape[1])
         dqx = dpair[:lay.P].view(lay.N, lay.k, -1).sum(1)
-        return dqx, dW, None, None
+        return dqx, dW, None, None, None
 
 
 class _Down(torch.autograd.Function):
     """y[n] = sum over the selected pairs (n, e) of a[n, slot] (h) times wdf[e] (D, h)^T."""
     @staticmethod
-    def forward(ctx, a, wdf, lay):
+    def forward(ctx, a, wdf, lay, rebuild=None):
         h = a.shape[-1]; D = wdf.shape[1]
         az = _pad_rows(a.reshape(lay.P, h))
         pair = a.new_zeros(lay.P + 1, D)
         with torch.autocast(a.device.type, enabled=False):
             for ex, idx in lay.groups:
                 pair[idx.reshape(-1)] = torch.bmm(az[idx], wdf[ex].transpose(1, 2)).reshape(-1, D)
-        ctx.lay = lay; ctx.save_for_backward(a, wdf)
+        ctx.lay = lay; ctx.rebuild = rebuild
+        ctx.save_for_backward(a) if rebuild is not None else ctx.save_for_backward(a, wdf)
         return pair[:lay.P].view(lay.N, lay.k, D).sum(1)
 
     @staticmethod
     def backward(ctx, dy):
-        a, wdf = ctx.saved_tensors; lay = ctx.lay; h = a.shape[-1]; D = wdf.shape[1]
+        if ctx.rebuild is not None:
+            (a,) = ctx.saved_tensors; wdf = ctx.rebuild("wdf")
+        else:
+            a, wdf = ctx.saved_tensors
+        lay = ctx.lay; h = a.shape[-1]; D = wdf.shape[1]
         az = _pad_rows(a.reshape(lay.P, h))
         dyz = _pad_rows(dy.float())                                           # row N = 0: padding gets 0
         da = a.new_zeros(lay.P + 1, h); dW = torch.zeros_like(wdf)
@@ -198,7 +210,7 @@ class _Down(torch.autograd.Function):
                 g = dyz[lay.tok[idx]]                                         # (m, C, D)
                 da[idx.reshape(-1)] = torch.bmm(g, wdf[ex]).reshape(-1, h)
                 dW[ex] = torch.bmm(g.transpose(1, 2), az[idx])                # (m, D, h)
-        return da[:lay.P].view_as(a), dW, None
+        return da[:lay.P].view_as(a), dW, None, None
 
 
 PAIR_BUF_BYTES = 1 << 29      # bytes of the per-pair fp32 buffers (pairs x D) of one token chunk: bounds the transient
@@ -208,12 +220,13 @@ def n_chunks(N, k, D):
     return max(1, math.ceil(N * k * D * 4 / PAIR_BUF_BYTES))
 
 
-def experts_sparse(xf, topw, topi, qg, sg, qu, su, qd, sd, chunks=None):
+def experts_sparse(xf, topw, topi, qg, sg, qu, su, qd, sd, chunks=None, rebuild=None):
     """Phase 2's bank maths (sc2_model.Bank.forward from the act_q of x to the down) on the selected pairs only.
     q*/s* are the ternary weights and their scales (integer-valued fp32, as sc2_model.w_q returns them).
     The tokens go in chunks (n_chunks: at most PAIR_BUF_BYTES of per-pair buffers each), each with its own Layout:
     the same maths as in one piece up to fp32 rounding (the batched matmuls see other group shapes; selftest), the
-    weight gradients summed over the chunks in chunk order. Deterministic: two runs are bitwise equal."""
+    weight gradients summed over the chunks in chunk order. Deterministic: two runs are bitwise equal.
+    rebuild (lever 1, host banks): a callable that makes W or wdf again from the codes, so they are not saved."""
     N, k = topi.shape; E, h, D = qg.shape
     nc = n_chunks(N, k, D) if chunks is None else chunks
     qx, sx = SM.act_q(xf)
@@ -223,12 +236,12 @@ def experts_sparse(xf, topw, topi, qg, sg, qu, su, qd, sd, chunks=None):
     for a in range(0, N, per):
         b = min(N, a + per); ti = topi[a:b]
         lay = Layout(ti, E)
-        gi, ui = _GateUp.apply(qx[a:b], W, Wb, lay)
+        gi, ui = _GateUp.apply(qx[a:b], W, Wb, lay, rebuild)
         g = gi * sx[a:b].unsqueeze(-1) * sgr[ti]
         u = ui * sx[a:b].unsqueeze(-1) * sur[ti]
         hh = F.relu(g) * F.relu(u) * topw[a:b].unsqueeze(-1)
         qh, sh = SM.act_q(hh)
-        outs.append(_Down.apply(qh * sh, wdf, lay))
+        outs.append(_Down.apply(qh * sh, wdf, lay, rebuild))
     return outs[0] if len(outs) == 1 else torch.cat(outs, 0)
 
 
@@ -267,7 +280,14 @@ class PKBank(nn.Module):
         B, T, D = x.shape; cd = x.dtype
         xf = x.reshape(-1, D).float()
         topi, topw, (p1, p2) = s.router(xf, s.k)
-        y = experts_sparse(xf, topw, topi, *s.src.get())
+        # F6_BANK_KERNEL.md, banks on the host: lever 1 rebuilds the unpacked weights in the backward instead of saving
+        # them; lever 2 runs the Triton kernels of sc6_bank_kernel on the 2-bit codes. s.path says which one ran.
+        if s.host is not None and getattr(s, "bank_kernel", False):
+            import sc6_bank_kernel as BK
+            y = BK.bank_experts(xf, topw, topi, s.host); s.path = "kernel"
+        else:
+            rb = s.src.rebuild if (s.host is not None and getattr(s, "rebuild_weights", False)) else None
+            y = experts_sparse(xf, topw, topi, *s.src.get(), rebuild=rb); s.path = "rebuild" if rb else "today"
         load, counts = s.router.load(topi, p1, p2, s.k)
         s.aux = s.load_w * load
         with torch.no_grad():

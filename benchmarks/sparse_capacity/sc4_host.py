@@ -70,6 +70,15 @@ class HostWeights:
             out += [q, s.scale[n]]
         return tuple(out)
 
+    def rebuild(s, which):
+        """F6_BANK_KERNEL lever 1: W = cat(qg, qu) or wdf = qd * sd from the GPU codes, the same operations as unpacked()
+        followed by experts_sparse (bitwise the tensors that the forward used: the codes do not change before the
+        step's host update, which waits for the backward)."""
+        if which == "W":
+            return torch.cat([unpack_codes(s.codes[n].view(-1, s.D // 4), s.D).view(s.p[n].shape) for n in ("Wg", "Wu")], 1)
+        sh = s.p["Wd"].shape
+        return unpack_codes(s.codes["Wd"].view(-1, sh[-1] // 4), sh[-1]).view(sh) * s.scale["Wd"]
+
     def get(s):
         s.ready.wait()                                                        # pipelined update: this layer's codes
         return _HostQ.apply(s.anchor, s)

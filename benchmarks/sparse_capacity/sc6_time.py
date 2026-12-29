@@ -6,6 +6,9 @@
 #   D256 L8 e2k, bank on the GPU as phase 4's e2k (the comparison's size): hybrid, hybrid with the scan lever, attn, m2h
 #   D512 L12 e2k, bank on the host as the size cells (the draft's phase-6 size): the same four
 #   --e16k: D512 L12 e16k on the host (the draft's large bank, 2.4 G): the same four -> f6_cores_time_e16k.json
+#   --bank: the bank levers of F6_BANK_KERNEL.md (an 8th value of --one: 0 today, 1 the bank out of the recompute with
+#           its weights rebuilt in the backward, 2 the same with the Triton kernels of sc6_bank_kernel), the hybrid with
+#           the fused scan at D384 L10 and D512 L12, e2k and e16k on the host -> f6_bank_time.json
 # Each configuration runs in its own process. -> results/sparse_capacity/f6_cores_time.json
 #
 #   python benchmarks/sparse_capacity/sc6_time.py
@@ -31,18 +34,22 @@ CONFIGS_SIZES = [("hybrid", 384, 10, 8, 2048, 1, 2), ("hybrid", 384, 10, 8, 1638
 CONFIGS_DENSE = [("hybrid_dense", D, L, 8, 1024, 0, 2) for D, L in ((256, 8), (384, 10), (512, 12), (768, 16))]
 LEVERS = {0: "today", 1: "chunked loop under checkpoint", 2: "fused Triton scan", 3: "torch.compile of the mixers",
           4: "mamba_ssm selective_scan_fn (Linux)"}
+CONFIGS_BANK = [("hybrid", D, L, 8, E, 1, 2, bl) for (D, L) in ((384, 10), (512, 12)) for E in (2048, 16384) for bl in (0, 1, 2)]
+BANK_LEVERS = {0: "today", 1: "bank out of the recompute, weights rebuilt in the backward",
+               2: "bank out of the recompute, Triton kernels on the 2-bit codes"}
+BANK_PATH = {0: "today", 1: "rebuild", 2: "kernel"}                         # what PKBank.forward reports it ran
 WARM, TIMED, MBS = 3, 12, (16, 8, 4, 2, 1)
 LEVER_T = 64
 GPU_FRACTION = 0.97
 
 
-def build(core, D, L, H, E, host, lever, dev, seed=0):
+def build(core, D, L, H, E, host, lever, dev, seed=0, bank=0):
     sys.path.insert(0, HERE)
     import torch
     import sc2_model as SM, sc2_train as T, sc4_train as S4, sc6_cores as C6, phase55_ssm as P55
     if os.name != "nt":                                                      # Linux (F6_LINUX.md): the host AdamW kernel
-        import sc4_adamw as KA                                               # built apart from Windows' .dll
-        KA.BUILD = os.path.join(HERE, "csrc", "build_linux")
+        import sc4_adamw as KA                                               # built apart from Windows' .dll, under $HOME:
+        KA.BUILD = os.path.join(os.path.expanduser("~"), ".cache", "sc6_build")   # nothing written on the common disk
     SM.S0.update(D=D, L=L, H=H); SM.ACTIVE = 4 * D
     m, opt, hws = S4.build_arm(dict(E=E, host=bool(host), mb=16), 2048, seed, dev)
     kinds = C6.swap_core(m, "hybrid" if core == "hybrid_dense" else core, seed)
@@ -64,20 +71,26 @@ def build(core, D, L, H, E, host, lever, dev, seed=0):
         for b in m.blocks:
             if type(b.mix).__name__ != "SSMBlock":
                 b.mix.forward = torch.compile(b.mix.forward, dynamic=False)
+    if bank:                                                                 # F6_BANK_KERNEL.md: host banks only
+        assert host and core != "hybrid_dense", "the bank levers are for banks on the host"
+        m.bank_out_of_ckpt = True
+        for b in m.blocks:
+            b.mlp.rebuild_weights = bank == 1; b.mlp.bank_kernel = bank == 2
     opt = torch.optim.AdamW(m.parameters(), lr=T.LR, betas=T.BETAS, weight_decay=T.WD, fused=True)
     m.updater = S4.H4.Updater(hws); m._opt = opt
     return m, opt, hws, kinds
 
 
-def one(core, D, L, H, E, host, lever):
+def one(core, D, L, H, E, host, lever, bank=0):
     import torch
     sys.path.insert(0, HERE)
     import sc2_train as T, sc4_train as S4, sc4_model as M4, sc6_cores as C6, sc_dr_train as DR
     dev = torch.device("cuda"); torch.backends.cuda.matmul.allow_tf32 = False
     torch.cuda.set_per_process_memory_fraction(GPU_FRACTION, 0)
     V = 2048; load0 = S4.cpu_load()
-    m, opt, hws, kinds = build(core, D, L, H, E, host, lever, dev)
+    m, opt, hws, kinds = build(core, D, L, H, E, host, lever, dev, bank=bank)
     out = dict(core=core, D=D, L=L, H=H, E=E, bank_on_host=bool(host), lever=lever, lever_name=LEVERS[lever], lever_T=LEVER_T if lever in (1, 3) else None,
+               bank_lever=bank, bank_lever_name=BANK_LEVERS[bank],
                mixers=kinds, mixer_params=C6.mixer_params(m), cpu_load_before=load0,
                params=dict(total=sum(p.numel() for p in m.parameters())) if core == "hybrid_dense" else M4.counts(m))
     for mb in MBS:
@@ -99,24 +112,31 @@ def one(core, D, L, H, E, host, lever):
         except torch.cuda.OutOfMemoryError:
             out[f"mb{mb}"] = "OOM"; m.updater.wait(); opt.zero_grad(set_to_none=True)
     out["host_mem_after"] = DR.proc_mem(); out["cpu_load_after"] = S4.cpu_load()
+    if core != "hybrid_dense":                                               # the path each bank ran, as it reports it
+        seen = sorted({getattr(b.mlp, "path", "not reported") for b in m.blocks})
+        out["bank_path_seen"] = seen
+        if seen != [BANK_PATH[bank]]:
+            out["error"] = f"REFUSED: bank lever {bank} asked, the banks ran {seen}"
     print("RESULT " + json.dumps(out), flush=True)
 
 
 def main():
-    ap = argparse.ArgumentParser(); ap.add_argument("--one", nargs=7)
+    ap = argparse.ArgumentParser(); ap.add_argument("--one", nargs="+", help="core D L H E host lever [bank lever]")
     ap.add_argument("--e16k", action="store_true", help="the large bank of the draft at D512 -> f6_cores_time_e16k.json")
     ap.add_argument("--kernel", action="store_true", help="fused scan and torch.compile -> f6_cores_time_kernel.json")
     ap.add_argument("--attnw", action="store_true", help="the parameter-matched attention (13 D / 8) -> f6_cores_time_attnw.json")
     ap.add_argument("--dense", action="store_true", help="the core without a bank at D256-D768 -> f6_cores_time_dense.json")
     ap.add_argument("--sizes", action="store_true", help="the hybrid, fused scan, at D384 and D768 -> f6_cores_time_sizes.json")
+    ap.add_argument("--bank", action="store_true", help="the bank levers at D384 and D512, e2k and e16k -> f6_bank_time.json")
     a = ap.parse_args()
     if a.one:
         c, *r = a.one
+        assert len(r) in (6, 7), a.one
         return one(c, *map(int, r))
-    name = ("f6_cores_time_dense.json" if a.dense else "f6_cores_time_sizes.json" if a.sizes else "f6_cores_time_kernel.json" if a.kernel else "f6_cores_time_attnw.json" if a.attnw else
+    name = ("f6_bank_time.json" if a.bank else "f6_cores_time_dense.json" if a.dense else "f6_cores_time_sizes.json" if a.sizes else "f6_cores_time_kernel.json" if a.kernel else "f6_cores_time_attnw.json" if a.attnw else
             "f6_cores_time_e16k.json" if a.e16k else "f6_cores_time.json")
     rows = []; path = os.path.join(ROOT, "results", "sparse_capacity", name)
-    for cfg in (CONFIGS_DENSE if a.dense else CONFIGS_SIZES if a.sizes else CONFIGS_KERNEL if a.kernel else CONFIGS_ATTNW if a.attnw else CONFIGS_E16K if a.e16k else CONFIGS):
+    for cfg in (CONFIGS_BANK if a.bank else CONFIGS_DENSE if a.dense else CONFIGS_SIZES if a.sizes else CONFIGS_KERNEL if a.kernel else CONFIGS_ATTNW if a.attnw else CONFIGS_E16K if a.e16k else CONFIGS):
         t0 = time.time()
         p = subprocess.run([sys.executable, os.path.abspath(__file__), "--one"] + [str(v) for v in cfg],
                            capture_output=True, text=True, cwd=ROOT)

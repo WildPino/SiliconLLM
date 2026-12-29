@@ -163,6 +163,11 @@ class LowRankLinear(nn.Module):
         return s.Ul(s.Vl(x))
 
 
+def _mix_half(b, x):
+    """The first half of phase 55's Block.forward (x + mix(norm(x))): what the lever-1 forward checkpoints."""
+    return x + b.mix(b.norm(x))
+
+
 class Student(ArchA):
     def __init__(s, V, M=0, quant=True):
         super().__init__(V, **S0)
@@ -176,8 +181,15 @@ class Student(ArchA):
     def forward(s, idx):
         import torch.utils.checkpoint as ckpt
         x = s.emb(idx)
+        split = getattr(s, "bank_out_of_ckpt", False)
         for b in s.blocks:
-            x = ckpt.checkpoint(b, x, use_reentrant=False) if (s.training and s.use_ckpt) else b(x)
+            if s.training and s.use_ckpt and split:
+                # F6_BANK_KERNEL lever 1: only the mixer half is checkpointed; the MLP (the bank) runs once and keeps its
+                # saved tensors. The same operations as Block.forward: x + mix(norm(x)), then x + mlp(norm2(x)).
+                x = ckpt.checkpoint(_mix_half, b, x, use_reentrant=False)
+                x = x + b.mlp(b.norm2(x))
+            else:
+                x = ckpt.checkpoint(b, x, use_reentrant=False) if (s.training and s.use_ckpt) else b(x)
         aux = sum(b.mlp.aux for b in s.blocks if b.mlp.aux is not None) if s.M else None
         return s.head(s.norm_f(x)), aux
 

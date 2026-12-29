@@ -256,7 +256,8 @@ class _BankExperts(torch.autograd.Function):
 
 
 def bank_experts(xf, topw, topi, hw):
-    return _BankExperts.apply(xf, topw, topi, hw.anchor, hw)
+    with torch.autocast(xf.device.type, enabled=False):                     # fp32 around the kernels, as sc4_model's
+        return _BankExperts.apply(xf.float(), topw.float(), topi, hw.anchor, hw)
 
 
 # ----------------------------------------------------------------------------------------------- selftest
@@ -328,8 +329,39 @@ def selftest():
     bank_experts(x, w, topi, hw).sum().backward()
     check("unselected experts: zero gradient", all(float(g[4:].abs().max()) == 0.0 for g in hw.got))
     check("selected experts: nonzero gradient", all(float(g[:4].abs().max()) > 0.0 for g in hw.got))
+    integration(check, dev)
     print("SELFTEST (sc6_bank_kernel)", "PASS" if all(res) else "FAIL", f"({sum(res)}/{len(res)})")
     return all(res)
+
+
+def integration(check, dev):
+    """The levers inside sc4_model.PKBank with a real sc4_host.HostWeights: the bank's output, the gradients to its input
+    and to the router, and the straight-through gradients that reach the host, with today's path, lever 1 (bitwise the
+    same) and lever 2 (the tolerances of the selftest above); the path each forward reports."""
+    import sc4_model as M4, sc4_host as H4
+    for E, D in ((256, 128), (2048, 384)):
+        torch.manual_seed(3)
+        hw = H4.HostWeights(E, 8, D, 128, dev, torch.Generator().manual_seed(4))
+        bank = M4.PKBank(D, E, k=128, host=hw).to(dev)
+        gen = torch.Generator().manual_seed(5)
+        x = torch.randn(2, 96, D, generator=gen).to(dev); dy = torch.randn(2, 96, D, generator=gen).to(dev)
+        got = {}
+        for mode in ("today", "rebuild", "kernel"):
+            bank.rebuild_weights = mode == "rebuild"; bank.bank_kernel = mode == "kernel"
+            bank.zero_grad(set_to_none=True); hw.acc_c = 0
+            x1 = x.clone().requires_grad_()
+            y = bank(x1); (y * dy).sum().backward(); torch.cuda.synchronize()
+            got[mode] = [y.detach(), x1.grad] + [p.grad.clone() if p.grad is not None else torch.zeros(1, device=dev) for p in bank.router.parameters()] + \
+                        [hw.g[n].clone() for n in H4.NAMES]
+            check(f"E={E} D={D}: PKBank reports path {mode}", getattr(bank, "path", None) == mode)
+        check(f"E={E} D={D}: lever 1 bitwise equal to today's path (output, input and router gradients, host gradients)",
+              all(torch.equal(a.cpu(), b.cpu()) for a, b in zip(got["today"], got["rebuild"])))
+        nr = len(list(bank.router.parameters()))
+        names = ["y", "dx"] + [f"router {i}" for i in range(nr)] + [f"host g {n}" for n in H4.NAMES]
+        for nm, a, b in zip(names, got["today"], got["kernel"]):
+            a, b = a.float().cpu(), b.float().cpu()
+            rel = float((a - b).norm() / a.norm().clamp_min(1e-30)); tol = 1e-2 if nm.startswith("host") else 1e-5
+            check(f"E={E} D={D}: lever 2 {nm} against today's path", rel < tol, f"(rel {rel:.2e}, tol {tol:.0e})")
 
 
 def bench(N=8192, k=128, E=2048, D=384, reps=5):

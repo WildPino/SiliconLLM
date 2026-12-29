@@ -5,6 +5,7 @@
 #   bash benchmarks/sparse_capacity/sc6_linux_setup.sh            # setup (once) + the measurement of this boot
 #   bash benchmarks/sparse_capacity/sc6_linux_setup.sh --report   # after both boots
 set -euo pipefail
+export PYTHONDONTWRITEBYTECODE=1        # no __pycache__ on the common disk: the session writes only under results/.../linux
 REPO="$(cd "$(dirname "$0")/../.." && pwd)"
 VENV="${SC6_VENV:-$HOME/.venvs/sc6}"
 TORCH_VER="2.10.0"; TORCH_INDEX="https://download.pytorch.org/whl/cu128"

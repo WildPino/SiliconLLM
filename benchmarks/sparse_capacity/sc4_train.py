@@ -492,7 +492,7 @@ def main():
     head, upstream = T.git("rev-parse", "HEAD"), T.git("rev-parse", "@{u}")
     src_files = ("sc2_model.py", "sc2_train.py", "sc4_model.py", "sc4_host.py", "sc4_adamw.py", "sc4_train.py", "sc_proc.py",
                  "sc_rt_train.py", os.path.join("csrc", "adamw_tern.c"), "sc6_cores.py", "sc_attn_mech.py",
-                 os.path.join("..", "phase55", "phase55_ssm.py"), "sc6_engram.py", "sc6_scan_triton.py")
+                 os.path.join("..", "phase55", "phase55_ssm.py"), "sc6_engram.py", "sc6_scan_triton.py", "sc6_bank_kernel.py")
     if a.core:                                                               # phase 6: only the hashed sources (reviewer 2, M1)
         dirty = T.git("status", "--porcelain", "--", *[os.path.normpath(os.path.join("benchmarks", "sparse_capacity", f)) for f in src_files])
     else:
