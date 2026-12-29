@@ -8,10 +8,14 @@
 #            gradients of every layer
 #   ab       lever 2 against today's: AB_STEPS steps from the same init and batches, each arm in its own process; the loss
 #            of every step, then BPB and top-1 on the first EVAL_TOK tokens of the held-out stream (p62)
+#   topk     (on request) the cause of the gradient error growing with depth, in one forward of the grads batch: per
+#            layer, the relative difference of the bank's input between today's path and lever 2, the share of tokens
+#            whose set of k experts differs, and the share of (token, expert) pairs that differ
 # Numbers only: the reading against the rule of the page (A/B apart by more than 0.005 BPB) is written in the page.
 # Not a timing. -> results/sparse_capacity/f6_bank_parity.json
 #   python benchmarks/sparse_capacity/sc6_bank_parity.py            (the three parts)
 #   python benchmarks/sparse_capacity/sc6_bank_parity.py --part grads
+#   python benchmarks/sparse_capacity/sc6_bank_parity.py --part topk
 import argparse, hashlib, json, os, subprocess, sys, time
 
 HERE = os.path.dirname(os.path.abspath(__file__))
@@ -97,6 +101,33 @@ def grads():
                 gpu_grad_rel=gpu, host_grad_rel=host, host_grad_rel_max=max(v for d in host for v in d.values()))
 
 
+def topk():
+    import torch
+    dev = _setup()
+    import sc6_time as TM, sc4_train as S4, sc4_model as M4
+    orig = M4.PKRouter.forward
+    def fwd(s, xf, k):                                                       # keep each layer's choices and bank input
+        out = orig(s, xf, k); s._topi = out[0].detach().clone(); s._xin = xf.detach().clone(); return out
+    M4.PKRouter.forward = fwd
+    m, opt, hws, kinds = TM.build("hybrid", D, L, H, E, 1, 2, dev, seed=0)
+    xy = S4.Data4(DATA, 0).batch(16).to(dev)
+    got = {}
+    with torch.no_grad():
+        for bank in (0, 2):
+            set_bank(m, bank)
+            with torch.autocast(dev.type, dtype=torch.bfloat16):
+                m(xy[:, :-1])
+            got[bank] = [(b.mlp.router._topi, b.mlp.router._xin) for b in m.blocks]
+    M4.PKRouter.forward = orig
+    rows = []
+    for li, ((t0, x0), (t2, x2)) in enumerate(zip(got[0], got[2])):
+        a = torch.zeros(t0.shape[0], E, dtype=torch.bool, device=dev); b = torch.zeros_like(a)
+        a.scatter_(1, t0, True); b.scatter_(1, t2, True)
+        rows.append(dict(layer=li, bank_input_rel_diff=float((x0 - x2).norm() / x0.norm()),
+                         tokens_other_set=float((a != b).any(1).float().mean()), pairs_changed=float((a ^ b).sum() / 2 / t0.numel())))
+    return dict(time=time.strftime("%Y-%m-%d %H:%M:%S"), layers=rows)
+
+
 def _child(bank, steps, name):
     p = os.path.join(ROOT, "results", "sparse_capacity", f".{name}.json")
     r = subprocess.run([sys.executable, os.path.abspath(__file__), "--arm", str(bank), str(steps), p], cwd=ROOT)
@@ -114,7 +145,7 @@ def main():
     if a.arm:
         return run_arm(int(a.arm[0]), int(a.arm[1]), a.arm[2])
     res = json.load(open(OUT)) if os.path.exists(OUT) else {}
-    res.update(time=time.strftime("%Y-%m-%d %H:%M:%S"), size=dict(D=D, L=L, E=E, host=True, scan="fused Triton"),
+    res.setdefault("time", time.strftime("%Y-%m-%d %H:%M:%S")); res.update(size=dict(D=D, L=L, E=E, host=True, scan="fused Triton"),
                note="not a timing; real data (sc4_train.Data4, seed 0)")
     if "bitwise" in a.part:
         x, y = _child(0, BIT_STEPS, "bit0"), _child(1, BIT_STEPS, "bit1")
@@ -126,6 +157,12 @@ def main():
         g = res["grads"]
         print("grads: loss", g["loss_today"], g["loss_kernel"], "GPU grad rel whole", g["gpu_grad_rel_whole"], "max", g["gpu_grad_rel_max"],
               g["gpu_grad_rel_max_param"], "host max", g["host_grad_rel_max"], flush=True)
+        json.dump(res, open(OUT, "w"), indent=1)
+    if "topk" in a.part:
+        res["topk"] = topk()
+        for r in res["topk"]["layers"]:
+            print("topk: layer", r["layer"], "bank input rel diff", r["bank_input_rel_diff"], "tokens with another set",
+                  r["tokens_other_set"], "pairs changed", r["pairs_changed"], flush=True)
         json.dump(res, open(OUT, "w"), indent=1)
     if "ab" in a.part:
         x, y = _child(0, AB_STEPS, "ab0"), _child(2, AB_STEPS, "ab2")
