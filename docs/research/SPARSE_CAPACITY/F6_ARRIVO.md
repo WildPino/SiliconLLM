@@ -26,8 +26,8 @@ A model with a small core and a bank of micro-experts in RAM, trained on this PC
 
 - **Outcome of (d), 2026-12-27: AGAINST** at D256, code, V = 2,048, at equal parameters ([F6_ENGRAM_RESULT](F6_ENGRAM_RESULT.md))
   and at equal bytes ([F6_ENGRAM_EM1_RESULT](F6_ENGRAM_EM1_RESULT.md)): the table ties the bank on text and holds more
-  in the K phone books. The mixed cell ([F6_MIXED_PROTOCOL](F6_MIXED_PROTOCOL.md)) runs next; its outcomes are
-  proposals to revise this page.
+  in the K phone books. The mixed cell gave BETTER THAN THE TABLE ONLY ([F6_MIXED_RESULT](F6_MIXED_RESULT.md)):
+  the choice of bank, table or mix for phase 6 goes back to the user.
 - **MMLU and GSM8K** are readings: at these sizes they are at chance.
 - **Next to each task:** the BPB and the top-1 on our held-out text, the chance level and a trivial control. For
   multiple choice, the answer with the highest likelihood without the question; for the questions, the most common

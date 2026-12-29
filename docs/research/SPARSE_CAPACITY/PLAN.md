@@ -201,7 +201,8 @@ The protocol replaces the arms and the baseline below (baseline m1 instead of th
     done ([`F6_PROFILE_RESULT.md`](F6_PROFILE_RESULT.md)), lever 1 (the bank out of the recompute) to be measured;
   - the equal-bytes cell of F6_ENGRAM, AGAINST at equal parameters ([`F6_ENGRAM_RESULT.md`](F6_ENGRAM_RESULT.md) §5):
     AGAINST AT EQUAL BYTES ([`F6_ENGRAM_EM1_RESULT.md`](F6_ENGRAM_EM1_RESULT.md)); then the mixed cell
-    ([`F6_MIXED_PROTOCOL.md`](F6_MIXED_PROTOCOL.md)), registered on 2026-12-27;
+    ([`F6_MIXED_PROTOCOL.md`](F6_MIXED_PROTOCOL.md)), registered on 2026-12-27: BETTER THAN THE TABLE ONLY
+    ([`F6_MIXED_RESULT.md`](F6_MIXED_RESULT.md)), the choice for phase 6 goes back to the user;
   - the Pythia check at the tokens of the size, from which the protocol chooses the size;
   - the bankless arm continues up to the hours of the small bank: it is a reading, with no threshold.
 
@@ -284,3 +285,4 @@ This plan starts from an initial charter. What it removes from it, and why:
 | 2026-12-23 | Mixed cell written, not launched ([F6_MIXED_PROTOCOL](F6_MIXED_PROTOCOL.md)): core, bank and table at 24.6%. Reviewer said no as written; the page now judges the mix against the better arm and counts only unsaturated K books. |
 | 2026-12-27 | Equal-bytes cell ([F6_ENGRAM_EM1_RESULT](F6_ENGRAM_EM1_RESULT.md)): AGAINST AT EQUAL BYTES, text TIE (+0.0075 BPB), memory TABLE (K2048 0.996 against 0.923). (d) written as against in F6_ARRIVO. |
 | 2026-12-27 | Mixed cell registered and launched ([F6_MIXED_PROTOCOL](F6_MIXED_PROTOCOL.md)): chain sc6_mixed_chain.py, ~30 h of GPU; the CPU reading of the table read after it, on an idle PC. Then lever 1 of the profile. |
+| 2026-12-29 | Mixed cell ([F6_MIXED_RESULT](F6_MIXED_RESULT.md)): BETTER THAN THE TABLE ONLY (text MIXED against the table, TIE against the bank, no K book counts). The choice goes back to the user; recommended: phase 6 with the bank alone. |
