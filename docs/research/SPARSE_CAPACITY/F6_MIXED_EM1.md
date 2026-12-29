@@ -41,3 +41,46 @@ recall among use lines stays below 0.3.
 
 **What it removes.** Stage 1 and the text runs are not repeated. The seed covers only the order of the stage 2 data,
 as in F6_CORES_EM1.
+
+## Result (2026-12-29)
+
+The chain ran from 12:20 to 17:00 without stops: both dries and both runs at rc 0, 5,500 steps each. Configs: seed 1,
+the stage 1 checkpoints, pushed, no dirty sources. The table ran at `d3fd036` and the mix at `d749a9b`, which changed
+no training source. Source: `results/sparse_capacity/f6m_stage2_seeds.json` (`sc6_verdict --stage2-seeds`); the bank's
+seed 1 is that of F6_CORES_EM1.
+
+| Reading | Bank s0 / s1 | 2-bit table s0 / s1 | Mix s0 / s1 |
+|---|---|---|---|
+| EX apply | 0.161 / 0.160 | 0.073 / 0.100 | 0.002 / 0.002 |
+| DEMO apply | 0.189 / 0.138 | 0.083 / 0.095 | 0.001 / 0.001 |
+| UNDEMO apply | 0.000 / 0.000 | 0.000 / 0.000 | 0.000 / 0.000 |
+| Explicit twin | 0.999 / 0.998 | 0.989 / 0.983 | 0.998 / 0.995 |
+| Recall among definitions, as in training (the label), DEMO | 1.000 / 0.988 | 0.996 / 0.980 | 0.973 / 0.969 |
+| Same, UNDEMO | 0.992 / 0.996 | 0.988 / 0.984 | 0.977 / 0.965 |
+| Recall among use lines (a reading), DEMO | 0.934 / 0.934 | 0.184 / 0.223 | 0.922 / 0.938 |
+| Same, UNDEMO | 0.957 / 0.945 | 0.164 / 0.227 | 0.938 / 0.934 |
+| Seen-output share, EX | 0.232 / 0.232 | 0.287 / 0.278 | 0.633 / 0.630 |
+| BPB after stage 2 | 0.9595 / 0.9615 | 0.9642 / 0.9637 | 0.9444 / 0.9452 |
+| Top-1 after stage 2 | 0.6365 / 0.6363 | 0.6370 / 0.6366 | 0.6419 / 0.6413 |
+
+- **Seed 1 against seed 0:**
+  - EX moves by −0.001 for the bank (0.0 SE), +0.026 for the table (+1.6 SE) and 0.000 for the mix;
+  - the table's recall among use lines moves by +0.039 for DEMO (+1.1 SE) and +0.063 for UNDEMO (+1.8 SE; 256 names
+    each).
+  - No reading moves by more than 4 SE: both readings repeat.
+- **Between arms, EX:**
+
+  | | Seed 0 | Seed 1 |
+  |---|---|---|
+  | Mix − bank | −0.159 (−10.1 SE) | −0.158 (−10.1 SE) |
+  | Mix − table | −0.071 (−6.6 SE) | −0.098 (−7.5 SE) |
+  | Table − bank | −0.088 (−4.6 SE) | −0.061 (−3.0 SE) |
+
+- **The prediction holds:**
+  - the mix's EX stays below 0.02 (0.002) and its seen-output share above 0.5 (0.630);
+  - the table's recall among use lines stays below 0.3 (0.223 and 0.227).
+- **What it says:**
+  - The mix's pair-memoriser signature repeats with another order of the data.
+  - The table induces less than the bank at both seeds. At seed 1 the gap is 3.0 SE, below the 4 used for labels.
+    Over the two seeds the means are 0.086 against 0.161.
+  - Among definitions the three arms stay at 0.97-1.00.
