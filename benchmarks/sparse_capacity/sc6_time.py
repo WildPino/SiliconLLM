@@ -34,7 +34,9 @@ CONFIGS_SIZES = [("hybrid", 384, 10, 8, 2048, 1, 2), ("hybrid", 384, 10, 8, 1638
 CONFIGS_DENSE = [("hybrid_dense", D, L, 8, 1024, 0, 2) for D, L in ((256, 8), (384, 10), (512, 12), (768, 16))]
 LEVERS = {0: "today", 1: "chunked loop under checkpoint", 2: "fused Triton scan", 3: "torch.compile of the mixers",
           4: "mamba_ssm selective_scan_fn (Linux)"}
-CONFIGS_BANK = [("hybrid", D, L, 8, E, 1, 2, bl) for (D, L) in ((384, 10), (512, 12)) for E in (2048, 16384) for bl in (0, 1, 2)]
+CONFIGS_BANK = [("hybrid_dense", D, L, 8, 1024, 0, 2) for D, L in ((384, 10), (512, 12))] + \
+               [("hybrid", D, L, 8, E, 1, 2, bl) for (D, L) in ((384, 10), (512, 12)) for E in (2048, 16384) for bl in (0, 1, 2)]
+# (the two bankless rows first: the reference of the same session, beside the one of f6_cores_time_dense.json)
 BANK_LEVERS = {0: "today", 1: "bank out of the recompute, weights rebuilt in the backward",
                2: "bank out of the recompute, Triton kernels on the 2-bit codes"}
 BANK_PATH = {0: "today", 1: "rebuild", 2: "kernel"}                         # what PKBank.forward reports it ran
@@ -143,7 +145,9 @@ def main():
         line = next((l for l in p.stdout.splitlines() if l.startswith("RESULT ")), None)
         r = json.loads(line[7:]) if line else dict(cfg=cfg, error=p.stderr[-2000:])
         r["wall_s"] = time.time() - t0; rows.append(r); print(json.dumps(r)[:600], flush=True)
-        json.dump(dict(time=time.strftime("%Y-%m-%d %H:%M:%S"), note="not a benchmark: the user's PC may be in use; CPU load recorded",
+        note = ("timing on an idle PC, no other job on the machine; CPU load recorded" if a.bank else
+                "not a benchmark: the user's PC may be in use; CPU load recorded")
+        json.dump(dict(time=time.strftime("%Y-%m-%d %H:%M:%S"), note=note,
                        rows=rows), open(path, "w"), indent=1)
 
 
