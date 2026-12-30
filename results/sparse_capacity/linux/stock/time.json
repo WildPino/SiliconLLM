@@ -1,0 +1,1487 @@
+{
+ "time": "2026-12-30 17:35:40",
+ "rows": [
+  {
+   "core": "hybrid",
+   "D": 256,
+   "L": 8,
+   "H": 8,
+   "E": 2048,
+   "bank_on_host": false,
+   "lever": 0,
+   "lever_name": "today",
+   "lever_T": null,
+   "bank_lever": 0,
+   "bank_lever_name": "today",
+   "mixers": [
+    "m1",
+    "m1",
+    "m1",
+    "m1",
+    "m1",
+    "swa",
+    "m1",
+    "m1"
+   ],
+   "mixer_params": 3572192,
+   "cpu_load_before": null,
+   "params": {
+    "bank": 100663296,
+    "router": 312064,
+    "core_and_router": 4937184,
+    "total": 105600480,
+    "active": 11228640,
+    "E": 2048
+   },
+   "mb16": "OOM",
+   "mb8": "OOM",
+   "mb4": {
+    "step_s_median": 5.644344633499941,
+    "step_s_min": 5.592417229000148,
+    "step_s_max": 5.702753080000093,
+    "tok_s": 1451.3642472111615,
+    "accum": 4,
+    "gpu_peak_gb": 4.284350464,
+    "gpu_reserved_gb": 6.48019968
+   },
+   "best_mb": 4,
+   "host_mem_after": {
+    "error": "module 'ctypes' has no attribute 'WinDLL'"
+   },
+   "cpu_load_after": null,
+   "bank_path_seen": [
+    "today"
+   ],
+   "size": "d256_e2k",
+   "wall_s": 96.14797258377075
+  },
+  {
+   "core": "hybrid",
+   "D": 256,
+   "L": 8,
+   "H": 8,
+   "E": 2048,
+   "bank_on_host": false,
+   "lever": 1,
+   "lever_name": "chunked loop under checkpoint",
+   "lever_T": 64,
+   "bank_lever": 0,
+   "bank_lever_name": "today",
+   "mixers": [
+    "m1",
+    "m1",
+    "m1",
+    "m1",
+    "m1",
+    "swa",
+    "m1",
+    "m1"
+   ],
+   "mixer_params": 3572192,
+   "cpu_load_before": null,
+   "params": {
+    "bank": 100663296,
+    "router": 312064,
+    "core_and_router": 4937184,
+    "total": 105600480,
+    "active": 11228640,
+    "E": 2048
+   },
+   "mb16": {
+    "step_s_median": 4.801339773000109,
+    "step_s_min": 4.786724014999891,
+    "step_s_max": 4.830201896999824,
+    "tok_s": 1706.1904358585402,
+    "accum": 1,
+    "gpu_peak_gb": 3.553585664,
+    "gpu_reserved_gb": 4.427087872
+   },
+   "best_mb": 16,
+   "host_mem_after": {
+    "error": "module 'ctypes' has no attribute 'WinDLL'"
+   },
+   "cpu_load_after": null,
+   "bank_path_seen": [
+    "today"
+   ],
+   "size": "d256_e2k",
+   "wall_s": 75.51147150993347
+  },
+  {
+   "core": "hybrid",
+   "D": 256,
+   "L": 8,
+   "H": 8,
+   "E": 2048,
+   "bank_on_host": false,
+   "lever": 2,
+   "lever_name": "fused Triton scan",
+   "lever_T": null,
+   "bank_lever": 0,
+   "bank_lever_name": "today",
+   "mixers": [
+    "m1",
+    "m1",
+    "m1",
+    "m1",
+    "m1",
+    "swa",
+    "m1",
+    "m1"
+   ],
+   "mixer_params": 3572192,
+   "cpu_load_before": null,
+   "params": {
+    "bank": 100663296,
+    "router": 312064,
+    "core_and_router": 4937184,
+    "total": 105600480,
+    "active": 11228640,
+    "E": 2048
+   },
+   "mb16": {
+    "step_s_median": 1.801255378499718,
+    "step_s_min": 1.7981757830002607,
+    "step_s_max": 1.8056984239997291,
+    "tok_s": 4547.939230484459,
+    "accum": 1,
+    "gpu_peak_gb": 3.57588224,
+    "gpu_reserved_gb": 3.97410304
+   },
+   "best_mb": 16,
+   "host_mem_after": {
+    "error": "module 'ctypes' has no attribute 'WinDLL'"
+   },
+   "cpu_load_after": null,
+   "bank_path_seen": [
+    "today"
+   ],
+   "size": "d256_e2k",
+   "wall_s": 30.799025535583496
+  },
+  {
+   "core": "hybrid",
+   "D": 256,
+   "L": 8,
+   "H": 8,
+   "E": 2048,
+   "bank_on_host": false,
+   "lever": 3,
+   "lever_name": "torch.compile of the mixers",
+   "lever_T": 64,
+   "bank_lever": 0,
+   "bank_lever_name": "today",
+   "mixers": [
+    "m1",
+    "m1",
+    "m1",
+    "m1",
+    "m1",
+    "swa",
+    "m1",
+    "m1"
+   ],
+   "mixer_params": 3572192,
+   "cpu_load_before": null,
+   "params": {
+    "bank": 100663296,
+    "router": 312064,
+    "core_and_router": 4937184,
+    "total": 105600480,
+    "active": 11228640,
+    "E": 2048
+   },
+   "mb16": {
+    "step_s_median": 2.5333247014998506,
+    "step_s_min": 2.447252113000104,
+    "step_s_max": 2.6479930219998096,
+    "tok_s": 3233.695228704769,
+    "accum": 1,
+    "gpu_peak_gb": 3.558016,
+    "gpu_reserved_gb": 4.114612224
+   },
+   "best_mb": 16,
+   "host_mem_after": {
+    "error": "module 'ctypes' has no attribute 'WinDLL'"
+   },
+   "cpu_load_after": null,
+   "bank_path_seen": [
+    "today"
+   ],
+   "size": "d256_e2k",
+   "wall_s": 109.48837304115295
+  },
+  {
+   "core": "hybrid",
+   "D": 256,
+   "L": 8,
+   "H": 8,
+   "E": 2048,
+   "bank_on_host": false,
+   "lever": 4,
+   "lever_name": "mamba_ssm selective_scan_fn (Linux)",
+   "lever_T": null,
+   "bank_lever": 0,
+   "bank_lever_name": "today",
+   "mixers": [
+    "m1",
+    "m1",
+    "m1",
+    "m1",
+    "m1",
+    "swa",
+    "m1",
+    "m1"
+   ],
+   "mixer_params": 3572192,
+   "cpu_load_before": null,
+   "params": {
+    "bank": 100663296,
+    "router": 312064,
+    "core_and_router": 4937184,
+    "total": 105600480,
+    "active": 11228640,
+    "E": 2048
+   },
+   "mb16": {
+    "step_s_median": 1.7590122710000742,
+    "step_s_min": 1.7556389639998997,
+    "step_s_max": 1.7625546760000361,
+    "tok_s": 4657.159097214538,
+    "accum": 1,
+    "gpu_peak_gb": 3.532168704,
+    "gpu_reserved_gb": 3.978297344
+   },
+   "best_mb": 16,
+   "host_mem_after": {
+    "error": "module 'ctypes' has no attribute 'WinDLL'"
+   },
+   "cpu_load_after": null,
+   "bank_path_seen": [
+    "today"
+   ],
+   "size": "d256_e2k",
+   "wall_s": 30.733688354492188
+  },
+  {
+   "core": "attn",
+   "D": 256,
+   "L": 8,
+   "H": 8,
+   "E": 2048,
+   "bank_on_host": false,
+   "lever": 0,
+   "lever_name": "today",
+   "lever_T": null,
+   "bank_lever": 0,
+   "bank_lever_name": "today",
+   "mixers": [
+    "ropew",
+    "ropew",
+    "ropew",
+    "ropew",
+    "ropew",
+    "ropew",
+    "ropew",
+    "ropew"
+   ],
+   "mixer_params": 3407872,
+   "cpu_load_before": null,
+   "params": {
+    "bank": 100663296,
+    "router": 312064,
+    "core_and_router": 4772864,
+    "total": 105436160,
+    "active": 11064320,
+    "E": 2048
+   },
+   "mb16": {
+    "step_s_median": 1.7311937099998431,
+    "step_s_min": 1.7274627960000544,
+    "step_s_max": 1.7378726599999936,
+    "tok_s": 4731.995011696722,
+    "accum": 1,
+    "gpu_peak_gb": 3.629243392,
+    "gpu_reserved_gb": 4.064280576
+   },
+   "best_mb": 16,
+   "host_mem_after": {
+    "error": "module 'ctypes' has no attribute 'WinDLL'"
+   },
+   "cpu_load_after": null,
+   "bank_path_seen": [
+    "today"
+   ],
+   "size": "d256_e2k",
+   "wall_s": 29.482368230819702
+  },
+  {
+   "core": "attn",
+   "D": 256,
+   "L": 8,
+   "H": 8,
+   "E": 2048,
+   "bank_on_host": false,
+   "lever": 3,
+   "lever_name": "torch.compile of the mixers",
+   "lever_T": 64,
+   "bank_lever": 0,
+   "bank_lever_name": "today",
+   "mixers": [
+    "ropew",
+    "ropew",
+    "ropew",
+    "ropew",
+    "ropew",
+    "ropew",
+    "ropew",
+    "ropew"
+   ],
+   "mixer_params": 3407872,
+   "cpu_load_before": null,
+   "params": {
+    "bank": 100663296,
+    "router": 312064,
+    "core_and_router": 4772864,
+    "total": 105436160,
+    "active": 11064320,
+    "E": 2048
+   },
+   "mb16": {
+    "step_s_median": 1.6130394770000294,
+    "step_s_min": 1.6097033559999545,
+    "step_s_max": 1.6170937679999042,
+    "tok_s": 5078.610980579151,
+    "accum": 1,
+    "gpu_peak_gb": 3.563054592,
+    "gpu_reserved_gb": 3.97410304
+   },
+   "best_mb": 16,
+   "host_mem_after": {
+    "error": "module 'ctypes' has no attribute 'WinDLL'"
+   },
+   "cpu_load_after": null,
+   "bank_path_seen": [
+    "today"
+   ],
+   "size": "d256_e2k",
+   "wall_s": 34.14439153671265
+  },
+  {
+   "core": "m2h",
+   "D": 256,
+   "L": 8,
+   "H": 8,
+   "E": 2048,
+   "bank_on_host": false,
+   "lever": 0,
+   "lever_name": "today",
+   "lever_T": null,
+   "bank_lever": 0,
+   "bank_lever_name": "today",
+   "mixers": [
+    "m2",
+    "m2",
+    "m2",
+    "m2",
+    "m2",
+    "swa",
+    "m2",
+    "m2"
+   ],
+   "mixer_params": 3401448,
+   "cpu_load_before": null,
+   "params": {
+    "bank": 100663296,
+    "router": 312064,
+    "core_and_router": 4766440,
+    "total": 105429736,
+    "active": 11057896,
+    "E": 2048
+   },
+   "mb16": {
+    "step_s_median": 1.766776656500042,
+    "step_s_min": 1.7623451939998631,
+    "step_s_max": 1.7703581209998447,
+    "tok_s": 4636.692459039066,
+    "accum": 1,
+    "gpu_peak_gb": 3.838583296,
+    "gpu_reserved_gb": 4.657774592
+   },
+   "best_mb": 16,
+   "host_mem_after": {
+    "error": "module 'ctypes' has no attribute 'WinDLL'"
+   },
+   "cpu_load_after": null,
+   "bank_path_seen": [
+    "today"
+   ],
+   "size": "d256_e2k",
+   "wall_s": 30.006152153015137
+  },
+  {
+   "core": "m2h",
+   "D": 256,
+   "L": 8,
+   "H": 8,
+   "E": 2048,
+   "bank_on_host": false,
+   "lever": 3,
+   "lever_name": "torch.compile of the mixers",
+   "lever_T": 64,
+   "bank_lever": 0,
+   "bank_lever_name": "today",
+   "mixers": [
+    "m2",
+    "m2",
+    "m2",
+    "m2",
+    "m2",
+    "swa",
+    "m2",
+    "m2"
+   ],
+   "mixer_params": 3401448,
+   "cpu_load_before": null,
+   "params": {
+    "bank": 100663296,
+    "router": 312064,
+    "core_and_router": 4766440,
+    "total": 105429736,
+    "active": 11057896,
+    "E": 2048
+   },
+   "mb16": {
+    "step_s_median": 1.6641221995000706,
+    "step_s_min": 1.6607744269999785,
+    "step_s_max": 1.669937778000076,
+    "tok_s": 4922.7154126427795,
+    "accum": 1,
+    "gpu_peak_gb": 3.566044672,
+    "gpu_reserved_gb": 4.064280576
+   },
+   "best_mb": 16,
+   "host_mem_after": {
+    "error": "module 'ctypes' has no attribute 'WinDLL'"
+   },
+   "cpu_load_after": null,
+   "bank_path_seen": [
+    "today"
+   ],
+   "size": "d256_e2k",
+   "wall_s": 42.37067222595215
+  },
+  {
+   "core": "hybrid",
+   "D": 512,
+   "L": 12,
+   "H": 8,
+   "E": 2048,
+   "bank_on_host": true,
+   "lever": 0,
+   "lever_name": "today",
+   "lever_T": null,
+   "bank_lever": 0,
+   "bank_lever_name": "today",
+   "mixers": [
+    "m1",
+    "m1",
+    "m1",
+    "m1",
+    "m1",
+    "swa",
+    "m1",
+    "m1",
+    "m1",
+    "m1",
+    "m1",
+    "m1"
+   ],
+   "mixer_params": 20042848,
+   "cpu_load_before": null,
+   "params": {
+    "bank": 301989888,
+    "router": 861312,
+    "core_and_router": 23014112,
+    "total": 325004000,
+    "active": 60762848,
+    "E": 2048
+   },
+   "mb16": "OOM",
+   "mb8": "OOM",
+   "mb4": "OOM",
+   "mb2": {
+    "step_s_median": 22.104470794499775,
+    "step_s_min": 22.06143610500021,
+    "step_s_max": 22.23760239300009,
+    "tok_s": 370.60376048624533,
+    "accum": 8,
+    "gpu_peak_gb": 7.203948032,
+    "gpu_reserved_gb": 7.931428864
+   },
+   "best_mb": 2,
+   "host_mem_after": {
+    "error": "module 'ctypes' has no attribute 'WinDLL'"
+   },
+   "cpu_load_after": null,
+   "bank_path_seen": [
+    "today"
+   ],
+   "size": "d512_e2k",
+   "wall_s": 341.88147377967834
+  },
+  {
+   "core": "hybrid",
+   "D": 512,
+   "L": 12,
+   "H": 8,
+   "E": 2048,
+   "bank_on_host": true,
+   "lever": 1,
+   "lever_name": "chunked loop under checkpoint",
+   "lever_T": 64,
+   "bank_lever": 0,
+   "bank_lever_name": "today",
+   "mixers": [
+    "m1",
+    "m1",
+    "m1",
+    "m1",
+    "m1",
+    "swa",
+    "m1",
+    "m1",
+    "m1",
+    "m1",
+    "m1",
+    "m1"
+   ],
+   "mixer_params": 20042848,
+   "cpu_load_before": null,
+   "params": {
+    "bank": 301989888,
+    "router": 861312,
+    "core_and_router": 23014112,
+    "total": 325004000,
+    "active": 60762848,
+    "E": 2048
+   },
+   "mb16": {
+    "step_s_median": 17.941966754999612,
+    "step_s_min": 17.926930321999862,
+    "step_s_max": 18.000523946000612,
+    "tok_s": 456.5831668212885,
+    "accum": 1,
+    "gpu_peak_gb": 4.124018176,
+    "gpu_reserved_gb": 6.325010432
+   },
+   "best_mb": 16,
+   "host_mem_after": {
+    "error": "module 'ctypes' has no attribute 'WinDLL'"
+   },
+   "cpu_load_after": null,
+   "bank_path_seen": [
+    "today"
+   ],
+   "size": "d512_e2k",
+   "wall_s": 276.2304892539978
+  },
+  {
+   "core": "hybrid",
+   "D": 512,
+   "L": 12,
+   "H": 8,
+   "E": 2048,
+   "bank_on_host": true,
+   "lever": 2,
+   "lever_name": "fused Triton scan",
+   "lever_T": null,
+   "bank_lever": 0,
+   "bank_lever_name": "today",
+   "mixers": [
+    "m1",
+    "m1",
+    "m1",
+    "m1",
+    "m1",
+    "swa",
+    "m1",
+    "m1",
+    "m1",
+    "m1",
+    "m1",
+    "m1"
+   ],
+   "mixer_params": 20042848,
+   "cpu_load_before": null,
+   "params": {
+    "bank": 301989888,
+    "router": 861312,
+    "core_and_router": 23014112,
+    "total": 325004000,
+    "active": 60762848,
+    "E": 2048
+   },
+   "mb16": {
+    "step_s_median": 8.958666857499793,
+    "step_s_min": 8.952002361999803,
+    "step_s_max": 9.032805279000058,
+    "tok_s": 914.4217694781256,
+    "accum": 1,
+    "gpu_peak_gb": 4.08889856,
+    "gpu_reserved_gb": 6.643777536
+   },
+   "best_mb": 16,
+   "host_mem_after": {
+    "error": "module 'ctypes' has no attribute 'WinDLL'"
+   },
+   "cpu_load_after": null,
+   "bank_path_seen": [
+    "today"
+   ],
+   "size": "d512_e2k",
+   "wall_s": 141.70669174194336
+  },
+  {
+   "core": "hybrid",
+   "D": 512,
+   "L": 12,
+   "H": 8,
+   "E": 2048,
+   "bank_on_host": true,
+   "lever": 3,
+   "lever_name": "torch.compile of the mixers",
+   "lever_T": 64,
+   "bank_lever": 0,
+   "bank_lever_name": "today",
+   "mixers": [
+    "m1",
+    "m1",
+    "m1",
+    "m1",
+    "m1",
+    "swa",
+    "m1",
+    "m1",
+    "m1",
+    "m1",
+    "m1",
+    "m1"
+   ],
+   "mixer_params": 20042848,
+   "cpu_load_before": null,
+   "params": {
+    "bank": 301989888,
+    "router": 861312,
+    "core_and_router": 23014112,
+    "total": 325004000,
+    "active": 60762848,
+    "E": 2048
+   },
+   "mb16": {
+    "step_s_median": 11.100017079999816,
+    "step_s_min": 10.952245003999451,
+    "step_s_max": 11.15746177300025,
+    "tok_s": 738.0168824028634,
+    "accum": 1,
+    "gpu_peak_gb": 4.048756736,
+    "gpu_reserved_gb": 6.117392384
+   },
+   "best_mb": 16,
+   "host_mem_after": {
+    "error": "module 'ctypes' has no attribute 'WinDLL'"
+   },
+   "cpu_load_after": null,
+   "bank_path_seen": [
+    "today"
+   ],
+   "size": "d512_e2k",
+   "wall_s": 241.21839880943298
+  },
+  {
+   "core": "hybrid",
+   "D": 512,
+   "L": 12,
+   "H": 8,
+   "E": 2048,
+   "bank_on_host": true,
+   "lever": 4,
+   "lever_name": "mamba_ssm selective_scan_fn (Linux)",
+   "lever_T": null,
+   "bank_lever": 0,
+   "bank_lever_name": "today",
+   "mixers": [
+    "m1",
+    "m1",
+    "m1",
+    "m1",
+    "m1",
+    "swa",
+    "m1",
+    "m1",
+    "m1",
+    "m1",
+    "m1",
+    "m1"
+   ],
+   "mixer_params": 20042848,
+   "cpu_load_before": null,
+   "params": {
+    "bank": 301989888,
+    "router": 861312,
+    "core_and_router": 23014112,
+    "total": 325004000,
+    "active": 60762848,
+    "E": 2048
+   },
+   "mb16": {
+    "step_s_median": 8.838777102999757,
+    "step_s_min": 8.834018155000194,
+    "step_s_max": 8.939684723000028,
+    "tok_s": 926.8250465576002,
+    "accum": 1,
+    "gpu_peak_gb": 4.005607424,
+    "gpu_reserved_gb": 5.624561664
+   },
+   "best_mb": 16,
+   "host_mem_after": {
+    "error": "module 'ctypes' has no attribute 'WinDLL'"
+   },
+   "cpu_load_after": null,
+   "bank_path_seen": [
+    "today"
+   ],
+   "size": "d512_e2k",
+   "wall_s": 140.5218517780304
+  },
+  {
+   "core": "attn",
+   "D": 512,
+   "L": 12,
+   "H": 8,
+   "E": 2048,
+   "bank_on_host": true,
+   "lever": 0,
+   "lever_name": "today",
+   "lever_T": null,
+   "bank_lever": 0,
+   "bank_lever_name": "today",
+   "mixers": [
+    "ropew",
+    "ropew",
+    "ropew",
+    "ropew",
+    "ropew",
+    "ropew",
+    "ropew",
+    "ropew",
+    "ropew",
+    "ropew",
+    "ropew",
+    "ropew"
+   ],
+   "mixer_params": 20447232,
+   "cpu_load_before": null,
+   "params": {
+    "bank": 301989888,
+    "router": 861312,
+    "core_and_router": 23418496,
+    "total": 325408384,
+    "active": 61167232,
+    "E": 2048
+   },
+   "mb16": {
+    "step_s_median": 8.589442092999889,
+    "step_s_min": 8.58276773200032,
+    "step_s_max": 8.64729445500052,
+    "tok_s": 953.7289979143359,
+    "accum": 1,
+    "gpu_peak_gb": 4.036135424,
+    "gpu_reserved_gb": 6.918504448
+   },
+   "best_mb": 16,
+   "host_mem_after": {
+    "error": "module 'ctypes' has no attribute 'WinDLL'"
+   },
+   "cpu_load_after": null,
+   "bank_path_seen": [
+    "today"
+   ],
+   "size": "d512_e2k",
+   "wall_s": 135.98277115821838
+  },
+  {
+   "core": "attn",
+   "D": 512,
+   "L": 12,
+   "H": 8,
+   "E": 2048,
+   "bank_on_host": true,
+   "lever": 3,
+   "lever_name": "torch.compile of the mixers",
+   "lever_T": 64,
+   "bank_lever": 0,
+   "bank_lever_name": "today",
+   "mixers": [
+    "ropew",
+    "ropew",
+    "ropew",
+    "ropew",
+    "ropew",
+    "ropew",
+    "ropew",
+    "ropew",
+    "ropew",
+    "ropew",
+    "ropew",
+    "ropew"
+   ],
+   "mixer_params": 20447232,
+   "cpu_load_before": null,
+   "params": {
+    "bank": 301989888,
+    "router": 861312,
+    "core_and_router": 23418496,
+    "total": 325408384,
+    "active": 61167232,
+    "E": 2048
+   },
+   "mb16": {
+    "step_s_median": 8.371837812499507,
+    "step_s_min": 8.359848598000099,
+    "step_s_max": 8.488666853000723,
+    "tok_s": 978.5187175710688,
+    "accum": 1,
+    "gpu_peak_gb": 3.972966912,
+    "gpu_reserved_gb": 6.692012032
+   },
+   "best_mb": 16,
+   "host_mem_after": {
+    "error": "module 'ctypes' has no attribute 'WinDLL'"
+   },
+   "cpu_load_after": null,
+   "bank_path_seen": [
+    "today"
+   ],
+   "size": "d512_e2k",
+   "wall_s": 139.28130960464478
+  },
+  {
+   "core": "m2h",
+   "D": 512,
+   "L": 12,
+   "H": 8,
+   "E": 2048,
+   "bank_on_host": true,
+   "lever": 0,
+   "lever_name": "today",
+   "lever_T": null,
+   "bank_lever": 0,
+   "bank_lever_name": "today",
+   "mixers": [
+    "m2",
+    "m2",
+    "m2",
+    "m2",
+    "m2",
+    "swa",
+    "m2",
+    "m2",
+    "m2",
+    "m2",
+    "m2",
+    "m2"
+   ],
+   "mixer_params": 19600208,
+   "cpu_load_before": null,
+   "params": {
+    "bank": 301989888,
+    "router": 861312,
+    "core_and_router": 22571472,
+    "total": 324561360,
+    "active": 60320208,
+    "E": 2048
+   },
+   "mb16": {
+    "step_s_median": 8.89189159849957,
+    "step_s_min": 8.880859418,
+    "step_s_max": 8.956042204999903,
+    "tok_s": 921.2887841977662,
+    "accum": 1,
+    "gpu_peak_gb": 4.625381376,
+    "gpu_reserved_gb": 7.040139264
+   },
+   "best_mb": 16,
+   "host_mem_after": {
+    "error": "module 'ctypes' has no attribute 'WinDLL'"
+   },
+   "cpu_load_after": null,
+   "bank_path_seen": [
+    "today"
+   ],
+   "size": "d512_e2k",
+   "wall_s": 140.4648585319519
+  },
+  {
+   "core": "m2h",
+   "D": 512,
+   "L": 12,
+   "H": 8,
+   "E": 2048,
+   "bank_on_host": true,
+   "lever": 3,
+   "lever_name": "torch.compile of the mixers",
+   "lever_T": 64,
+   "bank_lever": 0,
+   "bank_lever_name": "today",
+   "mixers": [
+    "m2",
+    "m2",
+    "m2",
+    "m2",
+    "m2",
+    "swa",
+    "m2",
+    "m2",
+    "m2",
+    "m2",
+    "m2",
+    "m2"
+   ],
+   "mixer_params": 19600208,
+   "cpu_load_before": null,
+   "params": {
+    "bank": 301989888,
+    "router": 861312,
+    "core_and_router": 22571472,
+    "total": 324561360,
+    "active": 60320208,
+    "E": 2048
+   },
+   "mb16": {
+    "step_s_median": 8.60960561400043,
+    "step_s_min": 8.586869382999794,
+    "step_s_max": 8.750845087000016,
+    "tok_s": 951.4953840253328,
+    "accum": 1,
+    "gpu_peak_gb": 4.083111936,
+    "gpu_reserved_gb": 6.410993664
+   },
+   "best_mb": 16,
+   "host_mem_after": {
+    "error": "module 'ctypes' has no attribute 'WinDLL'"
+   },
+   "cpu_load_after": null,
+   "bank_path_seen": [
+    "today"
+   ],
+   "size": "d512_e2k",
+   "wall_s": 151.4715814590454
+  },
+  {
+   "core": "hybrid",
+   "D": 512,
+   "L": 12,
+   "H": 8,
+   "E": 16384,
+   "bank_on_host": true,
+   "lever": 0,
+   "lever_name": "today",
+   "lever_T": null,
+   "bank_lever": 0,
+   "bank_lever_name": "today",
+   "mixers": [
+    "m1",
+    "m1",
+    "m1",
+    "m1",
+    "m1",
+    "swa",
+    "m1",
+    "m1",
+    "m1",
+    "m1",
+    "m1",
+    "m1"
+   ],
+   "mixer_params": 20042848,
+   "cpu_load_before": null,
+   "params": {
+    "bank": 2415919104,
+    "router": 986112,
+    "core_and_router": 23138912,
+    "total": 2439058016,
+    "active": 60887648,
+    "E": 16384
+   },
+   "mb16": "OOM",
+   "mb8": "OOM",
+   "mb4": "OOM",
+   "mb2": "OOM",
+   "mb1": "OOM",
+   "host_mem_after": {
+    "error": "module 'ctypes' has no attribute 'WinDLL'"
+   },
+   "cpu_load_after": null,
+   "bank_path_seen": [
+    "today"
+   ],
+   "size": "d512_e16k",
+   "wall_s": 35.515848875045776
+  },
+  {
+   "core": "hybrid",
+   "D": 512,
+   "L": 12,
+   "H": 8,
+   "E": 16384,
+   "bank_on_host": true,
+   "lever": 1,
+   "lever_name": "chunked loop under checkpoint",
+   "lever_T": 64,
+   "bank_lever": 0,
+   "bank_lever_name": "today",
+   "mixers": [
+    "m1",
+    "m1",
+    "m1",
+    "m1",
+    "m1",
+    "swa",
+    "m1",
+    "m1",
+    "m1",
+    "m1",
+    "m1",
+    "m1"
+   ],
+   "mixer_params": 20042848,
+   "cpu_load_before": null,
+   "params": {
+    "bank": 2415919104,
+    "router": 986112,
+    "core_and_router": 23138912,
+    "total": 2439058016,
+    "active": 60887648,
+    "E": 16384
+   },
+   "mb16": "OOM",
+   "mb8": {
+    "step_s_median": 31.995174169499933,
+    "step_s_min": 31.94082511600027,
+    "step_s_max": 32.0432320660002,
+    "tok_s": 256.0386124670387,
+    "accum": 2,
+    "gpu_peak_gb": 6.088586752,
+    "gpu_reserved_gb": 7.879000064
+   },
+   "best_mb": 8,
+   "host_mem_after": {
+    "error": "module 'ctypes' has no attribute 'WinDLL'"
+   },
+   "cpu_load_after": null,
+   "bank_path_seen": [
+    "today"
+   ],
+   "size": "d512_e16k",
+   "wall_s": 849.5868763923645
+  },
+  {
+   "core": "hybrid",
+   "D": 512,
+   "L": 12,
+   "H": 8,
+   "E": 16384,
+   "bank_on_host": true,
+   "lever": 2,
+   "lever_name": "fused Triton scan",
+   "lever_T": null,
+   "bank_lever": 0,
+   "bank_lever_name": "today",
+   "mixers": [
+    "m1",
+    "m1",
+    "m1",
+    "m1",
+    "m1",
+    "swa",
+    "m1",
+    "m1",
+    "m1",
+    "m1",
+    "m1",
+    "m1"
+   ],
+   "mixer_params": 20042848,
+   "cpu_load_before": null,
+   "params": {
+    "bank": 2415919104,
+    "router": 986112,
+    "core_and_router": 23138912,
+    "total": 2439058016,
+    "active": 60887648,
+    "E": 16384
+   },
+   "mb16": "OOM",
+   "mb8": {
+    "step_s_median": 22.520326687500074,
+    "step_s_min": 22.495070981000026,
+    "step_s_max": 22.562803097000142,
+    "tok_s": 363.76026483430087,
+    "accum": 2,
+    "gpu_peak_gb": 6.10593536,
+    "gpu_reserved_gb": 7.73849088
+   },
+   "best_mb": 8,
+   "host_mem_after": {
+    "error": "module 'ctypes' has no attribute 'WinDLL'"
+   },
+   "cpu_load_after": null,
+   "bank_path_seen": [
+    "today"
+   ],
+   "size": "d512_e16k",
+   "wall_s": 395.9078838825226
+  },
+  {
+   "core": "hybrid",
+   "D": 512,
+   "L": 12,
+   "H": 8,
+   "E": 16384,
+   "bank_on_host": true,
+   "lever": 3,
+   "lever_name": "torch.compile of the mixers",
+   "lever_T": 64,
+   "bank_lever": 0,
+   "bank_lever_name": "today",
+   "mixers": [
+    "m1",
+    "m1",
+    "m1",
+    "m1",
+    "m1",
+    "swa",
+    "m1",
+    "m1",
+    "m1",
+    "m1",
+    "m1",
+    "m1"
+   ],
+   "mixer_params": 20042848,
+   "cpu_load_before": null,
+   "params": {
+    "bank": 2415919104,
+    "router": 986112,
+    "core_and_router": 23138912,
+    "total": 2439058016,
+    "active": 60887648,
+    "E": 16384
+   },
+   "mb16": {
+    "step_s_median": 23.154742892999366,
+    "step_s_min": 23.07852384099988,
+    "step_s_max": 23.171391996999773,
+    "tok_s": 353.79360668594506,
+    "accum": 1,
+    "gpu_peak_gb": 6.82969344,
+    "gpu_reserved_gb": 7.908360192
+   },
+   "best_mb": 16,
+   "host_mem_after": {
+    "error": "module 'ctypes' has no attribute 'WinDLL'"
+   },
+   "cpu_load_after": null,
+   "bank_path_seen": [
+    "today"
+   ],
+   "size": "d512_e16k",
+   "wall_s": 382.0663688182831
+  },
+  {
+   "core": "hybrid",
+   "D": 512,
+   "L": 12,
+   "H": 8,
+   "E": 16384,
+   "bank_on_host": true,
+   "lever": 4,
+   "lever_name": "mamba_ssm selective_scan_fn (Linux)",
+   "lever_T": null,
+   "bank_lever": 0,
+   "bank_lever_name": "today",
+   "mixers": [
+    "m1",
+    "m1",
+    "m1",
+    "m1",
+    "m1",
+    "swa",
+    "m1",
+    "m1",
+    "m1",
+    "m1",
+    "m1",
+    "m1"
+   ],
+   "mixer_params": 20042848,
+   "cpu_load_before": null,
+   "params": {
+    "bank": 2415919104,
+    "router": 986112,
+    "core_and_router": 23138912,
+    "total": 2439058016,
+    "active": 60887648,
+    "E": 16384
+   },
+   "mb16": "OOM",
+   "mb8": {
+    "step_s_median": 22.358747110999957,
+    "step_s_min": 22.343143137999505,
+    "step_s_max": 22.428175181999904,
+    "tok_s": 366.38904493757326,
+    "accum": 2,
+    "gpu_peak_gb": 6.9728896,
+    "gpu_reserved_gb": 7.893680128
+   },
+   "best_mb": 8,
+   "host_mem_after": {
+    "error": "module 'ctypes' has no attribute 'WinDLL'"
+   },
+   "cpu_load_after": null,
+   "bank_path_seen": [
+    "today"
+   ],
+   "size": "d512_e16k",
+   "wall_s": 527.0633647441864
+  },
+  {
+   "core": "attn",
+   "D": 512,
+   "L": 12,
+   "H": 8,
+   "E": 16384,
+   "bank_on_host": true,
+   "lever": 0,
+   "lever_name": "today",
+   "lever_T": null,
+   "bank_lever": 0,
+   "bank_lever_name": "today",
+   "mixers": [
+    "ropew",
+    "ropew",
+    "ropew",
+    "ropew",
+    "ropew",
+    "ropew",
+    "ropew",
+    "ropew",
+    "ropew",
+    "ropew",
+    "ropew",
+    "ropew"
+   ],
+   "mixer_params": 20447232,
+   "cpu_load_before": null,
+   "params": {
+    "bank": 2415919104,
+    "router": 986112,
+    "core_and_router": 23543296,
+    "total": 2439462400,
+    "active": 61292032,
+    "E": 16384
+   },
+   "mb16": {
+    "step_s_median": 20.614171830000032,
+    "step_s_min": 20.593695457999274,
+    "step_s_max": 20.682240579999416,
+    "tok_s": 397.3965128241578,
+    "accum": 1,
+    "gpu_peak_gb": 6.776259584,
+    "gpu_reserved_gb": 7.881097216
+   },
+   "best_mb": 16,
+   "host_mem_after": {
+    "error": "module 'ctypes' has no attribute 'WinDLL'"
+   },
+   "cpu_load_after": null,
+   "bank_path_seen": [
+    "today"
+   ],
+   "size": "d512_e16k",
+   "wall_s": 341.3630414009094
+  },
+  {
+   "core": "attn",
+   "D": 512,
+   "L": 12,
+   "H": 8,
+   "E": 16384,
+   "bank_on_host": true,
+   "lever": 3,
+   "lever_name": "torch.compile of the mixers",
+   "lever_T": 64,
+   "bank_lever": 0,
+   "bank_lever_name": "today",
+   "mixers": [
+    "ropew",
+    "ropew",
+    "ropew",
+    "ropew",
+    "ropew",
+    "ropew",
+    "ropew",
+    "ropew",
+    "ropew",
+    "ropew",
+    "ropew",
+    "ropew"
+   ],
+   "mixer_params": 20447232,
+   "cpu_load_before": null,
+   "params": {
+    "bank": 2415919104,
+    "router": 986112,
+    "core_and_router": 23543296,
+    "total": 2439462400,
+    "active": 61292032,
+    "E": 16384
+   },
+   "mb16": "OOM",
+   "mb8": {
+    "step_s_median": 21.83721286549917,
+    "step_s_min": 21.823903656000766,
+    "step_s_max": 21.9722531970001,
+    "tok_s": 375.13944890570826,
+    "accum": 2,
+    "gpu_peak_gb": 6.012679168,
+    "gpu_reserved_gb": 7.879000064
+   },
+   "best_mb": 8,
+   "host_mem_after": {
+    "error": "module 'ctypes' has no attribute 'WinDLL'"
+   },
+   "cpu_load_after": null,
+   "bank_path_seen": [
+    "today"
+   ],
+   "size": "d512_e16k",
+   "wall_s": 512.8354959487915
+  },
+  {
+   "core": "m2h",
+   "D": 512,
+   "L": 12,
+   "H": 8,
+   "E": 16384,
+   "bank_on_host": true,
+   "lever": 0,
+   "lever_name": "today",
+   "lever_T": null,
+   "bank_lever": 0,
+   "bank_lever_name": "today",
+   "mixers": [
+    "m2",
+    "m2",
+    "m2",
+    "m2",
+    "m2",
+    "swa",
+    "m2",
+    "m2",
+    "m2",
+    "m2",
+    "m2",
+    "m2"
+   ],
+   "mixer_params": 19600208,
+   "cpu_load_before": null,
+   "params": {
+    "bank": 2415919104,
+    "router": 986112,
+    "core_and_router": 22696272,
+    "total": 2438615376,
+    "active": 60445008,
+    "E": 16384
+   },
+   "mb16": "OOM",
+   "mb8": {
+    "step_s_median": 22.24370356849886,
+    "step_s_min": 22.16414702200018,
+    "step_s_max": 22.397806261998994,
+    "tok_s": 368.2839943794866,
+    "accum": 2,
+    "gpu_peak_gb": 7.412852736,
+    "gpu_reserved_gb": 7.90626304
+   },
+   "best_mb": 8,
+   "host_mem_after": {
+    "error": "module 'ctypes' has no attribute 'WinDLL'"
+   },
+   "cpu_load_after": null,
+   "bank_path_seen": [
+    "today"
+   ],
+   "size": "d512_e16k",
+   "wall_s": 371.584374666214
+  },
+  {
+   "core": "m2h",
+   "D": 512,
+   "L": 12,
+   "H": 8,
+   "E": 16384,
+   "bank_on_host": true,
+   "lever": 3,
+   "lever_name": "torch.compile of the mixers",
+   "lever_T": 64,
+   "bank_lever": 0,
+   "bank_lever_name": "today",
+   "mixers": [
+    "m2",
+    "m2",
+    "m2",
+    "m2",
+    "m2",
+    "swa",
+    "m2",
+    "m2",
+    "m2",
+    "m2",
+    "m2",
+    "m2"
+   ],
+   "mixer_params": 19600208,
+   "cpu_load_before": null,
+   "params": {
+    "bank": 2415919104,
+    "router": 986112,
+    "core_and_router": 22696272,
+    "total": 2438615376,
+    "active": 60445008,
+    "E": 16384
+   },
+   "mb16": "OOM",
+   "mb8": {
+    "step_s_median": 21.96711281500029,
+    "step_s_min": 21.860413368998707,
+    "step_s_max": 22.01593054099976,
+    "tok_s": 372.9211056997019,
+    "accum": 2,
+    "gpu_peak_gb": 6.844801024,
+    "gpu_reserved_gb": 7.881097216
+   },
+   "best_mb": 8,
+   "host_mem_after": {
+    "error": "module 'ctypes' has no attribute 'WinDLL'"
+   },
+   "cpu_load_after": null,
+   "bank_path_seen": [
+    "today"
+   ],
+   "size": "d512_e16k",
+   "wall_s": 413.9387412071228
+  }
+ ]
+}

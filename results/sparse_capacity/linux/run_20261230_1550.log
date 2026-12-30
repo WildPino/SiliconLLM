@@ -1,0 +1,160 @@
+LABEL stock  (gpu_unlock module loaded False, targets in cmdline False, unlocked in the kernel log False)
+{
+ "time": "2026-12-30 15:50:22",
+ "uname": "Linux 7.0.0-56-generic #56~24.04.1-Ubuntu SMP PREEMPT_DYNAMIC Thu Dec 10 13:49:54 UTC 2 x86_64",
+ "kernel_release": "7.0.0-56-generic",
+ "driver": "620.85.02",
+ "python": "3.12.3",
+ "torch": "2.10.0+cu128",
+ "cuda": "12.8",
+ "gpu": "NVIDIA GeForce RTX 3060",
+ "nvidia_smi": "name, driver_version, pci.device_id, power.limit [W], clocks.max.sm [MHz], clocks.max.memory [MHz], temperature.gpu\nNVIDIA GeForce RTX 3060, 620.85.02, 0x248710DE, 170.00 W, 2100 MHz, 7501 MHz, 36.94",
+ "cpu": "Model name:                              AMD Ryzen 5 3600X 6-Core Processor",
+ "mem": "total        utiliz     liber     condiv buff/cache   disponibile\nMem:              78           3          63           0          12          74",
+ "unlock": {
+  "cmdline": "BOOT_IMAGE=/boot/vmlinuz-7.0.0-56-generic root=UUID=46a0d8ca-e262-4941-9dc7-c12ee2dea633 ro quiet splash vt.handoff=7",
+  "targets_in_cmdline": false,
+  "module_loaded": false,
+  "unlocked_in_log": false,
+  "kernel_log": "",
+  "active": false,
+  "partial": false
+ },
+ "mounts": "TARGET SOURCE    FSTYPE  OPTIONS\n/mnt/d /dev/sdc1 fuseblk rw,relatime,user_id=0,group_id=0,default_permissions,allow_other,blksize=4096",
+ "sources_sha256": {
+  "benchmarks/sparse_capacity/sc1a.py": "c1bc72813def97ea9855b7c3c66afd7070c8d6f26a87ce7690f204928abde279",
+  "benchmarks/sparse_capacity/sc1a_verdict.py": "d0425868a1d1f6d696b5502346356888c76dc81b6b29185d7b9e186d74051013",
+  "benchmarks/sparse_capacity/sc1b.py": "83131a1aa1aaeb4fa31c867aa5f35e6e4a8ff1c8001e68cf0c371966d5640107",
+  "benchmarks/sparse_capacity/sc1b_cpu.c": "70b14408d526540f0f07effbc1e7905e3cf5174ca8b716f619b3e12f3d2eaec4",
+  "benchmarks/sparse_capacity/sc1b_model.py": "de33ddc07b54195033dbcb8435e65fbbe2a4ebd698d91cb0a5fcefdc41ac8274",
+  "benchmarks/sparse_capacity/sc1b_predict.py": "e6ba9adab75868111623ef9c9d48c0e58a6a84378e501e558974c18dee40f4fc",
+  "benchmarks/sparse_capacity/sc1b_verdict.py": "87923f89f0f69c55db6afae1506414b66ca8b826af93ae035beb7d92cc2b44cb",
+  "benchmarks/sparse_capacity/sc2_chain.py": "4124d10b5f61485c33d9554cf84613b4d4dcfb08a6df1b759038d7ba0e9cbda0",
+  "benchmarks/sparse_capacity/sc2_model.py": "884665f96ff465e7ef1d3a7e1937ac00d0910da10b84f0de5b47b2b7b654aa44",
+  "benchmarks/sparse_capacity/sc2_probes.py": "2e2186481dc49a6ae4afd5f7191bd680a7fbfc1287ff54c6f1128ebc53b47cfa",
+  "benchmarks/sparse_capacity/sc2_train.py": "ebd36dbd61674c2e7a14b323251a013f19edee987cf56b031950ae9fb97602bc",
+  "benchmarks/sparse_capacity/sc2_verdict.py": "91ed9c4f24d6cec45351960df1e83115470c6b74ec44b8f3f04fe2568f4a75f4",
+  "benchmarks/sparse_capacity/sc3_stream.py": "694f36eb9fb99b85d7a5afe64cbaa9eec1ff8995f4e2dac9975a69ed32669b8d",
+  "benchmarks/sparse_capacity/sc3_train.py": "91737ecd011e84333ca2c335da87a663b91962485b48723035952379f5871de9",
+  "benchmarks/sparse_capacity/sc3_verdict.py": "bc480cf9be217ee7addf7b35ed6f7c40c437e8c40ca1bfa082c4aaa1ff5feff1",
+  "benchmarks/sparse_capacity/sc4_adamw.py": "92b400828386a5986f3c
+{
+ "fp16": {
+  "tflops": 26.93496534503932,
+  "s_median": 0.040820977999828756
+ },
+ "bf16": {
+  "tflops": 27.18064935684976,
+  "s_median": 0.040451999999731925
+ },
+ "tf32": {
+  "tflops": 13.340447367910347,
+  "s_median": 0.0824193970001943
+ },
+ "fp32": {
+  "tflops": 9.585343036300637,
+  "s_median": 0.11470759300027566
+ }
+}
+BF16 27.2 TFLOPS: consistent with stock
+Traceback (most recent call last):
+  File "/mnt/d/_THINGS/Progetti/SiliconLLM_sparse/benchmarks/sparse_capacity/sc6_linux.py", line 313, in <module>
+    main()
+  File "/mnt/d/_THINGS/Progetti/SiliconLLM_sparse/benchmarks/sparse_capacity/sc6_linux.py", line 276, in main
+    return parity_run(*a.parity_one)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/mnt/d/_THINGS/Progetti/SiliconLLM_sparse/benchmarks/sparse_capacity/sc6_linux.py", line 131, in parity_run
+    r = S4.train_step(m, opt, hws, xy, 2048, i, 1000, mb=16); m.updater.wait(); torch.cuda.synchronize()
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/mnt/d/_THINGS/Progetti/SiliconLLM_sparse/benchmarks/sparse_capacity/sc4_train.py", line 141, in train_step
+    (full / accum).backward(); tot += float(loss.detach()) / accum
+    ^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/giorgio/.venvs/sc6/lib/python3.12/site-packages/torch/_tensor.py", line 630, in backward
+    torch.autograd.backward(
+  File "/home/giorgio/.venvs/sc6/lib/python3.12/site-packages/torch/autograd/__init__.py", line 364, in backward
+    _engine_run_backward(
+  File "/home/giorgio/.venvs/sc6/lib/python3.12/site-packages/torch/autograd/graph.py", line 865, in _engine_run_backward
+    return Variable._execution_engine.run_backward(  # Calls into the C++ engine to run the backward pass
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+torch.OutOfMemoryError: CUDA out of memory. Tried to allocate 1.50 GiB. GPU 0 has a total capacity of 11.65 GiB of which 95.31 MiB is free. Process 8633 has 148.00 MiB memory in use. Including non-PyTorch memory, this process has 11.21 GiB memory in use. Of the allocated memory 8.38 GiB is allocated by PyTorch, and 2.64 GiB is reserved by PyTorch but unallocated. If reserved but unallocated memory is large try setting PYTORCH_ALLOC_CONF=expandable_segments:True to avoid fragmentation.  See documentation for Memory Management  (https://pytorch.org/docs/stable/notes/cuda.html#environment-variables)
+Traceback (most recent call last):
+  File "/mnt/d/_THINGS/Progetti/SiliconLLM_sparse/benchmarks/sparse_capacity/sc6_linux.py", line 313, in <module>
+    main()
+  File "/mnt/d/_THINGS/Progetti/SiliconLLM_sparse/benchmarks/sparse_capacity/sc6_linux.py", line 276, in main
+    return parity_run(*a.parity_one)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/mnt/d/_THINGS/Progetti/SiliconLLM_sparse/benchmarks/sparse_capacity/sc6_linux.py", line 131, in parity_run
+    r = S4.train_step(m, opt, hws, xy, 2048, i, 1000, mb=16); m.updater.wait(); torch.cuda.synchronize()
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/mnt/d/_THINGS/Progetti/SiliconLLM_sparse/benchmarks/sparse_capacity/sc4_train.py", line 141, in train_step
+    (full / accum).backward(); tot += float(loss.detach()) / accum
+    ^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/giorgio/.venvs/sc6/lib/python3.12/site-packages/torch/_tensor.py", line 630, in backward
+    torch.autograd.backward(
+  File "/home/giorgio/.venvs/sc6/lib/python3.12/site-packages/torch/autograd/__init__.py", line 364, in backward
+    _engine_run_backward(
+  File "/home/giorgio/.venvs/sc6/lib/python3.12/site-packages/torch/autograd/graph.py", line 865, in _engine_run_backward
+    return Variable._execution_engine.run_backward(  # Calls into the C++ engine to run the backward pass
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+torch.OutOfMemoryError: CUDA out of memory. Tried to allocate 1.50 GiB. GPU 0 has a total capacity of 11.65 GiB of which 95.31 MiB is free. Process 8633 has 148.00 MiB memory in use. Including non-PyTorch memory, this process has 11.21 GiB memory in use. Of the allocated memory 8.38 GiB is allocated by PyTorch, and 2.64 GiB is reserved by PyTorch but unallocated. If reserved but unallocated memory is large try setting PYTORCH_ALLOC_CONF=expandable_segments:True to avoid fragmentation.  See documentation for Memory Management  (https://pytorch.org/docs/stable/notes/cuda.html#environment-variables)
+{
+ "fused_triton": {
+  "fp32_out": 8.283716823598297e-08,
+  "fp32_grad_max": 2.4535805209779937e-07,
+  "bf16_out": 2.1408925022115e-05,
+  "bf16_grad_max": 0.0028935482259839773,
+  "bf16_floor_lever_grad_max": 0.0028917964082211256
+ },
+ "mamba_ssm": {
+  "fp32_out": 3.236219754398917e-07,
+  "fp32_grad_max": 5.104091087559937e-07,
+  "bf16_out": 8.482502744300291e-05,
+  "bf16_grad_max": 0.0029048400465399027,
+  "bf16_floor_lever_grad_max": 0.0028917964082211256
+ },
+ "compile_chunk": {
+  "fp32_out": 7.841997273771995e-08,
+  "fp32_grad_max": 2.656413755630638e-07,
+  "bf16_out": 1.4724365428264719e-05,
+  "bf16_grad_max": 0.0028934201691299677,
+  "bf16_floor_lever_grad_max": 0.0028934201691299677
+ }
+}
+{"size": "d256_e2k", "core": "hybrid", "lever": 0, "lever_name": "today", "best_mb": 4, "error": null} 5.644344633499941
+{"size": "d256_e2k", "core": "hybrid", "lever": 1, "lever_name": "chunked loop under checkpoint", "best_mb": 16, "error": null} 4.801339773000109
+{"size": "d256_e2k", "core": "hybrid", "lever": 2, "lever_name": "fused Triton scan", "best_mb": 16, "error": null} 1.801255378499718
+{"size": "d256_e2k", "core": "hybrid", "lever": 3, "lever_name": "torch.compile of the mixers", "best_mb": 16, "error": null} 2.5333247014998506
+{"size": "d256_e2k", "core": "hybrid", "lever": 4, "lever_name": "mamba_ssm selective_scan_fn (Linux)", "best_mb": 16, "error": null} 1.7590122710000742
+{"size": "d256_e2k", "core": "attn", "lever": 0, "lever_name": "today", "best_mb": 16, "error": null} 1.7311937099998431
+{"size": "d256_e2k", "core": "attn", "lever": 3, "lever_name": "torch.compile of the mixers", "best_mb": 16, "error": null} 1.6130394770000294
+{"size": "d256_e2k", "core": "m2h", "lever": 0, "lever_name": "today", "best_mb": 16, "error": null} 1.766776656500042
+{"size": "d256_e2k", "core": "m2h", "lever": 3, "lever_name": "torch.compile of the mixers", "best_mb": 16, "error": null} 1.6641221995000706
+{"size": "d512_e2k", "core": "hybrid", "lever": 0, "lever_name": "today", "best_mb": 2, "error": null} 22.104470794499775
+{"size": "d512_e2k", "core": "hybrid", "lever": 1, "lever_name": "chunked loop under checkpoint", "best_mb": 16, "error": null} 17.941966754999612
+{"size": "d512_e2k", "core": "hybrid", "lever": 2, "lever_name": "fused Triton scan", "best_mb": 16, "error": null} 8.958666857499793
+{"size": "d512_e2k", "core": "hybrid", "lever": 3, "lever_name": "torch.compile of the mixers", "best_mb": 16, "error": null} 11.100017079999816
+{"size": "d512_e2k", "core": "hybrid", "lever": 4, "lever_name": "mamba_ssm selective_scan_fn (Linux)", "best_mb": 16, "error": null} 8.838777102999757
+{"size": "d512_e2k", "core": "attn", "lever": 0, "lever_name": "today", "best_mb": 16, "error": null} 8.589442092999889
+{"size": "d512_e2k", "core": "attn", "lever": 3, "lever_name": "torch.compile of the mixers", "best_mb": 16, "error": null} 8.371837812499507
+{"size": "d512_e2k", "core": "m2h", "lever": 0, "lever_name": "today", "best_mb": 16, "error": null} 8.89189159849957
+{"size": "d512_e2k", "core": "m2h", "lever": 3, "lever_name": "torch.compile of the mixers", "best_mb": 16, "error": null} 8.60960561400043
+{"size": "d512_e16k", "core": "hybrid", "lever": 0, "lever_name": "today", "best_mb": null, "error": null} 
+{"size": "d512_e16k", "core": "hybrid", "lever": 1, "lever_name": "chunked loop under checkpoint", "best_mb": 8, "error": null} 31.995174169499933
+{"size": "d512_e16k", "core": "hybrid", "lever": 2, "lever_name": "fused Triton scan", "best_mb": 8, "error": null} 22.520326687500074
+{"size": "d512_e16k", "core": "hybrid", "lever": 3, "lever_name": "torch.compile of the mixers", "best_mb": 16, "error": null} 23.154742892999366
+{"size": "d512_e16k", "core": "hybrid", "lever": 4, "lever_name": "mamba_ssm selective_scan_fn (Linux)", "best_mb": 8, "error": null} 22.358747110999957
+{"size": "d512_e16k", "core": "attn", "lever": 0, "lever_name": "today", "best_mb": 16, "error": null} 20.614171830000032
+{"size": "d512_e16k", "core": "attn", "lever": 3, "lever_name": "torch.compile of the mixers", "best_mb": 8, "error": null} 21.83721286549917
+{"size": "d512_e16k", "core": "m2h", "lever": 0, "lever_name": "today", "best_mb": 8, "error": null} 22.24370356849886
+{"size": "d512_e16k", "core": "m2h", "lever": 3, "lever_name": "torch.compile of the mixers", "best_mb": 8, "error": null} 21.96711281500029
+{"size": "d384_e2k", "core": "hybrid", "lever": 2, "bank_lever": 0, "best_mb": 16, "error": null} 4.665776189000098
+{"size": "d384_e2k", "core": "hybrid", "lever": 2, "bank_lever": 2, "best_mb": 16, "error": null} 1.736105651500111
+{"size": "d384_e16k", "core": "hybrid", "lever": 2, "bank_lever": 0, "best_mb": 16, "error": null} 10.346626948499761
+{"size": "d384_e16k", "core": "hybrid", "lever": 2, "bank_lever": 2, "best_mb": 16, "error": null} 4.34020842100108
+{"size": "d512_e2k", "core": "hybrid", "lever": 2, "bank_lever": 0, "best_mb": 16, "error": null} 8.91641062149938
+{"size": "d512_e2k", "core": "hybrid", "lever": 2, "bank_lever": 2, "best_mb": 16, "error": null} 2.917231035000441
+{"size": "d512_e16k", "core": "hybrid", "lever": 2, "bank_lever": 0, "best_mb": 8, "error": null} 22.43343955199998
+{"size": "d512_e16k", "core": "hybrid", "lever": 2, "bank_lever": 2, "best_mb": null, "error": null} 
+{"size": "d384_dense", "core": "hybrid_dense", "lever": 2, "bank_lever": 0, "best_mb": 16, "error": null} 0.7584710905002794
+{"size": "d512_dense", "core": "hybrid_dense", "lever": 2, "bank_lever": 0, "best_mb": 16, "error": null} 1.329836721999527
+DONE stock
