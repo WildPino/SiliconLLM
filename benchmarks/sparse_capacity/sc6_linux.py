@@ -35,6 +35,16 @@ CONFIGS6 = [("hybrid", 2, bl, sz) for sz in ("d384_e2k", "d384_e16k", "d512_e2k"
            [("hybrid_dense", 2, 0, sz) for sz in ("d384_dense", "d512_dense")]
 SEC_4W = 28 * 24 * 3600
 PARITY_STEPS = 20
+# F6_LINUX amendment 1 (2026-12-30, after the first stock session):
+# - this process never touches the GPU: info, matmul and the scan levers run in child processes, as every timing row
+#   already did. In the first stock session the scan-lever test ran here and left ~4 GB reserved in this process'
+#   allocator for the rest of the session (measured on Windows: 4.01 GB after one block_parity), so every later row had
+#   ~4 GB less of the card;
+# - the hybrid's parity runs at micro-batch 8: today's loop at D256 does not fit 16 on the 3060 (on Windows too, the
+#   time cell's best is 8), attn and m2h stay at 16 as in the first session;
+# - --fresh-times keeps the first session's time.json and time6.json as *_v1.json and measures both stages again.
+PARITY_MB = {"hybrid": 8, "attn": 16, "m2h": 16}
+OTHER_WARN_GB = 1.5                                                          # held on the card by others + the context
 F6_STEPS = 29296
 SEC_MONTH = 30 * 24 * 3600
 
@@ -125,16 +135,39 @@ def parity_run(core, path):
     torch.backends.cuda.matmul.allow_tf32 = False
     dev = torch.device("cuda"); torch.manual_seed(0)
     m, opt, hws, kinds = TM.build(core, 256, 8, 8, 2048, 0, 0, dev, seed=0)
-    g = torch.Generator().manual_seed(1234); losses = []
+    g = torch.Generator().manual_seed(1234); losses = []; mb = PARITY_MB[core]
     for i in range(PARITY_STEPS):
         xy = torch.randint(0, 2048, (16, T.SEQ + 1), generator=g).to(dev)
-        r = S4.train_step(m, opt, hws, xy, 2048, i, 1000, mb=16); m.updater.wait(); torch.cuda.synchronize()
+        r = S4.train_step(m, opt, hws, xy, 2048, i, 1000, mb=mb); m.updater.wait(); torch.cuda.synchronize()
         loss = r[0] if isinstance(r, (tuple, list)) else r
         losses.append(float(loss).hex())
     h = hashlib.sha256()
     for n_, p in sorted(m.state_dict().items()):
         h.update(n_.encode()); h.update(p.detach().float().cpu().numpy().tobytes())
-    json.dump(dict(core=core, mixers=kinds, losses_hex=losses, params_sha256=h.hexdigest()), open(path, "w"), indent=1)
+    json.dump(dict(core=core, mixers=kinds, mb=mb, losses_hex=losses, params_sha256=h.hexdigest(),
+                   gpu_peak_gb=torch.cuda.max_memory_allocated() / 1e9), open(path, "w"), indent=1)
+
+
+def scan_levers(p):
+    """The scan levers against today's loop on one D256 SSMBlock; in a child process (amendment 1)."""
+    import torch
+    sys.path.insert(0, HERE)
+    import sc6_scan_triton as ST, sc6_cores as C6
+    res = {}
+    for name, f in (("fused_triton", ST.m1_forward_fused), ("mamba_ssm", ST.m1_forward_mamba),
+                    ("compile_chunk", lambda m, v: C6.m1_forward_chunked(m, v, 64))):
+        try:
+            if name == "compile_chunk":
+                C6._m1_chunk = torch.compile(C6._m1_chunk, dynamic=False)
+            res[name] = ST.block_parity(f)
+        except Exception as e:
+            res[name] = dict(error=repr(e)[:500])
+    json.dump(res, open(p, "w"), indent=1); print(json.dumps(res, indent=1))
+
+
+def child(name, arg):
+    """Run a stage that uses the GPU in its own process, so that this process holds nothing on the card."""
+    subprocess.run([sys.executable, os.path.abspath(__file__), "--child", name, arg], check=False)
 
 
 def stage_parity(out):
@@ -146,19 +179,25 @@ def stage_parity(out):
                 subprocess.run([sys.executable, os.path.abspath(__file__), "--parity-one", core, p], check=False)
     p = os.path.join(d, "scan_levers.json")
     if not os.path.exists(p):
-        import torch
-        sys.path.insert(0, HERE)
-        import sc6_scan_triton as ST, sc6_cores as C6
-        res = {}
-        for name, f in (("fused_triton", ST.m1_forward_fused), ("mamba_ssm", ST.m1_forward_mamba),
-                        ("compile_chunk", lambda m, v: C6.m1_forward_chunked(m, v, 64))):
-            try:
-                if name == "compile_chunk":
-                    C6._m1_chunk = torch.compile(C6._m1_chunk, dynamic=False)
-                res[name] = ST.block_parity(f)
-            except Exception as e:
-                res[name] = dict(error=repr(e)[:500])
-        json.dump(res, open(p, "w"), indent=1); print(json.dumps(res, indent=1))
+        child("scan_levers", p)
+
+
+def keep_v1(out):
+    """--fresh-times: the first measures stay beside the new ones, as time_vN.json and time6_vN.json."""
+    for name in ("time", "time6"):
+        p = os.path.join(out, f"{name}.json")
+        if os.path.exists(p):
+            n = 1
+            while os.path.exists(os.path.join(out, f"{name}_v{n}.json")):
+                n += 1
+            os.rename(p, os.path.join(out, f"{name}_v{n}.json")); print(f"kept {name}.json as {name}_v{n}.json", flush=True)
+
+
+def other_warning(r):
+    o = (r.get("gpu_after_build") or {}).get("other_gb")
+    if o is not None and o > OTHER_WARN_GB:
+        print(f"WARNING: after the build {o:.2f} GB of the card are held by the context and other processes "
+              f"(nvidia-smi: {sh('nvidia-smi --query-compute-apps=pid,used_memory --format=csv,noheader')})", flush=True)
 
 
 def stage_time(out, sizes):
@@ -179,6 +218,7 @@ def stage_time(out, sizes):
             json.dump(dict(time=time.strftime("%Y-%m-%d %H:%M:%S"), rows=rows), open(path, "w"), indent=1)
             print(json.dumps({k: r.get(k) for k in ("size", "core", "lever", "lever_name", "best_mb", "error")})[:300],
                   r.get(f"mb{r.get('best_mb')}", {}).get("step_s_median") if r.get("best_mb") else "", flush=True)
+            other_warning(r)
 
 
 def stage_time6(out):
@@ -198,6 +238,7 @@ def stage_time6(out):
         json.dump(dict(time=time.strftime("%Y-%m-%d %H:%M:%S"), rows=rows), open(path, "w"), indent=1)
         print(json.dumps({k: r.get(k) for k in ("size", "core", "lever", "bank_lever", "best_mb", "error")})[:300],
               r.get(f"mb{r.get('best_mb')}", {}).get("step_s_median") if r.get("best_mb") else "", flush=True)
+        other_warning(r)
 
 
 def phase6_tokens(steps):
@@ -271,9 +312,14 @@ def main():
     ap.add_argument("--stage", nargs="*", default=["info", "matmul", "parity", "time", "time6"])
     ap.add_argument("--sizes", nargs="*", default=list(SIZES))
     ap.add_argument("--report", action="store_true"); ap.add_argument("--parity-one", nargs=2)
+    ap.add_argument("--child", nargs=2, help="internal: info|matmul|scan_levers and its output path")
+    ap.add_argument("--fresh-times", action="store_true",
+                    help="amendment 1: keep this label's time.json and time6.json as *_vN.json and measure them again")
     a = ap.parse_args()
     if a.parity_one:
         return parity_run(*a.parity_one)
+    if a.child:
+        return {"info": stage_info, "matmul": stage_matmul, "scan_levers": scan_levers}[a.child[0]](a.child[1])
     os.makedirs(OUT_ROOT, exist_ok=True)
     probe = os.path.join(OUT_ROOT, ".write_probe")
     open(probe, "w").write("ok"); os.remove(probe)                          # the common disk must be writable
@@ -295,8 +341,10 @@ def main():
                      f"{old.get('kernel_release')} and {old.get('driver')}")
     print(f"LABEL {label}  (gpu_unlock module loaded {st['module_loaded']}, targets in cmdline {st['targets_in_cmdline']}, "
           f"unlocked in the kernel log {st['unlocked_in_log']})", flush=True)
-    if "info" in a.stage: stage_info(out)
-    if "matmul" in a.stage: stage_matmul(out)
+    if a.fresh_times:
+        keep_v1(out)
+    if "info" in a.stage: child("info", out)
+    if "matmul" in a.stage: child("matmul", out)
     mp = os.path.join(out, "matmul.json")
     if os.path.exists(mp):                                                   # the card's speed must match the label
         bf16 = json.load(open(mp))["bf16"]["tflops"]

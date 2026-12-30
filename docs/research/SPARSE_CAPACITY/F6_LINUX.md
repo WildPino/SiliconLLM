@@ -4,8 +4,9 @@
 per core, with the levers that do not exist on Windows. Next to it is [F6_SCAN_KERNEL](F6_SCAN_KERNEL.md), which covers
 the fused kernel on Windows.
 
-**Status:** scripts ready, nothing run. **No system change** (installation of gpu-unlock, kernel command line,
-Windows settings) until this page is approved.
+**Status:** first `stock` session run on 2026-12-30. Three defects were found, and amendment 1 (at the end) corrects
+them. Still to run: the `stock` session again with `--fresh-times`, then `unlock`. **No system change** (installation
+of gpu-unlock, kernel command line, Windows settings) until this page is approved.
 
 ## The levers, each on its own
 
@@ -110,3 +111,52 @@ module signed with one's own MOK key.
 - **The tokens per month** are those of the training step at the sizes of the draft (D512 e2k and e16k), not of a final
   size, which is not fixed.
 - **Indicative times.** The PC is dedicated to the session, but it is not a controlled benchmark.
+
+## Amendment 1 (2026-12-30, after the first `stock` session)
+
+**The session:** 2026-12-30, 15:39-17:52.
+- Kernel `7.0.0-56-generic`, driver 620.85.02 with the open modules, torch 2.10.0+cu128, triton 3.6.0.
+- Matmul BF16 at 27.2 TFLOPS.
+- Files in `results/sparse_capacity/linux/stock/`, the session's notes in `../SESSION_NOTES.md`.
+- Where a row ran on both systems, the peak GPU memory equals the Windows one to 0.01 GB, and the step is within 1-6%.
+  - D384 e2k with the bank kernel: 1.736 s, against 1.757 s on Windows.
+  - D512 e2k with the bank kernel: 2.917 s, against 2.949 s.
+  - D384 without a bank: 0.758 s, against 0.755 s.
+
+**Three defects:**
+1. **The parent process held ~4 GB of the card.** The scan-lever test of the parity stage ran inside `sc6_linux.py`.
+   Its allocator kept the memory for the rest of the session: on Windows, one `block_parity` leaves 4.01 GB
+   reserved. Every later row ran in a child process with ~4 GB less.
+   - At D512 e16k the reserved memory of the rows stops at 7.9 GB, where Windows reaches 10-12 GB.
+   - The hybrid with the bank kernel at D512 e16k is OOM at every micro-batch. On Windows it ran at 16: 7.20 s, 8.59 GB.
+   - The rows that fit are not affected in their peak.
+2. **The hybrid's parity at micro-batch 16 does not fit.** At D256, today's loop needs more than 12 GB; on Windows too,
+   the best micro-batch of the time cell is 8. No file was written.
+3. **Host memory and CPU load were not recorded on Linux.** The counters use Windows calls.
+
+**Changes:**
+- **`sc6_linux.py`:**
+  - the process touches no GPU: info, matmul and the scan levers run in child processes, like the parity and the time
+    rows;
+  - the hybrid's parity runs at micro-batch 8 (peak 6.79 GB on Windows), and attn and m2h stay at 16;
+  - `--fresh-times` keeps a label's `time.json` and `time6.json` as `*_v1.json` and measures them again;
+  - a warning is printed if, after the build, the context and other processes hold more than 1.5 GB.
+- **`sc6_time.py`:**
+  - every row records the card after the build (`gpu_after_build`: free, total, reserved, allocated, and the rest);
+  - every OOM is recorded with its message (`mbN_oom`);
+  - a row that is OOM at every micro-batch has an `error`, so the stage measures it again;
+  - host memory and CPU load are read from `/proc` on Linux.
+- **`sc6_linux_setup.sh`:** passes its options on to `sc6_linux.py`.
+
+**Checked on Windows:**
+- a time row: 0.755 s, as before, with the new fields;
+- an OOM forced at every micro-batch: the row has the `error` and the five messages;
+- the hybrid's parity at 8: 20 steps in 2 min;
+- matmul and the scan levers in child processes;
+- the `/proc` readers on test files.
+
+**What changes in the procedure:**
+- The `stock` session runs again, before gpu-unlock, with `--fresh-times`: the hybrid's parity (two processes), then
+  time and time6 (~2 h).
+- The `stock`/`unlock` comparison uses these measures. The first measures stay as `*_v1.json` and are not compared.
+- attn and m2h keep their parity files of the first session: they ran before the scan-lever test.

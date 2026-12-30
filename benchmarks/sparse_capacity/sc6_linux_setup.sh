@@ -4,6 +4,7 @@
 # page has been approved). Then it runs the measurement of this boot.
 #   bash benchmarks/sparse_capacity/sc6_linux_setup.sh            # setup (once) + the measurement of this boot
 #   bash benchmarks/sparse_capacity/sc6_linux_setup.sh --report   # after both boots
+#   bash benchmarks/sparse_capacity/sc6_linux_setup.sh --fresh-times   # other options go on to sc6_linux.py
 set -euo pipefail
 export PYTHONDONTWRITEBYTECODE=1        # no __pycache__ on the common disk: the session writes only under results/.../linux
 REPO="$(cd "$(dirname "$0")/../.." && pwd)"
@@ -36,4 +37,4 @@ EOF
 cd "$REPO"
 if [ "${1:-}" = "--report" ]; then exec "$VENV/bin/python" -u benchmarks/sparse_capacity/sc6_linux.py --report; fi
 mkdir -p results/sparse_capacity/linux
-"$VENV/bin/python" -u benchmarks/sparse_capacity/sc6_linux.py 2>&1 | tee -a "results/sparse_capacity/linux/run_$(date +%Y%m%d_%H%M).log"
+"$VENV/bin/python" -u benchmarks/sparse_capacity/sc6_linux.py "$@" 2>&1 | tee -a "results/sparse_capacity/linux/run_$(date +%Y%m%d_%H%M).log"

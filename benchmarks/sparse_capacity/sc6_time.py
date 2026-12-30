@@ -43,6 +43,9 @@ BANK_PATH = {0: "today", 1: "rebuild", 2: "kernel"}                         # wh
 WARM, TIMED, MBS = 3, 12, (16, 8, 4, 2, 1)
 LEVER_T = 64
 GPU_FRACTION = 0.97
+# F6_LINUX amendment 1 (2026-12-30): every row also records the card's state after the build (gpu_after_build: what
+# other processes and the context hold) and at each OOM (mbN_oom, with the message); a row where every micro-batch is
+# OOM carries an error, so that the runners measure it again; host memory and CPU load are read from /proc on Linux
 
 
 def build(core, D, L, H, E, host, lever, dev, seed=0, bank=0):
@@ -83,17 +86,72 @@ def build(core, D, L, H, E, host, lever, dev, seed=0, bank=0):
     return m, opt, hws, kinds
 
 
+def linux_proc_mem(status="/proc/self/status"):
+    """F6_LINUX amendment 1: the host memory of this process on Linux, from /proc (the Windows counters of sc4_memprof
+    use kernel32). VmRSS ~ working set, VmHWM its peak, RssAnon the anonymous (private) part, VmPin the pinned pages."""
+    kb = {}
+    for line in open(status):
+        k, _, v = line.partition(":")
+        if k in ("VmRSS", "VmHWM", "RssAnon", "VmSwap", "VmLck", "VmPin"):
+            kb[k] = int(v.split()[0])
+        elif k == "Threads":
+            kb[k] = int(v.split()[0])
+    g = lambda k: kb[k] / 1024 ** 2 if k in kb else None
+    return dict(ws_gb=g("VmRSS"), peak_ws_gb=g("VmHWM"), private_gb=g("RssAnon"), swap_gb=g("VmSwap"), locked_gb=g("VmLck"),
+                pinned_gb=g("VmPin"), threads=kb.get("Threads"))
+
+
+def linux_cpu_load(stat="/proc/stat", dt=1.0):
+    """The busy share of all CPUs over dt seconds, in percent (as Win32_Processor.LoadPercentage on Windows)."""
+    def read():
+        f = [int(x) for x in open(stat).readline().split()[1:]]
+        idle = f[3] + (f[4] if len(f) > 4 else 0)
+        return sum(f), idle
+    t0, i0 = read(); time.sleep(dt); t1, i1 = read()
+    return round(100 * (1 - (i1 - i0) / max(t1 - t0, 1)))
+
+
+def host_mem():
+    if os.name == "nt":
+        import sc_dr_train as DR
+        return DR.proc_mem()
+    try:
+        return linux_proc_mem()
+    except Exception as e:
+        return dict(error=str(e))
+
+
+def cpu_load():
+    if os.name == "nt":
+        import sc4_train as S4
+        return S4.cpu_load()
+    try:
+        return linux_cpu_load()
+    except Exception:
+        return None
+
+
+def gpu_state():
+    """What the card holds at this moment (F6_LINUX amendment 1): free and total from the driver, this process' allocator
+    (reserved, allocated), and what neither explains: the CUDA context and every other process on the card."""
+    import torch
+    free, total = torch.cuda.mem_get_info()
+    res, alloc = torch.cuda.memory_reserved(), torch.cuda.memory_allocated()
+    return dict(free_gb=free / 1e9, total_gb=total / 1e9, reserved_gb=res / 1e9, allocated_gb=alloc / 1e9,
+                other_gb=(total - free - res) / 1e9)
+
+
 def one(core, D, L, H, E, host, lever, bank=0):
     import torch
     sys.path.insert(0, HERE)
-    import sc2_train as T, sc4_train as S4, sc4_model as M4, sc6_cores as C6, sc_dr_train as DR
+    import sc2_train as T, sc4_train as S4, sc4_model as M4, sc6_cores as C6
     dev = torch.device("cuda"); torch.backends.cuda.matmul.allow_tf32 = False
     torch.cuda.set_per_process_memory_fraction(GPU_FRACTION, 0)
-    V = 2048; load0 = S4.cpu_load()
+    V = 2048; load0 = cpu_load()
     m, opt, hws, kinds = build(core, D, L, H, E, host, lever, dev, bank=bank)
     out = dict(core=core, D=D, L=L, H=H, E=E, bank_on_host=bool(host), lever=lever, lever_name=LEVERS[lever], lever_T=LEVER_T if lever in (1, 3) else None,
                bank_lever=bank, bank_lever_name=BANK_LEVERS[bank],
-               mixers=kinds, mixer_params=C6.mixer_params(m), cpu_load_before=load0,
+               mixers=kinds, mixer_params=C6.mixer_params(m), cpu_load_before=load0, gpu_after_build=gpu_state(),
                params=dict(total=sum(p.numel() for p in m.parameters())) if core == "hybrid_dense" else M4.counts(m))
     for mb in MBS:
         try:
@@ -111,9 +169,12 @@ def one(core, D, L, H, E, host, lever, bank=0):
                                   gpu_reserved_gb=torch.cuda.max_memory_reserved() / 1e9)
             out["best_mb"] = mb
             break
-        except torch.cuda.OutOfMemoryError:
-            out[f"mb{mb}"] = "OOM"; m.updater.wait(); opt.zero_grad(set_to_none=True)
-    out["host_mem_after"] = DR.proc_mem(); out["cpu_load_after"] = S4.cpu_load()
+        except torch.cuda.OutOfMemoryError as e:
+            out[f"mb{mb}"] = "OOM"; out[f"mb{mb}_oom"] = dict(gpu_state(), message=str(e)[:700])
+            m.updater.wait(); opt.zero_grad(set_to_none=True)
+    if not out.get("best_mb"):                                               # a row with no measure is not a done row:
+        out["error"] = "OOM at every micro-batch"                            # the runners redo rows with an error
+    out["host_mem_after"] = host_mem(); out["cpu_load_after"] = cpu_load()
     if core != "hybrid_dense":                                               # the path each bank ran, as it reports it
         seen = sorted({getattr(b.mlp, "path", "not reported") for b in m.blocks})
         out["bank_path_seen"] = seen
