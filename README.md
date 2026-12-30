@@ -71,6 +71,43 @@ With a fused Triton kernel for its scan, the Mamba-1 hybrid now trains about as 
 ([timings](https://github.com/WildPino/SiliconLLM/blob/research/sparse-capacity/docs/research/SPARSE_CAPACITY/F6_SCAN_KERNEL.md)),
 so it's the core for the next phase.
 
+### Against an Engram-style table
+
+DeepSeek's Engram puts a large hashed n-gram table in RAM beside the model, close enough in spirit that it was the
+obvious thing to compare against. I built an Engram-style table on the same core (2-grams and 3-grams, 8 hash heads per
+order, a context gate and a short causal convolution, as in the paper) and trained it on the same 240M tokens in the
+same order, with the same total parameters (105.6M) and, at 2 bits like the bank, no more bytes (23.5 MB of codes
+against the bank's 25.2 MB). I also tried the two together, with the table at a quarter of the sparse parameters. The
+rules for the verdict were pushed before the runs.
+
+| | Bank | 2-bit table | Bank + table |
+|---|---|---|---|
+| Held-out bits per byte | 0.922 | 0.929 | 0.911 |
+| Phone book, 2,048 entries, exact | 92.3% | 99.6% | 98.4% |
+| Definition written back from its name, among other definitions (seeds 0 / 1) | 100% / 99% | 99.6% / 98% | 97% / 97% |
+| Same, amid code that uses the function (seeds 0 / 1) | 93% / 93% | 18% / 22% | 92% / 94% |
+| Rule learned from examples, on new digits (seeds 0 / 1) | 16% / 16% | 7% / 10% | 0.2% / 0.2% |
+| Training step (s) | 2.0 | 0.4 | 1.9 |
+
+![The table wins the phone book; the bank keeps recall amid code and learns the rule; the two together memorize pairs](assets/engram_compare.png)
+
+- The registered verdict is against the bank. On text the bank and the table tie (0.0075 bits per byte apart, under
+  the 0.010 margin set before the run), and on the phone book the table wins.
+- The table does worse in two ways. With code around that uses a function, it writes the definition back from the
+  name only 18 to 22% of the time, against 93% for the bank; among other definitions, as in training, all three manage
+  97 to 100%. And it applies a rule seen only through examples to new digits 7 to 10% of the time, against 16% for the
+  bank and 2.3% for the strongest control. My reading: the table looks things up by the last two or three tokens, the
+  bank by what the model has in mind at that point.
+- The two together are best on text and recall well both ways, but never learn the rule (0.2% in both seeds). Of the
+  digits they write on new inputs, 63% were already seen with that name at that position, where chance is about
+  half: they memorize pairs instead of the function. I suspect a memory that good removes the reason to learn the rule, but I haven't shown it.
+- The table trains five times faster. Since then the bank has a Triton kernel that reads the 2-bit weights directly:
+  at D384 its step went from 4.8 to 1.8 s, against 0.76 s for the same core without a bank
+  ([timings](https://github.com/WildPino/SiliconLLM/blob/research/sparse-capacity/docs/research/SPARSE_CAPACITY/F6_BANK_KERNEL.md)). The comparison above used the old code.
+- My table is simplified (one gate, none of the paper's multiple branches), so this isn't the real Engram, and it's
+  all at small scale on code. Write-ups: [equal bytes](https://github.com/WildPino/SiliconLLM/blob/research/sparse-capacity/docs/research/SPARSE_CAPACITY/F6_ENGRAM_EM1_RESULT.md),
+  [the two together](https://github.com/WildPino/SiliconLLM/blob/research/sparse-capacity/docs/research/SPARSE_CAPACITY/F6_MIXED_RESULT.md), [second seed](https://github.com/WildPino/SiliconLLM/blob/research/sparse-capacity/docs/research/SPARSE_CAPACITY/F6_MIXED_EM1.md).
+
 ## What didn't work
 
 - When a rule was taught only through its written definition, every core memorized the definition (99%) and could
@@ -90,11 +127,11 @@ history shows each protocol was pushed before its run.
 
 ## Next
 
-- A head-to-head with an Engram-style hashed n-gram table of the same size, on the same core. DeepSeek's Engram puts
-  a large lookup table in RAM in a similar spirit, so it's the obvious thing to compare against.
-- A larger model on general English text, evaluated with the standard small-model benchmarks (HellaSwag, ARC, PIQA,
-  WinoGrande, LAMBADA) and closed-book QA (TriviaQA, Natural Questions), against Pythia checkpoints at the same token
-  count. For speed, against a model of similar quality in llama.cpp on the same CPU.
+- A larger model on general English text: a D384 or D512 core, four weeks on the 3060, one to two billion tokens per
+  arm, with the bank against the same core without one. I first checked on Pythia checkpoints what can be measured at
+  that token count ([write-up](https://github.com/WildPino/SiliconLLM/blob/research/sparse-capacity/docs/research/SPARSE_CAPACITY/F6_PYTHIA_RESULT.md)): closed-book QA (TriviaQA, Natural Questions) stays under 0.1%
+  even for Pythia-410m at two billion tokens, so knowledge will be measured with my phone books; LAMBADA already
+  moves. For speed, against a model of similar quality in llama.cpp on the same CPU.
 
 ## Where things are
 
