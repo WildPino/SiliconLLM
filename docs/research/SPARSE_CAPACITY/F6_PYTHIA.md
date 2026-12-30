@@ -4,6 +4,8 @@
 phase 6, so that the protocol chooses the size knowing what it can measure. It is a reading for sizing. Nothing is
 trained, and the 3060 is not used (F6_ARRIVO §2): three Kaggle kernels on T4, one per model and account.
 
+**Result:** [F6_PYTHIA_RESULT](F6_PYTHIA_RESULT.md).
+
 **Amended on 2026-12-30, before any score:** §5a changes the batch, the controls, the reading of §4 and the 410m's
 revisions; §7 is the review.
 
