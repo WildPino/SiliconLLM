@@ -1,0 +1,4855 @@
+{
+ "rule": "score - reference >= 4.0 SE, and >= 4.0 paired SE above the question-less control where there is one (F6_PYTHIA \u00a74 and \u00a75a)",
+ "grid": {
+  "models": {
+   "pythia-70m": 18915328,
+   "pythia-160m": 85056000,
+   "pythia-410m": 302311424
+  },
+  "steps": {
+   "pythia-70m": [
+    0,
+    256,
+    512,
+    1000,
+    2000,
+    3000
+   ],
+   "pythia-160m": [
+    0,
+    256,
+    512,
+    1000,
+    2000,
+    3000
+   ],
+   "pythia-410m": [
+    0,
+    256,
+    512,
+    1000
+   ]
+  }
+ },
+ "table": {
+  "pythia-160m|step0": {
+   "model": "pythia-160m",
+   "step": 0,
+   "tokens": 0,
+   "params": {
+    "total": 162322944,
+    "without_embeddings": 85056000
+   },
+   "limit": null,
+   "limits": {
+    "loglikelihood": null,
+    "generate_until": 500
+   },
+   "params_match_grid": true,
+   "tasks": {
+    "hellaswag": {
+     "score": 0.264389563831906,
+     "se": 0.00440106326580324,
+     "reference": 0.25731925911173076,
+     "reference_kind": "constant_position",
+     "references": {
+      "chance": 0.25,
+      "constant_position": 0.25731925911173076
+     },
+     "margin_se": 1.6064992237472007,
+     "above": false,
+     "measurable": false,
+     "question_less": 0.26329416450906196,
+     "margin_question_less": 0.001095399322844055,
+     "se_paired": 0.0015395344463264764,
+     "paired": true,
+     "margin_se_question_less": 0.7115133574684323,
+     "prior_only": false,
+     "control_share_above_reference": 0.8450704225352145,
+     "step0_score": 0.264389563831906
+    },
+    "arc_easy": {
+     "score": 0.2601010101010101,
+     "se": 0.009001718541079735,
+     "reference": 0.26641414141414144,
+     "reference_kind": "constant_position",
+     "references": {
+      "chance": 0.25016133557800224,
+      "constant_position": 0.26641414141414144
+     },
+     "margin_se": -0.701325117456303,
+     "above": false,
+     "measurable": false,
+     "question_less": 0.25547138047138046,
+     "margin_question_less": 0.004629629629629629,
+     "se_paired": 0.004997767959607012,
+     "paired": true,
+     "margin_se_question_less": 0.926339451340528,
+     "prior_only": false,
+     "step0_score": 0.2601010101010101
+    },
+    "arc_challenge": {
+     "score": 0.26109215017064846,
+     "se": 0.012835523909473708,
+     "reference": 0.26535836177474403,
+     "reference_kind": "constant_position",
+     "references": {
+      "chance": 0.2501564277588168,
+      "constant_position": 0.26535836177474403
+     },
+     "margin_se": -0.3323753384890463,
+     "above": false,
+     "measurable": false,
+     "question_less": 0.2627986348122867,
+     "margin_question_less": -0.0017064846416382253,
+     "se_paired": 0.006155242472874802,
+     "paired": true,
+     "margin_se_question_less": -0.2772408478071235,
+     "prior_only": false,
+     "step0_score": 0.26109215017064846
+    },
+    "piqa": {
+     "score": 0.5108813928182807,
+     "se": 0.011663061261117717,
+     "reference": 0.5048966267682263,
+     "reference_kind": "constant_position",
+     "references": {
+      "chance": 0.5,
+      "constant_position": 0.5048966267682263
+     },
+     "margin_se": 0.5131385247890601,
+     "above": false,
+     "measurable": false,
+     "question_less": 0.5108813928182807,
+     "margin_question_less": 0.0,
+     "se_paired": 0.004215492233568989,
+     "paired": true,
+     "margin_se_question_less": 0.0,
+     "prior_only": false,
+     "control_share_above_reference": 1.0,
+     "step0_score": 0.5108813928182807
+    },
+    "sciq": {
+     "score": 0.211,
+     "se": 0.01290913032104199,
+     "reference": 1.0,
+     "reference_kind": "constant_position",
+     "references": {
+      "chance": 0.25,
+      "constant_position": 1.0
+     },
+     "margin_se": -61.11953170957795,
+     "above": false,
+     "measurable": false,
+     "question_less": 0.212,
+     "margin_question_less": -0.001,
+     "se_paired": 0.0068590120313384816,
+     "paired": true,
+     "margin_se_question_less": -0.14579359176380655,
+     "prior_only": false,
+     "step0_score": 0.211
+    },
+    "openbookqa": {
+     "score": 0.3,
+     "se": 0.020514426225627987,
+     "reference": 0.276,
+     "reference_kind": "constant_position",
+     "references": {
+      "chance": 0.25,
+      "constant_position": 0.276
+     },
+     "margin_se": 1.1699084213243833,
+     "above": false,
+     "measurable": false,
+     "question_less": 0.29,
+     "margin_question_less": 0.01,
+     "se_paired": 0.00916340198134642,
+     "paired": true,
+     "margin_se_question_less": 1.0912977538644064,
+     "prior_only": false,
+     "control_share_above_reference": 0.5833333333333324,
+     "step0_score": 0.3
+    },
+    "winogrande": {
+     "score": 0.47987371744277824,
+     "se": 0.014041096664344346,
+     "reference": 0.5043409629044988,
+     "reference_kind": "constant_position",
+     "references": {
+      "chance": 0.5,
+      "constant_position": 0.5043409629044988
+     },
+     "margin_se": -1.7425451904944267,
+     "above": false,
+     "measurable": false,
+     "step0_score": 0.47987371744277824
+    },
+    "lambada_openai": {
+     "score": 0.0,
+     "se": 0.0,
+     "reference": 0.013726273710741898,
+     "reference_kind": "random_passage_word",
+     "references": {
+      "zero": 0.0,
+      "random_passage_word": 0.013726273710741898,
+      "constant_word": 0.0031049873859887445
+     },
+     "measurable": false,
+     "step0_score": 0.0
+    },
+    "mmlu": {
+     "score": 0.23009542800170915,
+     "se": 0.003548244447900138,
+     "reference": 0.2689075630252101,
+     "reference_kind": "constant_position",
+     "references": {
+      "chance": 0.25,
+      "constant_position": 0.2689075630252101
+     },
+     "margin_se": -10.938405060133347,
+     "above": false,
+     "measurable": false,
+     "question_less": 0.22945449366187154,
+     "margin_question_less": 0.00064093433983763,
+     "se_paired": 0.0018198733630073543,
+     "paired": true,
+     "margin_se_question_less": 0.3521862305729236,
+     "prior_only": false,
+     "step0_score": 0.23009542800170915
+    },
+    "triviaqa": {
+     "score": 0.0,
+     "se": 0.0,
+     "reference": 0.0025635309852875612,
+     "reference_kind": "constant_answer",
+     "references": {
+      "constant_answer": 0.0025635309852875612
+     },
+     "measurable": false,
+     "step0_score": 0.0
+    },
+    "nq_open": {
+     "score": 0.0,
+     "se": 0.0,
+     "reference": 0.00554016620498615,
+     "reference_kind": "constant_answer",
+     "references": {
+      "constant_answer": 0.00554016620498615
+     },
+     "measurable": false,
+     "step0_score": 0.0
+    },
+    "gsm8k": {
+     "score": 0.0,
+     "se": 0.0,
+     "reference": 0.030326004548900682,
+     "reference_kind": "constant_answer",
+     "references": {
+      "constant_answer": 0.030326004548900682,
+      "zero": 0.0
+     },
+     "measurable": false,
+     "step0_score": 0.0
+    }
+   }
+  },
+  "pythia-160m|step256": {
+   "model": "pythia-160m",
+   "step": 256,
+   "tokens": 536870912,
+   "params": {
+    "total": 162322944,
+    "without_embeddings": 85056000
+   },
+   "limit": null,
+   "limits": {
+    "loglikelihood": null,
+    "generate_until": null
+   },
+   "params_match_grid": true,
+   "tasks": {
+    "hellaswag": {
+     "score": 0.25433180641306513,
+     "se": 0.004345949382382736,
+     "reference": 0.25731925911173076,
+     "reference_kind": "constant_position",
+     "references": {
+      "chance": 0.25,
+      "constant_position": 0.25731925911173076
+     },
+     "margin_se": -0.6874108361169426,
+     "above": false,
+     "measurable": false,
+     "question_less": 0.252141007767377,
+     "margin_question_less": 0.00219079864568811,
+     "se_paired": 0.0024595132550426935,
+     "paired": true,
+     "margin_se_question_less": 0.890744801312356,
+     "prior_only": false,
+     "step0_score": 0.264389563831906
+    },
+    "arc_easy": {
+     "score": 0.2836700336700337,
+     "se": 0.009249781691140506,
+     "reference": 0.26641414141414144,
+     "reference_kind": "constant_position",
+     "references": {
+      "chance": 0.25016133557800224,
+      "constant_position": 0.26641414141414144
+     },
+     "margin_se": 1.8655458941717553,
+     "above": false,
+     "measurable": false,
+     "question_less": 0.2680976430976431,
+     "margin_question_less": 0.015572390572390573,
+     "se_paired": 0.005716806378014833,
+     "paired": true,
+     "margin_se_question_less": 2.7239667644294263,
+     "prior_only": false,
+     "control_share_above_reference": 0.0975609756097557,
+     "step0_score": 0.2601010101010101
+    },
+    "arc_challenge": {
+     "score": 0.2380546075085324,
+     "se": 0.012445770028026118,
+     "reference": 0.26535836177474403,
+     "reference_kind": "constant_position",
+     "references": {
+      "chance": 0.2501564277588168,
+      "constant_position": 0.26535836177474403
+     },
+     "margin_se": -2.193817996373661,
+     "above": false,
+     "measurable": false,
+     "question_less": 0.24488054607508533,
+     "margin_question_less": -0.006825938566552901,
+     "se_paired": 0.008005054487523595,
+     "paired": true,
+     "margin_se_question_less": -0.8527035733724956,
+     "prior_only": false,
+     "step0_score": 0.26109215017064846
+    },
+    "piqa": {
+     "score": 0.515778019586507,
+     "se": 0.011660014400426034,
+     "reference": 0.5048966267682263,
+     "reference_kind": "constant_position",
+     "references": {
+      "chance": 0.5,
+      "constant_position": 0.5048966267682263
+     },
+     "margin_se": 0.9332229313441608,
+     "above": false,
+     "measurable": false,
+     "question_less": 0.5206746463547334,
+     "margin_question_less": -0.004896626768226333,
+     "se_paired": 0.005413692468056789,
+     "paired": true,
+     "margin_se_question_less": -0.9044892736553886,
+     "prior_only": false,
+     "control_share_above_reference": 1.450000000000001,
+     "step0_score": 0.5108813928182807
+    },
+    "sciq": {
+     "score": 0.223,
+     "se": 0.013169830843425608,
+     "reference": 1.0,
+     "reference_kind": "constant_position",
+     "references": {
+      "chance": 0.25,
+      "constant_position": 1.0
+     },
+     "margin_se": -58.998479877050144,
+     "above": false,
+     "measurable": false,
+     "question_less": 0.223,
+     "margin_question_less": 0.0,
+     "se_paired": 0.008128103472893665,
+     "paired": true,
+     "margin_se_question_less": 0.0,
+     "prior_only": false,
+     "step0_score": 0.211
+    },
+    "openbookqa": {
+     "score": 0.27,
+     "se": 0.019874354831287473,
+     "reference": 0.276,
+     "reference_kind": "constant_position",
+     "references": {
+      "chance": 0.25,
+      "constant_position": 0.276
+     },
+     "margin_se": -0.3018965924143824,
+     "above": false,
+     "measurable": false,
+     "question_less": 0.278,
+     "margin_question_less": -0.008,
+     "se_paired": 0.011668088471431571,
+     "paired": true,
+     "margin_se_question_less": -0.6856307285968386,
+     "prior_only": false,
+     "step0_score": 0.3
+    },
+    "winogrande": {
+     "score": 0.500394632991318,
+     "se": 0.01405248130604961,
+     "reference": 0.5043409629044988,
+     "reference_kind": "constant_position",
+     "references": {
+      "chance": 0.5,
+      "constant_position": 0.5043409629044988
+     },
+     "margin_se": -0.2808279781508679,
+     "above": false,
+     "measurable": false,
+     "step0_score": 0.47987371744277824
+    },
+    "lambada_openai": {
+     "score": 0.0,
+     "se": 0.0,
+     "reference": 0.013726273710741898,
+     "reference_kind": "random_passage_word",
+     "references": {
+      "zero": 0.0,
+      "random_passage_word": 0.013726273710741898,
+      "constant_word": 0.0031049873859887445
+     },
+     "measurable": false,
+     "step0_score": 0.0
+    },
+    "mmlu": {
+     "score": 0.23052271756160092,
+     "se": 0.0035483498585973444,
+     "reference": 0.2689075630252101,
+     "reference_kind": "constant_position",
+     "references": {
+      "chance": 0.25,
+      "constant_position": 0.2689075630252101
+     },
+     "margin_se": -10.817660882735673,
+     "above": false,
+     "measurable": false,
+     "question_less": 0.2689075630252101,
+     "margin_question_less": -0.03838484546360917,
+     "se_paired": 0.005953503244087106,
+     "paired": true,
+     "margin_se_question_less": -6.447438405569391,
+     "prior_only": false,
+     "step0_score": 0.23009542800170915
+    },
+    "triviaqa": {
+     "score": 0.00022291573785109228,
+     "se": 0.00011144855087437195,
+     "reference": 0.0025635309852875612,
+     "reference_kind": "constant_answer",
+     "references": {
+      "constant_answer": 0.0025635309852875612
+     },
+     "margin_se": -21.001755779443723,
+     "above": false,
+     "measurable": false,
+     "step0_score": 0.0
+    },
+    "nq_open": {
+     "score": 0.0008310249307479224,
+     "se": 0.00047965950572010193,
+     "reference": 0.00554016620498615,
+     "reference_kind": "constant_answer",
+     "references": {
+      "constant_answer": 0.00554016620498615
+     },
+     "margin_se": -9.817675284405134,
+     "above": false,
+     "measurable": false,
+     "step0_score": 0.0
+    },
+    "gsm8k": {
+     "score": 0.0,
+     "se": 0.0,
+     "reference": 0.030326004548900682,
+     "reference_kind": "constant_answer",
+     "references": {
+      "constant_answer": 0.030326004548900682,
+      "zero": 0.0
+     },
+     "measurable": false,
+     "step0_score": 0.0
+    }
+   }
+  },
+  "pythia-160m|step512": {
+   "model": "pythia-160m",
+   "step": 512,
+   "tokens": 1073741824,
+   "params": {
+    "total": 162322944,
+    "without_embeddings": 85056000
+   },
+   "limit": null,
+   "limits": {
+    "loglikelihood": null,
+    "generate_until": null
+   },
+   "params_match_grid": true,
+   "tasks": {
+    "hellaswag": {
+     "score": 0.2548297151961761,
+     "se": 0.004348748730529728,
+     "reference": 0.25731925911173076,
+     "reference_kind": "constant_position",
+     "references": {
+      "chance": 0.25,
+      "constant_position": 0.25731925911173076
+     },
+     "margin_se": -0.5724736170837388,
+     "above": false,
+     "measurable": false,
+     "question_less": 0.24785899223262298,
+     "margin_question_less": 0.006970722963553077,
+     "se_paired": 0.002973479964976547,
+     "paired": true,
+     "margin_se_question_less": 2.3442979423633203,
+     "prior_only": false,
+     "step0_score": 0.264389563831906
+    },
+    "arc_easy": {
+     "score": 0.289983164983165,
+     "se": 0.009310840970769086,
+     "reference": 0.26641414141414144,
+     "reference_kind": "constant_position",
+     "references": {
+      "chance": 0.25016133557800224,
+      "constant_position": 0.26641414141414144
+     },
+     "margin_se": 2.5313528222657147,
+     "above": false,
+     "measurable": false,
+     "question_less": 0.2803030303030303,
+     "margin_question_less": 0.00968013468013468,
+     "se_paired": 0.0069270950560614475,
+     "paired": true,
+     "margin_se_question_less": 1.3974306115034796,
+     "prior_only": false,
+     "control_share_above_reference": 0.5892857142857121,
+     "step0_score": 0.2601010101010101
+    },
+    "arc_challenge": {
+     "score": 0.23378839590443687,
+     "se": 0.01236822537850722,
+     "reference": 0.26535836177474403,
+     "reference_kind": "constant_position",
+     "references": {
+      "chance": 0.2501564277588168,
+      "constant_position": 0.26535836177474403
+     },
+     "margin_se": -2.552505707501709,
+     "above": false,
+     "measurable": false,
+     "question_less": 0.24061433447098976,
+     "margin_question_less": -0.006825938566552901,
+     "se_paired": 0.009730567938588662,
+     "paired": true,
+     "margin_se_question_less": -0.7014943639089319,
+     "prior_only": false,
+     "step0_score": 0.26109215017064846
+    },
+    "piqa": {
+     "score": 0.5228509249183896,
+     "se": 0.011653634832401168,
+     "reference": 0.5048966267682263,
+     "reference_kind": "constant_position",
+     "references": {
+      "chance": 0.5,
+      "constant_position": 0.5048966267682263
+     },
+     "margin_se": 1.540660781668226,
+     "above": false,
+     "measurable": false,
+     "question_less": 0.5255712731229597,
+     "margin_question_less": -0.002720348204570185,
+     "se_paired": 0.006507587730561903,
+     "paired": true,
+     "margin_se_question_less": -0.4180271272862724,
+     "prior_only": false,
+     "control_share_above_reference": 1.1515151515151478,
+     "step0_score": 0.5108813928182807
+    },
+    "sciq": {
+     "score": 0.267,
+     "se": 0.013996674851796299,
+     "reference": 1.0,
+     "reference_kind": "constant_position",
+     "references": {
+      "chance": 0.25,
+      "constant_position": 1.0
+     },
+     "margin_se": -52.36958118705805,
+     "above": false,
+     "measurable": false,
+     "question_less": 0.247,
+     "margin_question_less": 0.02,
+     "se_paired": 0.011032756759836669,
+     "paired": true,
+     "margin_se_question_less": 1.812783553137637,
+     "prior_only": false,
+     "step0_score": 0.211
+    },
+    "openbookqa": {
+     "score": 0.272,
+     "se": 0.019920483209566107,
+     "reference": 0.276,
+     "reference_kind": "constant_position",
+     "references": {
+      "chance": 0.25,
+      "constant_position": 0.276
+     },
+     "margin_se": -0.20079834198395072,
+     "above": false,
+     "measurable": false,
+     "question_less": 0.264,
+     "margin_question_less": 0.008,
+     "se_paired": 0.012969518758753825,
+     "paired": true,
+     "margin_se_question_less": 0.6168309055106899,
+     "prior_only": false,
+     "step0_score": 0.3
+    },
+    "winogrande": {
+     "score": 0.49329123914759276,
+     "se": 0.014051220692330247,
+     "reference": 0.5043409629044988,
+     "reference_kind": "constant_position",
+     "references": {
+      "chance": 0.5,
+      "constant_position": 0.5043409629044988
+     },
+     "margin_se": -0.7863888838453343,
+     "above": false,
+     "measurable": false,
+     "step0_score": 0.47987371744277824
+    },
+    "lambada_openai": {
+     "score": 0.0,
+     "se": 0.0,
+     "reference": 0.013726273710741898,
+     "reference_kind": "random_passage_word",
+     "references": {
+      "zero": 0.0,
+      "random_passage_word": 0.013726273710741898,
+      "constant_word": 0.0031049873859887445
+     },
+     "measurable": false,
+     "step0_score": 0.0
+    },
+    "mmlu": {
+     "score": 0.22988178322176328,
+     "se": 0.0035452387665852185,
+     "reference": 0.2689075630252101,
+     "reference_kind": "constant_position",
+     "references": {
+      "chance": 0.25,
+      "constant_position": 0.2689075630252101
+     },
+     "margin_se": -11.00794117769295,
+     "above": false,
+     "measurable": false,
+     "question_less": 0.22945449366187154,
+     "margin_question_less": 0.0004272895598917533,
+     "se_paired": 0.0003340200448323667,
+     "paired": true,
+     "margin_se_question_less": 1.2792332870507679,
+     "prior_only": false,
+     "step0_score": 0.23009542800170915
+    },
+    "triviaqa": {
+     "score": 0.00022291573785109228,
+     "se": 0.00011144855087437195,
+     "reference": 0.0025635309852875612,
+     "reference_kind": "constant_answer",
+     "references": {
+      "constant_answer": 0.0025635309852875612
+     },
+     "margin_se": -21.001755779443723,
+     "above": false,
+     "measurable": false,
+     "step0_score": 0.0
+    },
+    "nq_open": {
+     "score": 0.0008310249307479224,
+     "se": 0.00047965950572010193,
+     "reference": 0.00554016620498615,
+     "reference_kind": "constant_answer",
+     "references": {
+      "constant_answer": 0.00554016620498615
+     },
+     "margin_se": -9.817675284405134,
+     "above": false,
+     "measurable": false,
+     "step0_score": 0.0
+    },
+    "gsm8k": {
+     "score": 0.0,
+     "se": 0.0,
+     "reference": 0.030326004548900682,
+     "reference_kind": "constant_answer",
+     "references": {
+      "constant_answer": 0.030326004548900682,
+      "zero": 0.0
+     },
+     "measurable": false,
+     "step0_score": 0.0
+    }
+   }
+  },
+  "pythia-160m|step1000": {
+   "model": "pythia-160m",
+   "step": 1000,
+   "tokens": 2097152000,
+   "params": {
+    "total": 162322944,
+    "without_embeddings": 85056000
+   },
+   "limit": null,
+   "limits": {
+    "loglikelihood": null,
+    "generate_until": null
+   },
+   "params_match_grid": true,
+   "tasks": {
+    "hellaswag": {
+     "score": 0.26488747261501694,
+     "se": 0.004403714327379578,
+     "reference": 0.25731925911173076,
+     "reference_kind": "constant_position",
+     "references": {
+      "chance": 0.25,
+      "constant_position": 0.25731925911173076
+     },
+     "margin_se": 1.7185977428716708,
+     "above": false,
+     "measurable": false,
+     "question_less": 0.2509460266879108,
+     "margin_question_less": 0.013941445927106154,
+     "se_paired": 0.004033013851072812,
+     "paired": true,
+     "margin_se_question_less": 3.4568306586394746,
+     "prior_only": false,
+     "control_share_above_reference": 0.0,
+     "step0_score": 0.264389563831906
+    },
+    "arc_easy": {
+     "score": 0.28535353535353536,
+     "se": 0.009266280584997674,
+     "reference": 0.26641414141414144,
+     "reference_kind": "constant_position",
+     "references": {
+      "chance": 0.25016133557800224,
+      "constant_position": 0.26641414141414144
+     },
+     "margin_se": 2.043904646062331,
+     "above": false,
+     "measurable": false,
+     "question_less": 0.281986531986532,
+     "margin_question_less": 0.003367003367003367,
+     "se_paired": 0.0075770373227469455,
+     "paired": true,
+     "margin_se_question_less": 0.4443693786350136,
+     "prior_only": false,
+     "control_share_above_reference": 0.8222222222222229,
+     "step0_score": 0.2601010101010101
+    },
+    "arc_challenge": {
+     "score": 0.21331058020477817,
+     "se": 0.011970971742326334,
+     "reference": 0.26535836177474403,
+     "reference_kind": "constant_position",
+     "references": {
+      "chance": 0.2501564277588168,
+      "constant_position": 0.26535836177474403
+     },
+     "margin_se": -4.34783263132583,
+     "above": false,
+     "measurable": false,
+     "question_less": 0.25341296928327645,
+     "margin_question_less": -0.04010238907849829,
+     "se_paired": 0.010353483643826156,
+     "paired": true,
+     "margin_se_question_less": -3.873323265682811,
+     "prior_only": false,
+     "step0_score": 0.26109215017064846
+    },
+    "piqa": {
+     "score": 0.5495103373231773,
+     "se": 0.011608491028638193,
+     "reference": 0.5048966267682263,
+     "reference_kind": "constant_position",
+     "references": {
+      "chance": 0.5,
+      "constant_position": 0.5048966267682263
+     },
+     "margin_se": 3.8431963676320033,
+     "above": false,
+     "measurable": false,
+     "question_less": 0.5375408052230686,
+     "margin_question_less": 0.011969532100108813,
+     "se_paired": 0.007805999546626672,
+     "paired": true,
+     "margin_se_question_less": 1.5333759666026874,
+     "prior_only": false,
+     "control_share_above_reference": 0.7317073170731717,
+     "step0_score": 0.5108813928182807
+    },
+    "sciq": {
+     "score": 0.421,
+     "se": 0.015620595475301285,
+     "reference": 1.0,
+     "reference_kind": "constant_position",
+     "references": {
+      "chance": 0.25,
+      "constant_position": 1.0
+     },
+     "margin_se": -37.06644864566742,
+     "above": false,
+     "measurable": false,
+     "question_less": 0.25,
+     "margin_question_less": 0.171,
+     "se_paired": 0.015231250473647623,
+     "paired": true,
+     "margin_se_question_less": 11.226917993099516,
+     "prior_only": false,
+     "step0_score": 0.211
+    },
+    "openbookqa": {
+     "score": 0.248,
+     "se": 0.019332342821239124,
+     "reference": 0.276,
+     "reference_kind": "constant_position",
+     "references": {
+      "chance": 0.25,
+      "constant_position": 0.276
+     },
+     "margin_se": -1.4483500659443271,
+     "above": false,
+     "measurable": false,
+     "question_less": 0.288,
+     "margin_question_less": -0.04,
+     "se_paired": 0.016165476958338754,
+     "paired": true,
+     "margin_se_question_less": -2.4744088963837543,
+     "prior_only": false,
+     "step0_score": 0.3
+    },
+    "winogrande": {
+     "score": 0.5114443567482242,
+     "se": 0.014048804199859391,
+     "reference": 0.5043409629044988,
+     "reference_kind": "constant_position",
+     "references": {
+      "chance": 0.5,
+      "constant_position": 0.5043409629044988
+     },
+     "margin_se": 0.5056226667175329,
+     "above": false,
+     "measurable": false,
+     "step0_score": 0.47987371744277824
+    },
+    "lambada_openai": {
+     "score": 0.06481661168251504,
+     "se": 0.003430075084868043,
+     "reference": 0.013726273710741898,
+     "reference_kind": "random_passage_word",
+     "references": {
+      "zero": 0.0,
+      "random_passage_word": 0.013726273710741898,
+      "constant_word": 0.0031049873859887445
+     },
+     "margin_se": 14.894816208881508,
+     "above": true,
+     "measurable": true,
+     "step0_score": 0.0
+    },
+    "mmlu": {
+     "score": 0.23009542800170915,
+     "se": 0.003547210525279846,
+     "reference": 0.2689075630252101,
+     "reference_kind": "constant_position",
+     "references": {
+      "chance": 0.25,
+      "constant_position": 0.2689075630252101
+     },
+     "margin_se": -10.941593329998073,
+     "above": false,
+     "measurable": false,
+     "question_less": 0.24654607605754167,
+     "margin_question_less": -0.016450648055832504,
+     "se_paired": 0.005818601759387761,
+     "paired": true,
+     "margin_se_question_less": -2.8272510709795435,
+     "prior_only": false,
+     "step0_score": 0.23009542800170915
+    },
+    "triviaqa": {
+     "score": 0.000780205082478823,
+     "se": 0.00020844302802447564,
+     "reference": 0.0025635309852875612,
+     "reference_kind": "constant_answer",
+     "references": {
+      "constant_answer": 0.0025635309852875612
+     },
+     "margin_se": -8.555459588695564,
+     "above": false,
+     "measurable": false,
+     "step0_score": 0.0
+    },
+    "nq_open": {
+     "score": 0.0008310249307479224,
+     "se": 0.00047965950572010193,
+     "reference": 0.00554016620498615,
+     "reference_kind": "constant_answer",
+     "references": {
+      "constant_answer": 0.00554016620498615
+     },
+     "margin_se": -9.817675284405134,
+     "above": false,
+     "measurable": false,
+     "step0_score": 0.0
+    },
+    "gsm8k": {
+     "score": 0.001516300227445034,
+     "se": 0.0010717793485492675,
+     "reference": 0.030326004548900682,
+     "reference_kind": "constant_answer",
+     "references": {
+      "constant_answer": 0.030326004548900682,
+      "zero": 0.0
+     },
+     "margin_se": -26.880256986152713,
+     "above": false,
+     "measurable": false,
+     "step0_score": 0.0
+    }
+   }
+  },
+  "pythia-160m|step2000": {
+   "model": "pythia-160m",
+   "step": 2000,
+   "tokens": 4194304000,
+   "params": {
+    "total": 162322944,
+    "without_embeddings": 85056000
+   },
+   "limit": null,
+   "limits": {
+    "loglikelihood": null,
+    "generate_until": null
+   },
+   "params_match_grid": true,
+   "tasks": {
+    "hellaswag": {
+     "score": 0.27394941246763593,
+     "se": 0.004450718673552817,
+     "reference": 0.25731925911173076,
+     "reference_kind": "constant_position",
+     "references": {
+      "chance": 0.25,
+      "constant_position": 0.25731925911173076
+     },
+     "margin_se": 3.736509668590228,
+     "above": false,
+     "measurable": false,
+     "question_less": 0.24387572196773552,
+     "margin_question_less": 0.03007369049990042,
+     "se_paired": 0.004263565073564458,
+     "paired": true,
+     "margin_se_question_less": 7.053648761307163,
+     "prior_only": false,
+     "control_share_above_reference": 0.0,
+     "step0_score": 0.264389563831906
+    },
+    "arc_easy": {
+     "score": 0.3261784511784512,
+     "se": 0.009619849417035217,
+     "reference": 0.26641414141414144,
+     "reference_kind": "constant_position",
+     "references": {
+      "chance": 0.25016133557800224,
+      "constant_position": 0.26641414141414144
+     },
+     "margin_se": 6.212603459101626,
+     "above": true,
+     "measurable": true,
+     "question_less": 0.2904040404040404,
+     "margin_question_less": 0.03577441077441077,
+     "se_paired": 0.008053066675412645,
+     "paired": true,
+     "margin_se_question_less": 4.442333860669006,
+     "prior_only": false,
+     "control_share_above_reference": 0.4014084507042248,
+     "step0_score": 0.2601010101010101
+    },
+    "arc_challenge": {
+     "score": 0.2167235494880546,
+     "se": 0.012040156713481203,
+     "reference": 0.26535836177474403,
+     "reference_kind": "constant_position",
+     "references": {
+      "chance": 0.2501564277588168,
+      "constant_position": 0.26535836177474403
+     },
+     "margin_se": -4.039383659536065,
+     "above": false,
+     "measurable": false,
+     "question_less": 0.26791808873720135,
+     "margin_question_less": -0.051194539249146756,
+     "se_paired": 0.011545114079765212,
+     "paired": true,
+     "margin_se_question_less": -4.434303454729299,
+     "prior_only": false,
+     "step0_score": 0.26109215017064846
+    },
+    "piqa": {
+     "score": 0.5718171926006529,
+     "se": 0.011544859155318712,
+     "reference": 0.5048966267682263,
+     "reference_kind": "constant_position",
+     "references": {
+      "chance": 0.5,
+      "constant_position": 0.5048966267682263
+     },
+     "margin_se": 5.796568406085429,
+     "above": true,
+     "measurable": false,
+     "question_less": 0.5658324265505985,
+     "margin_question_less": 0.005984766050054407,
+     "se_paired": 0.008198277467644,
+     "paired": true,
+     "margin_se_question_less": 0.730002866294094,
+     "prior_only": true,
+     "control_share_above_reference": 0.9105691056910573,
+     "step0_score": 0.5108813928182807
+    },
+    "sciq": {
+     "score": 0.525,
+     "se": 0.015799513429996023,
+     "reference": 1.0,
+     "reference_kind": "constant_position",
+     "references": {
+      "chance": 0.25,
+      "constant_position": 1.0
+     },
+     "margin_se": -30.06421698393528,
+     "above": false,
+     "measurable": false,
+     "question_less": 0.288,
+     "margin_question_less": 0.237,
+     "se_paired": 0.01546189089568511,
+     "paired": true,
+     "margin_se_question_less": 15.328008818516413,
+     "prior_only": false,
+     "step0_score": 0.211
+    },
+    "openbookqa": {
+     "score": 0.234,
+     "se": 0.018952741564893755,
+     "reference": 0.276,
+     "reference_kind": "constant_position",
+     "references": {
+      "chance": 0.25,
+      "constant_position": 0.276
+     },
+     "margin_se": -2.2160382368003577,
+     "above": false,
+     "measurable": false,
+     "question_less": 0.308,
+     "margin_question_less": -0.074,
+     "se_paired": 0.018157847197001614,
+     "paired": true,
+     "margin_se_question_less": -4.075372988721897,
+     "prior_only": false,
+     "step0_score": 0.3
+    },
+    "winogrande": {
+     "score": 0.4925019731649566,
+     "se": 0.014050905521228646,
+     "reference": 0.5043409629044988,
+     "reference_kind": "constant_position",
+     "references": {
+      "chance": 0.5,
+      "constant_position": 0.5043409629044988
+     },
+     "margin_se": -0.8425784175728339,
+     "above": false,
+     "measurable": false,
+     "step0_score": 0.47987371744277824
+    },
+    "lambada_openai": {
+     "score": 0.14671065398796818,
+     "se": 0.004929365951015962,
+     "reference": 0.013726273710741898,
+     "reference_kind": "random_passage_word",
+     "references": {
+      "zero": 0.0,
+      "random_passage_word": 0.013726273710741898,
+      "constant_word": 0.0031049873859887445
+     },
+     "margin_se": 26.977988974386793,
+     "above": true,
+     "measurable": true,
+     "step0_score": 0.0
+    },
+    "mmlu": {
+     "score": 0.2304515026349523,
+     "se": 0.003548260957667513,
+     "reference": 0.2689075630252101,
+     "reference_kind": "constant_position",
+     "references": {
+      "chance": 0.25,
+      "constant_position": 0.2689075630252101
+     },
+     "margin_se": -10.838002291561239,
+     "above": false,
+     "measurable": false,
+     "question_less": 0.22945449366187154,
+     "margin_question_less": 0.0009970089730807576,
+     "se_paired": 0.0010514795698643089,
+     "paired": true,
+     "margin_se_question_less": 0.9481962385721099,
+     "prior_only": false,
+     "step0_score": 0.23009542800170915
+    },
+    "triviaqa": {
+     "score": 0.0008359340169415961,
+     "se": 0.00021575301529844868,
+     "reference": 0.0025635309852875612,
+     "reference_kind": "constant_answer",
+     "references": {
+      "constant_answer": 0.0025635309852875612
+     },
+     "margin_se": -8.007290030019742,
+     "above": false,
+     "measurable": false,
+     "step0_score": 0.0
+    },
+    "nq_open": {
+     "score": 0.0,
+     "se": 0.0,
+     "reference": 0.00554016620498615,
+     "reference_kind": "constant_answer",
+     "references": {
+      "constant_answer": 0.00554016620498615
+     },
+     "measurable": false,
+     "step0_score": 0.0
+    },
+    "gsm8k": {
+     "score": 0.000758150113722517,
+     "se": 0.000758150113722521,
+     "reference": 0.030326004548900682,
+     "reference_kind": "constant_answer",
+     "references": {
+      "constant_answer": 0.030326004548900682,
+      "zero": 0.0
+     },
+     "margin_se": -38.9999999999998,
+     "above": false,
+     "measurable": false,
+     "step0_score": 0.0
+    }
+   }
+  },
+  "pythia-160m|step3000": {
+   "model": "pythia-160m",
+   "step": 3000,
+   "tokens": 6291456000,
+   "params": {
+    "total": 162322944,
+    "without_embeddings": 85056000
+   },
+   "limit": null,
+   "limits": {
+    "loglikelihood": null,
+    "generate_until": null
+   },
+   "params_match_grid": true,
+   "tasks": {
+    "hellaswag": {
+     "score": 0.2755427205735909,
+     "se": 0.00445874235623817,
+     "reference": 0.25731925911173076,
+     "reference_kind": "constant_position",
+     "references": {
+      "chance": 0.25,
+      "constant_position": 0.25731925911173076
+     },
+     "margin_se": 4.087130407157064,
+     "above": true,
+     "measurable": true,
+     "question_less": 0.2522405895239992,
+     "margin_question_less": 0.023302131049591716,
+     "se_paired": 0.0044453476206644015,
+     "paired": true,
+     "margin_se_question_less": 5.2419142523906785,
+     "prior_only": false,
+     "control_share_above_reference": 0.0,
+     "step0_score": 0.264389563831906
+    },
+    "arc_easy": {
+     "score": 0.3514309764309764,
+     "se": 0.00979639558281776,
+     "reference": 0.26641414141414144,
+     "reference_kind": "constant_position",
+     "references": {
+      "chance": 0.25016133557800224,
+      "constant_position": 0.26641414141414144
+     },
+     "margin_se": 8.678379134255152,
+     "above": true,
+     "measurable": true,
+     "question_less": 0.2904040404040404,
+     "margin_question_less": 0.06102693602693603,
+     "se_paired": 0.008293643860887974,
+     "paired": true,
+     "margin_se_question_less": 7.358277863211994,
+     "prior_only": false,
+     "control_share_above_reference": 0.2821782178217818,
+     "step0_score": 0.2601010101010101
+    },
+    "arc_challenge": {
+     "score": 0.21160409556313994,
+     "se": 0.011935916358632793,
+     "reference": 0.26535836177474403,
+     "reference_kind": "constant_position",
+     "references": {
+      "chance": 0.2501564277588168,
+      "constant_position": 0.26535836177474403
+     },
+     "margin_se": -4.503572628734591,
+     "above": false,
+     "measurable": false,
+     "question_less": 0.25853242320819114,
+     "margin_question_less": -0.04692832764505119,
+     "se_paired": 0.011654744737342557,
+     "paired": true,
+     "margin_se_question_less": -4.026542725958621,
+     "prior_only": false,
+     "step0_score": 0.26109215017064846
+    },
+    "piqa": {
+     "score": 0.5837867247007617,
+     "se": 0.011500864675166542,
+     "reference": 0.5048966267682263,
+     "reference_kind": "constant_position",
+     "references": {
+      "chance": 0.5,
+      "constant_position": 0.5048966267682263
+     },
+     "margin_se": 6.859492756477715,
+     "above": true,
+     "measurable": false,
+     "question_less": 0.5690968443960827,
+     "margin_question_less": 0.014689880304679,
+     "se_paired": 0.008580768333637275,
+     "paired": true,
+     "margin_se_question_less": 1.711953957210747,
+     "prior_only": true,
+     "control_share_above_reference": 0.8137931034482758,
+     "step0_score": 0.5108813928182807
+    },
+    "sciq": {
+     "score": 0.593,
+     "se": 0.015543249100255474,
+     "reference": 1.0,
+     "reference_kind": "constant_position",
+     "references": {
+      "chance": 0.25,
+      "constant_position": 1.0
+     },
+     "margin_se": -26.185001435337636,
+     "above": false,
+     "measurable": false,
+     "question_less": 0.309,
+     "margin_question_less": 0.284,
+     "se_paired": 0.01611221907756978,
+     "paired": true,
+     "margin_se_question_less": 17.62637403530364,
+     "prior_only": false,
+     "step0_score": 0.211
+    },
+    "openbookqa": {
+     "score": 0.254,
+     "se": 0.01948659680164342,
+     "reference": 0.276,
+     "reference_kind": "constant_position",
+     "references": {
+      "chance": 0.25,
+      "constant_position": 0.276
+     },
+     "margin_se": -1.128981126049913,
+     "above": false,
+     "measurable": false,
+     "question_less": 0.306,
+     "margin_question_less": -0.052,
+     "se_paired": 0.016587413438180716,
+     "paired": true,
+     "margin_se_question_less": -3.13490709047542,
+     "prior_only": false,
+     "step0_score": 0.3
+    },
+    "winogrande": {
+     "score": 0.5272296764009471,
+     "se": 0.01403163162982771,
+     "reference": 0.5043409629044988,
+     "reference_kind": "constant_position",
+     "references": {
+      "chance": 0.5,
+      "constant_position": 0.5043409629044988
+     },
+     "margin_se": 1.6312225192537584,
+     "above": false,
+     "measurable": false,
+     "step0_score": 0.47987371744277824
+    },
+    "lambada_openai": {
+     "score": 0.22763438773529981,
+     "se": 0.005841743344742008,
+     "reference": 0.013726273710741898,
+     "reference_kind": "random_passage_word",
+     "references": {
+      "zero": 0.0,
+      "random_passage_word": 0.013726273710741898,
+      "constant_word": 0.0031049873859887445
+     },
+     "margin_se": 36.61717083430081,
+     "above": true,
+     "measurable": true,
+     "step0_score": 0.0
+    },
+    "mmlu": {
+     "score": 0.22981056829511465,
+     "se": 0.0035442340121526208,
+     "reference": 0.2689075630252101,
+     "reference_kind": "constant_position",
+     "references": {
+      "chance": 0.25,
+      "constant_position": 0.2689075630252101
+     },
+     "margin_se": -11.031154995984458,
+     "above": false,
+     "measurable": false,
+     "question_less": 0.22945449366187154,
+     "margin_question_less": 0.00035607463324312775,
+     "se_paired": 0.0006167539972817822,
+     "paired": true,
+     "margin_se_question_less": 0.5773365633825712,
+     "prior_only": false,
+     "step0_score": 0.23009542800170915
+    },
+    "triviaqa": {
+     "score": 0.0009473918858671422,
+     "se": 0.00022967381313589028,
+     "reference": 0.0025635309852875612,
+     "reference_kind": "constant_answer",
+     "references": {
+      "constant_answer": 0.0025635309852875612
+     },
+     "margin_se": -7.0366711701007185,
+     "above": false,
+     "measurable": false,
+     "step0_score": 0.0
+    },
+    "nq_open": {
+     "score": 0.0,
+     "se": 0.0,
+     "reference": 0.00554016620498615,
+     "reference_kind": "constant_answer",
+     "references": {
+      "constant_answer": 0.00554016620498615
+     },
+     "measurable": false,
+     "step0_score": 0.0
+    },
+    "gsm8k": {
+     "score": 0.001516300227445034,
+     "se": 0.0010717793485492647,
+     "reference": 0.030326004548900682,
+     "reference_kind": "constant_answer",
+     "references": {
+      "constant_answer": 0.030326004548900682,
+      "zero": 0.0
+     },
+     "margin_se": -26.88025698615278,
+     "above": false,
+     "measurable": false,
+     "step0_score": 0.0
+    }
+   }
+  },
+  "pythia-410m|step0": {
+   "model": "pythia-410m",
+   "step": 0,
+   "tokens": 0,
+   "params": {
+    "total": 405334016,
+    "without_embeddings": 302311424
+   },
+   "limit": null,
+   "limits": {
+    "loglikelihood": null,
+    "generate_until": 500
+   },
+   "params_match_grid": true,
+   "tasks": {
+    "hellaswag": {
+     "score": 0.2615016928898626,
+     "se": 0.004385544487144111,
+     "reference": 0.25731925911173076,
+     "reference_kind": "constant_position",
+     "references": {
+      "chance": 0.25,
+      "constant_position": 0.25731925911173076
+     },
+     "margin_se": 0.9536863188578538,
+     "above": false,
+     "measurable": false,
+     "question_less": 0.2620991834295957,
+     "margin_question_less": -0.0005974905397331209,
+     "se_paired": 0.001510295544925034,
+     "paired": true,
+     "margin_se_question_less": -0.39561166802142583,
+     "prior_only": false,
+     "control_share_above_reference": 1.1428571428571448,
+     "step0_score": 0.2615016928898626
+    },
+    "arc_easy": {
+     "score": 0.24621212121212122,
+     "se": 0.008839902656771712,
+     "reference": 0.26641414141414144,
+     "reference_kind": "constant_position",
+     "references": {
+      "chance": 0.25016133557800224,
+      "constant_position": 0.26641414141414144
+     },
+     "margin_se": -2.2853215681673467,
+     "above": false,
+     "measurable": false,
+     "question_less": 0.25757575757575757,
+     "margin_question_less": -0.011363636363636364,
+     "se_paired": 0.00418204354153183,
+     "paired": true,
+     "margin_se_question_less": -2.7172448710263803,
+     "prior_only": false,
+     "step0_score": 0.24621212121212122
+    },
+    "arc_challenge": {
+     "score": 0.2696245733788396,
+     "se": 0.012968040686869096,
+     "reference": 0.26535836177474403,
+     "reference_kind": "constant_position",
+     "references": {
+      "chance": 0.2501564277588168,
+      "constant_position": 0.26535836177474403
+     },
+     "margin_se": 0.32897888795300906,
+     "above": false,
+     "measurable": false,
+     "question_less": 0.26535836177474403,
+     "margin_question_less": 0.004266211604095563,
+     "se_paired": 0.007391398369375718,
+     "paired": true,
+     "margin_se_question_less": 0.5771859925412044,
+     "prior_only": false,
+     "control_share_above_reference": 0.0,
+     "step0_score": 0.2696245733788396
+    },
+    "piqa": {
+     "score": 0.5136017410228509,
+     "se": 0.011661506839823792,
+     "reference": 0.5048966267682263,
+     "reference_kind": "constant_position",
+     "references": {
+      "chance": 0.5,
+      "constant_position": 0.5048966267682263
+     },
+     "margin_se": 0.7464827979945814,
+     "above": false,
+     "measurable": false,
+     "question_less": 0.5114254624591947,
+     "margin_question_less": 0.002176278563656148,
+     "se_paired": 0.004681262365238716,
+     "paired": true,
+     "margin_se_question_less": 0.4648913890869201,
+     "prior_only": false,
+     "control_share_above_reference": 0.7499999999999937,
+     "step0_score": 0.5136017410228509
+    },
+    "sciq": {
+     "score": 0.219,
+     "se": 0.013084731950262116,
+     "reference": 1.0,
+     "reference_kind": "constant_position",
+     "references": {
+      "chance": 0.25,
+      "constant_position": 1.0
+     },
+     "margin_se": -59.687886841606634,
+     "above": false,
+     "measurable": false,
+     "question_less": 0.229,
+     "margin_question_less": -0.01,
+     "se_paired": 0.0066290228498583365,
+     "paired": true,
+     "margin_se_question_less": -1.508517956038378,
+     "prior_only": false,
+     "step0_score": 0.219
+    },
+    "openbookqa": {
+     "score": 0.288,
+     "se": 0.020271503835075255,
+     "reference": 0.276,
+     "reference_kind": "constant_position",
+     "references": {
+      "chance": 0.25,
+      "constant_position": 0.276
+     },
+     "margin_se": 0.5919639755209807,
+     "above": false,
+     "measurable": false,
+     "question_less": 0.292,
+     "margin_question_less": -0.004,
+     "se_paired": 0.008006009766717097,
+     "paired": true,
+     "margin_se_question_less": -0.4996246715347462,
+     "prior_only": false,
+     "control_share_above_reference": 1.3333333333333348,
+     "step0_score": 0.288
+    },
+    "winogrande": {
+     "score": 0.505130228887135,
+     "se": 0.014051745961790525,
+     "reference": 0.5043409629044988,
+     "reference_kind": "constant_position",
+     "references": {
+      "chance": 0.5,
+      "constant_position": 0.5043409629044988
+     },
+     "margin_se": 0.05616853484131782,
+     "above": false,
+     "measurable": false,
+     "step0_score": 0.505130228887135
+    },
+    "lambada_openai": {
+     "score": 0.0,
+     "se": 0.0,
+     "reference": 0.013726273710741898,
+     "reference_kind": "random_passage_word",
+     "references": {
+      "zero": 0.0,
+      "random_passage_word": 0.013726273710741898,
+      "constant_word": 0.0031049873859887445
+     },
+     "measurable": false,
+     "step0_score": 0.0
+    },
+    "mmlu": {
+     "score": 0.26762569434553485,
+     "se": 0.0036971637025514517,
+     "reference": 0.2689075630252101,
+     "reference_kind": "constant_position",
+     "references": {
+      "chance": 0.25,
+      "constant_position": 0.2689075630252101
+     },
+     "margin_se": -0.3467167761034204,
+     "above": false,
+     "measurable": false,
+     "question_less": 0.2689075630252101,
+     "margin_question_less": -0.00128186867967526,
+     "se_paired": 0.0006977019146825783,
+     "paired": true,
+     "margin_se_question_less": -1.8372726986974806,
+     "prior_only": false,
+     "step0_score": 0.26762569434553485
+    },
+    "triviaqa": {
+     "score": 0.0,
+     "se": 0.0,
+     "reference": 0.0025635309852875612,
+     "reference_kind": "constant_answer",
+     "references": {
+      "constant_answer": 0.0025635309852875612
+     },
+     "measurable": false,
+     "step0_score": 0.0
+    },
+    "nq_open": {
+     "score": 0.0,
+     "se": 0.0,
+     "reference": 0.00554016620498615,
+     "reference_kind": "constant_answer",
+     "references": {
+      "constant_answer": 0.00554016620498615
+     },
+     "measurable": false,
+     "step0_score": 0.0
+    },
+    "gsm8k": {
+     "score": 0.0,
+     "se": 0.0,
+     "reference": 0.030326004548900682,
+     "reference_kind": "constant_answer",
+     "references": {
+      "constant_answer": 0.030326004548900682,
+      "zero": 0.0
+     },
+     "measurable": false,
+     "step0_score": 0.0
+    }
+   }
+  },
+  "pythia-410m|step256": {
+   "model": "pythia-410m",
+   "step": 256,
+   "tokens": 536870912,
+   "params": {
+    "total": 405334016,
+    "without_embeddings": 302311424
+   },
+   "limit": null,
+   "limits": {
+    "loglikelihood": null,
+    "generate_until": null
+   },
+   "params_match_grid": true,
+   "tasks": {
+    "hellaswag": {
+     "score": 0.2562238597888867,
+     "se": 0.004356547185846709,
+     "reference": 0.25731925911173076,
+     "reference_kind": "constant_position",
+     "references": {
+      "chance": 0.25,
+      "constant_position": 0.25731925911173076
+     },
+     "margin_se": -0.2514374976593275,
+     "above": false,
+     "measurable": false,
+     "question_less": 0.25194184425413263,
+     "margin_question_less": 0.004282015534754033,
+     "se_paired": 0.0024369580875777284,
+     "paired": true,
+     "margin_se_question_less": 1.7571149691007786,
+     "prior_only": false,
+     "step0_score": 0.2615016928898626
+    },
+    "arc_easy": {
+     "score": 0.2824074074074074,
+     "se": 0.00923730340347929,
+     "reference": 0.26641414141414144,
+     "reference_kind": "constant_position",
+     "references": {
+      "chance": 0.25016133557800224,
+      "constant_position": 0.26641414141414144
+     },
+     "margin_se": 1.731378227464303,
+     "above": false,
+     "measurable": false,
+     "question_less": 0.2702020202020202,
+     "margin_question_less": 0.012205387205387205,
+     "se_paired": 0.005781876696554178,
+     "paired": true,
+     "margin_se_question_less": 2.1109732783926787,
+     "prior_only": false,
+     "control_share_above_reference": 0.23684210526315835,
+     "step0_score": 0.24621212121212122
+    },
+    "arc_challenge": {
+     "score": 0.23720136518771331,
+     "se": 0.01243039982926071,
+     "reference": 0.26535836177474403,
+     "reference_kind": "constant_position",
+     "references": {
+      "chance": 0.2501564277588168,
+      "constant_position": 0.26535836177474403
+     },
+     "margin_se": -2.2651722369179286,
+     "above": false,
+     "measurable": false,
+     "question_less": 0.25426621160409557,
+     "margin_question_less": -0.017064846416382253,
+     "se_paired": 0.007713633240307151,
+     "paired": true,
+     "margin_se_question_less": -2.2122968366205007,
+     "prior_only": false,
+     "step0_score": 0.2696245733788396
+    },
+    "piqa": {
+     "score": 0.5163220892274211,
+     "se": 0.011659606710151597,
+     "reference": 0.5048966267682263,
+     "reference_kind": "constant_position",
+     "references": {
+      "chance": 0.5,
+      "constant_position": 0.5048966267682263
+     },
+     "margin_se": 0.9799183405772168,
+     "above": false,
+     "measurable": false,
+     "question_less": 0.514689880304679,
+     "margin_question_less": 0.001632208922742111,
+     "se_paired": 0.004897811316600051,
+     "paired": true,
+     "margin_se_question_less": 0.3332527158018723,
+     "prior_only": false,
+     "control_share_above_reference": 0.8571428571428599,
+     "step0_score": 0.5136017410228509
+    },
+    "sciq": {
+     "score": 0.233,
+     "se": 0.01337497251921999,
+     "reference": 1.0,
+     "reference_kind": "constant_position",
+     "references": {
+      "chance": 0.25,
+      "constant_position": 1.0
+     },
+     "margin_se": -57.34591221759986,
+     "above": false,
+     "measurable": false,
+     "question_less": 0.227,
+     "margin_question_less": 0.006,
+     "se_paired": 0.00774751728129883,
+     "paired": true,
+     "margin_se_question_less": 0.7744416413865852,
+     "prior_only": false,
+     "step0_score": 0.219
+    },
+    "openbookqa": {
+     "score": 0.268,
+     "se": 0.019827714859587477,
+     "reference": 0.276,
+     "reference_kind": "constant_position",
+     "references": {
+      "chance": 0.25,
+      "constant_position": 0.276
+     },
+     "margin_se": -0.4034756428894121,
+     "above": false,
+     "measurable": false,
+     "question_less": 0.268,
+     "margin_question_less": 0.0,
+     "se_paired": 0.01132503920638035,
+     "paired": true,
+     "margin_se_question_less": 0.0,
+     "prior_only": false,
+     "step0_score": 0.288
+    },
+    "winogrande": {
+     "score": 0.5035516969218626,
+     "se": 0.014052131146915852,
+     "reference": 0.5043409629044988,
+     "reference_kind": "constant_position",
+     "references": {
+      "chance": 0.5,
+      "constant_position": 0.5043409629044988
+     },
+     "margin_se": -0.056166995196981595,
+     "above": false,
+     "measurable": false,
+     "step0_score": 0.505130228887135
+    },
+    "lambada_openai": {
+     "score": 0.0,
+     "se": 0.0,
+     "reference": 0.013726273710741898,
+     "reference_kind": "random_passage_word",
+     "references": {
+      "zero": 0.0,
+      "random_passage_word": 0.013726273710741898,
+      "constant_word": 0.0031049873859887445
+     },
+     "measurable": false,
+     "step0_score": 0.0
+    },
+    "mmlu": {
+     "score": 0.22945449366187154,
+     "se": 0.00354269136928236,
+     "reference": 0.2689075630252101,
+     "reference_kind": "constant_position",
+     "references": {
+      "chance": 0.25,
+      "constant_position": 0.2689075630252101
+     },
+     "margin_se": -11.136468083396863,
+     "above": false,
+     "measurable": false,
+     "question_less": 0.22945449366187154,
+     "margin_question_less": 0.0,
+     "se_paired": 0.0,
+     "paired": true,
+     "margin_se_question_less": 0.0,
+     "prior_only": false,
+     "step0_score": 0.26762569434553485
+    },
+    "triviaqa": {
+     "score": 0.00011145786892554614,
+     "se": 7.881041870933683e-05,
+     "reference": 0.0025635309852875612,
+     "reference_kind": "constant_answer",
+     "references": {
+      "constant_answer": 0.0025635309852875612
+     },
+     "margin_se": -31.113565395529527,
+     "above": false,
+     "measurable": false,
+     "step0_score": 0.0
+    },
+    "nq_open": {
+     "score": 0.000554016620498615,
+     "se": 0.00039169463159846954,
+     "reference": 0.00554016620498615,
+     "reference_kind": "constant_answer",
+     "references": {
+      "constant_answer": 0.00554016620498615
+     },
+     "margin_se": -12.729685786449306,
+     "above": false,
+     "measurable": false,
+     "step0_score": 0.0
+    },
+    "gsm8k": {
+     "score": 0.0,
+     "se": 0.0,
+     "reference": 0.030326004548900682,
+     "reference_kind": "constant_answer",
+     "references": {
+      "constant_answer": 0.030326004548900682,
+      "zero": 0.0
+     },
+     "measurable": false,
+     "step0_score": 0.0
+    }
+   }
+  },
+  "pythia-410m|step512": {
+   "model": "pythia-410m",
+   "step": 512,
+   "tokens": 1073741824,
+   "params": {
+    "total": 405334016,
+    "without_embeddings": 302311424
+   },
+   "limit": null,
+   "limits": {
+    "loglikelihood": null,
+    "generate_until": null
+   },
+   "params_match_grid": true,
+   "tasks": {
+    "hellaswag": {
+     "score": 0.2504481179047998,
+     "se": 0.00432385630053922,
+     "reference": 0.25731925911173076,
+     "reference_kind": "constant_position",
+     "references": {
+      "chance": 0.25,
+      "constant_position": 0.25731925911173076
+     },
+     "margin_se": -1.5891233957229463,
+     "above": false,
+     "measurable": false,
+     "question_less": 0.24805815574586737,
+     "margin_question_less": 0.0023899621589324837,
+     "se_paired": 0.0027633162701867927,
+     "paired": true,
+     "margin_se_question_less": 0.8648891133879977,
+     "prior_only": false,
+     "step0_score": 0.2615016928898626
+    },
+    "arc_easy": {
+     "score": 0.2824074074074074,
+     "se": 0.00923730340347929,
+     "reference": 0.26641414141414144,
+     "reference_kind": "constant_position",
+     "references": {
+      "chance": 0.25016133557800224,
+      "constant_position": 0.26641414141414144
+     },
+     "margin_se": 1.731378227464303,
+     "above": false,
+     "measurable": false,
+     "question_less": 0.2680976430976431,
+     "margin_question_less": 0.01430976430976431,
+     "se_paired": 0.006781486875403263,
+     "paired": true,
+     "margin_se_question_less": 2.110121950049985,
+     "prior_only": false,
+     "control_share_above_reference": 0.10526315789473666,
+     "step0_score": 0.24621212121212122
+    },
+    "arc_challenge": {
+     "score": 0.2363481228668942,
+     "se": 0.012414960524301884,
+     "reference": 0.26535836177474403,
+     "reference_kind": "constant_position",
+     "references": {
+      "chance": 0.2501564277588168,
+      "constant_position": 0.26535836177474403
+     },
+     "margin_se": -2.3367161620097976,
+     "above": false,
+     "measurable": false,
+     "question_less": 0.24658703071672355,
+     "margin_question_less": -0.010238907849829351,
+     "se_paired": 0.00910911131312835,
+     "paired": true,
+     "margin_se_question_less": -1.1240292820961253,
+     "prior_only": false,
+     "step0_score": 0.2696245733788396
+    },
+    "piqa": {
+     "score": 0.5250272034820457,
+     "se": 0.011651200967623562,
+     "reference": 0.5048966267682263,
+     "reference_kind": "constant_position",
+     "references": {
+      "chance": 0.5,
+      "constant_position": 0.5048966267682263
+     },
+     "margin_se": 1.7277683879763412,
+     "above": false,
+     "measurable": false,
+     "question_less": 0.515778019586507,
+     "margin_question_less": 0.009249183895538629,
+     "se_paired": 0.005677700099481279,
+     "paired": true,
+     "margin_se_question_less": 1.6290370631558444,
+     "prior_only": false,
+     "control_share_above_reference": 0.5405405405405397,
+     "step0_score": 0.5136017410228509
+    },
+    "sciq": {
+     "score": 0.238,
+     "se": 0.013473586661967093,
+     "reference": 1.0,
+     "reference_kind": "constant_position",
+     "references": {
+      "chance": 0.25,
+      "constant_position": 1.0
+     },
+     "margin_se": -56.55509695506355,
+     "above": false,
+     "measurable": false,
+     "question_less": 0.222,
+     "margin_question_less": 0.016,
+     "se_paired": 0.009789782420454493,
+     "paired": true,
+     "margin_se_question_less": 1.6343570584949934,
+     "prior_only": false,
+     "step0_score": 0.219
+    },
+    "openbookqa": {
+     "score": 0.272,
+     "se": 0.019920483209566107,
+     "reference": 0.276,
+     "reference_kind": "constant_position",
+     "references": {
+      "chance": 0.25,
+      "constant_position": 0.276
+     },
+     "margin_se": -0.20079834198395072,
+     "above": false,
+     "measurable": false,
+     "question_less": 0.29,
+     "margin_question_less": -0.018,
+     "se_paired": 0.012476510996801414,
+     "paired": true,
+     "margin_se_question_less": -1.442711027515195,
+     "prior_only": false,
+     "step0_score": 0.288
+    },
+    "winogrande": {
+     "score": 0.4940805051302289,
+     "se": 0.014051500838485925,
+     "reference": 0.5043409629044988,
+     "reference_kind": "constant_position",
+     "references": {
+      "chance": 0.5,
+      "constant_position": 0.5043409629044988
+     },
+     "margin_se": -0.7302036908518243,
+     "above": false,
+     "measurable": false,
+     "step0_score": 0.505130228887135
+    },
+    "lambada_openai": {
+     "score": 0.0,
+     "se": 0.0,
+     "reference": 0.013726273710741898,
+     "reference_kind": "random_passage_word",
+     "references": {
+      "zero": 0.0,
+      "random_passage_word": 0.013726273710741898,
+      "constant_word": 0.0031049873859887445
+     },
+     "measurable": false,
+     "step0_score": 0.0
+    },
+    "mmlu": {
+     "score": 0.22945449366187154,
+     "se": 0.00354269136928236,
+     "reference": 0.2689075630252101,
+     "reference_kind": "constant_position",
+     "references": {
+      "chance": 0.25,
+      "constant_position": 0.2689075630252101
+     },
+     "margin_se": -11.136468083396863,
+     "above": false,
+     "measurable": false,
+     "question_less": 0.22945449366187154,
+     "margin_question_less": 0.0,
+     "se_paired": 0.0,
+     "paired": true,
+     "margin_se_question_less": 0.0,
+     "prior_only": false,
+     "step0_score": 0.26762569434553485
+    },
+    "triviaqa": {
+     "score": 0.00022291573785109228,
+     "se": 0.00011144855087437195,
+     "reference": 0.0025635309852875612,
+     "reference_kind": "constant_answer",
+     "references": {
+      "constant_answer": 0.0025635309852875612
+     },
+     "margin_se": -21.001755779443723,
+     "above": false,
+     "measurable": false,
+     "step0_score": 0.0
+    },
+    "nq_open": {
+     "score": 0.0008310249307479224,
+     "se": 0.00047965950572010193,
+     "reference": 0.00554016620498615,
+     "reference_kind": "constant_answer",
+     "references": {
+      "constant_answer": 0.00554016620498615
+     },
+     "margin_se": -9.817675284405134,
+     "above": false,
+     "measurable": false,
+     "step0_score": 0.0
+    },
+    "gsm8k": {
+     "score": 0.0,
+     "se": 0.0,
+     "reference": 0.030326004548900682,
+     "reference_kind": "constant_answer",
+     "references": {
+      "constant_answer": 0.030326004548900682,
+      "zero": 0.0
+     },
+     "measurable": false,
+     "step0_score": 0.0
+    }
+   }
+  },
+  "pythia-410m|step1000": {
+   "model": "pythia-410m",
+   "step": 1000,
+   "tokens": 2097152000,
+   "params": {
+    "total": 405334016,
+    "without_embeddings": 302311424
+   },
+   "limit": null,
+   "limits": {
+    "loglikelihood": null,
+    "generate_until": null
+   },
+   "params_match_grid": true,
+   "tasks": {
+    "hellaswag": {
+     "score": 0.2583150766779526,
+     "se": 0.004368135676213571,
+     "reference": 0.25731925911173076,
+     "reference_kind": "constant_position",
+     "references": {
+      "chance": 0.25,
+      "constant_position": 0.25731925911173076
+     },
+     "margin_se": 0.2279731308815621,
+     "above": false,
+     "measurable": false,
+     "question_less": 0.2484564827723561,
+     "margin_question_less": 0.009858593905596494,
+     "se_paired": 0.0037921805208584636,
+     "paired": true,
+     "margin_se_question_less": 2.599716403628573,
+     "prior_only": false,
+     "control_share_above_reference": 0.0,
+     "step0_score": 0.2615016928898626
+    },
+    "arc_easy": {
+     "score": 0.28914141414141414,
+     "se": 0.009302827114597558,
+     "reference": 0.26641414141414144,
+     "reference_kind": "constant_position",
+     "references": {
+      "chance": 0.25016133557800224,
+      "constant_position": 0.26641414141414144
+     },
+     "margin_se": 2.4430501015772013,
+     "above": false,
+     "measurable": false,
+     "question_less": 0.2866161616161616,
+     "margin_question_less": 0.0025252525252525255,
+     "se_paired": 0.007266780899424134,
+     "paired": true,
+     "margin_se_question_less": 0.3475063525656378,
+     "prior_only": false,
+     "control_share_above_reference": 0.8888888888888881,
+     "step0_score": 0.24621212121212122
+    },
+    "arc_challenge": {
+     "score": 0.2226962457337884,
+     "se": 0.012158314774829888,
+     "reference": 0.26535836177474403,
+     "reference_kind": "constant_position",
+     "references": {
+      "chance": 0.2501564277588168,
+      "constant_position": 0.26535836177474403
+     },
+     "margin_se": -3.5088839885338907,
+     "above": false,
+     "measurable": false,
+     "question_less": 0.2354948805460751,
+     "margin_question_less": -0.012798634812286689,
+     "se_paired": 0.011221210109352323,
+     "paired": true,
+     "margin_se_question_less": -1.1405752755328644,
+     "prior_only": false,
+     "step0_score": 0.2696245733788396
+    },
+    "piqa": {
+     "score": 0.5348204570184983,
+     "se": 0.011637500993816005,
+     "reference": 0.5048966267682263,
+     "reference_kind": "constant_position",
+     "references": {
+      "chance": 0.5,
+      "constant_position": 0.5048966267682263
+     },
+     "margin_se": 2.571327836291751,
+     "above": false,
+     "measurable": false,
+     "question_less": 0.5272034820457019,
+     "margin_question_less": 0.007616974972796518,
+     "se_paired": 0.007379988670855289,
+     "paired": true,
+     "margin_se_question_less": 1.0321120143283042,
+     "prior_only": false,
+     "control_share_above_reference": 0.7454545454545474,
+     "step0_score": 0.5136017410228509
+    },
+    "sciq": {
+     "score": 0.411,
+     "se": 0.01556667341859915,
+     "reference": 1.0,
+     "reference_kind": "constant_position",
+     "references": {
+      "chance": 0.25,
+      "constant_position": 1.0
+     },
+     "margin_se": -37.837242689003766,
+     "above": false,
+     "measurable": false,
+     "question_less": 0.258,
+     "margin_question_less": 0.153,
+     "se_paired": 0.014345619428829025,
+     "paired": true,
+     "margin_se_question_less": 10.66527665529245,
+     "prior_only": false,
+     "step0_score": 0.219
+    },
+    "openbookqa": {
+     "score": 0.238,
+     "se": 0.019064072958198387,
+     "reference": 0.276,
+     "reference_kind": "constant_position",
+     "references": {
+      "chance": 0.25,
+      "constant_position": 0.276
+     },
+     "margin_se": -1.993278145930425,
+     "above": false,
+     "measurable": false,
+     "question_less": 0.28,
+     "margin_question_less": -0.042,
+     "se_paired": 0.016764070750753604,
+     "paired": true,
+     "margin_se_question_less": -2.505358073492499,
+     "prior_only": false,
+     "step0_score": 0.288
+    },
+    "winogrande": {
+     "score": 0.5043409629044988,
+     "se": 0.014051956064076884,
+     "reference": 0.5043409629044988,
+     "reference_kind": "constant_position",
+     "references": {
+      "chance": 0.5,
+      "constant_position": 0.5043409629044988
+     },
+     "margin_se": 0.0,
+     "above": false,
+     "measurable": false,
+     "step0_score": 0.505130228887135
+    },
+    "lambada_openai": {
+     "score": 0.038230157189986416,
+     "se": 0.0026714724037870063,
+     "reference": 0.013726273710741898,
+     "reference_kind": "random_passage_word",
+     "references": {
+      "zero": 0.0,
+      "random_passage_word": 0.013726273710741898,
+      "constant_word": 0.0031049873859887445
+     },
+     "margin_se": 9.172426203807488,
+     "above": true,
+     "measurable": true,
+     "step0_score": 0.0
+    },
+    "mmlu": {
+     "score": 0.23002421307506055,
+     "se": 0.003546882499880325,
+     "reference": 0.2689075630252101,
+     "reference_kind": "constant_position",
+     "references": {
+      "chance": 0.25,
+      "constant_position": 0.2689075630252101
+     },
+     "margin_se": -10.962683413240073,
+     "above": false,
+     "measurable": false,
+     "question_less": 0.22945449366187154,
+     "margin_question_less": 0.0005697194131890044,
+     "se_paired": 0.0005958286428255049,
+     "paired": true,
+     "margin_se_question_less": 0.9561799689375676,
+     "prior_only": false,
+     "step0_score": 0.26762569434553485
+    },
+    "triviaqa": {
+     "score": 0.0,
+     "se": 0.0,
+     "reference": 0.0025635309852875612,
+     "reference_kind": "constant_answer",
+     "references": {
+      "constant_answer": 0.0025635309852875612
+     },
+     "measurable": false,
+     "step0_score": 0.0
+    },
+    "nq_open": {
+     "score": 0.0008310249307479224,
+     "se": 0.00047965950572010193,
+     "reference": 0.00554016620498615,
+     "reference_kind": "constant_answer",
+     "references": {
+      "constant_answer": 0.00554016620498615
+     },
+     "margin_se": -9.817675284405134,
+     "above": false,
+     "measurable": false,
+     "step0_score": 0.0
+    },
+    "gsm8k": {
+     "score": 0.000758150113722517,
+     "se": 0.0007581501137225416,
+     "reference": 0.030326004548900682,
+     "reference_kind": "constant_answer",
+     "references": {
+      "constant_answer": 0.030326004548900682,
+      "zero": 0.0
+     },
+     "margin_se": -38.99999999999874,
+     "above": false,
+     "measurable": false,
+     "step0_score": 0.0
+    }
+   }
+  },
+  "pythia-70m|step0": {
+   "model": "pythia-70m",
+   "step": 0,
+   "tokens": 0,
+   "params": {
+    "total": 70426624,
+    "without_embeddings": 18915328
+   },
+   "limit": null,
+   "limits": {
+    "loglikelihood": null,
+    "generate_until": 500
+   },
+   "params_match_grid": true,
+   "tasks": {
+    "hellaswag": {
+     "score": 0.26010754829715194,
+     "se": 0.004377965074211591,
+     "reference": 0.25731925911173076,
+     "reference_kind": "constant_position",
+     "references": {
+      "chance": 0.25,
+      "constant_position": 0.25731925911173076
+     },
+     "margin_se": 0.6368916010421368,
+     "above": false,
+     "measurable": false,
+     "question_less": 0.2597092212706632,
+     "margin_question_less": 0.00039832702648874725,
+     "se_paired": 0.0013799082790474843,
+     "paired": true,
+     "margin_se_question_less": 0.28866195857865445,
+     "prior_only": false,
+     "control_share_above_reference": 0.85714285714286,
+     "step0_score": 0.26010754829715194
+    },
+    "arc_easy": {
+     "score": 0.2521043771043771,
+     "se": 0.00891002416321825,
+     "reference": 0.26641414141414144,
+     "reference_kind": "constant_position",
+     "references": {
+      "chance": 0.25016133557800224,
+      "constant_position": 0.26641414141414144
+     },
+     "margin_se": -1.6060297983070477,
+     "above": false,
+     "measurable": false,
+     "question_less": 0.2601010101010101,
+     "margin_question_less": -0.007996632996632997,
+     "se_paired": 0.005031322481620925,
+     "paired": true,
+     "margin_se_question_less": -1.5893699968237271,
+     "prior_only": false,
+     "step0_score": 0.2521043771043771
+    },
+    "arc_challenge": {
+     "score": 0.24658703071672355,
+     "se": 0.012595726268789992,
+     "reference": 0.26535836177474403,
+     "reference_kind": "constant_position",
+     "references": {
+      "chance": 0.2501564277588168,
+      "constant_position": 0.26535836177474403
+     },
+     "margin_se": -1.4902936644894036,
+     "above": false,
+     "measurable": false,
+     "question_less": 0.2551194539249147,
+     "margin_question_less": -0.008532423208191127,
+     "se_paired": 0.006382938383554632,
+     "paired": true,
+     "margin_se_question_less": -1.3367547507860251,
+     "prior_only": false,
+     "step0_score": 0.24658703071672355
+    },
+    "piqa": {
+     "score": 0.5190424374319913,
+     "se": 0.011657360703051524,
+     "reference": 0.5048966267682263,
+     "reference_kind": "constant_position",
+     "references": {
+      "chance": 0.5,
+      "constant_position": 0.5048966267682263
+     },
+     "margin_se": 1.2134659829185905,
+     "above": false,
+     "measurable": false,
+     "question_less": 0.514689880304679,
+     "margin_question_less": 0.004352557127312296,
+     "se_paired": 0.004071286067531938,
+     "paired": true,
+     "margin_se_question_less": 1.0690865380410048,
+     "prior_only": false,
+     "control_share_above_reference": 0.6923076923076917,
+     "step0_score": 0.5190424374319913
+    },
+    "sciq": {
+     "score": 0.216,
+     "se": 0.013019735539307761,
+     "reference": 1.0,
+     "reference_kind": "constant_position",
+     "references": {
+      "chance": 0.25,
+      "constant_position": 1.0
+     },
+     "margin_se": -60.21627686929838,
+     "above": false,
+     "measurable": false,
+     "question_less": 0.219,
+     "margin_question_less": -0.003,
+     "se_paired": 0.007283134218455955,
+     "paired": true,
+     "margin_se_question_less": -0.41191057448835655,
+     "prior_only": false,
+     "step0_score": 0.216
+    },
+    "openbookqa": {
+     "score": 0.292,
+     "se": 0.020354375480530096,
+     "reference": 0.276,
+     "reference_kind": "constant_position",
+     "references": {
+      "chance": 0.25,
+      "constant_position": 0.276
+     },
+     "margin_se": 0.786071771904999,
+     "above": false,
+     "measurable": false,
+     "question_less": 0.3,
+     "margin_question_less": -0.008,
+     "se_paired": 0.009383394705136557,
+     "paired": true,
+     "margin_se_question_less": -0.85256991221106,
+     "prior_only": false,
+     "control_share_above_reference": 1.5000000000000018,
+     "step0_score": 0.292
+    },
+    "winogrande": {
+     "score": 0.4980268350434096,
+     "se": 0.014052376259225643,
+     "reference": 0.5043409629044988,
+     "reference_kind": "constant_position",
+     "references": {
+      "chance": 0.5,
+      "constant_position": 0.5043409629044988
+     },
+     "margin_se": -0.44932812391383714,
+     "above": false,
+     "measurable": false,
+     "step0_score": 0.4980268350434096
+    },
+    "lambada_openai": {
+     "score": 0.0,
+     "se": 0.0,
+     "reference": 0.013726273710741898,
+     "reference_kind": "random_passage_word",
+     "references": {
+      "zero": 0.0,
+      "random_passage_word": 0.013726273710741898,
+      "constant_word": 0.0031049873859887445
+     },
+     "measurable": false,
+     "step0_score": 0.0
+    },
+    "mmlu": {
+     "score": 0.24675972083748754,
+     "se": 0.00363628308441365,
+     "reference": 0.2689075630252101,
+     "reference_kind": "constant_position",
+     "references": {
+      "chance": 0.25,
+      "constant_position": 0.2689075630252101
+     },
+     "margin_se": -6.0907915235355965,
+     "above": false,
+     "measurable": false,
+     "question_less": 0.2689075630252101,
+     "margin_question_less": -0.022147842187722547,
+     "se_paired": 0.005727634052001742,
+     "paired": true,
+     "margin_se_question_less": -3.866839603689787,
+     "prior_only": false,
+     "step0_score": 0.24675972083748754
+    },
+    "triviaqa": {
+     "score": 0.0,
+     "se": 0.0,
+     "reference": 0.0025635309852875612,
+     "reference_kind": "constant_answer",
+     "references": {
+      "constant_answer": 0.0025635309852875612
+     },
+     "measurable": false,
+     "step0_score": 0.0
+    },
+    "nq_open": {
+     "score": 0.0,
+     "se": 0.0,
+     "reference": 0.00554016620498615,
+     "reference_kind": "constant_answer",
+     "references": {
+      "constant_answer": 0.00554016620498615
+     },
+     "measurable": false,
+     "step0_score": 0.0
+    },
+    "gsm8k": {
+     "score": 0.0,
+     "se": 0.0,
+     "reference": 0.030326004548900682,
+     "reference_kind": "constant_answer",
+     "references": {
+      "constant_answer": 0.030326004548900682,
+      "zero": 0.0
+     },
+     "measurable": false,
+     "step0_score": 0.0
+    }
+   }
+  },
+  "pythia-70m|step256": {
+   "model": "pythia-70m",
+   "step": 256,
+   "tokens": 536870912,
+   "params": {
+    "total": 70426624,
+    "without_embeddings": 18915328
+   },
+   "limit": null,
+   "limits": {
+    "loglikelihood": null,
+    "generate_until": null
+   },
+   "params_match_grid": true,
+   "tasks": {
+    "hellaswag": {
+     "score": 0.2530372435769767,
+     "se": 0.004338635991725119,
+     "reference": 0.25731925911173076,
+     "reference_kind": "constant_position",
+     "references": {
+      "chance": 0.25,
+      "constant_position": 0.25731925911173076
+     },
+     "margin_se": -0.9869497102132878,
+     "above": false,
+     "measurable": false,
+     "question_less": 0.24825731925911174,
+     "margin_question_less": 0.0047799243178649675,
+     "se_paired": 0.002447019192878824,
+     "paired": true,
+     "margin_se_question_less": 1.9533660920090987,
+     "prior_only": false,
+     "step0_score": 0.26010754829715194
+    },
+    "arc_easy": {
+     "score": 0.2849326599326599,
+     "se": 0.009262170695590556,
+     "reference": 0.26641414141414144,
+     "reference_kind": "constant_position",
+     "references": {
+      "chance": 0.25016133557800224,
+      "constant_position": 0.26641414141414144
+     },
+     "margin_se": 1.9993713274291744,
+     "above": false,
+     "measurable": false,
+     "question_less": 0.2798821548821549,
+     "margin_question_less": 0.005050505050505051,
+     "se_paired": 0.00589258498865775,
+     "paired": true,
+     "margin_se_question_less": 0.8570949863644626,
+     "prior_only": false,
+     "control_share_above_reference": 0.7272727272727281,
+     "step0_score": 0.2521043771043771
+    },
+    "arc_challenge": {
+     "score": 0.24232081911262798,
+     "se": 0.012521593295800071,
+     "reference": 0.26535836177474403,
+     "reference_kind": "constant_position",
+     "references": {
+      "chance": 0.2501564277588168,
+      "constant_position": 0.26535836177474403
+     },
+     "margin_se": -1.8398251818195681,
+     "above": false,
+     "measurable": false,
+     "question_less": 0.2380546075085324,
+     "margin_question_less": 0.004266211604095563,
+     "se_paired": 0.008051943132430786,
+     "paired": true,
+     "margin_se_question_less": 0.5298362809981303,
+     "prior_only": false,
+     "step0_score": 0.24658703071672355
+    },
+    "piqa": {
+     "score": 0.514145810663765,
+     "se": 0.011661154475524689,
+     "reference": 0.5048966267682263,
+     "reference_kind": "constant_position",
+     "references": {
+      "chance": 0.5,
+      "constant_position": 0.5048966267682263
+     },
+     "margin_se": 0.7931619390645688,
+     "above": false,
+     "measurable": false,
+     "question_less": 0.5136017410228509,
+     "margin_question_less": 0.000544069640914037,
+     "se_paired": 0.005836070924825813,
+     "paired": true,
+     "margin_se_question_less": 0.09322533052154017,
+     "prior_only": false,
+     "control_share_above_reference": 0.9411764705882367,
+     "step0_score": 0.5190424374319913
+    },
+    "sciq": {
+     "score": 0.236,
+     "se": 0.013434451402438602,
+     "reference": 1.0,
+     "reference_kind": "constant_position",
+     "references": {
+      "chance": 0.25,
+      "constant_position": 1.0
+     },
+     "margin_se": -56.868715894221026,
+     "above": false,
+     "measurable": false,
+     "question_less": 0.233,
+     "margin_question_less": 0.003,
+     "se_paired": 0.008429831674598376,
+     "paired": true,
+     "margin_se_question_less": 0.3558789921084551,
+     "prior_only": false,
+     "step0_score": 0.216
+    },
+    "openbookqa": {
+     "score": 0.254,
+     "se": 0.01948659680164342,
+     "reference": 0.276,
+     "reference_kind": "constant_position",
+     "references": {
+      "chance": 0.25,
+      "constant_position": 0.276
+     },
+     "margin_se": -1.128981126049913,
+     "above": false,
+     "measurable": false,
+     "question_less": 0.284,
+     "margin_question_less": -0.03,
+     "se_paired": 0.010697142502342896,
+     "paired": true,
+     "margin_se_question_less": -2.8044872725056598,
+     "prior_only": false,
+     "step0_score": 0.292
+    },
+    "winogrande": {
+     "score": 0.49329123914759276,
+     "se": 0.014051220692330247,
+     "reference": 0.5043409629044988,
+     "reference_kind": "constant_position",
+     "references": {
+      "chance": 0.5,
+      "constant_position": 0.5043409629044988
+     },
+     "margin_se": -0.7863888838453343,
+     "above": false,
+     "measurable": false,
+     "step0_score": 0.4980268350434096
+    },
+    "lambada_openai": {
+     "score": 0.0,
+     "se": 0.0,
+     "reference": 0.013726273710741898,
+     "reference_kind": "random_passage_word",
+     "references": {
+      "zero": 0.0,
+      "random_passage_word": 0.013726273710741898,
+      "constant_word": 0.0031049873859887445
+     },
+     "measurable": false,
+     "step0_score": 0.0
+    },
+    "mmlu": {
+     "score": 0.22952570858852014,
+     "se": 0.003543086630048877,
+     "reference": 0.2689075630252101,
+     "reference_kind": "constant_position",
+     "references": {
+      "chance": 0.25,
+      "constant_position": 0.2689075630252101
+     },
+     "margin_se": -11.11512603239584,
+     "above": false,
+     "measurable": false,
+     "question_less": 0.25509186725537675,
+     "margin_question_less": -0.025566158666856572,
+     "se_paired": 0.005870073916803303,
+     "paired": true,
+     "margin_se_question_less": -4.355338455563992,
+     "prior_only": false,
+     "step0_score": 0.24675972083748754
+    },
+    "triviaqa": {
+     "score": 0.00016718680338831922,
+     "se": 9.651996623680922e-05,
+     "reference": 0.0025635309852875612,
+     "reference_kind": "constant_answer",
+     "references": {
+      "constant_answer": 0.0025635309852875612
+     },
+     "margin_se": -24.827445297896958,
+     "above": false,
+     "measurable": false,
+     "step0_score": 0.0
+    },
+    "nq_open": {
+     "score": 0.0008310249307479224,
+     "se": 0.00047965950572010193,
+     "reference": 0.00554016620498615,
+     "reference_kind": "constant_answer",
+     "references": {
+      "constant_answer": 0.00554016620498615
+     },
+     "margin_se": -9.817675284405134,
+     "above": false,
+     "measurable": false,
+     "step0_score": 0.0
+    },
+    "gsm8k": {
+     "score": 0.0,
+     "se": 0.0,
+     "reference": 0.030326004548900682,
+     "reference_kind": "constant_answer",
+     "references": {
+      "constant_answer": 0.030326004548900682,
+      "zero": 0.0
+     },
+     "measurable": false,
+     "step0_score": 0.0
+    }
+   }
+  },
+  "pythia-70m|step512": {
+   "model": "pythia-70m",
+   "step": 512,
+   "tokens": 1073741824,
+   "params": {
+    "total": 70426624,
+    "without_embeddings": 18915328
+   },
+   "limit": null,
+   "limits": {
+    "loglikelihood": null,
+    "generate_until": null
+   },
+   "params_match_grid": true,
+   "tasks": {
+    "hellaswag": {
+     "score": 0.2522405895239992,
+     "se": 0.004334110169012113,
+     "reference": 0.25731925911173076,
+     "reference_kind": "constant_position",
+     "references": {
+      "chance": 0.25,
+      "constant_position": 0.25731925911173076
+     },
+     "margin_se": -1.1717906074568387,
+     "above": false,
+     "measurable": false,
+     "question_less": 0.24815773750248954,
+     "margin_question_less": 0.004082852021509659,
+     "se_paired": 0.003015410427124495,
+     "paired": true,
+     "margin_se_question_less": 1.3539954577271525,
+     "prior_only": false,
+     "step0_score": 0.26010754829715194
+    },
+    "arc_easy": {
+     "score": 0.2996632996632997,
+     "se": 0.009400228586206167,
+     "reference": 0.26641414141414144,
+     "reference_kind": "constant_position",
+     "references": {
+      "chance": 0.25016133557800224,
+      "constant_position": 0.26641414141414144
+     },
+     "margin_se": 3.5370584815296775,
+     "above": false,
+     "measurable": false,
+     "question_less": 0.28324915824915825,
+     "margin_question_less": 0.016414141414141416,
+     "se_paired": 0.006766397158975974,
+     "paired": true,
+     "margin_se_question_less": 2.4258318021381897,
+     "prior_only": false,
+     "control_share_above_reference": 0.50632911392405,
+     "step0_score": 0.2521043771043771
+    },
+    "arc_challenge": {
+     "score": 0.2175767918088737,
+     "se": 0.012057262020972428,
+     "reference": 0.26535836177474403,
+     "reference_kind": "constant_position",
+     "references": {
+      "chance": 0.2501564277588168,
+      "constant_position": 0.26535836177474403
+     },
+     "margin_se": -3.9628872527410417,
+     "above": false,
+     "measurable": false,
+     "question_less": 0.22696245733788395,
+     "margin_question_less": -0.00938566552901024,
+     "se_paired": 0.009462980807261878,
+     "paired": true,
+     "margin_se_question_less": -0.9918297120298176,
+     "prior_only": false,
+     "step0_score": 0.24658703071672355
+    },
+    "piqa": {
+     "score": 0.5223068552774756,
+     "se": 0.011654208652596384,
+     "reference": 0.5048966267682263,
+     "reference_kind": "constant_position",
+     "references": {
+      "chance": 0.5,
+      "constant_position": 0.5048966267682263
+     },
+     "margin_se": 1.4939005322656966,
+     "above": false,
+     "measurable": false,
+     "question_less": 0.514145810663765,
+     "margin_question_less": 0.008161044613710556,
+     "se_paired": 0.006595541068351364,
+     "paired": true,
+     "margin_se_question_less": 1.2373578648264725,
+     "prior_only": false,
+     "control_share_above_reference": 0.5312499999999992,
+     "step0_score": 0.5190424374319913
+    },
+    "sciq": {
+     "score": 0.279,
+     "se": 0.014190150117611877,
+     "reference": 1.0,
+     "reference_kind": "constant_position",
+     "references": {
+      "chance": 0.25,
+      "constant_position": 1.0
+     },
+     "margin_se": -50.80989235661026,
+     "above": false,
+     "measurable": false,
+     "question_less": 0.247,
+     "margin_question_less": 0.032,
+     "se_paired": 0.010348095625915092,
+     "paired": true,
+     "margin_se_question_less": 3.09235642545294,
+     "prior_only": false,
+     "step0_score": 0.216
+    },
+    "openbookqa": {
+     "score": 0.282,
+     "se": 0.020143572847290726,
+     "reference": 0.276,
+     "reference_kind": "constant_position",
+     "references": {
+      "chance": 0.25,
+      "constant_position": 0.276
+     },
+     "margin_se": 0.29786175697261863,
+     "above": false,
+     "measurable": false,
+     "question_less": 0.274,
+     "margin_question_less": 0.008,
+     "se_paired": 0.01443220624694328,
+     "paired": true,
+     "margin_se_question_less": 0.5543158033578123,
+     "prior_only": false,
+     "control_share_above_reference": 0.0,
+     "step0_score": 0.292
+    },
+    "winogrande": {
+     "score": 0.510655090765588,
+     "se": 0.014049294536290372,
+     "reference": 0.5043409629044988,
+     "reference_kind": "constant_position",
+     "references": {
+      "chance": 0.5,
+      "constant_position": 0.5043409629044988
+     },
+     "margin_se": 0.44942668436335653,
+     "above": false,
+     "measurable": false,
+     "step0_score": 0.4980268350434096
+    },
+    "lambada_openai": {
+     "score": 0.0,
+     "se": 0.0,
+     "reference": 0.013726273710741898,
+     "reference_kind": "random_passage_word",
+     "references": {
+      "zero": 0.0,
+      "random_passage_word": 0.013726273710741898,
+      "constant_word": 0.0031049873859887445
+     },
+     "measurable": false,
+     "step0_score": 0.0
+    },
+    "mmlu": {
+     "score": 0.2290984190286284,
+     "se": 0.003540543935226074,
+     "reference": 0.2689075630252101,
+     "reference_kind": "constant_position",
+     "references": {
+      "chance": 0.25,
+      "constant_position": 0.2689075630252101
+     },
+     "margin_se": -11.24379324897143,
+     "above": false,
+     "measurable": false,
+     "question_less": 0.22945449366187154,
+     "margin_question_less": -0.00035607463324312775,
+     "se_paired": 0.00018839973168412327,
+     "paired": true,
+     "margin_se_question_less": -1.8899954371492065,
+     "prior_only": false,
+     "step0_score": 0.24675972083748754
+    },
+    "triviaqa": {
+     "score": 0.00022291573785109228,
+     "se": 0.00011144855087437195,
+     "reference": 0.0025635309852875612,
+     "reference_kind": "constant_answer",
+     "references": {
+      "constant_answer": 0.0025635309852875612
+     },
+     "margin_se": -21.001755779443723,
+     "above": false,
+     "measurable": false,
+     "step0_score": 0.0
+    },
+    "nq_open": {
+     "score": 0.0008310249307479224,
+     "se": 0.00047965950572010193,
+     "reference": 0.00554016620498615,
+     "reference_kind": "constant_answer",
+     "references": {
+      "constant_answer": 0.00554016620498615
+     },
+     "margin_se": -9.817675284405134,
+     "above": false,
+     "measurable": false,
+     "step0_score": 0.0
+    },
+    "gsm8k": {
+     "score": 0.0,
+     "se": 0.0,
+     "reference": 0.030326004548900682,
+     "reference_kind": "constant_answer",
+     "references": {
+      "constant_answer": 0.030326004548900682,
+      "zero": 0.0
+     },
+     "measurable": false,
+     "step0_score": 0.0
+    }
+   }
+  },
+  "pythia-70m|step1000": {
+   "model": "pythia-70m",
+   "step": 1000,
+   "tokens": 2097152000,
+   "params": {
+    "total": 70426624,
+    "without_embeddings": 18915328
+   },
+   "limit": null,
+   "limits": {
+    "loglikelihood": null,
+    "generate_until": null
+   },
+   "params_match_grid": true,
+   "tasks": {
+    "hellaswag": {
+     "score": 0.25891256721768574,
+     "se": 0.004371422731216216,
+     "reference": 0.25731925911173076,
+     "reference_kind": "constant_position",
+     "references": {
+      "chance": 0.25,
+      "constant_position": 0.25731925911173076
+     },
+     "margin_se": 0.3644827334078699,
+     "above": false,
+     "measurable": false,
+     "question_less": 0.24487153953395738,
+     "margin_question_less": 0.01404102768372834,
+     "se_paired": 0.00398722650394045,
+     "paired": true,
+     "margin_se_question_less": 3.5215023951741986,
+     "prior_only": false,
+     "control_share_above_reference": 0.0,
+     "step0_score": 0.26010754829715194
+    },
+    "arc_easy": {
+     "score": 0.3005050505050505,
+     "se": 0.009407763090599448,
+     "reference": 0.26641414141414144,
+     "reference_kind": "constant_position",
+     "references": {
+      "chance": 0.25016133557800224,
+      "constant_position": 0.26641414141414144
+     },
+     "margin_se": 3.6236997852309694,
+     "above": false,
+     "measurable": false,
+     "question_less": 0.2765151515151515,
+     "margin_question_less": 0.023989898989898988,
+     "se_paired": 0.007359440452277209,
+     "paired": true,
+     "margin_se_question_less": 3.259744969126813,
+     "prior_only": false,
+     "control_share_above_reference": 0.2962962962962952,
+     "step0_score": 0.2521043771043771
+    },
+    "arc_challenge": {
+     "score": 0.21075085324232082,
+     "se": 0.01191827175485213,
+     "reference": 0.26535836177474403,
+     "reference_kind": "constant_position",
+     "references": {
+      "chance": 0.2501564277588168,
+      "constant_position": 0.26535836177474403
+     },
+     "margin_se": -4.581831129181257,
+     "above": false,
+     "measurable": false,
+     "question_less": 0.24573378839590443,
+     "margin_question_less": -0.03498293515358362,
+     "se_paired": 0.010782699869771437,
+     "paired": true,
+     "margin_se_question_less": -3.2443576818507105,
+     "prior_only": false,
+     "step0_score": 0.24658703071672355
+    },
+    "piqa": {
+     "score": 0.5397170837867247,
+     "se": 0.011628961491718543,
+     "reference": 0.5048966267682263,
+     "reference_kind": "constant_position",
+     "references": {
+      "chance": 0.5,
+      "constant_position": 0.5048966267682263
+     },
+     "margin_se": 2.994287756761032,
+     "above": false,
+     "measurable": false,
+     "question_less": 0.5326441784548422,
+     "margin_question_less": 0.007072905331882481,
+     "se_paired": 0.007940881437181725,
+     "paired": true,
+     "margin_se_question_less": 0.8906952443295394,
+     "prior_only": false,
+     "control_share_above_reference": 0.7968750000000013,
+     "step0_score": 0.5190424374319913
+    },
+    "sciq": {
+     "score": 0.423,
+     "se": 0.015630589090476255,
+     "reference": 1.0,
+     "reference_kind": "constant_position",
+     "references": {
+      "chance": 0.25,
+      "constant_position": 1.0
+     },
+     "margin_se": -36.9147955115503,
+     "above": false,
+     "measurable": false,
+     "question_less": 0.283,
+     "margin_question_less": 0.14,
+     "se_paired": 0.01409250150252249,
+     "paired": true,
+     "margin_se_question_less": 9.934361190235864,
+     "prior_only": false,
+     "step0_score": 0.216
+    },
+    "openbookqa": {
+     "score": 0.246,
+     "se": 0.019279819056352458,
+     "reference": 0.276,
+     "reference_kind": "constant_position",
+     "references": {
+      "chance": 0.25,
+      "constant_position": 0.276
+     },
+     "margin_se": -1.5560312009315982,
+     "above": false,
+     "measurable": false,
+     "question_less": 0.296,
+     "margin_question_less": -0.05,
+     "se_paired": 0.01623351638149346,
+     "paired": true,
+     "margin_se_question_less": -3.0800474047016104,
+     "prior_only": false,
+     "step0_score": 0.292
+    },
+    "winogrande": {
+     "score": 0.5067087608524072,
+     "se": 0.014051220692330247,
+     "reference": 0.5043409629044988,
+     "reference_kind": "constant_position",
+     "references": {
+      "chance": 0.5,
+      "constant_position": 0.5043409629044988
+     },
+     "margin_se": 0.16851190368114194,
+     "above": false,
+     "measurable": false,
+     "step0_score": 0.4980268350434096
+    },
+    "lambada_openai": {
+     "score": 0.050067921599068504,
+     "se": 0.0030383523145974963,
+     "reference": 0.013726273710741898,
+     "reference_kind": "random_passage_word",
+     "references": {
+      "zero": 0.0,
+      "random_passage_word": 0.013726273710741898,
+      "constant_word": 0.0031049873859887445
+     },
+     "margin_se": 11.960972305195272,
+     "above": true,
+     "measurable": true,
+     "step0_score": 0.0
+    },
+    "mmlu": {
+     "score": 0.23030907278165502,
+     "se": 0.0035481067064287897,
+     "reference": 0.2689075630252101,
+     "reference_kind": "constant_position",
+     "references": {
+      "chance": 0.25,
+      "constant_position": 0.2689075630252101
+     },
+     "margin_se": -10.878615959778976,
+     "above": false,
+     "measurable": false,
+     "question_less": 0.22945449366187154,
+     "margin_question_less": 0.0008545791197835066,
+     "se_paired": 0.00041520296817042386,
+     "paired": true,
+     "margin_se_question_less": 2.0582201604896446,
+     "prior_only": false,
+     "step0_score": 0.24675972083748754
+    },
+    "triviaqa": {
+     "score": 0.00033437360677663843,
+     "se": 0.00013648843242036832,
+     "reference": 0.0025635309852875612,
+     "reference_kind": "constant_answer",
+     "references": {
+      "constant_answer": 0.0025635309852875612
+     },
+     "margin_se": -16.332207345201095,
+     "above": false,
+     "measurable": false,
+     "step0_score": 0.0
+    },
+    "nq_open": {
+     "score": 0.0008310249307479224,
+     "se": 0.00047965950572010193,
+     "reference": 0.00554016620498615,
+     "reference_kind": "constant_answer",
+     "references": {
+      "constant_answer": 0.00554016620498615
+     },
+     "margin_se": -9.817675284405134,
+     "above": false,
+     "measurable": false,
+     "step0_score": 0.0
+    },
+    "gsm8k": {
+     "score": 0.0,
+     "se": 0.0,
+     "reference": 0.030326004548900682,
+     "reference_kind": "constant_answer",
+     "references": {
+      "constant_answer": 0.030326004548900682,
+      "zero": 0.0
+     },
+     "measurable": false,
+     "step0_score": 0.0
+    }
+   }
+  },
+  "pythia-70m|step2000": {
+   "model": "pythia-70m",
+   "step": 2000,
+   "tokens": 4194304000,
+   "params": {
+    "total": 70426624,
+    "without_embeddings": 18915328
+   },
+   "limit": null,
+   "limits": {
+    "loglikelihood": null,
+    "generate_until": null
+   },
+   "params_match_grid": true,
+   "tasks": {
+    "hellaswag": {
+     "score": 0.2672774347739494,
+     "se": 0.004416339450436367,
+     "reference": 0.25731925911173076,
+     "reference_kind": "constant_position",
+     "references": {
+      "chance": 0.25,
+      "constant_position": 0.25731925911173076
+     },
+     "margin_se": 2.254848336269687,
+     "above": false,
+     "measurable": false,
+     "question_less": 0.24756024696275641,
+     "margin_question_less": 0.01971718781119299,
+     "se_paired": 0.004234597631453406,
+     "paired": true,
+     "margin_se_question_less": 4.656212827575219,
+     "prior_only": false,
+     "control_share_above_reference": 0.0,
+     "step0_score": 0.26010754829715194
+    },
+    "arc_easy": {
+     "score": 0.31523569023569026,
+     "se": 0.009533589368506065,
+     "reference": 0.26641414141414144,
+     "reference_kind": "constant_position",
+     "references": {
+      "chance": 0.25016133557800224,
+      "constant_position": 0.26641414141414144
+     },
+     "margin_se": 5.121003950813047,
+     "above": true,
+     "measurable": true,
+     "question_less": 0.2849326599326599,
+     "margin_question_less": 0.030303030303030304,
+     "se_paired": 0.007361674751793436,
+     "paired": true,
+     "margin_se_question_less": 4.11632289183218,
+     "prior_only": false,
+     "control_share_above_reference": 0.37931034482758563,
+     "step0_score": 0.2521043771043771
+    },
+    "arc_challenge": {
+     "score": 0.22184300341296928,
+     "se": 0.012141659068148035,
+     "reference": 0.26535836177474403,
+     "reference_kind": "constant_position",
+     "references": {
+      "chance": 0.2501564277588168,
+      "constant_position": 0.26535836177474403
+     },
+     "margin_se": -3.5839713598886402,
+     "above": false,
+     "measurable": false,
+     "question_less": 0.257679180887372,
+     "margin_question_less": -0.03583617747440273,
+     "se_paired": 0.011404352403431003,
+     "paired": true,
+     "margin_se_question_less": -3.1423246324465914,
+     "prior_only": false,
+     "step0_score": 0.24658703071672355
+    },
+    "piqa": {
+     "score": 0.5810663764961915,
+     "se": 0.01151147311999497,
+     "reference": 0.5048966267682263,
+     "reference_kind": "constant_position",
+     "references": {
+      "chance": 0.5,
+      "constant_position": 0.5048966267682263
+     },
+     "margin_se": 6.616855109157261,
+     "above": true,
+     "measurable": false,
+     "question_less": 0.5522306855277476,
+     "margin_question_less": 0.02883569096844396,
+     "se_paired": 0.008766327148463607,
+     "paired": true,
+     "margin_se_question_less": 3.289369707528851,
+     "prior_only": true,
+     "control_share_above_reference": 0.6214285714285716,
+     "step0_score": 0.5190424374319913
+    },
+    "sciq": {
+     "score": 0.479,
+     "se": 0.015805341148131185,
+     "reference": 1.0,
+     "reference_kind": "constant_position",
+     "references": {
+      "chance": 0.25,
+      "constant_position": 1.0
+     },
+     "margin_se": -32.96354030685398,
+     "above": false,
+     "measurable": false,
+     "question_less": 0.287,
+     "margin_question_less": 0.192,
+     "se_paired": 0.013759553965348054,
+     "paired": true,
+     "margin_se_question_less": 13.953940693392475,
+     "prior_only": false,
+     "step0_score": 0.216
+    },
+    "openbookqa": {
+     "score": 0.262,
+     "se": 0.019684688820194637,
+     "reference": 0.276,
+     "reference_kind": "constant_position",
+     "references": {
+      "chance": 0.25,
+      "constant_position": 0.276
+     },
+     "margin_se": -0.711212665228283,
+     "above": false,
+     "measurable": false,
+     "question_less": 0.318,
+     "margin_question_less": -0.056,
+     "se_paired": 0.01703844527046024,
+     "paired": true,
+     "margin_se_question_less": -3.2866848536402484,
+     "prior_only": false,
+     "step0_score": 0.292
+    },
+    "winogrande": {
+     "score": 0.4988161010260458,
+     "se": 0.014052446290528871,
+     "reference": 0.5043409629044988,
+     "reference_kind": "constant_position",
+     "references": {
+      "chance": 0.5,
+      "constant_position": 0.5043409629044988
+     },
+     "margin_se": -0.3931601490750187,
+     "above": false,
+     "measurable": false,
+     "step0_score": 0.4980268350434096
+    },
+    "lambada_openai": {
+     "score": 0.13739569183000194,
+     "se": 0.004796279041399206,
+     "reference": 0.013726273710741898,
+     "reference_kind": "random_passage_word",
+     "references": {
+      "zero": 0.0,
+      "random_passage_word": 0.013726273710741898,
+      "constant_word": 0.0031049873859887445
+     },
+     "margin_se": 25.784450206463028,
+     "above": true,
+     "measurable": true,
+     "step0_score": 0.0
+    },
+    "mmlu": {
+     "score": 0.22931206380857427,
+     "se": 0.003541924081348706,
+     "reference": 0.2689075630252101,
+     "reference_kind": "constant_position",
+     "references": {
+      "chance": 0.25,
+      "constant_position": 0.2689075630252101
+     },
+     "margin_se": -11.17909314463863,
+     "above": false,
+     "measurable": false,
+     "question_less": 0.22945449366187154,
+     "margin_question_less": -0.0001424298532972511,
+     "se_paired": 0.0001744423029520925,
+     "paired": true,
+     "margin_se_question_less": -0.8164868892860635,
+     "prior_only": false,
+     "step0_score": 0.24675972083748754
+    },
+    "triviaqa": {
+     "score": 0.00033437360677663843,
+     "se": 0.00013648843242036832,
+     "reference": 0.0025635309852875612,
+     "reference_kind": "constant_answer",
+     "references": {
+      "constant_answer": 0.0025635309852875612
+     },
+     "margin_se": -16.332207345201095,
+     "above": false,
+     "measurable": false,
+     "step0_score": 0.0
+    },
+    "nq_open": {
+     "score": 0.0008310249307479224,
+     "se": 0.00047965950572010193,
+     "reference": 0.00554016620498615,
+     "reference_kind": "constant_answer",
+     "references": {
+      "constant_answer": 0.00554016620498615
+     },
+     "margin_se": -9.817675284405134,
+     "above": false,
+     "measurable": false,
+     "step0_score": 0.0
+    },
+    "gsm8k": {
+     "score": 0.0,
+     "se": 0.0,
+     "reference": 0.030326004548900682,
+     "reference_kind": "constant_answer",
+     "references": {
+      "constant_answer": 0.030326004548900682,
+      "zero": 0.0
+     },
+     "measurable": false,
+     "step0_score": 0.0
+    }
+   }
+  },
+  "pythia-70m|step3000": {
+   "model": "pythia-70m",
+   "step": 3000,
+   "tokens": 6291456000,
+   "params": {
+    "total": 70426624,
+    "without_embeddings": 18915328
+   },
+   "limit": null,
+   "limits": {
+    "loglikelihood": null,
+    "generate_until": null
+   },
+   "params_match_grid": true,
+   "tasks": {
+    "hellaswag": {
+     "score": 0.26618203545110536,
+     "se": 0.004410573431837509,
+     "reference": 0.25731925911173076,
+     "reference_kind": "constant_position",
+     "references": {
+      "chance": 0.25,
+      "constant_position": 0.25731925911173076
+     },
+     "margin_se": 2.0094385631126968,
+     "above": false,
+     "measurable": false,
+     "question_less": 0.2463652658832902,
+     "margin_question_less": 0.019816769567815175,
+     "se_paired": 0.004339806307035277,
+     "paired": true,
+     "margin_se_question_less": 4.566279729049228,
+     "prior_only": false,
+     "control_share_above_reference": 0.0,
+     "step0_score": 0.26010754829715194
+    },
+    "arc_easy": {
+     "score": 0.3367003367003367,
+     "se": 0.009697166595752359,
+     "reference": 0.26641414141414144,
+     "reference_kind": "constant_position",
+     "references": {
+      "chance": 0.25016133557800224,
+      "constant_position": 0.26641414141414144
+     },
+     "margin_se": 7.248116714523878,
+     "above": true,
+     "measurable": true,
+     "question_less": 0.28745791245791247,
+     "margin_question_less": 0.04924242424242424,
+     "se_paired": 0.007707650394203292,
+     "paired": true,
+     "margin_se_question_less": 6.388772417526629,
+     "prior_only": false,
+     "control_share_above_reference": 0.2994011976047902,
+     "step0_score": 0.2521043771043771
+    },
+    "arc_challenge": {
+     "score": 0.21075085324232082,
+     "se": 0.01191827175485213,
+     "reference": 0.26535836177474403,
+     "reference_kind": "constant_position",
+     "references": {
+      "chance": 0.2501564277588168,
+      "constant_position": 0.26535836177474403
+     },
+     "margin_se": -4.581831129181257,
+     "above": false,
+     "measurable": false,
+     "question_less": 0.25,
+     "margin_question_less": -0.03924914675767918,
+     "se_paired": 0.01087115932722715,
+     "paired": true,
+     "margin_se_question_less": -3.610392008456586,
+     "prior_only": false,
+     "step0_score": 0.24658703071672355
+    },
+    "piqa": {
+     "score": 0.5837867247007617,
+     "se": 0.011500864675166542,
+     "reference": 0.5048966267682263,
+     "reference_kind": "constant_position",
+     "references": {
+      "chance": 0.5,
+      "constant_position": 0.5048966267682263
+     },
+     "margin_se": 6.859492756477715,
+     "above": true,
+     "measurable": false,
+     "question_less": 0.5549510337323177,
+     "margin_question_less": 0.02883569096844396,
+     "se_paired": 0.008630127946389479,
+     "paired": true,
+     "margin_se_question_less": 3.341281977228128,
+     "prior_only": true,
+     "control_share_above_reference": 0.6344827586206895,
+     "step0_score": 0.5190424374319913
+    },
+    "sciq": {
+     "score": 0.515,
+     "se": 0.01581217964181488,
+     "reference": 1.0,
+     "reference_kind": "constant_position",
+     "references": {
+      "chance": 0.25,
+      "constant_position": 1.0
+     },
+     "margin_se": -30.672558178976832,
+     "above": false,
+     "measurable": false,
+     "question_less": 0.281,
+     "margin_question_less": 0.234,
+     "se_paired": 0.01474657456704646,
+     "paired": true,
+     "margin_se_question_less": 15.868091870156057,
+     "prior_only": false,
+     "step0_score": 0.216
+    },
+    "openbookqa": {
+     "score": 0.282,
+     "se": 0.020143572847290726,
+     "reference": 0.276,
+     "reference_kind": "constant_position",
+     "references": {
+      "chance": 0.25,
+      "constant_position": 0.276
+     },
+     "margin_se": 0.29786175697261863,
+     "above": false,
+     "measurable": false,
+     "question_less": 0.326,
+     "margin_question_less": -0.044,
+     "se_paired": 0.01824263103760937,
+     "paired": true,
+     "margin_se_question_less": -2.411932791344008,
+     "prior_only": false,
+     "control_share_above_reference": 8.333333333333401,
+     "step0_score": 0.292
+    },
+    "winogrande": {
+     "score": 0.5098658247829518,
+     "se": 0.014049749833367674,
+     "reference": 0.5043409629044988,
+     "reference_kind": "constant_position",
+     "references": {
+      "chance": 0.5,
+      "constant_position": 0.5043409629044988
+     },
+     "margin_se": 0.39323560518719464,
+     "above": false,
+     "measurable": false,
+     "step0_score": 0.4980268350434096
+    },
+    "lambada_openai": {
+     "score": 0.12148263147680963,
+     "se": 0.00455139307316983,
+     "reference": 0.013726273710741898,
+     "reference_kind": "random_passage_word",
+     "references": {
+      "zero": 0.0,
+      "random_passage_word": 0.013726273710741898,
+      "constant_word": 0.0031049873859887445
+     },
+     "margin_se": 23.675467276444333,
+     "above": true,
+     "measurable": true,
+     "step0_score": 0.0
+    },
+    "mmlu": {
+     "score": 0.22959692351516878,
+     "se": 0.003543533780575876,
+     "reference": 0.2689075630252101,
+     "reference_kind": "constant_position",
+     "references": {
+      "chance": 0.25,
+      "constant_position": 0.2689075630252101
+     },
+     "margin_se": -11.09362629066083,
+     "above": false,
+     "measurable": false,
+     "question_less": 0.22945449366187154,
+     "margin_question_less": 0.0001424298532972511,
+     "se_paired": 0.0001744423029520925,
+     "paired": true,
+     "margin_se_question_less": 0.8164868892860635,
+     "prior_only": false,
+     "step0_score": 0.24675972083748754
+    },
+    "triviaqa": {
+     "score": 0.00033437360677663843,
+     "se": 0.00013648843242036832,
+     "reference": 0.0025635309852875612,
+     "reference_kind": "constant_answer",
+     "references": {
+      "constant_answer": 0.0025635309852875612
+     },
+     "margin_se": -16.332207345201095,
+     "above": false,
+     "measurable": false,
+     "step0_score": 0.0
+    },
+    "nq_open": {
+     "score": 0.000554016620498615,
+     "se": 0.00039169463159846954,
+     "reference": 0.00554016620498615,
+     "reference_kind": "constant_answer",
+     "references": {
+      "constant_answer": 0.00554016620498615
+     },
+     "margin_se": -12.729685786449306,
+     "above": false,
+     "measurable": false,
+     "step0_score": 0.0
+    },
+    "gsm8k": {
+     "score": 0.0,
+     "se": 0.0,
+     "reference": 0.030326004548900682,
+     "reference_kind": "constant_answer",
+     "references": {
+      "constant_answer": 0.030326004548900682,
+      "zero": 0.0
+     },
+     "measurable": false,
+     "step0_score": 0.0
+    }
+   }
+  }
+ },
+ "cores": {
+  "D384|b_bank_active": {
+   "parameters": 29432928,
+   "tokens": 2030000000.0,
+   "nearest": "pythia-70m|step1000",
+   "one_sided_parameters": false,
+   "one_sided_tokens": false,
+   "corners": [
+    "pythia-70m|step512",
+    "pythia-70m|step1000",
+    "pythia-160m|step512",
+    "pythia-160m|step1000"
+   ],
+   "tasks": {
+    "triviaqa": {
+     "nearest": "not",
+     "corners": "none",
+     "corners_incomplete": false,
+     "warmup_sensitive": false
+    },
+    "nq_open": {
+     "nearest": "not",
+     "corners": "none",
+     "corners_incomplete": false,
+     "warmup_sensitive": false
+    }
+   },
+   "measurable_at_nearest": [],
+   "missing_at_nearest": []
+  },
+  "D384|b_bank_total": {
+   "parameters": 200481888,
+   "tokens": 2030000000.0,
+   "nearest": "pythia-410m|step1000",
+   "one_sided_parameters": false,
+   "one_sided_tokens": false,
+   "corners": [
+    "pythia-160m|step512",
+    "pythia-160m|step1000",
+    "pythia-410m|step512",
+    "pythia-410m|step1000"
+   ],
+   "tasks": {
+    "triviaqa": {
+     "nearest": "not",
+     "corners": "none",
+     "corners_incomplete": false,
+     "warmup_sensitive": null
+    },
+    "nq_open": {
+     "nearest": "not",
+     "corners": "none",
+     "corners_incomplete": false,
+     "warmup_sensitive": null
+    }
+   },
+   "measurable_at_nearest": [],
+   "missing_at_nearest": []
+  },
+  "D384|c_bankless": {
+   "parameters": 28879008,
+   "tokens": 2030000000.0,
+   "nearest": "pythia-70m|step1000",
+   "one_sided_parameters": false,
+   "one_sided_tokens": false,
+   "corners": [
+    "pythia-70m|step512",
+    "pythia-70m|step1000",
+    "pythia-160m|step512",
+    "pythia-160m|step1000"
+   ],
+   "tasks": {
+    "hellaswag": {
+     "nearest": "not",
+     "corners": "none",
+     "corners_incomplete": false,
+     "warmup_sensitive": false
+    },
+    "arc_easy": {
+     "nearest": "not",
+     "corners": "none",
+     "corners_incomplete": false,
+     "warmup_sensitive": true
+    },
+    "arc_challenge": {
+     "nearest": "not",
+     "corners": "none",
+     "corners_incomplete": false,
+     "warmup_sensitive": false
+    },
+    "piqa": {
+     "nearest": "not",
+     "corners": "none",
+     "corners_incomplete": false,
+     "warmup_sensitive": false
+    },
+    "winogrande": {
+     "nearest": "not",
+     "corners": "none",
+     "corners_incomplete": false,
+     "warmup_sensitive": false
+    },
+    "lambada_openai": {
+     "nearest": "measurable",
+     "corners": "some",
+     "corners_incomplete": false,
+     "warmup_sensitive": null
+    },
+    "sciq": {
+     "nearest": "not",
+     "corners": "none",
+     "corners_incomplete": false,
+     "warmup_sensitive": false
+    },
+    "openbookqa": {
+     "nearest": "not",
+     "corners": "none",
+     "corners_incomplete": false,
+     "warmup_sensitive": false
+    },
+    "mmlu": {
+     "nearest": "not",
+     "corners": "none",
+     "corners_incomplete": false,
+     "warmup_sensitive": false
+    },
+    "gsm8k": {
+     "nearest": "not",
+     "corners": "none",
+     "corners_incomplete": false,
+     "warmup_sensitive": false
+    }
+   },
+   "measurable_at_nearest": [
+    "lambada_openai"
+   ],
+   "missing_at_nearest": []
+  },
+  "D384|c_bankless_equal_hours": {
+   "parameters": 28879008,
+   "tokens": 4720000000.0,
+   "nearest": "pythia-70m|step2000",
+   "one_sided_parameters": false,
+   "one_sided_tokens": false,
+   "corners": [
+    "pythia-70m|step2000",
+    "pythia-70m|step3000",
+    "pythia-160m|step2000",
+    "pythia-160m|step3000"
+   ],
+   "tasks": {
+    "hellaswag": {
+     "nearest": "not",
+     "corners": "some",
+     "corners_incomplete": false,
+     "warmup_sensitive": null
+    },
+    "arc_easy": {
+     "nearest": "measurable",
+     "corners": "all",
+     "corners_incomplete": false,
+     "warmup_sensitive": null
+    },
+    "arc_challenge": {
+     "nearest": "not",
+     "corners": "none",
+     "corners_incomplete": false,
+     "warmup_sensitive": null
+    },
+    "piqa": {
+     "nearest": "not",
+     "corners": "none",
+     "corners_incomplete": false,
+     "warmup_sensitive": null
+    },
+    "winogrande": {
+     "nearest": "not",
+     "corners": "none",
+     "corners_incomplete": false,
+     "warmup_sensitive": null
+    },
+    "lambada_openai": {
+     "nearest": "measurable",
+     "corners": "all",
+     "corners_incomplete": false,
+     "warmup_sensitive": null
+    },
+    "sciq": {
+     "nearest": "not",
+     "corners": "none",
+     "corners_incomplete": false,
+     "warmup_sensitive": null
+    },
+    "openbookqa": {
+     "nearest": "not",
+     "corners": "none",
+     "corners_incomplete": false,
+     "warmup_sensitive": null
+    },
+    "mmlu": {
+     "nearest": "not",
+     "corners": "none",
+     "corners_incomplete": false,
+     "warmup_sensitive": null
+    },
+    "gsm8k": {
+     "nearest": "not",
+     "corners": "none",
+     "corners_incomplete": false,
+     "warmup_sensitive": null
+    }
+   },
+   "measurable_at_nearest": [
+    "arc_easy",
+    "lambada_openai"
+   ],
+   "missing_at_nearest": []
+  },
+  "D512|b_bank_active": {
+   "parameters": 60762848,
+   "tokens": 1240000000.0,
+   "nearest": "pythia-160m|step512",
+   "one_sided_parameters": false,
+   "one_sided_tokens": false,
+   "corners": [
+    "pythia-70m|step512",
+    "pythia-70m|step1000",
+    "pythia-160m|step512",
+    "pythia-160m|step1000"
+   ],
+   "tasks": {
+    "triviaqa": {
+     "nearest": "not",
+     "corners": "none",
+     "corners_incomplete": false,
+     "warmup_sensitive": false
+    },
+    "nq_open": {
+     "nearest": "not",
+     "corners": "none",
+     "corners_incomplete": false,
+     "warmup_sensitive": false
+    }
+   },
+   "measurable_at_nearest": [],
+   "missing_at_nearest": []
+  },
+  "D512|b_bank_total": {
+   "parameters": 325004000,
+   "tokens": 1240000000.0,
+   "nearest": "pythia-410m|step512",
+   "one_sided_parameters": true,
+   "one_sided_tokens": false,
+   "corners": [
+    "pythia-410m|step512",
+    "pythia-410m|step1000"
+   ],
+   "tasks": {
+    "triviaqa": {
+     "nearest": "not",
+     "corners": "none",
+     "corners_incomplete": false,
+     "warmup_sensitive": null
+    },
+    "nq_open": {
+     "nearest": "not",
+     "corners": "none",
+     "corners_incomplete": false,
+     "warmup_sensitive": null
+    }
+   },
+   "measurable_at_nearest": [],
+   "missing_at_nearest": []
+  },
+  "D512|c_bankless": {
+   "parameters": 59901536,
+   "tokens": 1240000000.0,
+   "nearest": "pythia-160m|step512",
+   "one_sided_parameters": false,
+   "one_sided_tokens": false,
+   "corners": [
+    "pythia-70m|step512",
+    "pythia-70m|step1000",
+    "pythia-160m|step512",
+    "pythia-160m|step1000"
+   ],
+   "tasks": {
+    "hellaswag": {
+     "nearest": "not",
+     "corners": "none",
+     "corners_incomplete": false,
+     "warmup_sensitive": false
+    },
+    "arc_easy": {
+     "nearest": "not",
+     "corners": "none",
+     "corners_incomplete": false,
+     "warmup_sensitive": true
+    },
+    "arc_challenge": {
+     "nearest": "not",
+     "corners": "none",
+     "corners_incomplete": false,
+     "warmup_sensitive": false
+    },
+    "piqa": {
+     "nearest": "not",
+     "corners": "none",
+     "corners_incomplete": false,
+     "warmup_sensitive": false
+    },
+    "winogrande": {
+     "nearest": "not",
+     "corners": "none",
+     "corners_incomplete": false,
+     "warmup_sensitive": false
+    },
+    "lambada_openai": {
+     "nearest": "not",
+     "corners": "some",
+     "corners_incomplete": false,
+     "warmup_sensitive": true
+    },
+    "sciq": {
+     "nearest": "not",
+     "corners": "none",
+     "corners_incomplete": false,
+     "warmup_sensitive": false
+    },
+    "openbookqa": {
+     "nearest": "not",
+     "corners": "none",
+     "corners_incomplete": false,
+     "warmup_sensitive": false
+    },
+    "mmlu": {
+     "nearest": "not",
+     "corners": "none",
+     "corners_incomplete": false,
+     "warmup_sensitive": false
+    },
+    "gsm8k": {
+     "nearest": "not",
+     "corners": "none",
+     "corners_incomplete": false,
+     "warmup_sensitive": false
+    }
+   },
+   "measurable_at_nearest": [],
+   "missing_at_nearest": []
+  },
+  "D512|c_bankless_equal_hours": {
+   "parameters": 59901536,
+   "tokens": 2750000000.0,
+   "nearest": "pythia-160m|step1000",
+   "one_sided_parameters": false,
+   "one_sided_tokens": false,
+   "corners": [
+    "pythia-70m|step1000",
+    "pythia-70m|step2000",
+    "pythia-160m|step1000",
+    "pythia-160m|step2000"
+   ],
+   "tasks": {
+    "hellaswag": {
+     "nearest": "not",
+     "corners": "none",
+     "corners_incomplete": false,
+     "warmup_sensitive": false
+    },
+    "arc_easy": {
+     "nearest": "not",
+     "corners": "some",
+     "corners_incomplete": false,
+     "warmup_sensitive": true
+    },
+    "arc_challenge": {
+     "nearest": "not",
+     "corners": "none",
+     "corners_incomplete": false,
+     "warmup_sensitive": false
+    },
+    "piqa": {
+     "nearest": "not",
+     "corners": "none",
+     "corners_incomplete": false,
+     "warmup_sensitive": false
+    },
+    "winogrande": {
+     "nearest": "not",
+     "corners": "none",
+     "corners_incomplete": false,
+     "warmup_sensitive": false
+    },
+    "lambada_openai": {
+     "nearest": "measurable",
+     "corners": "all",
+     "corners_incomplete": false,
+     "warmup_sensitive": null
+    },
+    "sciq": {
+     "nearest": "not",
+     "corners": "none",
+     "corners_incomplete": false,
+     "warmup_sensitive": false
+    },
+    "openbookqa": {
+     "nearest": "not",
+     "corners": "none",
+     "corners_incomplete": false,
+     "warmup_sensitive": false
+    },
+    "mmlu": {
+     "nearest": "not",
+     "corners": "none",
+     "corners_incomplete": false,
+     "warmup_sensitive": false
+    },
+    "gsm8k": {
+     "nearest": "not",
+     "corners": "none",
+     "corners_incomplete": false,
+     "warmup_sensitive": false
+    }
+   },
+   "measurable_at_nearest": [
+    "lambada_openai"
+   ],
+   "missing_at_nearest": []
+  }
+ },
+ "after_scores": {
+  "note": "not registered: SciQ without the constant-position floor (its gold is always the last choice in lm_eval, so the floor is 1.0); every other task as registered",
+  "no_position": [
+   "sciq"
+  ],
+  "cores": {
+   "D384|b_bank_active": {
+    "parameters": 29432928,
+    "tokens": 2030000000.0,
+    "nearest": "pythia-70m|step1000",
+    "one_sided_parameters": false,
+    "one_sided_tokens": false,
+    "corners": [
+     "pythia-70m|step512",
+     "pythia-70m|step1000",
+     "pythia-160m|step512",
+     "pythia-160m|step1000"
+    ],
+    "tasks": {
+     "triviaqa": {
+      "nearest": "not",
+      "corners": "none",
+      "corners_incomplete": false,
+      "warmup_sensitive": false
+     },
+     "nq_open": {
+      "nearest": "not",
+      "corners": "none",
+      "corners_incomplete": false,
+      "warmup_sensitive": false
+     }
+    },
+    "measurable_at_nearest": [],
+    "missing_at_nearest": []
+   },
+   "D384|b_bank_total": {
+    "parameters": 200481888,
+    "tokens": 2030000000.0,
+    "nearest": "pythia-410m|step1000",
+    "one_sided_parameters": false,
+    "one_sided_tokens": false,
+    "corners": [
+     "pythia-160m|step512",
+     "pythia-160m|step1000",
+     "pythia-410m|step512",
+     "pythia-410m|step1000"
+    ],
+    "tasks": {
+     "triviaqa": {
+      "nearest": "not",
+      "corners": "none",
+      "corners_incomplete": false,
+      "warmup_sensitive": null
+     },
+     "nq_open": {
+      "nearest": "not",
+      "corners": "none",
+      "corners_incomplete": false,
+      "warmup_sensitive": null
+     }
+    },
+    "measurable_at_nearest": [],
+    "missing_at_nearest": []
+   },
+   "D384|c_bankless": {
+    "parameters": 28879008,
+    "tokens": 2030000000.0,
+    "nearest": "pythia-70m|step1000",
+    "one_sided_parameters": false,
+    "one_sided_tokens": false,
+    "corners": [
+     "pythia-70m|step512",
+     "pythia-70m|step1000",
+     "pythia-160m|step512",
+     "pythia-160m|step1000"
+    ],
+    "tasks": {
+     "hellaswag": {
+      "nearest": "not",
+      "corners": "none",
+      "corners_incomplete": false,
+      "warmup_sensitive": false
+     },
+     "arc_easy": {
+      "nearest": "not",
+      "corners": "none",
+      "corners_incomplete": false,
+      "warmup_sensitive": true
+     },
+     "arc_challenge": {
+      "nearest": "not",
+      "corners": "none",
+      "corners_incomplete": false,
+      "warmup_sensitive": false
+     },
+     "piqa": {
+      "nearest": "not",
+      "corners": "none",
+      "corners_incomplete": false,
+      "warmup_sensitive": false
+     },
+     "winogrande": {
+      "nearest": "not",
+      "corners": "none",
+      "corners_incomplete": false,
+      "warmup_sensitive": false
+     },
+     "lambada_openai": {
+      "nearest": "measurable",
+      "corners": "some",
+      "corners_incomplete": false,
+      "warmup_sensitive": null
+     },
+     "sciq": {
+      "nearest": "measurable",
+      "corners": "some",
+      "corners_incomplete": false,
+      "warmup_sensitive": null
+     },
+     "openbookqa": {
+      "nearest": "not",
+      "corners": "none",
+      "corners_incomplete": false,
+      "warmup_sensitive": false
+     },
+     "mmlu": {
+      "nearest": "not",
+      "corners": "none",
+      "corners_incomplete": false,
+      "warmup_sensitive": false
+     },
+     "gsm8k": {
+      "nearest": "not",
+      "corners": "none",
+      "corners_incomplete": false,
+      "warmup_sensitive": false
+     }
+    },
+    "measurable_at_nearest": [
+     "lambada_openai",
+     "sciq"
+    ],
+    "missing_at_nearest": []
+   },
+   "D384|c_bankless_equal_hours": {
+    "parameters": 28879008,
+    "tokens": 4720000000.0,
+    "nearest": "pythia-70m|step2000",
+    "one_sided_parameters": false,
+    "one_sided_tokens": false,
+    "corners": [
+     "pythia-70m|step2000",
+     "pythia-70m|step3000",
+     "pythia-160m|step2000",
+     "pythia-160m|step3000"
+    ],
+    "tasks": {
+     "hellaswag": {
+      "nearest": "not",
+      "corners": "some",
+      "corners_incomplete": false,
+      "warmup_sensitive": null
+     },
+     "arc_easy": {
+      "nearest": "measurable",
+      "corners": "all",
+      "corners_incomplete": false,
+      "warmup_sensitive": null
+     },
+     "arc_challenge": {
+      "nearest": "not",
+      "corners": "none",
+      "corners_incomplete": false,
+      "warmup_sensitive": null
+     },
+     "piqa": {
+      "nearest": "not",
+      "corners": "none",
+      "corners_incomplete": false,
+      "warmup_sensitive": null
+     },
+     "winogrande": {
+      "nearest": "not",
+      "corners": "none",
+      "corners_incomplete": false,
+      "warmup_sensitive": null
+     },
+     "lambada_openai": {
+      "nearest": "measurable",
+      "corners": "all",
+      "corners_incomplete": false,
+      "warmup_sensitive": null
+     },
+     "sciq": {
+      "nearest": "measurable",
+      "corners": "all",
+      "corners_incomplete": false,
+      "warmup_sensitive": null
+     },
+     "openbookqa": {
+      "nearest": "not",
+      "corners": "none",
+      "corners_incomplete": false,
+      "warmup_sensitive": null
+     },
+     "mmlu": {
+      "nearest": "not",
+      "corners": "none",
+      "corners_incomplete": false,
+      "warmup_sensitive": null
+     },
+     "gsm8k": {
+      "nearest": "not",
+      "corners": "none",
+      "corners_incomplete": false,
+      "warmup_sensitive": null
+     }
+    },
+    "measurable_at_nearest": [
+     "arc_easy",
+     "lambada_openai",
+     "sciq"
+    ],
+    "missing_at_nearest": []
+   },
+   "D512|b_bank_active": {
+    "parameters": 60762848,
+    "tokens": 1240000000.0,
+    "nearest": "pythia-160m|step512",
+    "one_sided_parameters": false,
+    "one_sided_tokens": false,
+    "corners": [
+     "pythia-70m|step512",
+     "pythia-70m|step1000",
+     "pythia-160m|step512",
+     "pythia-160m|step1000"
+    ],
+    "tasks": {
+     "triviaqa": {
+      "nearest": "not",
+      "corners": "none",
+      "corners_incomplete": false,
+      "warmup_sensitive": false
+     },
+     "nq_open": {
+      "nearest": "not",
+      "corners": "none",
+      "corners_incomplete": false,
+      "warmup_sensitive": false
+     }
+    },
+    "measurable_at_nearest": [],
+    "missing_at_nearest": []
+   },
+   "D512|b_bank_total": {
+    "parameters": 325004000,
+    "tokens": 1240000000.0,
+    "nearest": "pythia-410m|step512",
+    "one_sided_parameters": true,
+    "one_sided_tokens": false,
+    "corners": [
+     "pythia-410m|step512",
+     "pythia-410m|step1000"
+    ],
+    "tasks": {
+     "triviaqa": {
+      "nearest": "not",
+      "corners": "none",
+      "corners_incomplete": false,
+      "warmup_sensitive": null
+     },
+     "nq_open": {
+      "nearest": "not",
+      "corners": "none",
+      "corners_incomplete": false,
+      "warmup_sensitive": null
+     }
+    },
+    "measurable_at_nearest": [],
+    "missing_at_nearest": []
+   },
+   "D512|c_bankless": {
+    "parameters": 59901536,
+    "tokens": 1240000000.0,
+    "nearest": "pythia-160m|step512",
+    "one_sided_parameters": false,
+    "one_sided_tokens": false,
+    "corners": [
+     "pythia-70m|step512",
+     "pythia-70m|step1000",
+     "pythia-160m|step512",
+     "pythia-160m|step1000"
+    ],
+    "tasks": {
+     "hellaswag": {
+      "nearest": "not",
+      "corners": "none",
+      "corners_incomplete": false,
+      "warmup_sensitive": false
+     },
+     "arc_easy": {
+      "nearest": "not",
+      "corners": "none",
+      "corners_incomplete": false,
+      "warmup_sensitive": true
+     },
+     "arc_challenge": {
+      "nearest": "not",
+      "corners": "none",
+      "corners_incomplete": false,
+      "warmup_sensitive": false
+     },
+     "piqa": {
+      "nearest": "not",
+      "corners": "none",
+      "corners_incomplete": false,
+      "warmup_sensitive": false
+     },
+     "winogrande": {
+      "nearest": "not",
+      "corners": "none",
+      "corners_incomplete": false,
+      "warmup_sensitive": false
+     },
+     "lambada_openai": {
+      "nearest": "not",
+      "corners": "some",
+      "corners_incomplete": false,
+      "warmup_sensitive": true
+     },
+     "sciq": {
+      "nearest": "not",
+      "corners": "some",
+      "corners_incomplete": false,
+      "warmup_sensitive": true
+     },
+     "openbookqa": {
+      "nearest": "not",
+      "corners": "none",
+      "corners_incomplete": false,
+      "warmup_sensitive": false
+     },
+     "mmlu": {
+      "nearest": "not",
+      "corners": "none",
+      "corners_incomplete": false,
+      "warmup_sensitive": false
+     },
+     "gsm8k": {
+      "nearest": "not",
+      "corners": "none",
+      "corners_incomplete": false,
+      "warmup_sensitive": false
+     }
+    },
+    "measurable_at_nearest": [],
+    "missing_at_nearest": []
+   },
+   "D512|c_bankless_equal_hours": {
+    "parameters": 59901536,
+    "tokens": 2750000000.0,
+    "nearest": "pythia-160m|step1000",
+    "one_sided_parameters": false,
+    "one_sided_tokens": false,
+    "corners": [
+     "pythia-70m|step1000",
+     "pythia-70m|step2000",
+     "pythia-160m|step1000",
+     "pythia-160m|step2000"
+    ],
+    "tasks": {
+     "hellaswag": {
+      "nearest": "not",
+      "corners": "none",
+      "corners_incomplete": false,
+      "warmup_sensitive": false
+     },
+     "arc_easy": {
+      "nearest": "not",
+      "corners": "some",
+      "corners_incomplete": false,
+      "warmup_sensitive": true
+     },
+     "arc_challenge": {
+      "nearest": "not",
+      "corners": "none",
+      "corners_incomplete": false,
+      "warmup_sensitive": false
+     },
+     "piqa": {
+      "nearest": "not",
+      "corners": "none",
+      "corners_incomplete": false,
+      "warmup_sensitive": false
+     },
+     "winogrande": {
+      "nearest": "not",
+      "corners": "none",
+      "corners_incomplete": false,
+      "warmup_sensitive": false
+     },
+     "lambada_openai": {
+      "nearest": "measurable",
+      "corners": "all",
+      "corners_incomplete": false,
+      "warmup_sensitive": null
+     },
+     "sciq": {
+      "nearest": "measurable",
+      "corners": "all",
+      "corners_incomplete": false,
+      "warmup_sensitive": null
+     },
+     "openbookqa": {
+      "nearest": "not",
+      "corners": "none",
+      "corners_incomplete": false,
+      "warmup_sensitive": false
+     },
+     "mmlu": {
+      "nearest": "not",
+      "corners": "none",
+      "corners_incomplete": false,
+      "warmup_sensitive": false
+     },
+     "gsm8k": {
+      "nearest": "not",
+      "corners": "none",
+      "corners_incomplete": false,
+      "warmup_sensitive": false
+     }
+    },
+    "measurable_at_nearest": [
+     "lambada_openai",
+     "sciq"
+    ],
+    "missing_at_nearest": []
+   }
+  },
+  "table": {
+   "pythia-160m|step0": {
+    "sciq": {
+     "score": 0.211,
+     "se": 0.01290913032104199,
+     "reference": 0.25,
+     "reference_kind": "chance",
+     "references": {
+      "chance": 0.25
+     },
+     "margin_se": -3.0211175369753365,
+     "above": false,
+     "measurable": false,
+     "question_less": 0.212,
+     "margin_question_less": -0.001,
+     "se_paired": 0.0068590120313384816,
+     "paired": true,
+     "margin_se_question_less": -0.14579359176380655,
+     "prior_only": false,
+     "step0_score": 0.211
+    }
+   },
+   "pythia-160m|step256": {
+    "sciq": {
+     "score": 0.223,
+     "se": 0.013169830843425608,
+     "reference": 0.25,
+     "reference_kind": "chance",
+     "references": {
+      "chance": 0.25
+     },
+     "margin_se": -2.0501402273878426,
+     "above": false,
+     "measurable": false,
+     "question_less": 0.223,
+     "margin_question_less": 0.0,
+     "se_paired": 0.008128103472893665,
+     "paired": true,
+     "margin_se_question_less": 0.0,
+     "prior_only": false,
+     "step0_score": 0.211
+    }
+   },
+   "pythia-160m|step512": {
+    "sciq": {
+     "score": 0.267,
+     "se": 0.013996674851796299,
+     "reference": 0.25,
+     "reference_kind": "chance",
+     "references": {
+      "chance": 0.25
+     },
+     "margin_se": 1.2145741885129435,
+     "above": false,
+     "measurable": false,
+     "question_less": 0.247,
+     "margin_question_less": 0.02,
+     "se_paired": 0.011032756759836669,
+     "paired": true,
+     "margin_se_question_less": 1.812783553137637,
+     "prior_only": false,
+     "control_share_above_reference": 0.0,
+     "step0_score": 0.211
+    }
+   },
+   "pythia-160m|step1000": {
+    "sciq": {
+     "score": 0.421,
+     "se": 0.015620595475301285,
+     "reference": 0.25,
+     "reference_kind": "chance",
+     "references": {
+      "chance": 0.25
+     },
+     "margin_se": 10.947085869445818,
+     "above": true,
+     "measurable": true,
+     "question_less": 0.25,
+     "margin_question_less": 0.171,
+     "se_paired": 0.015231250473647623,
+     "paired": true,
+     "margin_se_question_less": 11.226917993099516,
+     "prior_only": false,
+     "control_share_above_reference": 0.0,
+     "step0_score": 0.211
+    }
+   },
+   "pythia-160m|step2000": {
+    "sciq": {
+     "score": 0.525,
+     "se": 0.015799513429996023,
+     "reference": 0.25,
+     "reference_kind": "chance",
+     "references": {
+      "chance": 0.25
+     },
+     "margin_se": 17.40559930648885,
+     "above": true,
+     "measurable": true,
+     "question_less": 0.288,
+     "margin_question_less": 0.237,
+     "se_paired": 0.01546189089568511,
+     "paired": true,
+     "margin_se_question_less": 15.328008818516413,
+     "prior_only": false,
+     "control_share_above_reference": 0.1381818181818181,
+     "step0_score": 0.211
+    }
+   },
+   "pythia-160m|step3000": {
+    "sciq": {
+     "score": 0.593,
+     "se": 0.015543249100255474,
+     "reference": 0.25,
+     "reference_kind": "chance",
+     "references": {
+      "chance": 0.25
+     },
+     "margin_se": 22.067458212090436,
+     "above": true,
+     "measurable": true,
+     "question_less": 0.309,
+     "margin_question_less": 0.284,
+     "se_paired": 0.01611221907756978,
+     "paired": true,
+     "margin_se_question_less": 17.62637403530364,
+     "prior_only": false,
+     "control_share_above_reference": 0.17201166180758018,
+     "step0_score": 0.211
+    }
+   },
+   "pythia-410m|step0": {
+    "sciq": {
+     "score": 0.219,
+     "se": 0.013084731950262116,
+     "reference": 0.25,
+     "reference_kind": "chance",
+     "references": {
+      "chance": 0.25
+     },
+     "margin_se": -2.369173485390276,
+     "above": false,
+     "measurable": false,
+     "question_less": 0.229,
+     "margin_question_less": -0.01,
+     "se_paired": 0.0066290228498583365,
+     "paired": true,
+     "margin_se_question_less": -1.508517956038378,
+     "prior_only": false,
+     "step0_score": 0.219
+    }
+   },
+   "pythia-410m|step256": {
+    "sciq": {
+     "score": 0.233,
+     "se": 0.01337497251921999,
+     "reference": 0.25,
+     "reference_kind": "chance",
+     "references": {
+      "chance": 0.25
+     },
+     "margin_se": -1.271030648890739,
+     "above": false,
+     "measurable": false,
+     "question_less": 0.227,
+     "margin_question_less": 0.006,
+     "se_paired": 0.00774751728129883,
+     "paired": true,
+     "margin_se_question_less": 0.7744416413865852,
+     "prior_only": false,
+     "step0_score": 0.219
+    }
+   },
+   "pythia-410m|step512": {
+    "sciq": {
+     "score": 0.238,
+     "se": 0.013473586661967093,
+     "reference": 0.25,
+     "reference_kind": "chance",
+     "references": {
+      "chance": 0.25
+     },
+     "margin_se": -0.8906314481112377,
+     "above": false,
+     "measurable": false,
+     "question_less": 0.222,
+     "margin_question_less": 0.016,
+     "se_paired": 0.009789782420454493,
+     "paired": true,
+     "margin_se_question_less": 1.6343570584949934,
+     "prior_only": false,
+     "step0_score": 0.219
+    }
+   },
+   "pythia-410m|step1000": {
+    "sciq": {
+     "score": 0.411,
+     "se": 0.01556667341859915,
+     "reference": 0.25,
+     "reference_kind": "chance",
+     "references": {
+      "chance": 0.25
+     },
+     "margin_se": 10.342607933666564,
+     "above": true,
+     "measurable": true,
+     "question_less": 0.258,
+     "margin_question_less": 0.153,
+     "se_paired": 0.014345619428829025,
+     "paired": true,
+     "margin_se_question_less": 10.66527665529245,
+     "prior_only": false,
+     "control_share_above_reference": 0.04968944099378887,
+     "step0_score": 0.219
+    }
+   },
+   "pythia-70m|step0": {
+    "sciq": {
+     "score": 0.216,
+     "se": 0.013019735539307761,
+     "reference": 0.25,
+     "reference_kind": "chance",
+     "references": {
+      "chance": 0.25
+     },
+     "margin_se": -2.611420170352226,
+     "above": false,
+     "measurable": false,
+     "question_less": 0.219,
+     "margin_question_less": -0.003,
+     "se_paired": 0.007283134218455955,
+     "paired": true,
+     "margin_se_question_less": -0.41191057448835655,
+     "prior_only": false,
+     "step0_score": 0.216
+    }
+   },
+   "pythia-70m|step256": {
+    "sciq": {
+     "score": 0.236,
+     "se": 0.013434451402438602,
+     "reference": 0.25,
+     "reference_kind": "chance",
+     "references": {
+      "chance": 0.25
+     },
+     "margin_se": -1.0420968881139987,
+     "above": false,
+     "measurable": false,
+     "question_less": 0.233,
+     "margin_question_less": 0.003,
+     "se_paired": 0.008429831674598376,
+     "paired": true,
+     "margin_se_question_less": 0.3558789921084551,
+     "prior_only": false,
+     "step0_score": 0.216
+    }
+   },
+   "pythia-70m|step512": {
+    "sciq": {
+     "score": 0.279,
+     "se": 0.014190150117611877,
+     "reference": 0.25,
+     "reference_kind": "chance",
+     "references": {
+      "chance": 0.25
+     },
+     "margin_se": 2.0436711211396656,
+     "above": false,
+     "measurable": false,
+     "question_less": 0.247,
+     "margin_question_less": 0.032,
+     "se_paired": 0.010348095625915092,
+     "paired": true,
+     "margin_se_question_less": 3.09235642545294,
+     "prior_only": false,
+     "control_share_above_reference": 0.0,
+     "step0_score": 0.216
+    }
+   },
+   "pythia-70m|step1000": {
+    "sciq": {
+     "score": 0.423,
+     "se": 0.015630589090476255,
+     "reference": 0.25,
+     "reference_kind": "chance",
+     "references": {
+      "chance": 0.25
+     },
+     "margin_se": 11.068040941937959,
+     "above": true,
+     "measurable": true,
+     "question_less": 0.283,
+     "margin_question_less": 0.14,
+     "se_paired": 0.01409250150252249,
+     "paired": true,
+     "margin_se_question_less": 9.934361190235864,
+     "prior_only": false,
+     "control_share_above_reference": 0.19075144508670505,
+     "step0_score": 0.216
+    }
+   },
+   "pythia-70m|step2000": {
+    "sciq": {
+     "score": 0.479,
+     "se": 0.015805341148131185,
+     "reference": 0.25,
+     "reference_kind": "chance",
+     "references": {
+      "chance": 0.25
+     },
+     "margin_se": 14.488772994759232,
+     "above": true,
+     "measurable": true,
+     "question_less": 0.287,
+     "margin_question_less": 0.192,
+     "se_paired": 0.013759553965348054,
+     "paired": true,
+     "margin_se_question_less": 13.953940693392475,
+     "prior_only": false,
+     "control_share_above_reference": 0.16157205240174663,
+     "step0_score": 0.216
+    }
+   },
+   "pythia-70m|step3000": {
+    "sciq": {
+     "score": 0.515,
+     "se": 0.01581217964181488,
+     "reference": 0.25,
+     "reference_kind": "chance",
+     "references": {
+      "chance": 0.25
+     },
+     "margin_se": 16.75923281944095,
+     "above": true,
+     "measurable": true,
+     "question_less": 0.281,
+     "margin_question_less": 0.234,
+     "se_paired": 0.01474657456704646,
+     "paired": true,
+     "margin_se_question_less": 15.868091870156057,
+     "prior_only": false,
+     "control_share_above_reference": 0.1169811320754718,
+     "step0_score": 0.216
+    }
+   }
+  }
+ }
+}

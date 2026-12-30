@@ -10,6 +10,10 @@
 #     revision in log-tokens) and the four corners that bracket it; per task: measurable, not, or missing; the corners
 #     all / some / none, incomplete if a corner is missing; one-sided if the core is outside the grid; warmup-sensitive if
 #     the task is not measurable at a nearest point within Pythia's warmup and is at step2000 of the same model.
+#   - After the scores (not registered): the same reading without the constant-position floor on SciQ, whose gold is
+#     always the last choice in lm_eval (doc_to_target: 3), so that floor is 1.0, the ceiling. lm_eval scores each
+#     choice as its own continuation, so no model can use a position, except on MMLU, whose choices are the letters.
+#     It is written beside the registered reading, under "after_scores", and replaces nothing.
 #   -> results/sparse_capacity/f6_pythia_read.json
 #   python sc6_pythia_read.py [--dir results/sparse_capacity/pythia] [--selftest]
 import argparse, json, math, os, sys
@@ -54,7 +58,10 @@ def score(rec, task):
     return (None, None) if v is None else (float(v), float(se) if se not in (None, "N/A") else None)
 
 
-def reference(rec, task):
+NO_POSITION_AFTER = ("sciq",)     # after the scores: the tasks read without the constant-position floor
+
+
+def reference(rec, task, no_position=()):
     """The highest of the task's trivial floors, with the name of the one that wins and all of them."""
     c = (rec.get("controls") or {}).get(task) or {}
     cand = {}
@@ -66,7 +73,8 @@ def reference(rec, task):
         cand["random_passage_word"] = c.get("random_context_word"); cand["constant_word"] = c.get("constant_answer_floor")
     if task in C_TASKS + ["mmlu"] and task != "lambada_openai":
         cand["chance"] = c.get("chance", 0.5 if task == "winogrande" else None)
-        cand["constant_position"] = c.get("constant_index_floor")
+        if task not in no_position:
+            cand["constant_position"] = c.get("constant_index_floor")
     cand = {k: float(v) for k, v in cand.items() if v is not None}
     if not cand:
         return None, None, {}
@@ -95,11 +103,11 @@ def paired(rec, task):
     return mean, math.sqrt(var / n), n
 
 
-def read_one(rec, step0):
+def read_one(rec, step0, no_position=()):
     out = {}
     for task in SCORE:
         v, se = score(rec, task)
-        ref, kind, cand = reference(rec, task)
+        ref, kind, cand = reference(rec, task, no_position)
         row = dict(score=v, se=se, reference=ref, reference_kind=kind, references=cand)
         if v is not None and ref is not None and se:
             row["margin_se"] = (v - ref) / se
@@ -135,14 +143,14 @@ def bracket(values, x):
     return [v for v in dict.fromkeys([lo, hi]) if v is not None], lo is None or hi is None
 
 
-def read(files, models=MODELS, steps=STEPS, cores=CORES):
+def read(files, models=MODELS, steps=STEPS, cores=CORES, no_position=()):
     recs = {(r["model"], r["step"]): r for r in files}
     table = {}
     for (m, s), r in sorted(recs.items()):
         p = (r.get("params") or {}).get("without_embeddings")
         table[f"{m}|step{s}"] = dict(model=m, step=s, tokens=r["tokens"], params=r.get("params"), limit=r.get("limit"),
                                      limits=r.get("limits"), params_match_grid=(p == models.get(m)) if m in models else None,
-                                     tasks=read_one(r, recs.get((m, 0))))
+                                     tasks=read_one(r, recs.get((m, 0)), no_position))
 
     def status(m, s, task):
         k = f"{m}|step{s}"
@@ -252,6 +260,14 @@ def selftest():
     files8 = [f for f in files if not (f["model"] == "p70" and f["step"] == 1000)] + [rec("p70", 1000, 19e6, base)]
     r8 = read(files8, G, S)["cores"]["D384|c_bankless"]["tasks"]["hellaswag"]
     check("not measurable at p70|step1000 (in warmup) but at p70|step2000: warmup-sensitive", r8["nearest"] == "not" and r8["warmup_sensitive"] is True)
+    f9 = rec("p70", 1000, 19e6, dict(good, sciq=0.40), ctl_over=dict(sciq=dict(constant_index_floor=1.0)))
+    t9 = read([f9], G, S)["table"]["p70|step1000"]["tasks"]["sciq"]
+    check("sciq 0.40 with the gold always last: the registered floor is 1.0, not above", t9["reference"] == 1.0 and not t9["above"])
+    t9b = read([f9], G, S, no_position=("sciq",))["table"]["p70|step1000"]["tasks"]["sciq"]
+    t9m = read([f9], G, S, no_position=("sciq",))["table"]["p70|step1000"]["tasks"]["mmlu"]
+    check("after the scores, sciq against chance 0.25: 15 SE, measurable; mmlu keeps its position floor",
+          t9b["reference_kind"] == "chance" and abs(t9b["margin_se"] - 15) < 1e-9 and t9b["measurable"]
+          and "constant_position" in t9m["references"])
     n = sum(ok); print(f"SELFTEST (sc6_pythia_read) {'PASS' if n == len(ok) else 'FAIL'} ({n}/{len(ok)})")
     return n == len(ok)
 
@@ -264,11 +280,20 @@ def main():
         sys.exit(0 if selftest() else 1)
     files = [json.load(open(os.path.join(a.dir, f))) for f in sorted(os.listdir(a.dir)) if f.endswith(".json") and "_step" in f]
     r = read(files)
+    after = read(files, no_position=NO_POSITION_AFTER)
+    r["after_scores"] = dict(
+        note="not registered: SciQ without the constant-position floor (its gold is always the last choice in lm_eval, "
+             "so the floor is 1.0); every other task as registered",
+        no_position=list(NO_POSITION_AFTER), cores=after["cores"],
+        table={k: {t: v["tasks"][t] for t in NO_POSITION_AFTER} for k, v in after["table"].items()})
     json.dump(r, open(a.out, "w"), indent=1)
     for k, v in r["cores"].items():
         print(k, "nearest", v["nearest"], "one-sided", v["one_sided_parameters"], v["one_sided_tokens"],
               "measurable", v["measurable_at_nearest"], "missing", v["missing_at_nearest"])
         print("   ", {t: (x["nearest"], x["corners"]) for t, x in v["tasks"].items()})
+    print("after the scores:", r["after_scores"]["note"])
+    for k, v in r["after_scores"]["cores"].items():
+        print(k, "measurable", v["measurable_at_nearest"], "missing", v["missing_at_nearest"])
 
 
 if __name__ == "__main__":
