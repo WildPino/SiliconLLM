@@ -1,0 +1,1868 @@
+{
+ "time": "2026-12-31 02:59:21",
+ "rows": [
+  {
+   "core": "hybrid",
+   "D": 256,
+   "L": 8,
+   "H": 8,
+   "E": 2048,
+   "bank_on_host": false,
+   "lever": 0,
+   "lever_name": "today",
+   "lever_T": null,
+   "bank_lever": 0,
+   "bank_lever_name": "today",
+   "mixers": [
+    "m1",
+    "m1",
+    "m1",
+    "m1",
+    "m1",
+    "swa",
+    "m1",
+    "m1"
+   ],
+   "mixer_params": 3572192,
+   "cpu_load_before": 0,
+   "gpu_after_build": {
+    "free_gb": 11.839668224,
+    "total_gb": 12.506955776,
+    "reserved_gb": 0.423624704,
+    "allocated_gb": 0.422409728,
+    "other_gb": 0.243662848
+   },
+   "params": {
+    "bank": 100663296,
+    "router": 312064,
+    "core_and_router": 4937184,
+    "total": 105600480,
+    "active": 11228640,
+    "E": 2048
+   },
+   "mb16": "OOM",
+   "mb16_oom": {
+    "free_gb": 0.330498048,
+    "total_gb": 12.506955776,
+    "reserved_gb": 11.836325888,
+    "allocated_gb": 2.511859712,
+    "other_gb": 0.34013184,
+    "message": "CUDA out of memory. Tried to allocate 1.50 GiB. GPU 0 has a total capacity of 11.65 GiB of which 315.19 MiB is free. Including non-PyTorch memory, this process has 11.21 GiB memory in use. 11.30 GiB allowed; Of the allocated memory 8.38 GiB is allocated by PyTorch, and 2.64 GiB is reserved by PyTorch but unallocated. If reserved but unallocated memory is large try setting PYTORCH_ALLOC_CONF=expandable_segments:True to avoid fragmentation.  See documentation for Memory Management  (https://pytorch.org/docs/stable/notes/cuda.html#environment-variables)"
+   },
+   "mb8": {
+    "step_s_median": 4.462535224500016,
+    "step_s_min": 4.448737294999887,
+    "step_s_max": 4.516312083999992,
+    "tok_s": 1835.7278067015895,
+    "accum": 2,
+    "gpu_peak_gb": 6.792331264,
+    "gpu_reserved_gb": 8.665432064
+   },
+   "best_mb": 8,
+   "host_mem_after": {
+    "ws_gb": 1.942840576171875,
+    "peak_ws_gb": 1.942840576171875,
+    "private_gb": 1.4007835388183594,
+    "swap_gb": 0.0,
+    "locked_gb": 0.0,
+    "pinned_gb": 0.0,
+    "threads": 22
+   },
+   "cpu_load_after": 1,
+   "bank_path_seen": [
+    "today"
+   ],
+   "size": "d256_e2k",
+   "wall_s": 74.28640413284302
+  },
+  {
+   "core": "hybrid",
+   "D": 256,
+   "L": 8,
+   "H": 8,
+   "E": 2048,
+   "bank_on_host": false,
+   "lever": 1,
+   "lever_name": "chunked loop under checkpoint",
+   "lever_T": 64,
+   "bank_lever": 0,
+   "bank_lever_name": "today",
+   "mixers": [
+    "m1",
+    "m1",
+    "m1",
+    "m1",
+    "m1",
+    "swa",
+    "m1",
+    "m1"
+   ],
+   "mixer_params": 3572192,
+   "cpu_load_before": 0,
+   "gpu_after_build": {
+    "free_gb": 11.839668224,
+    "total_gb": 12.506955776,
+    "reserved_gb": 0.423624704,
+    "allocated_gb": 0.422409728,
+    "other_gb": 0.243662848
+   },
+   "params": {
+    "bank": 100663296,
+    "router": 312064,
+    "core_and_router": 4937184,
+    "total": 105600480,
+    "active": 11228640,
+    "E": 2048
+   },
+   "mb16": {
+    "step_s_median": 4.802116100000035,
+    "step_s_min": 4.779984920000061,
+    "step_s_max": 4.827534731000014,
+    "tok_s": 1705.914607104135,
+    "accum": 1,
+    "gpu_peak_gb": 3.553585664,
+    "gpu_reserved_gb": 4.427087872
+   },
+   "best_mb": 16,
+   "host_mem_after": {
+    "ws_gb": 1.9203681945800781,
+    "peak_ws_gb": 1.9203681945800781,
+    "private_gb": 1.3824577331542969,
+    "swap_gb": 0.0,
+    "locked_gb": 0.0,
+    "pinned_gb": 0.0,
+    "threads": 22
+   },
+   "cpu_load_after": 0,
+   "bank_path_seen": [
+    "today"
+   ],
+   "size": "d256_e2k",
+   "wall_s": 77.67537999153137
+  },
+  {
+   "core": "hybrid",
+   "D": 256,
+   "L": 8,
+   "H": 8,
+   "E": 2048,
+   "bank_on_host": false,
+   "lever": 2,
+   "lever_name": "fused Triton scan",
+   "lever_T": null,
+   "bank_lever": 0,
+   "bank_lever_name": "today",
+   "mixers": [
+    "m1",
+    "m1",
+    "m1",
+    "m1",
+    "m1",
+    "swa",
+    "m1",
+    "m1"
+   ],
+   "mixer_params": 3572192,
+   "cpu_load_before": 0,
+   "gpu_after_build": {
+    "free_gb": 11.839668224,
+    "total_gb": 12.506955776,
+    "reserved_gb": 0.423624704,
+    "allocated_gb": 0.422409728,
+    "other_gb": 0.243662848
+   },
+   "params": {
+    "bank": 100663296,
+    "router": 312064,
+    "core_and_router": 4937184,
+    "total": 105600480,
+    "active": 11228640,
+    "E": 2048
+   },
+   "mb16": {
+    "step_s_median": 1.7964460035001366,
+    "step_s_min": 1.7941276770000059,
+    "step_s_max": 1.8007865929998843,
+    "tok_s": 4560.1147955680135,
+    "accum": 1,
+    "gpu_peak_gb": 3.57588224,
+    "gpu_reserved_gb": 3.97410304
+   },
+   "best_mb": 16,
+   "host_mem_after": {
+    "ws_gb": 1.8789901733398438,
+    "peak_ws_gb": 1.8789901733398438,
+    "private_gb": 1.3409576416015625,
+    "swap_gb": 0.0,
+    "locked_gb": 0.0,
+    "pinned_gb": 0.0,
+    "threads": 22
+   },
+   "cpu_load_after": 0,
+   "bank_path_seen": [
+    "today"
+   ],
+   "size": "d256_e2k",
+   "wall_s": 32.87604212760925
+  },
+  {
+   "core": "hybrid",
+   "D": 256,
+   "L": 8,
+   "H": 8,
+   "E": 2048,
+   "bank_on_host": false,
+   "lever": 3,
+   "lever_name": "torch.compile of the mixers",
+   "lever_T": 64,
+   "bank_lever": 0,
+   "bank_lever_name": "today",
+   "mixers": [
+    "m1",
+    "m1",
+    "m1",
+    "m1",
+    "m1",
+    "swa",
+    "m1",
+    "m1"
+   ],
+   "mixer_params": 3572192,
+   "cpu_load_before": 0,
+   "gpu_after_build": {
+    "free_gb": 11.839668224,
+    "total_gb": 12.506955776,
+    "reserved_gb": 0.423624704,
+    "allocated_gb": 0.422409728,
+    "other_gb": 0.243662848
+   },
+   "params": {
+    "bank": 100663296,
+    "router": 312064,
+    "core_and_router": 4937184,
+    "total": 105600480,
+    "active": 11228640,
+    "E": 2048
+   },
+   "mb16": {
+    "step_s_median": 2.5230277409999644,
+    "step_s_min": 2.4461718699999437,
+    "step_s_max": 2.641111101999968,
+    "tok_s": 3246.8925596328254,
+    "accum": 1,
+    "gpu_peak_gb": 3.558016,
+    "gpu_reserved_gb": 4.114612224
+   },
+   "best_mb": 16,
+   "host_mem_after": {
+    "ws_gb": 2.1461448669433594,
+    "peak_ws_gb": 2.1461448669433594,
+    "private_gb": 1.6075935363769531,
+    "swap_gb": 0.0,
+    "locked_gb": 0.0,
+    "pinned_gb": 0.0,
+    "threads": 25
+   },
+   "cpu_load_after": 0,
+   "bank_path_seen": [
+    "today"
+   ],
+   "size": "d256_e2k",
+   "wall_s": 112.29521536827087
+  },
+  {
+   "core": "hybrid",
+   "D": 256,
+   "L": 8,
+   "H": 8,
+   "E": 2048,
+   "bank_on_host": false,
+   "lever": 4,
+   "lever_name": "mamba_ssm selective_scan_fn (Linux)",
+   "lever_T": null,
+   "bank_lever": 0,
+   "bank_lever_name": "today",
+   "mixers": [
+    "m1",
+    "m1",
+    "m1",
+    "m1",
+    "m1",
+    "swa",
+    "m1",
+    "m1"
+   ],
+   "mixer_params": 3572192,
+   "cpu_load_before": 0,
+   "gpu_after_build": {
+    "free_gb": 11.839668224,
+    "total_gb": 12.506955776,
+    "reserved_gb": 0.423624704,
+    "allocated_gb": 0.422409728,
+    "other_gb": 0.243662848
+   },
+   "params": {
+    "bank": 100663296,
+    "router": 312064,
+    "core_and_router": 4937184,
+    "total": 105600480,
+    "active": 11228640,
+    "E": 2048
+   },
+   "mb16": {
+    "step_s_median": 1.7563208204999228,
+    "step_s_min": 1.7549461579999388,
+    "step_s_max": 1.758800163999922,
+    "tok_s": 4664.295898780163,
+    "accum": 1,
+    "gpu_peak_gb": 3.531474944,
+    "gpu_reserved_gb": 3.978297344
+   },
+   "best_mb": 16,
+   "host_mem_after": {
+    "ws_gb": 1.9999542236328125,
+    "peak_ws_gb": 1.9999542236328125,
+    "private_gb": 1.4435997009277344,
+    "swap_gb": 0.0,
+    "locked_gb": 0.0,
+    "pinned_gb": 0.0,
+    "threads": 22
+   },
+   "cpu_load_after": 0,
+   "bank_path_seen": [
+    "today"
+   ],
+   "size": "d256_e2k",
+   "wall_s": 32.81755876541138
+  },
+  {
+   "core": "attn",
+   "D": 256,
+   "L": 8,
+   "H": 8,
+   "E": 2048,
+   "bank_on_host": false,
+   "lever": 0,
+   "lever_name": "today",
+   "lever_T": null,
+   "bank_lever": 0,
+   "bank_lever_name": "today",
+   "mixers": [
+    "ropew",
+    "ropew",
+    "ropew",
+    "ropew",
+    "ropew",
+    "ropew",
+    "ropew",
+    "ropew"
+   ],
+   "mixer_params": 3407872,
+   "cpu_load_before": 0,
+   "gpu_after_build": {
+    "free_gb": 11.8145024,
+    "total_gb": 12.506955776,
+    "reserved_gb": 0.448790528,
+    "allocated_gb": 0.42174976,
+    "other_gb": 0.243662848
+   },
+   "params": {
+    "bank": 100663296,
+    "router": 312064,
+    "core_and_router": 4772864,
+    "total": 105436160,
+    "active": 11064320,
+    "E": 2048
+   },
+   "mb16": {
+    "step_s_median": 1.7260924420000947,
+    "step_s_min": 1.7211470209999788,
+    "step_s_max": 1.7294462820000263,
+    "tok_s": 4745.9798795640345,
+    "accum": 1,
+    "gpu_peak_gb": 3.629243392,
+    "gpu_reserved_gb": 4.064280576
+   },
+   "best_mb": 16,
+   "host_mem_after": {
+    "ws_gb": 1.8760414123535156,
+    "peak_ws_gb": 1.8760414123535156,
+    "private_gb": 1.3392677307128906,
+    "swap_gb": 0.0,
+    "locked_gb": 0.0,
+    "pinned_gb": 0.0,
+    "threads": 22
+   },
+   "cpu_load_after": 1,
+   "bank_path_seen": [
+    "today"
+   ],
+   "size": "d256_e2k",
+   "wall_s": 31.562702655792236
+  },
+  {
+   "core": "attn",
+   "D": 256,
+   "L": 8,
+   "H": 8,
+   "E": 2048,
+   "bank_on_host": false,
+   "lever": 3,
+   "lever_name": "torch.compile of the mixers",
+   "lever_T": 64,
+   "bank_lever": 0,
+   "bank_lever_name": "today",
+   "mixers": [
+    "ropew",
+    "ropew",
+    "ropew",
+    "ropew",
+    "ropew",
+    "ropew",
+    "ropew",
+    "ropew"
+   ],
+   "mixer_params": 3407872,
+   "cpu_load_before": 0,
+   "gpu_after_build": {
+    "free_gb": 11.8145024,
+    "total_gb": 12.506955776,
+    "reserved_gb": 0.448790528,
+    "allocated_gb": 0.42174976,
+    "other_gb": 0.243662848
+   },
+   "params": {
+    "bank": 100663296,
+    "router": 312064,
+    "core_and_router": 4772864,
+    "total": 105436160,
+    "active": 11064320,
+    "E": 2048
+   },
+   "mb16": {
+    "step_s_median": 1.6121653580000839,
+    "step_s_min": 1.6076875090000158,
+    "step_s_max": 1.614628421999896,
+    "tok_s": 5081.36461272329,
+    "accum": 1,
+    "gpu_peak_gb": 3.563054592,
+    "gpu_reserved_gb": 3.97410304
+   },
+   "best_mb": 16,
+   "host_mem_after": {
+    "ws_gb": 1.9068260192871094,
+    "peak_ws_gb": 1.9068260192871094,
+    "private_gb": 1.3379478454589844,
+    "swap_gb": 0.0,
+    "locked_gb": 0.0,
+    "pinned_gb": 0.0,
+    "threads": 25
+   },
+   "cpu_load_after": 0,
+   "bank_path_seen": [
+    "today"
+   ],
+   "size": "d256_e2k",
+   "wall_s": 36.43523073196411
+  },
+  {
+   "core": "m2h",
+   "D": 256,
+   "L": 8,
+   "H": 8,
+   "E": 2048,
+   "bank_on_host": false,
+   "lever": 0,
+   "lever_name": "today",
+   "lever_T": null,
+   "bank_lever": 0,
+   "bank_lever_name": "today",
+   "mixers": [
+    "m2",
+    "m2",
+    "m2",
+    "m2",
+    "m2",
+    "swa",
+    "m2",
+    "m2"
+   ],
+   "mixer_params": 3401448,
+   "cpu_load_before": 0,
+   "gpu_after_build": {
+    "free_gb": 11.8145024,
+    "total_gb": 12.506955776,
+    "reserved_gb": 0.448790528,
+    "allocated_gb": 0.421735936,
+    "other_gb": 0.243662848
+   },
+   "params": {
+    "bank": 100663296,
+    "router": 312064,
+    "core_and_router": 4766440,
+    "total": 105429736,
+    "active": 11057896,
+    "E": 2048
+   },
+   "mb16": {
+    "step_s_median": 1.7623392710000871,
+    "step_s_min": 1.7586370179999449,
+    "step_s_max": 1.7656050909999976,
+    "tok_s": 4648.367164485433,
+    "accum": 1,
+    "gpu_peak_gb": 3.838583296,
+    "gpu_reserved_gb": 4.657774592
+   },
+   "best_mb": 16,
+   "host_mem_after": {
+    "ws_gb": 1.8871116638183594,
+    "peak_ws_gb": 1.8871116638183594,
+    "private_gb": 1.3476028442382812,
+    "swap_gb": 0.0,
+    "locked_gb": 0.0,
+    "pinned_gb": 0.0,
+    "threads": 22
+   },
+   "cpu_load_after": 0,
+   "bank_path_seen": [
+    "today"
+   ],
+   "size": "d256_e2k",
+   "wall_s": 32.1265127658844
+  },
+  {
+   "core": "m2h",
+   "D": 256,
+   "L": 8,
+   "H": 8,
+   "E": 2048,
+   "bank_on_host": false,
+   "lever": 3,
+   "lever_name": "torch.compile of the mixers",
+   "lever_T": 64,
+   "bank_lever": 0,
+   "bank_lever_name": "today",
+   "mixers": [
+    "m2",
+    "m2",
+    "m2",
+    "m2",
+    "m2",
+    "swa",
+    "m2",
+    "m2"
+   ],
+   "mixer_params": 3401448,
+   "cpu_load_before": 0,
+   "gpu_after_build": {
+    "free_gb": 11.8145024,
+    "total_gb": 12.506955776,
+    "reserved_gb": 0.448790528,
+    "allocated_gb": 0.421735936,
+    "other_gb": 0.243662848
+   },
+   "params": {
+    "bank": 100663296,
+    "router": 312064,
+    "core_and_router": 4766440,
+    "total": 105429736,
+    "active": 11057896,
+    "E": 2048
+   },
+   "mb16": {
+    "step_s_median": 1.6620504539999956,
+    "step_s_min": 1.6563559440000972,
+    "step_s_max": 1.667297293000047,
+    "tok_s": 4928.851576247048,
+    "accum": 1,
+    "gpu_peak_gb": 3.564846592,
+    "gpu_reserved_gb": 4.060086272
+   },
+   "best_mb": 16,
+   "host_mem_after": {
+    "ws_gb": 1.9791145324707031,
+    "peak_ws_gb": 1.9791145324707031,
+    "private_gb": 1.4035453796386719,
+    "swap_gb": 0.0,
+    "locked_gb": 0.0,
+    "pinned_gb": 0.0,
+    "threads": 25
+   },
+   "cpu_load_after": 0,
+   "bank_path_seen": [
+    "today"
+   ],
+   "size": "d256_e2k",
+   "wall_s": 44.833759784698486
+  },
+  {
+   "core": "hybrid",
+   "D": 512,
+   "L": 12,
+   "H": 8,
+   "E": 2048,
+   "bank_on_host": true,
+   "lever": 0,
+   "lever_name": "today",
+   "lever_T": null,
+   "bank_lever": 0,
+   "bank_lever_name": "today",
+   "mixers": [
+    "m1",
+    "m1",
+    "m1",
+    "m1",
+    "m1",
+    "swa",
+    "m1",
+    "m1",
+    "m1",
+    "m1",
+    "m1",
+    "m1"
+   ],
+   "mixer_params": 20042848,
+   "cpu_load_before": 0,
+   "gpu_after_build": {
+    "free_gb": 12.017926144,
+    "total_gb": 12.506955776,
+    "reserved_gb": 0.224395264,
+    "allocated_gb": 0.220525056,
+    "other_gb": 0.264634368
+   },
+   "params": {
+    "bank": 301989888,
+    "router": 861312,
+    "core_and_router": 23014112,
+    "total": 325004000,
+    "active": 60762848,
+    "E": 2048
+   },
+   "mb16": "OOM",
+   "mb16_oom": {
+    "free_gb": 2.121465856,
+    "total_gb": 12.506955776,
+    "reserved_gb": 10.07681536,
+    "allocated_gb": 3.662558208,
+    "other_gb": 0.30867456,
+    "message": "CUDA out of memory. Tried to allocate 3.00 GiB. GPU 0 has a total capacity of 11.65 GiB of which 1.98 GiB is free. Including non-PyTorch memory, this process has 9.54 GiB memory in use. 11.30 GiB allowed; Of the allocated memory 6.45 GiB is allocated by PyTorch, and 2.94 GiB is reserved by PyTorch but unallocated. If reserved but unallocated memory is large try setting PYTORCH_ALLOC_CONF=expandable_segments:True to avoid fragmentation.  See documentation for Memory Management  (https://pytorch.org/docs/stable/notes/cuda.html#environment-variables)"
+   },
+   "mb8": {
+    "step_s_median": 16.774038165499974,
+    "step_s_min": 16.731411581999964,
+    "step_s_max": 16.80334510600005,
+    "tok_s": 488.37375467816133,
+    "accum": 2,
+    "gpu_peak_gb": 10.778320384,
+    "gpu_reserved_gb": 11.737759744
+   },
+   "best_mb": 8,
+   "host_mem_after": {
+    "ws_gb": 6.582145690917969,
+    "peak_ws_gb": 6.582145690917969,
+    "private_gb": 4.798145294189453,
+    "swap_gb": 0.0,
+    "locked_gb": 0.0,
+    "pinned_gb": 0.0,
+    "threads": 28
+   },
+   "cpu_load_after": 0,
+   "bank_path_seen": [
+    "today"
+   ],
+   "size": "d512_e2k",
+   "wall_s": 261.40818643569946
+  },
+  {
+   "core": "hybrid",
+   "D": 512,
+   "L": 12,
+   "H": 8,
+   "E": 2048,
+   "bank_on_host": true,
+   "lever": 1,
+   "lever_name": "chunked loop under checkpoint",
+   "lever_T": 64,
+   "bank_lever": 0,
+   "bank_lever_name": "today",
+   "mixers": [
+    "m1",
+    "m1",
+    "m1",
+    "m1",
+    "m1",
+    "swa",
+    "m1",
+    "m1",
+    "m1",
+    "m1",
+    "m1",
+    "m1"
+   ],
+   "mixer_params": 20042848,
+   "cpu_load_before": 0,
+   "gpu_after_build": {
+    "free_gb": 12.017926144,
+    "total_gb": 12.506955776,
+    "reserved_gb": 0.224395264,
+    "allocated_gb": 0.220525056,
+    "other_gb": 0.264634368
+   },
+   "params": {
+    "bank": 301989888,
+    "router": 861312,
+    "core_and_router": 23014112,
+    "total": 325004000,
+    "active": 60762848,
+    "E": 2048
+   },
+   "mb16": {
+    "step_s_median": 17.935714982500144,
+    "step_s_min": 17.916345825999997,
+    "step_s_max": 17.997806238000067,
+    "tok_s": 456.74231598756586,
+    "accum": 1,
+    "gpu_peak_gb": 4.124018176,
+    "gpu_reserved_gb": 6.325010432
+   },
+   "best_mb": 16,
+   "host_mem_after": {
+    "ws_gb": 6.588108062744141,
+    "peak_ws_gb": 6.588108062744141,
+    "private_gb": 4.805633544921875,
+    "swap_gb": 0.0,
+    "locked_gb": 0.0,
+    "pinned_gb": 0.0,
+    "threads": 28
+   },
+   "cpu_load_after": 1,
+   "bank_path_seen": [
+    "today"
+   ],
+   "size": "d512_e2k",
+   "wall_s": 278.2836606502533
+  },
+  {
+   "core": "hybrid",
+   "D": 512,
+   "L": 12,
+   "H": 8,
+   "E": 2048,
+   "bank_on_host": true,
+   "lever": 2,
+   "lever_name": "fused Triton scan",
+   "lever_T": null,
+   "bank_lever": 0,
+   "bank_lever_name": "today",
+   "mixers": [
+    "m1",
+    "m1",
+    "m1",
+    "m1",
+    "m1",
+    "swa",
+    "m1",
+    "m1",
+    "m1",
+    "m1",
+    "m1",
+    "m1"
+   ],
+   "mixer_params": 20042848,
+   "cpu_load_before": 0,
+   "gpu_after_build": {
+    "free_gb": 12.017926144,
+    "total_gb": 12.506955776,
+    "reserved_gb": 0.224395264,
+    "allocated_gb": 0.220525056,
+    "other_gb": 0.264634368
+   },
+   "params": {
+    "bank": 301989888,
+    "router": 861312,
+    "core_and_router": 23014112,
+    "total": 325004000,
+    "active": 60762848,
+    "E": 2048
+   },
+   "mb16": {
+    "step_s_median": 8.944355821000045,
+    "step_s_min": 8.938174244000038,
+    "step_s_max": 9.00668461600003,
+    "tok_s": 915.8848511780332,
+    "accum": 1,
+    "gpu_peak_gb": 4.08889856,
+    "gpu_reserved_gb": 6.643777536
+   },
+   "best_mb": 16,
+   "host_mem_after": {
+    "ws_gb": 6.534008026123047,
+    "peak_ws_gb": 6.534008026123047,
+    "private_gb": 4.750522613525391,
+    "swap_gb": 0.0,
+    "locked_gb": 0.0,
+    "pinned_gb": 0.0,
+    "threads": 28
+   },
+   "cpu_load_after": 1,
+   "bank_path_seen": [
+    "today"
+   ],
+   "size": "d512_e2k",
+   "wall_s": 143.64409184455872
+  },
+  {
+   "core": "hybrid",
+   "D": 512,
+   "L": 12,
+   "H": 8,
+   "E": 2048,
+   "bank_on_host": true,
+   "lever": 3,
+   "lever_name": "torch.compile of the mixers",
+   "lever_T": 64,
+   "bank_lever": 0,
+   "bank_lever_name": "today",
+   "mixers": [
+    "m1",
+    "m1",
+    "m1",
+    "m1",
+    "m1",
+    "swa",
+    "m1",
+    "m1",
+    "m1",
+    "m1",
+    "m1",
+    "m1"
+   ],
+   "mixer_params": 20042848,
+   "cpu_load_before": 0,
+   "gpu_after_build": {
+    "free_gb": 12.017926144,
+    "total_gb": 12.506955776,
+    "reserved_gb": 0.224395264,
+    "allocated_gb": 0.220525056,
+    "other_gb": 0.264634368
+   },
+   "params": {
+    "bank": 301989888,
+    "router": 861312,
+    "core_and_router": 23014112,
+    "total": 325004000,
+    "active": 60762848,
+    "E": 2048
+   },
+   "mb16": {
+    "step_s_median": 11.093400456500149,
+    "step_s_min": 10.942042942999706,
+    "step_s_max": 11.142908411999997,
+    "tok_s": 738.4570702304287,
+    "accum": 1,
+    "gpu_peak_gb": 4.048756736,
+    "gpu_reserved_gb": 6.117392384
+   },
+   "best_mb": 16,
+   "host_mem_after": {
+    "ws_gb": 6.804206848144531,
+    "peak_ws_gb": 6.804206848144531,
+    "private_gb": 5.020847320556641,
+    "swap_gb": 0.0,
+    "locked_gb": 0.0,
+    "pinned_gb": 0.0,
+    "threads": 30
+   },
+   "cpu_load_after": 1,
+   "bank_path_seen": [
+    "today"
+   ],
+   "size": "d512_e2k",
+   "wall_s": 244.3023166656494
+  },
+  {
+   "core": "hybrid",
+   "D": 512,
+   "L": 12,
+   "H": 8,
+   "E": 2048,
+   "bank_on_host": true,
+   "lever": 4,
+   "lever_name": "mamba_ssm selective_scan_fn (Linux)",
+   "lever_T": null,
+   "bank_lever": 0,
+   "bank_lever_name": "today",
+   "mixers": [
+    "m1",
+    "m1",
+    "m1",
+    "m1",
+    "m1",
+    "swa",
+    "m1",
+    "m1",
+    "m1",
+    "m1",
+    "m1",
+    "m1"
+   ],
+   "mixer_params": 20042848,
+   "cpu_load_before": 0,
+   "gpu_after_build": {
+    "free_gb": 12.017926144,
+    "total_gb": 12.506955776,
+    "reserved_gb": 0.224395264,
+    "allocated_gb": 0.220525056,
+    "other_gb": 0.264634368
+   },
+   "params": {
+    "bank": 301989888,
+    "router": 861312,
+    "core_and_router": 23014112,
+    "total": 325004000,
+    "active": 60762848,
+    "E": 2048
+   },
+   "mb16": {
+    "step_s_median": 8.820883586000264,
+    "step_s_min": 8.813701229999879,
+    "step_s_max": 8.886702548999892,
+    "tok_s": 928.7051484277184,
+    "accum": 1,
+    "gpu_peak_gb": 4.010043904,
+    "gpu_reserved_gb": 5.624561664
+   },
+   "best_mb": 16,
+   "host_mem_after": {
+    "ws_gb": 6.63818359375,
+    "peak_ws_gb": 6.63818359375,
+    "private_gb": 4.837974548339844,
+    "swap_gb": 0.0,
+    "locked_gb": 0.0,
+    "pinned_gb": 0.0,
+    "threads": 28
+   },
+   "cpu_load_after": 1,
+   "bank_path_seen": [
+    "today"
+   ],
+   "size": "d512_e2k",
+   "wall_s": 142.31863045692444
+  },
+  {
+   "core": "attn",
+   "D": 512,
+   "L": 12,
+   "H": 8,
+   "E": 2048,
+   "bank_on_host": true,
+   "lever": 0,
+   "lever_name": "today",
+   "lever_T": null,
+   "bank_lever": 0,
+   "bank_lever_name": "today",
+   "mixers": [
+    "ropew",
+    "ropew",
+    "ropew",
+    "ropew",
+    "ropew",
+    "ropew",
+    "ropew",
+    "ropew",
+    "ropew",
+    "ropew",
+    "ropew",
+    "ropew"
+   ],
+   "mixer_params": 20447232,
+   "cpu_load_before": 0,
+   "gpu_after_build": {
+    "free_gb": 11.934040064,
+    "total_gb": 12.506955776,
+    "reserved_gb": 0.308281344,
+    "allocated_gb": 0.223055872,
+    "other_gb": 0.264634368
+   },
+   "params": {
+    "bank": 301989888,
+    "router": 861312,
+    "core_and_router": 23418496,
+    "total": 325408384,
+    "active": 61167232,
+    "E": 2048
+   },
+   "mb16": {
+    "step_s_median": 8.565960888500058,
+    "step_s_min": 8.55325053100023,
+    "step_s_max": 8.613777217000006,
+    "tok_s": 956.343381277621,
+    "accum": 1,
+    "gpu_peak_gb": 4.036135424,
+    "gpu_reserved_gb": 6.918504448
+   },
+   "best_mb": 16,
+   "host_mem_after": {
+    "ws_gb": 6.516754150390625,
+    "peak_ws_gb": 6.516754150390625,
+    "private_gb": 4.736576080322266,
+    "swap_gb": 0.0,
+    "locked_gb": 0.0,
+    "pinned_gb": 0.0,
+    "threads": 28
+   },
+   "cpu_load_after": 1,
+   "bank_path_seen": [
+    "today"
+   ],
+   "size": "d512_e2k",
+   "wall_s": 137.74229454994202
+  },
+  {
+   "core": "attn",
+   "D": 512,
+   "L": 12,
+   "H": 8,
+   "E": 2048,
+   "bank_on_host": true,
+   "lever": 3,
+   "lever_name": "torch.compile of the mixers",
+   "lever_T": 64,
+   "bank_lever": 0,
+   "bank_lever_name": "today",
+   "mixers": [
+    "ropew",
+    "ropew",
+    "ropew",
+    "ropew",
+    "ropew",
+    "ropew",
+    "ropew",
+    "ropew",
+    "ropew",
+    "ropew",
+    "ropew",
+    "ropew"
+   ],
+   "mixer_params": 20447232,
+   "cpu_load_before": 0,
+   "gpu_after_build": {
+    "free_gb": 11.934040064,
+    "total_gb": 12.506955776,
+    "reserved_gb": 0.308281344,
+    "allocated_gb": 0.223055872,
+    "other_gb": 0.264634368
+   },
+   "params": {
+    "bank": 301989888,
+    "router": 861312,
+    "core_and_router": 23418496,
+    "total": 325408384,
+    "active": 61167232,
+    "E": 2048
+   },
+   "mb16": {
+    "step_s_median": 8.354198316499833,
+    "step_s_min": 8.348958208000113,
+    "step_s_max": 8.477239645999816,
+    "tok_s": 980.5848137241984,
+    "accum": 1,
+    "gpu_peak_gb": 3.972966912,
+    "gpu_reserved_gb": 6.692012032
+   },
+   "best_mb": 16,
+   "host_mem_after": {
+    "ws_gb": 6.546733856201172,
+    "peak_ws_gb": 6.546733856201172,
+    "private_gb": 4.733364105224609,
+    "swap_gb": 0.0,
+    "locked_gb": 0.0,
+    "pinned_gb": 0.0,
+    "threads": 30
+   },
+   "cpu_load_after": 1,
+   "bank_path_seen": [
+    "today"
+   ],
+   "size": "d512_e2k",
+   "wall_s": 141.2816445827484
+  },
+  {
+   "core": "m2h",
+   "D": 512,
+   "L": 12,
+   "H": 8,
+   "E": 2048,
+   "bank_on_host": true,
+   "lever": 0,
+   "lever_name": "today",
+   "lever_T": null,
+   "bank_lever": 0,
+   "bank_lever_name": "today",
+   "mixers": [
+    "m2",
+    "m2",
+    "m2",
+    "m2",
+    "m2",
+    "swa",
+    "m2",
+    "m2",
+    "m2",
+    "m2",
+    "m2",
+    "m2"
+   ],
+   "mixer_params": 19600208,
+   "cpu_load_before": 0,
+   "gpu_after_build": {
+    "free_gb": 11.934040064,
+    "total_gb": 12.506955776,
+    "reserved_gb": 0.308281344,
+    "allocated_gb": 0.220176896,
+    "other_gb": 0.264634368
+   },
+   "params": {
+    "bank": 301989888,
+    "router": 861312,
+    "core_and_router": 22571472,
+    "total": 324561360,
+    "active": 60320208,
+    "E": 2048
+   },
+   "mb16": {
+    "step_s_median": 8.86916171300004,
+    "step_s_min": 8.85324305200038,
+    "step_s_max": 8.91974090399981,
+    "tok_s": 923.6498628717655,
+    "accum": 1,
+    "gpu_peak_gb": 4.625381376,
+    "gpu_reserved_gb": 7.040139264
+   },
+   "best_mb": 16,
+   "host_mem_after": {
+    "ws_gb": 6.529823303222656,
+    "peak_ws_gb": 6.529823303222656,
+    "private_gb": 4.746295928955078,
+    "swap_gb": 0.0,
+    "locked_gb": 0.0,
+    "pinned_gb": 0.0,
+    "threads": 28
+   },
+   "cpu_load_after": 0,
+   "bank_path_seen": [
+    "today"
+   ],
+   "size": "d512_e2k",
+   "wall_s": 142.2759072780609
+  },
+  {
+   "core": "m2h",
+   "D": 512,
+   "L": 12,
+   "H": 8,
+   "E": 2048,
+   "bank_on_host": true,
+   "lever": 3,
+   "lever_name": "torch.compile of the mixers",
+   "lever_T": 64,
+   "bank_lever": 0,
+   "bank_lever_name": "today",
+   "mixers": [
+    "m2",
+    "m2",
+    "m2",
+    "m2",
+    "m2",
+    "swa",
+    "m2",
+    "m2",
+    "m2",
+    "m2",
+    "m2",
+    "m2"
+   ],
+   "mixer_params": 19600208,
+   "cpu_load_before": 1,
+   "gpu_after_build": {
+    "free_gb": 11.934040064,
+    "total_gb": 12.506955776,
+    "reserved_gb": 0.308281344,
+    "allocated_gb": 0.220176896,
+    "other_gb": 0.264634368
+   },
+   "params": {
+    "bank": 301989888,
+    "router": 861312,
+    "core_and_router": 22571472,
+    "total": 324561360,
+    "active": 60320208,
+    "E": 2048
+   },
+   "mb16": {
+    "step_s_median": 8.583489672500036,
+    "step_s_min": 8.569227436999881,
+    "step_s_max": 8.72832431300003,
+    "tok_s": 954.3903834643969,
+    "accum": 1,
+    "gpu_peak_gb": 4.068631552,
+    "gpu_reserved_gb": 6.413090816
+   },
+   "best_mb": 16,
+   "host_mem_after": {
+    "ws_gb": 6.626392364501953,
+    "peak_ws_gb": 6.626392364501953,
+    "private_gb": 4.8068389892578125,
+    "swap_gb": 0.0,
+    "locked_gb": 0.0,
+    "pinned_gb": 0.0,
+    "threads": 30
+   },
+   "cpu_load_after": 1,
+   "bank_path_seen": [
+    "today"
+   ],
+   "size": "d512_e2k",
+   "wall_s": 153.25684547424316
+  },
+  {
+   "core": "hybrid",
+   "D": 512,
+   "L": 12,
+   "H": 8,
+   "E": 16384,
+   "bank_on_host": true,
+   "lever": 0,
+   "lever_name": "today",
+   "lever_T": null,
+   "bank_lever": 0,
+   "bank_lever_name": "today",
+   "mixers": [
+    "m1",
+    "m1",
+    "m1",
+    "m1",
+    "m1",
+    "swa",
+    "m1",
+    "m1",
+    "m1",
+    "m1",
+    "m1",
+    "m1"
+   ],
+   "mixer_params": 20042848,
+   "cpu_load_before": 0,
+   "gpu_after_build": {
+    "free_gb": 11.107762176,
+    "total_gb": 12.506955776,
+    "reserved_gb": 1.115684864,
+    "allocated_gb": 1.112830464,
+    "other_gb": 0.283508736
+   },
+   "params": {
+    "bank": 2415919104,
+    "router": 986112,
+    "core_and_router": 23138912,
+    "total": 2439058016,
+    "active": 60887648,
+    "E": 16384
+   },
+   "mb16": "OOM",
+   "mb16_oom": {
+    "free_gb": 1.165164544,
+    "total_gb": 12.506955776,
+    "reserved_gb": 11.014242304,
+    "allocated_gb": 4.550244864,
+    "other_gb": 0.327548928,
+    "message": "CUDA out of memory. Tried to allocate 3.00 GiB. GPU 0 has a total capacity of 11.65 GiB of which 1.09 GiB is free. Including non-PyTorch memory, this process has 10.42 GiB memory in use. 11.30 GiB allowed; Of the allocated memory 7.27 GiB is allocated by PyTorch, and 2.98 GiB is reserved by PyTorch but unallocated. If reserved but unallocated memory is large try setting PYTORCH_ALLOC_CONF=expandable_segments:True to avoid fragmentation.  See documentation for Memory Management  (https://pytorch.org/docs/stable/notes/cuda.html#environment-variables)"
+   },
+   "mb8": "OOM",
+   "mb8_oom": {
+    "free_gb": 1.144193024,
+    "total_gb": 12.506955776,
+    "reserved_gb": 11.001659392,
+    "allocated_gb": 3.266906624,
+    "other_gb": 0.36110336,
+    "message": "CUDA out of memory. Tried to allocate 1.50 GiB. GPU 0 has a total capacity of 11.65 GiB of which 1.07 GiB is free. Including non-PyTorch memory, this process has 10.44 GiB memory in use. 11.30 GiB allowed; Of the allocated memory 9.08 GiB is allocated by PyTorch, and 1.16 GiB is reserved by PyTorch but unallocated. If reserved but unallocated memory is large try setting PYTORCH_ALLOC_CONF=expandable_segments:True to avoid fragmentation.  See documentation for Memory Management  (https://pytorch.org/docs/stable/notes/cuda.html#environment-variables)"
+   },
+   "mb4": {
+    "step_s_median": 33.661287551999976,
+    "step_s_min": 33.5738472019998,
+    "step_s_max": 33.7034173699999,
+    "tok_s": 243.3656165809164,
+    "accum": 4,
+    "gpu_peak_gb": 7.838708224,
+    "gpu_reserved_gb": 9.403629568
+   },
+   "best_mb": 4,
+   "host_mem_after": {
+    "ws_gb": 38.97481918334961,
+    "peak_ws_gb": 38.97481918334961,
+    "private_gb": 28.477855682373047,
+    "swap_gb": 0.0,
+    "locked_gb": 0.0,
+    "pinned_gb": 0.0,
+    "threads": 28
+   },
+   "cpu_load_after": 0,
+   "bank_path_seen": [
+    "today"
+   ],
+   "size": "d512_e16k",
+   "wall_s": 543.4977073669434
+  },
+  {
+   "core": "hybrid",
+   "D": 512,
+   "L": 12,
+   "H": 8,
+   "E": 16384,
+   "bank_on_host": true,
+   "lever": 1,
+   "lever_name": "chunked loop under checkpoint",
+   "lever_T": 64,
+   "bank_lever": 0,
+   "bank_lever_name": "today",
+   "mixers": [
+    "m1",
+    "m1",
+    "m1",
+    "m1",
+    "m1",
+    "swa",
+    "m1",
+    "m1",
+    "m1",
+    "m1",
+    "m1",
+    "m1"
+   ],
+   "mixer_params": 20042848,
+   "cpu_load_before": 0,
+   "gpu_after_build": {
+    "free_gb": 11.107762176,
+    "total_gb": 12.506955776,
+    "reserved_gb": 1.115684864,
+    "allocated_gb": 1.112830464,
+    "other_gb": 0.283508736
+   },
+   "params": {
+    "bank": 2415919104,
+    "router": 986112,
+    "core_and_router": 23138912,
+    "total": 2439058016,
+    "active": 60887648,
+    "E": 16384
+   },
+   "mb16": {
+    "step_s_median": 30.05332501599969,
+    "step_s_min": 30.03376548899996,
+    "step_s_max": 30.12368610600015,
+    "tok_s": 272.58215174656283,
+    "accum": 1,
+    "gpu_peak_gb": 6.834189824,
+    "gpu_reserved_gb": 11.179917312
+   },
+   "best_mb": 16,
+   "host_mem_after": {
+    "ws_gb": 38.9666748046875,
+    "peak_ws_gb": 38.9666748046875,
+    "private_gb": 28.472366333007812,
+    "swap_gb": 0.0,
+    "locked_gb": 0.0,
+    "pinned_gb": 0.0,
+    "threads": 28
+   },
+   "cpu_load_after": 0,
+   "bank_path_seen": [
+    "today"
+   ],
+   "size": "d512_e16k",
+   "wall_s": 484.9706721305847
+  },
+  {
+   "core": "hybrid",
+   "D": 512,
+   "L": 12,
+   "H": 8,
+   "E": 16384,
+   "bank_on_host": true,
+   "lever": 2,
+   "lever_name": "fused Triton scan",
+   "lever_T": null,
+   "bank_lever": 0,
+   "bank_lever_name": "today",
+   "mixers": [
+    "m1",
+    "m1",
+    "m1",
+    "m1",
+    "m1",
+    "swa",
+    "m1",
+    "m1",
+    "m1",
+    "m1",
+    "m1",
+    "m1"
+   ],
+   "mixer_params": 20042848,
+   "cpu_load_before": 1,
+   "gpu_after_build": {
+    "free_gb": 11.107762176,
+    "total_gb": 12.506955776,
+    "reserved_gb": 1.115684864,
+    "allocated_gb": 1.112830464,
+    "other_gb": 0.283508736
+   },
+   "params": {
+    "bank": 2415919104,
+    "router": 986112,
+    "core_and_router": 23138912,
+    "total": 2439058016,
+    "active": 60887648,
+    "E": 16384
+   },
+   "mb16": {
+    "step_s_median": 21.065439509000043,
+    "step_s_min": 21.042851586000324,
+    "step_s_max": 21.13305954000043,
+    "tok_s": 388.8834124016274,
+    "accum": 1,
+    "gpu_peak_gb": 6.885441024,
+    "gpu_reserved_gb": 12.02716672
+   },
+   "best_mb": 16,
+   "host_mem_after": {
+    "ws_gb": 38.90412521362305,
+    "peak_ws_gb": 38.90412521362305,
+    "private_gb": 28.40959930419922,
+    "swap_gb": 0.0,
+    "locked_gb": 0.0,
+    "pinned_gb": 0.0,
+    "threads": 28
+   },
+   "cpu_load_after": 1,
+   "bank_path_seen": [
+    "today"
+   ],
+   "size": "d512_e16k",
+   "wall_s": 350.4335913658142
+  },
+  {
+   "core": "hybrid",
+   "D": 512,
+   "L": 12,
+   "H": 8,
+   "E": 16384,
+   "bank_on_host": true,
+   "lever": 3,
+   "lever_name": "torch.compile of the mixers",
+   "lever_T": 64,
+   "bank_lever": 0,
+   "bank_lever_name": "today",
+   "mixers": [
+    "m1",
+    "m1",
+    "m1",
+    "m1",
+    "m1",
+    "swa",
+    "m1",
+    "m1",
+    "m1",
+    "m1",
+    "m1",
+    "m1"
+   ],
+   "mixer_params": 20042848,
+   "cpu_load_before": 0,
+   "gpu_after_build": {
+    "free_gb": 11.107762176,
+    "total_gb": 12.506955776,
+    "reserved_gb": 1.115684864,
+    "allocated_gb": 1.112830464,
+    "other_gb": 0.283508736
+   },
+   "params": {
+    "bank": 2415919104,
+    "router": 986112,
+    "core_and_router": 23138912,
+    "total": 2439058016,
+    "active": 60887648,
+    "E": 16384
+   },
+   "mb16": {
+    "step_s_median": 23.13536985749988,
+    "step_s_min": 23.065913918999286,
+    "step_s_max": 23.164644731000408,
+    "tok_s": 354.0898654509458,
+    "accum": 1,
+    "gpu_peak_gb": 6.83094528,
+    "gpu_reserved_gb": 11.834228736
+   },
+   "best_mb": 16,
+   "host_mem_after": {
+    "ws_gb": 39.10054397583008,
+    "peak_ws_gb": 39.10054397583008,
+    "private_gb": 28.606456756591797,
+    "swap_gb": 0.0,
+    "locked_gb": 0.0,
+    "pinned_gb": 0.0,
+    "threads": 30
+   },
+   "cpu_load_after": 1,
+   "bank_path_seen": [
+    "today"
+   ],
+   "size": "d512_e16k",
+   "wall_s": 383.99094462394714
+  },
+  {
+   "core": "hybrid",
+   "D": 512,
+   "L": 12,
+   "H": 8,
+   "E": 16384,
+   "bank_on_host": true,
+   "lever": 4,
+   "lever_name": "mamba_ssm selective_scan_fn (Linux)",
+   "lever_T": null,
+   "bank_lever": 0,
+   "bank_lever_name": "today",
+   "mixers": [
+    "m1",
+    "m1",
+    "m1",
+    "m1",
+    "m1",
+    "swa",
+    "m1",
+    "m1",
+    "m1",
+    "m1",
+    "m1",
+    "m1"
+   ],
+   "mixer_params": 20042848,
+   "cpu_load_before": 0,
+   "gpu_after_build": {
+    "free_gb": 11.107762176,
+    "total_gb": 12.506955776,
+    "reserved_gb": 1.115684864,
+    "allocated_gb": 1.112830464,
+    "other_gb": 0.283508736
+   },
+   "params": {
+    "bank": 2415919104,
+    "router": 986112,
+    "core_and_router": 23138912,
+    "total": 2439058016,
+    "active": 60887648,
+    "E": 16384
+   },
+   "mb16": {
+    "step_s_median": 20.91530955999997,
+    "step_s_min": 20.882994560999578,
+    "step_s_max": 20.989068230000157,
+    "tok_s": 391.674814876611,
+    "accum": 1,
+    "gpu_peak_gb": 6.795787264,
+    "gpu_reserved_gb": 11.09393408
+   },
+   "best_mb": 16,
+   "host_mem_after": {
+    "ws_gb": 39.021873474121094,
+    "peak_ws_gb": 39.021873474121094,
+    "private_gb": 28.509334564208984,
+    "swap_gb": 0.0,
+    "locked_gb": 0.0,
+    "pinned_gb": 0.0,
+    "threads": 28
+   },
+   "cpu_load_after": 1,
+   "bank_path_seen": [
+    "today"
+   ],
+   "size": "d512_e16k",
+   "wall_s": 348.553514957428
+  },
+  {
+   "core": "attn",
+   "D": 512,
+   "L": 12,
+   "H": 8,
+   "E": 16384,
+   "bank_on_host": true,
+   "lever": 0,
+   "lever_name": "today",
+   "lever_T": null,
+   "bank_lever": 0,
+   "bank_lever_name": "today",
+   "mixers": [
+    "ropew",
+    "ropew",
+    "ropew",
+    "ropew",
+    "ropew",
+    "ropew",
+    "ropew",
+    "ropew",
+    "ropew",
+    "ropew",
+    "ropew",
+    "ropew"
+   ],
+   "mixer_params": 20447232,
+   "cpu_load_before": 0,
+   "gpu_after_build": {
+    "free_gb": 11.023876096,
+    "total_gb": 12.506955776,
+    "reserved_gb": 1.199570944,
+    "allocated_gb": 1.11536128,
+    "other_gb": 0.283508736
+   },
+   "params": {
+    "bank": 2415919104,
+    "router": 986112,
+    "core_and_router": 23543296,
+    "total": 2439462400,
+    "active": 61292032,
+    "E": 16384
+   },
+   "mb16": {
+    "step_s_median": 20.60921891099997,
+    "step_s_min": 20.578159132999644,
+    "step_s_max": 20.683399110999744,
+    "tok_s": 397.4920173043336,
+    "accum": 1,
+    "gpu_peak_gb": 6.775661056,
+    "gpu_reserved_gb": 10.594811904
+   },
+   "best_mb": 16,
+   "host_mem_after": {
+    "ws_gb": 38.886810302734375,
+    "peak_ws_gb": 38.886810302734375,
+    "private_gb": 28.39572525024414,
+    "swap_gb": 0.0,
+    "locked_gb": 0.0,
+    "pinned_gb": 0.0,
+    "threads": 28
+   },
+   "cpu_load_after": 1,
+   "bank_path_seen": [
+    "today"
+   ],
+   "size": "d512_e16k",
+   "wall_s": 342.91104459762573
+  },
+  {
+   "core": "attn",
+   "D": 512,
+   "L": 12,
+   "H": 8,
+   "E": 16384,
+   "bank_on_host": true,
+   "lever": 3,
+   "lever_name": "torch.compile of the mixers",
+   "lever_T": 64,
+   "bank_lever": 0,
+   "bank_lever_name": "today",
+   "mixers": [
+    "ropew",
+    "ropew",
+    "ropew",
+    "ropew",
+    "ropew",
+    "ropew",
+    "ropew",
+    "ropew",
+    "ropew",
+    "ropew",
+    "ropew",
+    "ropew"
+   ],
+   "mixer_params": 20447232,
+   "cpu_load_before": 0,
+   "gpu_after_build": {
+    "free_gb": 11.023876096,
+    "total_gb": 12.506955776,
+    "reserved_gb": 1.199570944,
+    "allocated_gb": 1.11536128,
+    "other_gb": 0.283508736
+   },
+   "params": {
+    "bank": 2415919104,
+    "router": 986112,
+    "core_and_router": 23543296,
+    "total": 2439462400,
+    "active": 61292032,
+    "E": 16384
+   },
+   "mb16": {
+    "step_s_median": 20.369297959499818,
+    "step_s_min": 20.343908063000526,
+    "step_s_max": 20.472887454000556,
+    "tok_s": 402.1738999688706,
+    "accum": 1,
+    "gpu_peak_gb": 6.709451264,
+    "gpu_reserved_gb": 10.48576
+   },
+   "best_mb": 16,
+   "host_mem_after": {
+    "ws_gb": 38.86763381958008,
+    "peak_ws_gb": 38.86763381958008,
+    "private_gb": 28.379615783691406,
+    "swap_gb": 0.0,
+    "locked_gb": 0.0,
+    "pinned_gb": 0.0,
+    "threads": 30
+   },
+   "cpu_load_after": 1,
+   "bank_path_seen": [
+    "today"
+   ],
+   "size": "d512_e16k",
+   "wall_s": 341.1378011703491
+  },
+  {
+   "core": "m2h",
+   "D": 512,
+   "L": 12,
+   "H": 8,
+   "E": 16384,
+   "bank_on_host": true,
+   "lever": 0,
+   "lever_name": "today",
+   "lever_T": null,
+   "bank_lever": 0,
+   "bank_lever_name": "today",
+   "mixers": [
+    "m2",
+    "m2",
+    "m2",
+    "m2",
+    "m2",
+    "swa",
+    "m2",
+    "m2",
+    "m2",
+    "m2",
+    "m2",
+    "m2"
+   ],
+   "mixer_params": 19600208,
+   "cpu_load_before": 0,
+   "gpu_after_build": {
+    "free_gb": 11.023876096,
+    "total_gb": 12.506955776,
+    "reserved_gb": 1.199570944,
+    "allocated_gb": 1.112482304,
+    "other_gb": 0.283508736
+   },
+   "params": {
+    "bank": 2415919104,
+    "router": 986112,
+    "core_and_router": 22696272,
+    "total": 2438615376,
+    "active": 60445008,
+    "E": 16384
+   },
+   "mb16": {
+    "step_s_median": 20.785700001500118,
+    "step_s_min": 20.72525347300052,
+    "step_s_max": 20.88014619399928,
+    "tok_s": 394.1171093303943,
+    "accum": 1,
+    "gpu_peak_gb": 7.34802176,
+    "gpu_reserved_gb": 11.957960704
+   },
+   "best_mb": 16,
+   "host_mem_after": {
+    "ws_gb": 38.90840530395508,
+    "peak_ws_gb": 38.90840530395508,
+    "private_gb": 28.413311004638672,
+    "swap_gb": 0.0,
+    "locked_gb": 0.0,
+    "pinned_gb": 0.0,
+    "threads": 28
+   },
+   "cpu_load_after": 1,
+   "bank_path_seen": [
+    "today"
+   ],
+   "size": "d512_e16k",
+   "wall_s": 345.7314827442169
+  },
+  {
+   "core": "m2h",
+   "D": 512,
+   "L": 12,
+   "H": 8,
+   "E": 16384,
+   "bank_on_host": true,
+   "lever": 3,
+   "lever_name": "torch.compile of the mixers",
+   "lever_T": 64,
+   "bank_lever": 0,
+   "bank_lever_name": "today",
+   "mixers": [
+    "m2",
+    "m2",
+    "m2",
+    "m2",
+    "m2",
+    "swa",
+    "m2",
+    "m2",
+    "m2",
+    "m2",
+    "m2",
+    "m2"
+   ],
+   "mixer_params": 19600208,
+   "cpu_load_before": 0,
+   "gpu_after_build": {
+    "free_gb": 11.023876096,
+    "total_gb": 12.506955776,
+    "reserved_gb": 1.199570944,
+    "allocated_gb": 1.112482304,
+    "other_gb": 0.283508736
+   },
+   "params": {
+    "bank": 2415919104,
+    "router": 986112,
+    "core_and_router": 22696272,
+    "total": 2438615376,
+    "active": 60445008,
+    "E": 16384
+   },
+   "mb16": {
+    "step_s_median": 20.498399816500296,
+    "step_s_min": 20.426787813000374,
+    "step_s_max": 20.652106466000077,
+    "tok_s": 399.6409511637004,
+    "accum": 1,
+    "gpu_peak_gb": 6.809746432,
+    "gpu_reserved_gb": 12.052332544
+   },
+   "best_mb": 16,
+   "host_mem_after": {
+    "ws_gb": 38.914669036865234,
+    "peak_ws_gb": 38.914669036865234,
+    "private_gb": 28.42340087890625,
+    "swap_gb": 0.0,
+    "locked_gb": 0.0,
+    "pinned_gb": 0.0,
+    "threads": 30
+   },
+   "cpu_load_after": 1,
+   "bank_path_seen": [
+    "today"
+   ],
+   "size": "d512_e16k",
+   "wall_s": 344.12139868736267
+  }
+ ]
+}

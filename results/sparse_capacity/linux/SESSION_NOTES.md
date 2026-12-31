@@ -168,3 +168,294 @@ The disks were identified by UUID. The last 8 characters are the serial that Win
 - The two fstab lines and `/etc/fstab.pre-sc6`.
 - The mount points `/mnt/d` and `/mnt/e`.
 - The apt timers are stopped until the next boot. Snap refresh is held until 2027-01-01 15:38.
+
+---
+
+# Session 1b: `stock` again (F6_LINUX, amendment 1)
+
+## Checks before the launch (par. 6b.1, 2026-12-30, boot of 20:59)
+
+- Kernel `7.0.0-56-generic` and driver `620.85.02`, the same as the first session.
+- `/mnt/d` is rw and `/mnt/e` is ro, both mounted from fstab at boot. `/sys/module/gpu_unlock` does not exist.
+- The venv `~/.venvs/sc6` from the first session is present.
+- sha256 of the sources with CR removed: `sc6_linux.py` `9abda436b6d2f38a`, `sc6_time.py` `e27d4385149c55a0`,
+  `sc6_linux_setup.sh` `9f5e9f10e2ca44fe`. These are the values of commit `e22bfbb`.
+- No package was installed, upgraded or removed after the end of the first session (`/var/log/dpkg.log`). Snap
+  refresh is still held until 2027-01-01 15:38.
+- The apt timers were active again after the boot (next `apt-daily` at 00:12), as expected.
+- `pgrep -a 'apt|dpkg|unattended|packagekit'`: the idle `unattended-upgrade-shutdown`, plus `packagekitd`, which
+  gnome-shell had activated at login (20:59).
+- Clock: Linux is NTP-synchronised and keeps the RTC in UTC. The files changed on Windows have times from 19:38 to
+  19:50, but the previous Linux boot ran until 20:21:57. The Windows clock was therefore about 1 h behind during that
+  Windows session.
+- `packagekitd` exited by itself at 21:05:29.
+
+## Changes
+
+1. **21:06: automatic updates suspended (par. 6b.2).**
+   - Command: `sudo systemctl stop apt-daily.timer apt-daily-upgrade.timer`.
+   - Result: both timers are inactive. `pgrep` then matched only the idle `unattended-upgrade-shutdown`.
+   - Undo: `sudo systemctl start apt-daily.timer apt-daily-upgrade.timer`.
+
+## Run
+
+- Launched by the user at 21:06 with `--fresh-times`, under both inhibitors. The `sc6` inhibitor was active
+  (sleep:idle, block).
+- Log: `run_20261230_2106.log`.
+  - It starts with `LABEL stock` (module not loaded, no targets, no `unlocked` line), then
+    `kept time.json as time_v1.json` and `kept time6.json as time6_v1.json`.
+  - `info_rerun_20261230_210652.json` has kernel `7.0.0-56-generic` and driver `620.85.02`. Its sha256 values for
+    `sc6_linux.py`, `sc6_time.py` and `sc6_linux_setup.sh` match the ones checked before the launch.
+- `matmul` (rewritten): `BF16 27.2 TFLOPS: consistent with stock`, against 27.2 in the first session.
+- `parity`: `hybrid_run0.json` (21:08) and `hybrid_run1.json` (21:10) were written, both with `mb` 8. Between the two
+  runs, `losses_hex` and `params_sha256` are identical, so the floor of this boot is zero for `hybrid`. The other parity
+  files of the first session were kept as they were.
+- `time`: 27 rows, ended at 22:43. `time6`: 10 rows. `DONE stock` at 23:01:54, so the run took 1 h 56 min.
+- The log was followed live until 22:07. The checks below were made on the files at 00:52 on 2026-12-31.
+
+## Checks (par. 6b.4)
+
+- The log has no `WARNING` line, no `REFUSED` and no `Traceback`.
+- `time.json` (27 rows) and `time6.json` (10 rows) have the same result in every row:
+  - no `error`;
+  - `best_mb` is set;
+  - `gpu_after_build.other_gb` is below 1.5 (largest value 0.327 in `time.json`, 0.291 in `time6.json`);
+  - `host_mem_after` has no `error`;
+  - `cpu_load_before` and `cpu_load_after` are not null;
+  - no row reports `OOM at every micro-batch`.
+- `time6.json`: every bank row has `bank_path_seen` equal to the arm asked for (`today` for `bank_lever` 0, `kernel`
+  for `bank_lever` 2).
+- `time6.json`, `d512_e16k`, `bank_lever` 2: `best_mb` 16, `step_s_median` 7.0306 s, `gpu_peak_gb` 8.595.
+- All `time6.json` rows (best_mb 16 in every row):
+
+  | size | core | bank_lever | bank_path_seen | step_s_median | gpu_peak_gb |
+  |---|---|---|---|---|---|
+  | d384_e2k | hybrid | 0 | today | 4.6332 | 2.976 |
+  | d384_e2k | hybrid | 2 | kernel | 1.7364 | 3.892 |
+  | d384_e16k | hybrid | 0 | today | 10.2930 | 5.121 |
+  | d384_e16k | hybrid | 2 | kernel | 4.3266 | 5.743 |
+  | d512_e2k | hybrid | 0 | today | 8.8598 | 4.089 |
+  | d512_e2k | hybrid | 2 | kernel | 2.9051 | 5.984 |
+  | d512_e16k | hybrid | 0 | today | 20.8384 | 6.885 |
+  | d512_e16k | hybrid | 2 | kernel | 7.0306 | 8.595 |
+  | d384_dense | hybrid_dense | 0 | - | 0.7508 | 1.881 |
+  | d512_dense | hybrid_dense | 0 | - | 1.3200 | 2.879 |
+
+- Parity `hybrid_run0/1.json`: both exist with `mb` 8. `losses_hex` and `params_sha256` are identical between them.
+- End of session (par. 6):
+  - `journalctl -b -o cat | grep -i "PM: suspend"`: empty. `journalctl -k -b -o cat | grep -i "after resume"`:
+    empty. The journal was readable (1330 kernel lines).
+  - Kernel `7.0.0-56-generic` and driver `620.85.02` at the end.
+  - The apt timers were still inactive, and no package changed after 21:00.
+  - `pgrep` matched only the idle `unattended-upgrade-shutdown`. Snap refresh is held until 2027-01-01 15:38.
+
+## Still installed / changed after session 1b
+
+- Everything listed after the first session. The apt timers are stopped until the next boot.
+- Par. 5 (gpu-unlock) has not been started.
+
+---
+
+# Par. 5: gpu-unlock, preparation without sudo (2026-12-31, from 00:54)
+
+- Clone: `git clone https://github.com/Zagitta/gpu-unlock ~/src/gpu-unlock`. Commit `7eb51bc` (2026-10-28, "Merge pull
+  request #250 from randomizedcoder/upstream/sparse"), `VERSION` 2.0.0.
+- Support for this card: `kernel/gpu_unlock/recipes.c` lists `GA104(0x2487)`, with the family `ga10x` ("GA102/GA103/
+  GA104/GA106"). The GA106 `0x2504` of issue #193 uses the same family. The entry was added in `bb1088b` (2026-10-21,
+  "Add all GA102 and GA104 device ids based on user reports").
+- `make -n install` on Ubuntu selects `install-deb`, which runs, in order:
+  1. `sudo apt-get build-dep -y ~/src/gpu-unlock`;
+  2. `make deb` (`git archive` and `xz` of the tree, `firmware/fetch_artifacts.py ~/.cache/gpu-unlock/inputs`, then
+     `dpkg-buildpackage -us -uc` in `build/deb`);
+  3. `sudo apt-get install -y build/deb/gpu-unlock-dkms_2.0.0_all.deb build/deb/gpu-unlock-firmware_2.0.0_all.deb`.
+- `apt-get -s build-dep`: 19 new packages, no upgrade. They are m4, autoconf, autotools-dev, automake, autopoint,
+  libdebhelper-perl, libtool, dh-autoreconf, libarchive-zip-perl, libsub-override-perl,
+  libfile-stripnondeterminism-perl, dh-strip-nondeterminism, debugedit, dwz, gettext, intltool-debian, po-debconf,
+  debhelper and dh-dkms.
+- `gpu-unlock-dkms` depends on `dkms`. `apt-get -s install dkms` adds only `dkms` (3.0.11-1ubuntu13).
+- The postinst of `gpu-unlock-dkms` runs `update-initramfs -u -k all`. Its postrm runs the same on removal.
+- The headers `linux-headers-7.0.0-56-generic` are already installed.
+- MOK: `/var/lib/shim-signed/mok/` is empty (`mokutil --test-key` reports "Failed to open"). The NVIDIA driver is not
+  DKMS, so no key was ever made. The only enrolled certificate is the Canonical CA.
+- NVIDIA inputs: `fetch_artifacts.py` checks only that the download is HTTPS, and the Debian path verifies no
+  checksum. The RPM spec pins two sha256 values: `7e118923c7a23edc36114d63273a46e3e04e9af98695a42203e7ac2dfe9fc1dc`
+  for `NVIDIA-kernel-module-source-610.43.03.tar.xz` and
+  `e084451db730a6df29d3d74f655749c4d236e3c945f7d94b5205e84318fe2f90` for
+  `NVIDIA-Linux-x86_64-610.43.03-no-compat32.run`. Both files were fetched in advance into
+  `~/.cache/gpu-unlock/inputs` (26172192 and 344190507 bytes) and checked against these values with
+  `sha256sum -c`: both `OK`.
+- Package lists saved: `~/sc6_apt_manual_before.txt` (49 lines), `~/sc6_dpkg_before.txt`.
+
+## Par. 5, changes
+
+1. **2026-12-31 01:00: initramfs copy and `make install` (par. 5.1 and 5.3).**
+   - Command: `sudo cp /boot/initrd.img-$(uname -r) /boot/initrd.img-$(uname -r).pre-unlock && cd ~/src/gpu-unlock &&
+     make install`.
+   - `/boot/initrd.img-7.0.0-56-generic.pre-unlock` is the old image, 81684130 bytes. The new
+     `/boot/initrd.img-7.0.0-56-generic` is 172498371 bytes.
+   - `dpkg.log`: 22 packages installed, none upgraded. They are the 19 build-deps listed above, `dkms`
+     3.0.11-1ubuntu13, `gpu-unlock-firmware` 2.0.0 and `gpu-unlock-dkms` 2.0.0.
+   - Packages marked manual against `~/sc6_apt_manual_before.txt`: debhelper, dh-dkms, gpu-unlock-dkms,
+     gpu-unlock-firmware and python3.
+   - `dkms status`: `gpu-unlock/2.0.0, 7.0.0-56-generic, x86_64: installed`.
+   - The module is `/lib/modules/7.0.0-56-generic/updates/dkms/gpu_unlock.ko.zst`, version 2.0.0, sha512 signature.
+     Its signer is "<hostname> Secure Boot Module Signature key", with sig_key `38:C0:8F:A8:...:4C:19`.
+   - The initramfs contains `gpu_unlock.ko.zst`, `scripts/init-top/gpu-unlock` and
+     `usr/lib/firmware/gpu-unlock/610.43.03/`.
+   - MOK: DKMS created `/var/lib/shim-signed/mok/MOK.der` (927 bytes) and `MOK.priv` at 01:00. `mokutil --test-key`
+     reports "is not enrolled". The enrollment request is pending in the EFI variables `MokNew` (975 bytes) and
+     `MokAuth`, both written at 01:00, after the password dialog during apt.
+   - The module is not loaded in this boot (`/sys/module/gpu_unlock` is absent).
+   - Undo: `sudo apt remove gpu-unlock-dkms gpu-unlock-firmware` (its postrm runs `update-initramfs -u -k all`) and
+     `sudo mokutil --revoke-import`. The build-deps are removed by name, only if the user wants.
+2. **01:03: MOK enrollment (par. 5.2).**
+   - Action: a reboot, then MOK Manager (Enroll MOK, Continue, Yes, the password, Reboot), done by the user.
+   - Boot of 01:04:57: `mokutil --test-key /var/lib/shim-signed/mok/MOK.der` reports "is already enrolled", and the
+     `MokNew` variable is gone. Secure Boot is still enabled.
+   - `gpu_unlock` 2.0.0 was loaded from the initramfs (`/sys/module/gpu_unlock` exists). `targets` is `(null)`, since
+     the command line has no `gpu_unlock.targets=` yet. The only kernel log line is
+     `gpu_unlock: loading out-of-tree module taints kernel.`, and there is no "Key was rejected". `tainted` is 4096
+     (out-of-tree module).
+   - `nvidia-smi`: RTX 3060, 620.85.02, 12288 MiB.
+   - Undo: `sudo mokutil --delete /var/lib/shim-signed/mok/MOK.der`, then a reboot and the confirmation in MOK Manager.
+- GRUB before the change:
+  - `/etc/default/grub` has `GRUB_CMDLINE_LINUX_DEFAULT="quiet splash"`, `GRUB_TIMEOUT_STYLE=hidden` and
+    `GRUB_TIMEOUT=0`. `GRUB_DISABLE_OS_PROBER` is only present as a comment, so os-prober does not run and Windows is
+    not in the GRUB menu, even before the change.
+  - Windows boots from the firmware boot menu. `efibootmgr`: `BootOrder: 0002,0000`, with `Boot0000 Windows Boot
+    Manager` and `Boot0002 Ubuntu` (shimx64).
+  - `/boot/grub/grub.cfg` is readable by root only.
+3. **01:08: kernel command line (par. 5.4).**
+   - Command: `sudo cp /etc/default/grub /etc/default/grub.pre-unlock && sudo sed -i
+     's/^GRUB_CMDLINE_LINUX_DEFAULT="quiet splash"$/GRUB_CMDLINE_LINUX_DEFAULT="quiet splash
+     gpu_unlock.targets=0000:0a:00.0"/' /etc/default/grub && grep -q 'gpu_unlock.targets=0000:0a:00.0'
+     /etc/default/grub && sudo update-grub`.
+   - `diff /etc/default/grub.pre-unlock /etc/default/grub` shows only line 10, which became
+     `GRUB_CMDLINE_LINUX_DEFAULT="quiet splash gpu_unlock.targets=0000:0a:00.0"`.
+   - `/boot/grub/grub.cfg` was rewritten at 01:08:21 (7426 -> 7556 bytes). The EFI entries are unchanged:
+     `BootOrder: 0002,0000`, with `Boot0000 Windows Boot Manager` still present.
+   - Undo: `sudo cp /etc/default/grub.pre-unlock /etc/default/grub && sudo update-grub`. For one boot, open the
+     hidden GRUB menu with Shift or Esc, press `e` and delete `gpu_unlock.targets=...`.
+4. **01:10-01:11: cold boot (par. 5.5).** The user shut down with Arresta and powered on again. The previous boot
+   ended at 01:10:35, and the new one started at 01:11:33.
+- **Gate before the launch (par. 5.6), passed.**
+  - `/proc/cmdline` contains `gpu_unlock.targets=0000:0a:00.0`.
+  - `journalctl -k -b -o cat | grep gpu_unlock`:
+    - `stage=claim device=0x2487 family=GA102/GA103/GA104/GA106 cmd=0x2 original=0x2 ... enabled=0 master=0`;
+    - `stage=gfw plm=0xffffff8f ss0=0x5200000 ss1=0x6 wpr2_hi=0x0`;
+    - `stage=fwsec version=3 fuse=0x3 ver=2 ...`;
+    - `pass=1/2 attempt=1 ... ret=0` and `pass=2/2 attempt=1 ... ret=0`;
+    - `stage=host ss0=0x88888888 ss1=0x8 plm_feat=0xffffffff plm_wpr_cfg=0xfffff0ff`;
+    - `stage=flr ... ss0=0x88888888 ss1=0x8 plm=0xffffffff ...`;
+    - `stage=handoff ret=0 state=4 retained=0 pages=0/20606 cleanup=0`;
+    - `pci 0000:0a:00.0: gpu_unlock: unlocked`.
+  - `/sys/module/gpu_unlock/parameters`: `targets` is `0000:0a:00.0` and `resume` is `Y`.
+  - The card is bound to `nvidia`: `nvidia-smi` reports 620.85.02 and 12288 MiB, with kernel `7.0.0-56-generic`.
+  - The apt timers were active again after the boot, as expected.
+
+---
+
+# Session 2: `unlock` (par. 7)
+
+## Before the launch
+
+- 01:13: `sudo systemctl stop apt-daily.timer apt-daily-upgrade.timer`. Both timers are inactive. Undo:
+  `sudo systemctl start apt-daily.timer apt-daily-upgrade.timer`.
+- No package changed after the `make install` of 01:00.
+- `packagekitd`, activated at login, exited by itself at 01:17:08. After that, `pgrep` matched only the idle
+  `unattended-upgrade-shutdown`.
+
+## Run
+
+- Launched by the user at 01:17, under both inhibitors, without `--fresh-times`. The `sc6` inhibitor was active.
+- Log: `run_20261231_0117.log`.
+  - It starts with
+    `LABEL unlock (gpu_unlock module loaded True, targets in cmdline True, unlocked in the kernel log True)`.
+  - `unlock/info.json` has kernel `7.0.0-56-generic` and driver `620.85.02`, the same as `stock/info.json` and
+    `stock/info_rerun_20261230_210652.json`. In `unlock`, `active` is true and `partial` is false. The sha256 values
+    of the 88 sources are the same as in the stock re-run.
+- `matmul`: `BF16 49.7 TFLOPS: consistent with unlock` (the gate is > 35).
+
+  | precision | stock (TFLOPS) | unlock (TFLOPS) |
+  |---|---|---|
+  | FP16 | 24.98 | 47.79 |
+  | BF16 | 27.16 | 49.74 |
+  | TF32 | 13.44 | 24.20 |
+  | FP32 | 9.45 | 9.53 |
+- `parity`: all 7 files were written: `hybrid`, `attn` and `m2h` runs 0 and 1, plus `scan_levers.json`.
+  - For each core, `unlock` run 0 and run 1 are identical (`losses_hex` and `params_sha256`).
+  - `unlock` run 0 is also identical to `stock` run 0. The `stock` hybrid files come from session 1b, and the attn and
+    m2h files from session 1.
+- 01:33: the `time` stage is at row 8 of 27, with no `error`.
+- `time`: 27 rows. `time6`: 10 rows. `DONE unlock` at 03:17:53, so the run took 2 h 01 min.
+- The log was followed live for the whole run.
+
+## Checks
+
+- The log has no `WARNING` line, no `REFUSED` and no `Traceback`.
+- `unlock/time.json` (27 rows) and `unlock/time6.json` (10 rows) have the same result in every row:
+  - no `error`;
+  - `best_mb` is set;
+  - `gpu_after_build.other_gb` is below 1.5 (largest value 0.284);
+  - `host_mem_after` has no `error`;
+  - `cpu_load_before` and `cpu_load_after` are not null;
+  - no row reports `OOM at every micro-batch`.
+- `time6.json`: every bank row has `bank_path_seen` equal to the arm asked for.
+- `time6.json`, step_s_median in `unlock` against `stock` (session 1b), best_mb 16 everywhere:
+
+  | size | bank_lever | stock | unlock |
+  |---|---|---|---|
+  | d384_e2k | 0 | 4.6332 | 4.6564 |
+  | d384_e2k | 2 | 1.7364 | 1.7415 |
+  | d384_e16k | 0 | 10.2930 | 10.3584 |
+  | d384_e16k | 2 | 4.3266 | 4.3421 |
+  | d512_e2k | 0 | 8.8598 | 8.9096 |
+  | d512_e2k | 2 | 2.9051 | 2.9032 |
+  | d512_e16k | 0 | 20.8384 | 20.9704 |
+  | d512_e16k | 2 | 7.0306 | 7.0269 |
+  | d384_dense | 0 | 0.7508 | 0.7467 |
+  | d512_dense | 0 | 1.3200 | 1.3068 |
+
+- `time.json`: for each of the 27 rows, the ratio of the `unlock` step to the `stock` step is between 0.991 and
+  1.007. `best_mb` is the same in both sessions.
+- Extra check, not part of the script: at 03:18:49, after `DONE`, a bf16 GEMM 8192^3 run from the venv (3 warmup,
+  median of 5) gave 48.4 TFLOPS. The kernel log of this boot ends with the boot's `gpu_unlock: unlocked` line, and
+  there is no later `gpu_unlock` line.
+- End of session (par. 6):
+  - `journalctl -b -o cat | grep -i "PM: suspend"`: empty. `journalctl -k -b -o cat | grep -i "after resume"`:
+    empty (1335 kernel lines).
+  - Kernel `7.0.0-56-generic` and driver `620.85.02` at the end.
+  - The apt timers were inactive, and no package changed during the night.
+  - `pgrep` matched only the idle `unattended-upgrade-shutdown`.
+
+## Report
+
+- `bash benchmarks/sparse_capacity/sc6_linux_setup.sh --report` ran at 03:18 (exit 0) and wrote `report.json`.
+- `same_kernel_and_driver.same`: true.
+- `unlock_bit_identity`: for hybrid, attn and m2h, `same_boot_identical` is true, `across_boots_identical` is true
+  and `first_differing_step` is null.
+- `phase6`, tokens_per_arm_4w (in units of 10^9):
+
+  | arm | stock | unlock |
+  |---|---|---|
+  | d384, bank_lever_0 | 0.819 | 0.815 |
+  | d384, bank_lever_2 | 2.078 | 2.072 |
+  | d512, bank_lever_0 | 0.418 | 0.415 |
+  | d512, bank_lever_2 | 1.259 | 1.259 |
+
+## Still installed / changed at the end
+
+- Packages: those of the first session; the 19 build-deps; `dkms`, `gpu-unlock-dkms` and `gpu-unlock-firmware` 2.0.0.
+- The MOK key `/var/lib/shim-signed/mok/MOK.der` is enrolled.
+- `/etc/default/grub` has `gpu_unlock.targets=0000:0a:00.0` (original in `/etc/default/grub.pre-unlock`). Every Linux
+  boot unlocks the card until this is undone.
+- `/boot/initrd.img-7.0.0-56-generic.pre-unlock` is kept.
+- `~/src/gpu-unlock` (commit `7eb51bc`), `~/.cache/gpu-unlock/inputs`, `~/sc6_apt_manual_before.txt` and
+  `~/sc6_dpkg_before.txt` are in the home directory.
+- fstab lines, `/etc/fstab.pre-sc6`, `/mnt/d`, `/mnt/e`.
+- The apt timers are stopped until the next boot. Snap refresh is held until 2027-01-01 15:38.
+- To return to a stock Linux (par. 5, "Tornare indietro"):
+  1. `sudo cp /etc/default/grub.pre-unlock /etc/default/grub && sudo update-grub`;
+  2. `sudo apt remove gpu-unlock-dkms gpu-unlock-firmware`;
+  3. `sudo update-initramfs -u`;
+  4. Arresta.

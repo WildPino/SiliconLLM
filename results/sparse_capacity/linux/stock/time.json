@@ -1,5 +1,5 @@
 {
- "time": "2026-12-30 17:35:40",
+ "time": "2026-12-30 22:43:27",
  "rows": [
   {
    "core": "hybrid",
@@ -24,7 +24,14 @@
     "m1"
    ],
    "mixer_params": 3572192,
-   "cpu_load_before": null,
+   "cpu_load_before": 1,
+   "gpu_after_build": {
+    "free_gb": 11.756765184,
+    "total_gb": 12.506955776,
+    "reserved_gb": 0.423624704,
+    "allocated_gb": 0.422409728,
+    "other_gb": 0.326565888
+   },
    "params": {
     "bank": 100663296,
     "router": 312064,
@@ -34,26 +41,39 @@
     "E": 2048
    },
    "mb16": "OOM",
-   "mb8": "OOM",
-   "mb4": {
-    "step_s_median": 5.644344633499941,
-    "step_s_min": 5.592417229000148,
-    "step_s_max": 5.702753080000093,
-    "tok_s": 1451.3642472111615,
-    "accum": 4,
-    "gpu_peak_gb": 4.284350464,
-    "gpu_reserved_gb": 6.48019968
+   "mb16_oom": {
+    "free_gb": 0.247595008,
+    "total_gb": 12.506955776,
+    "reserved_gb": 11.836325888,
+    "allocated_gb": 2.511859712,
+    "other_gb": 0.42303488,
+    "message": "CUDA out of memory. Tried to allocate 1.50 GiB. GPU 0 has a total capacity of 11.65 GiB of which 236.12 MiB is free. Including non-PyTorch memory, this process has 11.21 GiB memory in use. 11.30 GiB allowed; Of the allocated memory 8.38 GiB is allocated by PyTorch, and 2.64 GiB is reserved by PyTorch but unallocated. If reserved but unallocated memory is large try setting PYTORCH_ALLOC_CONF=expandable_segments:True to avoid fragmentation.  See documentation for Memory Management  (https://pytorch.org/docs/stable/notes/cuda.html#environment-variables)"
    },
-   "best_mb": 4,
+   "mb8": {
+    "step_s_median": 4.504472532500017,
+    "step_s_min": 4.475120675000085,
+    "step_s_max": 4.540135374999977,
+    "tok_s": 1818.6369082937613,
+    "accum": 2,
+    "gpu_peak_gb": 6.792331264,
+    "gpu_reserved_gb": 8.665432064
+   },
+   "best_mb": 8,
    "host_mem_after": {
-    "error": "module 'ctypes' has no attribute 'WinDLL'"
+    "ws_gb": 1.9361457824707031,
+    "peak_ws_gb": 1.9361457824707031,
+    "private_gb": 1.4014205932617188,
+    "swap_gb": 0.0,
+    "locked_gb": 0.0,
+    "pinned_gb": 0.0,
+    "threads": 22
    },
-   "cpu_load_after": null,
+   "cpu_load_after": 1,
    "bank_path_seen": [
     "today"
    ],
    "size": "d256_e2k",
-   "wall_s": 96.14797258377075
+   "wall_s": 74.68559122085571
   },
   {
    "core": "hybrid",
@@ -78,7 +98,14 @@
     "m1"
    ],
    "mixer_params": 3572192,
-   "cpu_load_before": null,
+   "cpu_load_before": 0,
+   "gpu_after_build": {
+    "free_gb": 11.82892032,
+    "total_gb": 12.506955776,
+    "reserved_gb": 0.423624704,
+    "allocated_gb": 0.422409728,
+    "other_gb": 0.254410752
+   },
    "params": {
     "bank": 100663296,
     "router": 312064,
@@ -88,24 +115,30 @@
     "E": 2048
    },
    "mb16": {
-    "step_s_median": 4.801339773000109,
-    "step_s_min": 4.786724014999891,
-    "step_s_max": 4.830201896999824,
-    "tok_s": 1706.1904358585402,
+    "step_s_median": 4.8196886559999825,
+    "step_s_min": 4.800808334000067,
+    "step_s_max": 4.846554394999998,
+    "tok_s": 1699.6948526544054,
     "accum": 1,
     "gpu_peak_gb": 3.553585664,
     "gpu_reserved_gb": 4.427087872
    },
    "best_mb": 16,
    "host_mem_after": {
-    "error": "module 'ctypes' has no attribute 'WinDLL'"
+    "ws_gb": 1.9128684997558594,
+    "peak_ws_gb": 1.9128684997558594,
+    "private_gb": 1.3821792602539062,
+    "swap_gb": 0.0,
+    "locked_gb": 0.0,
+    "pinned_gb": 0.0,
+    "threads": 22
    },
-   "cpu_load_after": null,
+   "cpu_load_after": 1,
    "bank_path_seen": [
     "today"
    ],
    "size": "d256_e2k",
-   "wall_s": 75.51147150993347
+   "wall_s": 77.91235852241516
   },
   {
    "core": "hybrid",
@@ -130,7 +163,14 @@
     "m1"
    ],
    "mixer_params": 3572192,
-   "cpu_load_before": null,
+   "cpu_load_before": 1,
+   "gpu_after_build": {
+    "free_gb": 11.82892032,
+    "total_gb": 12.506955776,
+    "reserved_gb": 0.423624704,
+    "allocated_gb": 0.422409728,
+    "other_gb": 0.254410752
+   },
    "params": {
     "bank": 100663296,
     "router": 312064,
@@ -140,24 +180,30 @@
     "E": 2048
    },
    "mb16": {
-    "step_s_median": 1.801255378499718,
-    "step_s_min": 1.7981757830002607,
-    "step_s_max": 1.8056984239997291,
-    "tok_s": 4547.939230484459,
+    "step_s_median": 1.8080171634999829,
+    "step_s_min": 1.8038609120000046,
+    "step_s_max": 1.8115635609999572,
+    "tok_s": 4530.930438813878,
     "accum": 1,
     "gpu_peak_gb": 3.57588224,
     "gpu_reserved_gb": 3.97410304
    },
    "best_mb": 16,
    "host_mem_after": {
-    "error": "module 'ctypes' has no attribute 'WinDLL'"
+    "ws_gb": 1.8758583068847656,
+    "peak_ws_gb": 1.8758583068847656,
+    "private_gb": 1.3446426391601562,
+    "swap_gb": 0.0,
+    "locked_gb": 0.0,
+    "pinned_gb": 0.0,
+    "threads": 22
    },
-   "cpu_load_after": null,
+   "cpu_load_after": 0,
    "bank_path_seen": [
     "today"
    ],
    "size": "d256_e2k",
-   "wall_s": 30.799025535583496
+   "wall_s": 33.653400897979736
   },
   {
    "core": "hybrid",
@@ -182,7 +228,14 @@
     "m1"
    ],
    "mixer_params": 3572192,
-   "cpu_load_before": null,
+   "cpu_load_before": 1,
+   "gpu_after_build": {
+    "free_gb": 11.82892032,
+    "total_gb": 12.506955776,
+    "reserved_gb": 0.423624704,
+    "allocated_gb": 0.422409728,
+    "other_gb": 0.254410752
+   },
    "params": {
     "bank": 100663296,
     "router": 312064,
@@ -192,24 +245,30 @@
     "E": 2048
    },
    "mb16": {
-    "step_s_median": 2.5333247014998506,
-    "step_s_min": 2.447252113000104,
-    "step_s_max": 2.6479930219998096,
-    "tok_s": 3233.695228704769,
+    "step_s_median": 2.538013238499957,
+    "step_s_min": 2.457145360000027,
+    "step_s_max": 2.650747092000074,
+    "tok_s": 3227.721540507693,
     "accum": 1,
     "gpu_peak_gb": 3.558016,
     "gpu_reserved_gb": 4.114612224
    },
    "best_mb": 16,
    "host_mem_after": {
-    "error": "module 'ctypes' has no attribute 'WinDLL'"
+    "ws_gb": 2.1365509033203125,
+    "peak_ws_gb": 2.1365509033203125,
+    "private_gb": 1.5984725952148438,
+    "swap_gb": 0.0,
+    "locked_gb": 0.0,
+    "pinned_gb": 0.0,
+    "threads": 25
    },
-   "cpu_load_after": null,
+   "cpu_load_after": 1,
    "bank_path_seen": [
     "today"
    ],
    "size": "d256_e2k",
-   "wall_s": 109.48837304115295
+   "wall_s": 112.66699767112732
   },
   {
    "core": "hybrid",
@@ -234,7 +293,14 @@
     "m1"
    ],
    "mixer_params": 3572192,
-   "cpu_load_before": null,
+   "cpu_load_before": 1,
+   "gpu_after_build": {
+    "free_gb": 11.82892032,
+    "total_gb": 12.506955776,
+    "reserved_gb": 0.423624704,
+    "allocated_gb": 0.422409728,
+    "other_gb": 0.254410752
+   },
    "params": {
     "bank": 100663296,
     "router": 312064,
@@ -244,24 +310,30 @@
     "E": 2048
    },
    "mb16": {
-    "step_s_median": 1.7590122710000742,
-    "step_s_min": 1.7556389639998997,
-    "step_s_max": 1.7625546760000361,
-    "tok_s": 4657.159097214538,
+    "step_s_median": 1.7663853210000298,
+    "step_s_min": 1.763361805000045,
+    "step_s_max": 1.7743335749999005,
+    "tok_s": 4637.7196994380265,
     "accum": 1,
-    "gpu_peak_gb": 3.532168704,
+    "gpu_peak_gb": 3.53151744,
     "gpu_reserved_gb": 3.978297344
    },
    "best_mb": 16,
    "host_mem_after": {
-    "error": "module 'ctypes' has no attribute 'WinDLL'"
+    "ws_gb": 1.9959983825683594,
+    "peak_ws_gb": 1.9959983825683594,
+    "private_gb": 1.4405021667480469,
+    "swap_gb": 0.0,
+    "locked_gb": 0.0,
+    "pinned_gb": 0.0,
+    "threads": 22
    },
-   "cpu_load_after": null,
+   "cpu_load_after": 1,
    "bank_path_seen": [
     "today"
    ],
    "size": "d256_e2k",
-   "wall_s": 30.733688354492188
+   "wall_s": 32.990922927856445
   },
   {
    "core": "attn",
@@ -286,7 +358,14 @@
     "ropew"
    ],
    "mixer_params": 3407872,
-   "cpu_load_before": null,
+   "cpu_load_before": 0,
+   "gpu_after_build": {
+    "free_gb": 11.806572544,
+    "total_gb": 12.506955776,
+    "reserved_gb": 0.448790528,
+    "allocated_gb": 0.42174976,
+    "other_gb": 0.251592704
+   },
    "params": {
     "bank": 100663296,
     "router": 312064,
@@ -296,24 +375,30 @@
     "E": 2048
    },
    "mb16": {
-    "step_s_median": 1.7311937099998431,
-    "step_s_min": 1.7274627960000544,
-    "step_s_max": 1.7378726599999936,
-    "tok_s": 4731.995011696722,
+    "step_s_median": 1.7374849595000228,
+    "step_s_min": 1.7325116879999314,
+    "step_s_max": 1.7406698250000545,
+    "tok_s": 4714.860957620792,
     "accum": 1,
     "gpu_peak_gb": 3.629243392,
     "gpu_reserved_gb": 4.064280576
    },
    "best_mb": 16,
    "host_mem_after": {
-    "error": "module 'ctypes' has no attribute 'WinDLL'"
+    "ws_gb": 1.8620719909667969,
+    "peak_ws_gb": 1.8620719909667969,
+    "private_gb": 1.3269920349121094,
+    "swap_gb": 0.0,
+    "locked_gb": 0.0,
+    "pinned_gb": 0.0,
+    "threads": 22
    },
-   "cpu_load_after": null,
+   "cpu_load_after": 0,
    "bank_path_seen": [
     "today"
    ],
    "size": "d256_e2k",
-   "wall_s": 29.482368230819702
+   "wall_s": 31.68575096130371
   },
   {
    "core": "attn",
@@ -338,7 +423,14 @@
     "ropew"
    ],
    "mixer_params": 3407872,
-   "cpu_load_before": null,
+   "cpu_load_before": 0,
+   "gpu_after_build": {
+    "free_gb": 11.806572544,
+    "total_gb": 12.506955776,
+    "reserved_gb": 0.448790528,
+    "allocated_gb": 0.42174976,
+    "other_gb": 0.251592704
+   },
    "params": {
     "bank": 100663296,
     "router": 312064,
@@ -348,24 +440,30 @@
     "E": 2048
    },
    "mb16": {
-    "step_s_median": 1.6130394770000294,
-    "step_s_min": 1.6097033559999545,
-    "step_s_max": 1.6170937679999042,
-    "tok_s": 5078.610980579151,
+    "step_s_median": 1.6186964699999749,
+    "step_s_min": 1.6153389459999516,
+    "step_s_max": 1.6224650469999915,
+    "tok_s": 5060.86233696434,
     "accum": 1,
     "gpu_peak_gb": 3.563054592,
     "gpu_reserved_gb": 3.97410304
    },
    "best_mb": 16,
    "host_mem_after": {
-    "error": "module 'ctypes' has no attribute 'WinDLL'"
+    "ws_gb": 1.9092559814453125,
+    "peak_ws_gb": 1.9092559814453125,
+    "private_gb": 1.3381080627441406,
+    "swap_gb": 0.0,
+    "locked_gb": 0.0,
+    "pinned_gb": 0.0,
+    "threads": 25
    },
-   "cpu_load_after": null,
+   "cpu_load_after": 0,
    "bank_path_seen": [
     "today"
    ],
    "size": "d256_e2k",
-   "wall_s": 34.14439153671265
+   "wall_s": 36.96002531051636
   },
   {
    "core": "m2h",
@@ -390,7 +488,14 @@
     "m2"
    ],
    "mixer_params": 3401448,
-   "cpu_load_before": null,
+   "cpu_load_before": 1,
+   "gpu_after_build": {
+    "free_gb": 11.806572544,
+    "total_gb": 12.506955776,
+    "reserved_gb": 0.448790528,
+    "allocated_gb": 0.421735936,
+    "other_gb": 0.251592704
+   },
    "params": {
     "bank": 100663296,
     "router": 312064,
@@ -400,24 +505,30 @@
     "E": 2048
    },
    "mb16": {
-    "step_s_median": 1.766776656500042,
-    "step_s_min": 1.7623451939998631,
-    "step_s_max": 1.7703581209998447,
-    "tok_s": 4636.692459039066,
+    "step_s_median": 1.773285799499945,
+    "step_s_min": 1.767324791999954,
+    "step_s_max": 1.7775647729999946,
+    "tok_s": 4619.672701552165,
     "accum": 1,
     "gpu_peak_gb": 3.838583296,
     "gpu_reserved_gb": 4.657774592
    },
    "best_mb": 16,
    "host_mem_after": {
-    "error": "module 'ctypes' has no attribute 'WinDLL'"
+    "ws_gb": 1.8867149353027344,
+    "peak_ws_gb": 1.8867149353027344,
+    "private_gb": 1.3471298217773438,
+    "swap_gb": 0.0,
+    "locked_gb": 0.0,
+    "pinned_gb": 0.0,
+    "threads": 22
    },
-   "cpu_load_after": null,
+   "cpu_load_after": 1,
    "bank_path_seen": [
     "today"
    ],
    "size": "d256_e2k",
-   "wall_s": 30.006152153015137
+   "wall_s": 32.28338098526001
   },
   {
    "core": "m2h",
@@ -442,7 +553,14 @@
     "m2"
    ],
    "mixer_params": 3401448,
-   "cpu_load_before": null,
+   "cpu_load_before": 1,
+   "gpu_after_build": {
+    "free_gb": 11.806572544,
+    "total_gb": 12.506955776,
+    "reserved_gb": 0.448790528,
+    "allocated_gb": 0.421735936,
+    "other_gb": 0.251592704
+   },
    "params": {
     "bank": 100663296,
     "router": 312064,
@@ -452,24 +570,30 @@
     "E": 2048
    },
    "mb16": {
-    "step_s_median": 1.6641221995000706,
-    "step_s_min": 1.6607744269999785,
-    "step_s_max": 1.669937778000076,
-    "tok_s": 4922.7154126427795,
+    "step_s_median": 1.6716453515000467,
+    "step_s_min": 1.6659276620000583,
+    "step_s_max": 1.6765522109999438,
+    "tok_s": 4900.560990792054,
     "accum": 1,
-    "gpu_peak_gb": 3.566044672,
-    "gpu_reserved_gb": 4.064280576
+    "gpu_peak_gb": 3.565628928,
+    "gpu_reserved_gb": 4.060086272
    },
    "best_mb": 16,
    "host_mem_after": {
-    "error": "module 'ctypes' has no attribute 'WinDLL'"
+    "ws_gb": 1.9747657775878906,
+    "peak_ws_gb": 1.9747657775878906,
+    "private_gb": 1.399810791015625,
+    "swap_gb": 0.0,
+    "locked_gb": 0.0,
+    "pinned_gb": 0.0,
+    "threads": 25
    },
-   "cpu_load_after": null,
+   "cpu_load_after": 0,
    "bank_path_seen": [
     "today"
    ],
    "size": "d256_e2k",
-   "wall_s": 42.37067222595215
+   "wall_s": 44.98329496383667
   },
   {
    "core": "hybrid",
@@ -498,7 +622,14 @@
     "m1"
    ],
    "mixer_params": 20042848,
-   "cpu_load_before": null,
+   "cpu_load_before": 1,
+   "gpu_after_build": {
+    "free_gb": 12.009996288,
+    "total_gb": 12.506955776,
+    "reserved_gb": 0.224395264,
+    "allocated_gb": 0.220525056,
+    "other_gb": 0.272564224
+   },
    "params": {
     "bank": 301989888,
     "router": 861312,
@@ -508,27 +639,39 @@
     "E": 2048
    },
    "mb16": "OOM",
-   "mb8": "OOM",
-   "mb4": "OOM",
-   "mb2": {
-    "step_s_median": 22.104470794499775,
-    "step_s_min": 22.06143610500021,
-    "step_s_max": 22.23760239300009,
-    "tok_s": 370.60376048624533,
-    "accum": 8,
-    "gpu_peak_gb": 7.203948032,
-    "gpu_reserved_gb": 7.931428864
+   "mb16_oom": {
+    "free_gb": 2.113536,
+    "total_gb": 12.506955776,
+    "reserved_gb": 10.07681536,
+    "allocated_gb": 3.662558208,
+    "other_gb": 0.316604416,
+    "message": "CUDA out of memory. Tried to allocate 3.00 GiB. GPU 0 has a total capacity of 11.65 GiB of which 1.97 GiB is free. Including non-PyTorch memory, this process has 9.54 GiB memory in use. 11.30 GiB allowed; Of the allocated memory 6.45 GiB is allocated by PyTorch, and 2.94 GiB is reserved by PyTorch but unallocated. If reserved but unallocated memory is large try setting PYTORCH_ALLOC_CONF=expandable_segments:True to avoid fragmentation.  See documentation for Memory Management  (https://pytorch.org/docs/stable/notes/cuda.html#environment-variables)"
    },
-   "best_mb": 2,
+   "mb8": {
+    "step_s_median": 16.849632806500153,
+    "step_s_min": 16.79028438199998,
+    "step_s_max": 16.869291486000066,
+    "tok_s": 486.1827016693051,
+    "accum": 2,
+    "gpu_peak_gb": 10.778320384,
+    "gpu_reserved_gb": 11.737759744
+   },
+   "best_mb": 8,
    "host_mem_after": {
-    "error": "module 'ctypes' has no attribute 'WinDLL'"
+    "ws_gb": 6.586250305175781,
+    "peak_ws_gb": 6.586250305175781,
+    "private_gb": 4.801704406738281,
+    "swap_gb": 0.0,
+    "locked_gb": 0.0,
+    "pinned_gb": 0.0,
+    "threads": 28
    },
-   "cpu_load_after": null,
+   "cpu_load_after": 2,
    "bank_path_seen": [
     "today"
    ],
    "size": "d512_e2k",
-   "wall_s": 341.88147377967834
+   "wall_s": 262.48202323913574
   },
   {
    "core": "hybrid",
@@ -557,7 +700,14 @@
     "m1"
    ],
    "mixer_params": 20042848,
-   "cpu_load_before": null,
+   "cpu_load_before": 1,
+   "gpu_after_build": {
+    "free_gb": 12.009996288,
+    "total_gb": 12.506955776,
+    "reserved_gb": 0.224395264,
+    "allocated_gb": 0.220525056,
+    "other_gb": 0.272564224
+   },
    "params": {
     "bank": 301989888,
     "router": 861312,
@@ -567,24 +717,30 @@
     "E": 2048
    },
    "mb16": {
-    "step_s_median": 17.941966754999612,
-    "step_s_min": 17.926930321999862,
-    "step_s_max": 18.000523946000612,
-    "tok_s": 456.5831668212885,
+    "step_s_median": 18.02426281800001,
+    "step_s_min": 18.004497657,
+    "step_s_max": 18.084689370999968,
+    "tok_s": 454.49847700950204,
     "accum": 1,
     "gpu_peak_gb": 4.124018176,
     "gpu_reserved_gb": 6.325010432
    },
    "best_mb": 16,
    "host_mem_after": {
-    "error": "module 'ctypes' has no attribute 'WinDLL'"
+    "ws_gb": 6.588798522949219,
+    "peak_ws_gb": 6.588798522949219,
+    "private_gb": 4.806297302246094,
+    "swap_gb": 0.0,
+    "locked_gb": 0.0,
+    "pinned_gb": 0.0,
+    "threads": 28
    },
-   "cpu_load_after": null,
+   "cpu_load_after": 1,
    "bank_path_seen": [
     "today"
    ],
    "size": "d512_e2k",
-   "wall_s": 276.2304892539978
+   "wall_s": 279.6253514289856
   },
   {
    "core": "hybrid",
@@ -613,7 +769,14 @@
     "m1"
    ],
    "mixer_params": 20042848,
-   "cpu_load_before": null,
+   "cpu_load_before": 0,
+   "gpu_after_build": {
+    "free_gb": 12.009996288,
+    "total_gb": 12.506955776,
+    "reserved_gb": 0.224395264,
+    "allocated_gb": 0.220525056,
+    "other_gb": 0.272564224
+   },
    "params": {
     "bank": 301989888,
     "router": 861312,
@@ -623,24 +786,30 @@
     "E": 2048
    },
    "mb16": {
-    "step_s_median": 8.958666857499793,
-    "step_s_min": 8.952002361999803,
-    "step_s_max": 9.032805279000058,
-    "tok_s": 914.4217694781256,
+    "step_s_median": 8.997412349000001,
+    "step_s_min": 8.992784763999907,
+    "step_s_max": 9.061770629999955,
+    "tok_s": 910.4840016485944,
     "accum": 1,
     "gpu_peak_gb": 4.08889856,
     "gpu_reserved_gb": 6.643777536
    },
    "best_mb": 16,
    "host_mem_after": {
-    "error": "module 'ctypes' has no attribute 'WinDLL'"
+    "ws_gb": 6.520259857177734,
+    "peak_ws_gb": 6.520259857177734,
+    "private_gb": 4.7382049560546875,
+    "swap_gb": 0.0,
+    "locked_gb": 0.0,
+    "pinned_gb": 0.0,
+    "threads": 28
    },
-   "cpu_load_after": null,
+   "cpu_load_after": 1,
    "bank_path_seen": [
     "today"
    ],
    "size": "d512_e2k",
-   "wall_s": 141.70669174194336
+   "wall_s": 144.40661311149597
   },
   {
    "core": "hybrid",
@@ -669,7 +838,14 @@
     "m1"
    ],
    "mixer_params": 20042848,
-   "cpu_load_before": null,
+   "cpu_load_before": 0,
+   "gpu_after_build": {
+    "free_gb": 12.009996288,
+    "total_gb": 12.506955776,
+    "reserved_gb": 0.224395264,
+    "allocated_gb": 0.220525056,
+    "other_gb": 0.272564224
+   },
    "params": {
     "bank": 301989888,
     "router": 861312,
@@ -679,24 +855,30 @@
     "E": 2048
    },
    "mb16": {
-    "step_s_median": 11.100017079999816,
-    "step_s_min": 10.952245003999451,
-    "step_s_max": 11.15746177300025,
-    "tok_s": 738.0168824028634,
+    "step_s_median": 11.152804562500023,
+    "step_s_min": 11.002503909000097,
+    "step_s_max": 11.205036272999905,
+    "tok_s": 734.5237652190754,
     "accum": 1,
     "gpu_peak_gb": 4.048756736,
     "gpu_reserved_gb": 6.117392384
    },
    "best_mb": 16,
    "host_mem_after": {
-    "error": "module 'ctypes' has no attribute 'WinDLL'"
+    "ws_gb": 6.8043975830078125,
+    "peak_ws_gb": 6.8043975830078125,
+    "private_gb": 5.020877838134766,
+    "swap_gb": 0.0,
+    "locked_gb": 0.0,
+    "pinned_gb": 0.0,
+    "threads": 30
    },
-   "cpu_load_after": null,
+   "cpu_load_after": 1,
    "bank_path_seen": [
     "today"
    ],
    "size": "d512_e2k",
-   "wall_s": 241.21839880943298
+   "wall_s": 244.85926723480225
   },
   {
    "core": "hybrid",
@@ -725,7 +907,14 @@
     "m1"
    ],
    "mixer_params": 20042848,
-   "cpu_load_before": null,
+   "cpu_load_before": 1,
+   "gpu_after_build": {
+    "free_gb": 12.016287744,
+    "total_gb": 12.506955776,
+    "reserved_gb": 0.224395264,
+    "allocated_gb": 0.220525056,
+    "other_gb": 0.266272768
+   },
    "params": {
     "bank": 301989888,
     "router": 861312,
@@ -735,24 +924,30 @@
     "E": 2048
    },
    "mb16": {
-    "step_s_median": 8.838777102999757,
-    "step_s_min": 8.834018155000194,
-    "step_s_max": 8.939684723000028,
-    "tok_s": 926.8250465576002,
+    "step_s_median": 8.884222784499798,
+    "step_s_min": 8.871465289999833,
+    "step_s_max": 8.95802354899979,
+    "tok_s": 922.0840357912331,
     "accum": 1,
-    "gpu_peak_gb": 4.005607424,
+    "gpu_peak_gb": 4.012884992,
     "gpu_reserved_gb": 5.624561664
    },
    "best_mb": 16,
    "host_mem_after": {
-    "error": "module 'ctypes' has no attribute 'WinDLL'"
+    "ws_gb": 6.63824462890625,
+    "peak_ws_gb": 6.63824462890625,
+    "private_gb": 4.838035583496094,
+    "swap_gb": 0.0,
+    "locked_gb": 0.0,
+    "pinned_gb": 0.0,
+    "threads": 28
    },
-   "cpu_load_after": null,
+   "cpu_load_after": 1,
    "bank_path_seen": [
     "today"
    ],
    "size": "d512_e2k",
-   "wall_s": 140.5218517780304
+   "wall_s": 143.18505215644836
   },
   {
    "core": "attn",
@@ -781,7 +976,14 @@
     "ropew"
    ],
    "mixer_params": 20447232,
-   "cpu_load_before": null,
+   "cpu_load_before": 1,
+   "gpu_after_build": {
+    "free_gb": 11.926110208,
+    "total_gb": 12.506955776,
+    "reserved_gb": 0.308281344,
+    "allocated_gb": 0.223055872,
+    "other_gb": 0.272564224
+   },
    "params": {
     "bank": 301989888,
     "router": 861312,
@@ -791,24 +993,30 @@
     "E": 2048
    },
    "mb16": {
-    "step_s_median": 8.589442092999889,
-    "step_s_min": 8.58276773200032,
-    "step_s_max": 8.64729445500052,
-    "tok_s": 953.7289979143359,
+    "step_s_median": 8.62499496449982,
+    "step_s_min": 8.61488717400016,
+    "step_s_max": 8.675210330000027,
+    "tok_s": 949.7976559659442,
     "accum": 1,
     "gpu_peak_gb": 4.036135424,
     "gpu_reserved_gb": 6.918504448
    },
    "best_mb": 16,
    "host_mem_after": {
-    "error": "module 'ctypes' has no attribute 'WinDLL'"
+    "ws_gb": 6.51666259765625,
+    "peak_ws_gb": 6.51666259765625,
+    "private_gb": 4.736598968505859,
+    "swap_gb": 0.0,
+    "locked_gb": 0.0,
+    "pinned_gb": 0.0,
+    "threads": 28
    },
-   "cpu_load_after": null,
+   "cpu_load_after": 1,
    "bank_path_seen": [
     "today"
    ],
    "size": "d512_e2k",
-   "wall_s": 135.98277115821838
+   "wall_s": 138.55624437332153
   },
   {
    "core": "attn",
@@ -837,7 +1045,14 @@
     "ropew"
    ],
    "mixer_params": 20447232,
-   "cpu_load_before": null,
+   "cpu_load_before": 0,
+   "gpu_after_build": {
+    "free_gb": 11.926110208,
+    "total_gb": 12.506955776,
+    "reserved_gb": 0.308281344,
+    "allocated_gb": 0.223055872,
+    "other_gb": 0.272564224
+   },
    "params": {
     "bank": 301989888,
     "router": 861312,
@@ -847,24 +1062,30 @@
     "E": 2048
    },
    "mb16": {
-    "step_s_median": 8.371837812499507,
-    "step_s_min": 8.359848598000099,
-    "step_s_max": 8.488666853000723,
-    "tok_s": 978.5187175710688,
+    "step_s_median": 8.41008071899978,
+    "step_s_min": 8.40117200199984,
+    "step_s_max": 8.52940559200033,
+    "tok_s": 974.0691289077525,
     "accum": 1,
     "gpu_peak_gb": 3.972966912,
     "gpu_reserved_gb": 6.692012032
    },
    "best_mb": 16,
    "host_mem_after": {
-    "error": "module 'ctypes' has no attribute 'WinDLL'"
+    "ws_gb": 6.543766021728516,
+    "peak_ws_gb": 6.543766021728516,
+    "private_gb": 4.730976104736328,
+    "swap_gb": 0.0,
+    "locked_gb": 0.0,
+    "pinned_gb": 0.0,
+    "threads": 30
    },
-   "cpu_load_after": null,
+   "cpu_load_after": 1,
    "bank_path_seen": [
     "today"
    ],
    "size": "d512_e2k",
-   "wall_s": 139.28130960464478
+   "wall_s": 142.1462390422821
   },
   {
    "core": "m2h",
@@ -893,7 +1114,14 @@
     "m2"
    ],
    "mixer_params": 19600208,
-   "cpu_load_before": null,
+   "cpu_load_before": 1,
+   "gpu_after_build": {
+    "free_gb": 11.926110208,
+    "total_gb": 12.506955776,
+    "reserved_gb": 0.308281344,
+    "allocated_gb": 0.220176896,
+    "other_gb": 0.272564224
+   },
    "params": {
     "bank": 301989888,
     "router": 861312,
@@ -903,24 +1131,30 @@
     "E": 2048
    },
    "mb16": {
-    "step_s_median": 8.89189159849957,
-    "step_s_min": 8.880859418,
-    "step_s_max": 8.956042204999903,
-    "tok_s": 921.2887841977662,
+    "step_s_median": 8.92775495900014,
+    "step_s_min": 8.911747160999766,
+    "step_s_max": 8.984641681000085,
+    "tok_s": 917.5879084518981,
     "accum": 1,
     "gpu_peak_gb": 4.625381376,
     "gpu_reserved_gb": 7.040139264
    },
    "best_mb": 16,
    "host_mem_after": {
-    "error": "module 'ctypes' has no attribute 'WinDLL'"
+    "ws_gb": 6.5297698974609375,
+    "peak_ws_gb": 6.5297698974609375,
+    "private_gb": 4.746379852294922,
+    "swap_gb": 0.0,
+    "locked_gb": 0.0,
+    "pinned_gb": 0.0,
+    "threads": 28
    },
-   "cpu_load_after": null,
+   "cpu_load_after": 1,
    "bank_path_seen": [
     "today"
    ],
    "size": "d512_e2k",
-   "wall_s": 140.4648585319519
+   "wall_s": 143.1390345096588
   },
   {
    "core": "m2h",
@@ -949,7 +1183,14 @@
     "m2"
    ],
    "mixer_params": 19600208,
-   "cpu_load_before": null,
+   "cpu_load_before": 1,
+   "gpu_after_build": {
+    "free_gb": 11.926110208,
+    "total_gb": 12.506955776,
+    "reserved_gb": 0.308281344,
+    "allocated_gb": 0.220176896,
+    "other_gb": 0.272564224
+   },
    "params": {
     "bank": 301989888,
     "router": 861312,
@@ -959,24 +1200,30 @@
     "E": 2048
    },
    "mb16": {
-    "step_s_median": 8.60960561400043,
-    "step_s_min": 8.586869382999794,
-    "step_s_max": 8.750845087000016,
-    "tok_s": 951.4953840253328,
+    "step_s_median": 8.644646644500199,
+    "step_s_min": 8.626324392999777,
+    "step_s_max": 8.776723687999947,
+    "tok_s": 947.6385024033137,
     "accum": 1,
-    "gpu_peak_gb": 4.083111936,
-    "gpu_reserved_gb": 6.410993664
+    "gpu_peak_gb": 4.068937728,
+    "gpu_reserved_gb": 6.413090816
    },
    "best_mb": 16,
    "host_mem_after": {
-    "error": "module 'ctypes' has no attribute 'WinDLL'"
+    "ws_gb": 6.629539489746094,
+    "peak_ws_gb": 6.629539489746094,
+    "private_gb": 4.809211730957031,
+    "swap_gb": 0.0,
+    "locked_gb": 0.0,
+    "pinned_gb": 0.0,
+    "threads": 30
    },
-   "cpu_load_after": null,
+   "cpu_load_after": 1,
    "bank_path_seen": [
     "today"
    ],
    "size": "d512_e2k",
-   "wall_s": 151.4715814590454
+   "wall_s": 154.00235891342163
   },
   {
    "core": "hybrid",
@@ -1005,7 +1252,14 @@
     "m1"
    ],
    "mixer_params": 20042848,
-   "cpu_load_before": null,
+   "cpu_load_before": 0,
+   "gpu_after_build": {
+    "free_gb": 11.09983232,
+    "total_gb": 12.506955776,
+    "reserved_gb": 1.115684864,
+    "allocated_gb": 1.112830464,
+    "other_gb": 0.291438592
+   },
    "params": {
     "bank": 2415919104,
     "router": 986112,
@@ -1015,19 +1269,48 @@
     "E": 16384
    },
    "mb16": "OOM",
-   "mb8": "OOM",
-   "mb4": "OOM",
-   "mb2": "OOM",
-   "mb1": "OOM",
-   "host_mem_after": {
-    "error": "module 'ctypes' has no attribute 'WinDLL'"
+   "mb16_oom": {
+    "free_gb": 1.157234688,
+    "total_gb": 12.506955776,
+    "reserved_gb": 11.014242304,
+    "allocated_gb": 4.550244864,
+    "other_gb": 0.335478784,
+    "message": "CUDA out of memory. Tried to allocate 3.00 GiB. GPU 0 has a total capacity of 11.65 GiB of which 1.08 GiB is free. Including non-PyTorch memory, this process has 10.42 GiB memory in use. 11.30 GiB allowed; Of the allocated memory 7.27 GiB is allocated by PyTorch, and 2.98 GiB is reserved by PyTorch but unallocated. If reserved but unallocated memory is large try setting PYTORCH_ALLOC_CONF=expandable_segments:True to avoid fragmentation.  See documentation for Memory Management  (https://pytorch.org/docs/stable/notes/cuda.html#environment-variables)"
    },
-   "cpu_load_after": null,
+   "mb8": "OOM",
+   "mb8_oom": {
+    "free_gb": 1.136263168,
+    "total_gb": 12.506955776,
+    "reserved_gb": 11.001659392,
+    "allocated_gb": 3.266906624,
+    "other_gb": 0.369033216,
+    "message": "CUDA out of memory. Tried to allocate 1.50 GiB. GPU 0 has a total capacity of 11.65 GiB of which 1.06 GiB is free. Including non-PyTorch memory, this process has 10.44 GiB memory in use. 11.30 GiB allowed; Of the allocated memory 9.08 GiB is allocated by PyTorch, and 1.16 GiB is reserved by PyTorch but unallocated. If reserved but unallocated memory is large try setting PYTORCH_ALLOC_CONF=expandable_segments:True to avoid fragmentation.  See documentation for Memory Management  (https://pytorch.org/docs/stable/notes/cuda.html#environment-variables)"
+   },
+   "mb4": {
+    "step_s_median": 33.75375535950002,
+    "step_s_min": 33.41521168899999,
+    "step_s_max": 33.81809212100006,
+    "tok_s": 242.69892083857732,
+    "accum": 4,
+    "gpu_peak_gb": 7.838708224,
+    "gpu_reserved_gb": 9.403629568
+   },
+   "best_mb": 4,
+   "host_mem_after": {
+    "ws_gb": 38.9846305847168,
+    "peak_ws_gb": 38.9846305847168,
+    "private_gb": 28.48678970336914,
+    "swap_gb": 0.0,
+    "locked_gb": 0.0,
+    "pinned_gb": 0.0,
+    "threads": 28
+   },
+   "cpu_load_after": 0,
    "bank_path_seen": [
     "today"
    ],
    "size": "d512_e16k",
-   "wall_s": 35.515848875045776
+   "wall_s": 544.2801270484924
   },
   {
    "core": "hybrid",
@@ -1056,7 +1339,14 @@
     "m1"
    ],
    "mixer_params": 20042848,
-   "cpu_load_before": null,
+   "cpu_load_before": 0,
+   "gpu_after_build": {
+    "free_gb": 11.09983232,
+    "total_gb": 12.506955776,
+    "reserved_gb": 1.115684864,
+    "allocated_gb": 1.112830464,
+    "other_gb": 0.291438592
+   },
    "params": {
     "bank": 2415919104,
     "router": 986112,
@@ -1065,26 +1355,31 @@
     "active": 60887648,
     "E": 16384
    },
-   "mb16": "OOM",
-   "mb8": {
-    "step_s_median": 31.995174169499933,
-    "step_s_min": 31.94082511600027,
-    "step_s_max": 32.0432320660002,
-    "tok_s": 256.0386124670387,
-    "accum": 2,
-    "gpu_peak_gb": 6.088586752,
-    "gpu_reserved_gb": 7.879000064
+   "mb16": {
+    "step_s_median": 29.88070715999993,
+    "step_s_min": 29.85816979800029,
+    "step_s_max": 29.950070791000144,
+    "tok_s": 274.15683156810604,
+    "accum": 1,
+    "gpu_peak_gb": 6.834189824,
+    "gpu_reserved_gb": 11.179917312
    },
-   "best_mb": 8,
+   "best_mb": 16,
    "host_mem_after": {
-    "error": "module 'ctypes' has no attribute 'WinDLL'"
+    "ws_gb": 38.97030258178711,
+    "peak_ws_gb": 38.97030258178711,
+    "private_gb": 28.47533416748047,
+    "swap_gb": 0.0,
+    "locked_gb": 0.0,
+    "pinned_gb": 0.0,
+    "threads": 28
    },
-   "cpu_load_after": null,
+   "cpu_load_after": 0,
    "bank_path_seen": [
     "today"
    ],
    "size": "d512_e16k",
-   "wall_s": 849.5868763923645
+   "wall_s": 482.29109358787537
   },
   {
    "core": "hybrid",
@@ -1113,7 +1408,14 @@
     "m1"
    ],
    "mixer_params": 20042848,
-   "cpu_load_before": null,
+   "cpu_load_before": 0,
+   "gpu_after_build": {
+    "free_gb": 11.09983232,
+    "total_gb": 12.506955776,
+    "reserved_gb": 1.115684864,
+    "allocated_gb": 1.112830464,
+    "other_gb": 0.291438592
+   },
    "params": {
     "bank": 2415919104,
     "router": 986112,
@@ -1122,26 +1424,31 @@
     "active": 60887648,
     "E": 16384
    },
-   "mb16": "OOM",
-   "mb8": {
-    "step_s_median": 22.520326687500074,
-    "step_s_min": 22.495070981000026,
-    "step_s_max": 22.562803097000142,
-    "tok_s": 363.76026483430087,
-    "accum": 2,
-    "gpu_peak_gb": 6.10593536,
-    "gpu_reserved_gb": 7.73849088
+   "mb16": {
+    "step_s_median": 20.939660666500004,
+    "step_s_min": 20.91466465800022,
+    "step_s_max": 21.013955362999695,
+    "tok_s": 391.219329217968,
+    "accum": 1,
+    "gpu_peak_gb": 6.885441024,
+    "gpu_reserved_gb": 12.02716672
    },
-   "best_mb": 8,
+   "best_mb": 16,
    "host_mem_after": {
-    "error": "module 'ctypes' has no attribute 'WinDLL'"
+    "ws_gb": 38.90400695800781,
+    "peak_ws_gb": 38.90400695800781,
+    "private_gb": 28.40959930419922,
+    "swap_gb": 0.0,
+    "locked_gb": 0.0,
+    "pinned_gb": 0.0,
+    "threads": 28
    },
-   "cpu_load_after": null,
+   "cpu_load_after": 1,
    "bank_path_seen": [
     "today"
    ],
    "size": "d512_e16k",
-   "wall_s": 395.9078838825226
+   "wall_s": 348.4474866390228
   },
   {
    "core": "hybrid",
@@ -1170,7 +1477,14 @@
     "m1"
    ],
    "mixer_params": 20042848,
-   "cpu_load_before": null,
+   "cpu_load_before": 0,
+   "gpu_after_build": {
+    "free_gb": 11.09983232,
+    "total_gb": 12.506955776,
+    "reserved_gb": 1.115684864,
+    "allocated_gb": 1.112830464,
+    "other_gb": 0.291438592
+   },
    "params": {
     "bank": 2415919104,
     "router": 986112,
@@ -1180,24 +1494,30 @@
     "E": 16384
    },
    "mb16": {
-    "step_s_median": 23.154742892999366,
-    "step_s_min": 23.07852384099988,
-    "step_s_max": 23.171391996999773,
-    "tok_s": 353.79360668594506,
+    "step_s_median": 23.01069562199973,
+    "step_s_min": 22.93382363799992,
+    "step_s_max": 23.025972526999794,
+    "tok_s": 356.0083595285973,
     "accum": 1,
-    "gpu_peak_gb": 6.82969344,
-    "gpu_reserved_gb": 7.908360192
+    "gpu_peak_gb": 6.83094528,
+    "gpu_reserved_gb": 11.834228736
    },
    "best_mb": 16,
    "host_mem_after": {
-    "error": "module 'ctypes' has no attribute 'WinDLL'"
+    "ws_gb": 39.10099411010742,
+    "peak_ws_gb": 39.10099411010742,
+    "private_gb": 28.606887817382812,
+    "swap_gb": 0.0,
+    "locked_gb": 0.0,
+    "pinned_gb": 0.0,
+    "threads": 30
    },
-   "cpu_load_after": null,
+   "cpu_load_after": 0,
    "bank_path_seen": [
     "today"
    ],
    "size": "d512_e16k",
-   "wall_s": 382.0663688182831
+   "wall_s": 381.9298596382141
   },
   {
    "core": "hybrid",
@@ -1226,7 +1546,14 @@
     "m1"
    ],
    "mixer_params": 20042848,
-   "cpu_load_before": null,
+   "cpu_load_before": 0,
+   "gpu_after_build": {
+    "free_gb": 11.09983232,
+    "total_gb": 12.506955776,
+    "reserved_gb": 1.115684864,
+    "allocated_gb": 1.112830464,
+    "other_gb": 0.291438592
+   },
    "params": {
     "bank": 2415919104,
     "router": 986112,
@@ -1235,26 +1562,31 @@
     "active": 60887648,
     "E": 16384
    },
-   "mb16": "OOM",
-   "mb8": {
-    "step_s_median": 22.358747110999957,
-    "step_s_min": 22.343143137999505,
-    "step_s_max": 22.428175181999904,
-    "tok_s": 366.38904493757326,
-    "accum": 2,
-    "gpu_peak_gb": 6.9728896,
-    "gpu_reserved_gb": 7.893680128
+   "mb16": {
+    "step_s_median": 20.77639082900032,
+    "step_s_min": 20.75862747100018,
+    "step_s_max": 20.852438700000675,
+    "tok_s": 394.29369939293576,
+    "accum": 1,
+    "gpu_peak_gb": 6.79856896,
+    "gpu_reserved_gb": 11.09393408
    },
-   "best_mb": 8,
+   "best_mb": 16,
    "host_mem_after": {
-    "error": "module 'ctypes' has no attribute 'WinDLL'"
+    "ws_gb": 39.018333435058594,
+    "peak_ws_gb": 39.018333435058594,
+    "private_gb": 28.506351470947266,
+    "swap_gb": 0.0,
+    "locked_gb": 0.0,
+    "pinned_gb": 0.0,
+    "threads": 28
    },
-   "cpu_load_after": null,
+   "cpu_load_after": 0,
    "bank_path_seen": [
     "today"
    ],
    "size": "d512_e16k",
-   "wall_s": 527.0633647441864
+   "wall_s": 346.48074197769165
   },
   {
    "core": "attn",
@@ -1283,7 +1615,14 @@
     "ropew"
    ],
    "mixer_params": 20447232,
-   "cpu_load_before": null,
+   "cpu_load_before": 0,
+   "gpu_after_build": {
+    "free_gb": 11.01594624,
+    "total_gb": 12.506955776,
+    "reserved_gb": 1.199570944,
+    "allocated_gb": 1.11536128,
+    "other_gb": 0.291438592
+   },
    "params": {
     "bank": 2415919104,
     "router": 986112,
@@ -1293,24 +1632,30 @@
     "E": 16384
    },
    "mb16": {
-    "step_s_median": 20.614171830000032,
-    "step_s_min": 20.593695457999274,
-    "step_s_max": 20.682240579999416,
-    "tok_s": 397.3965128241578,
+    "step_s_median": 20.493208391999815,
+    "step_s_min": 20.47099561899995,
+    "step_s_max": 20.552764371000194,
+    "tok_s": 399.7421898660832,
     "accum": 1,
-    "gpu_peak_gb": 6.776259584,
-    "gpu_reserved_gb": 7.881097216
+    "gpu_peak_gb": 6.775661056,
+    "gpu_reserved_gb": 10.594811904
    },
    "best_mb": 16,
    "host_mem_after": {
-    "error": "module 'ctypes' has no attribute 'WinDLL'"
+    "ws_gb": 38.89112091064453,
+    "peak_ws_gb": 38.89112091064453,
+    "private_gb": 28.39932632446289,
+    "swap_gb": 0.0,
+    "locked_gb": 0.0,
+    "pinned_gb": 0.0,
+    "threads": 28
    },
-   "cpu_load_after": null,
+   "cpu_load_after": 0,
    "bank_path_seen": [
     "today"
    ],
    "size": "d512_e16k",
-   "wall_s": 341.3630414009094
+   "wall_s": 341.49331068992615
   },
   {
    "core": "attn",
@@ -1339,7 +1684,14 @@
     "ropew"
    ],
    "mixer_params": 20447232,
-   "cpu_load_before": null,
+   "cpu_load_before": 0,
+   "gpu_after_build": {
+    "free_gb": 11.01594624,
+    "total_gb": 12.506955776,
+    "reserved_gb": 1.199570944,
+    "allocated_gb": 1.11536128,
+    "other_gb": 0.291438592
+   },
    "params": {
     "bank": 2415919104,
     "router": 986112,
@@ -1348,26 +1700,31 @@
     "active": 61292032,
     "E": 16384
    },
-   "mb16": "OOM",
-   "mb8": {
-    "step_s_median": 21.83721286549917,
-    "step_s_min": 21.823903656000766,
-    "step_s_max": 21.9722531970001,
-    "tok_s": 375.13944890570826,
-    "accum": 2,
-    "gpu_peak_gb": 6.012679168,
-    "gpu_reserved_gb": 7.879000064
+   "mb16": {
+    "step_s_median": 20.27437246550062,
+    "step_s_min": 20.255902801000047,
+    "step_s_max": 20.374823015999937,
+    "tok_s": 404.05689566667047,
+    "accum": 1,
+    "gpu_peak_gb": 6.709451264,
+    "gpu_reserved_gb": 10.48576
    },
-   "best_mb": 8,
+   "best_mb": 16,
    "host_mem_after": {
-    "error": "module 'ctypes' has no attribute 'WinDLL'"
+    "ws_gb": 38.88144302368164,
+    "peak_ws_gb": 38.88144302368164,
+    "private_gb": 28.391918182373047,
+    "swap_gb": 0.0,
+    "locked_gb": 0.0,
+    "pinned_gb": 0.0,
+    "threads": 30
    },
-   "cpu_load_after": null,
+   "cpu_load_after": 0,
    "bank_path_seen": [
     "today"
    ],
    "size": "d512_e16k",
-   "wall_s": 512.8354959487915
+   "wall_s": 340.10052013397217
   },
   {
    "core": "m2h",
@@ -1396,7 +1753,14 @@
     "m2"
    ],
    "mixer_params": 19600208,
-   "cpu_load_before": null,
+   "cpu_load_before": 0,
+   "gpu_after_build": {
+    "free_gb": 11.01594624,
+    "total_gb": 12.506955776,
+    "reserved_gb": 1.199570944,
+    "allocated_gb": 1.112482304,
+    "other_gb": 0.291438592
+   },
    "params": {
     "bank": 2415919104,
     "router": 986112,
@@ -1405,26 +1769,31 @@
     "active": 60445008,
     "E": 16384
    },
-   "mb16": "OOM",
-   "mb8": {
-    "step_s_median": 22.24370356849886,
-    "step_s_min": 22.16414702200018,
-    "step_s_max": 22.397806261998994,
-    "tok_s": 368.2839943794866,
-    "accum": 2,
-    "gpu_peak_gb": 7.412852736,
-    "gpu_reserved_gb": 7.90626304
+   "mb16": {
+    "step_s_median": 20.655754667500332,
+    "step_s_min": 20.602944000000207,
+    "step_s_max": 20.743647108000005,
+    "tok_s": 396.5964997100423,
+    "accum": 1,
+    "gpu_peak_gb": 7.34802176,
+    "gpu_reserved_gb": 11.957960704
    },
-   "best_mb": 8,
+   "best_mb": 16,
    "host_mem_after": {
-    "error": "module 'ctypes' has no attribute 'WinDLL'"
+    "ws_gb": 38.908451080322266,
+    "peak_ws_gb": 38.908451080322266,
+    "private_gb": 28.413318634033203,
+    "swap_gb": 0.0,
+    "locked_gb": 0.0,
+    "pinned_gb": 0.0,
+    "threads": 28
    },
-   "cpu_load_after": null,
+   "cpu_load_after": 0,
    "bank_path_seen": [
     "today"
    ],
    "size": "d512_e16k",
-   "wall_s": 371.584374666214
+   "wall_s": 343.8273072242737
   },
   {
    "core": "m2h",
@@ -1453,7 +1822,14 @@
     "m2"
    ],
    "mixer_params": 19600208,
-   "cpu_load_before": null,
+   "cpu_load_before": 0,
+   "gpu_after_build": {
+    "free_gb": 11.01594624,
+    "total_gb": 12.506955776,
+    "reserved_gb": 1.199570944,
+    "allocated_gb": 1.112482304,
+    "other_gb": 0.291438592
+   },
    "params": {
     "bank": 2415919104,
     "router": 986112,
@@ -1462,26 +1838,31 @@
     "active": 60445008,
     "E": 16384
    },
-   "mb16": "OOM",
-   "mb8": {
-    "step_s_median": 21.96711281500029,
-    "step_s_min": 21.860413368998707,
-    "step_s_max": 22.01593054099976,
-    "tok_s": 372.9211056997019,
-    "accum": 2,
-    "gpu_peak_gb": 6.844801024,
-    "gpu_reserved_gb": 7.881097216
+   "mb16": {
+    "step_s_median": 20.37241346549945,
+    "step_s_min": 20.273152153999945,
+    "step_s_max": 20.48830897299922,
+    "tok_s": 402.11239644596355,
+    "accum": 1,
+    "gpu_peak_gb": 6.811774464,
+    "gpu_reserved_gb": 12.056526848
    },
-   "best_mb": 8,
+   "best_mb": 16,
    "host_mem_after": {
-    "error": "module 'ctypes' has no attribute 'WinDLL'"
+    "ws_gb": 38.91429901123047,
+    "peak_ws_gb": 38.91429901123047,
+    "private_gb": 28.423080444335938,
+    "swap_gb": 0.0,
+    "locked_gb": 0.0,
+    "pinned_gb": 0.0,
+    "threads": 30
    },
-   "cpu_load_after": null,
+   "cpu_load_after": 0,
    "bank_path_seen": [
     "today"
    ],
    "size": "d512_e16k",
-   "wall_s": 413.9387412071228
+   "wall_s": 342.0575759410858
   }
  ]
 }

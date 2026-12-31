@@ -1,0 +1,99 @@
+LABEL stock  (gpu_unlock module loaded False, targets in cmdline False, unlocked in the kernel log False)
+kept time.json as time_v1.json
+kept time6.json as time6_v1.json
+{
+ "time": "2026-12-30 21:06:49",
+ "uname": "Linux 7.0.0-56-generic #56~24.04.1-Ubuntu SMP PREEMPT_DYNAMIC Thu Dec 10 13:49:54 UTC 2 x86_64",
+ "kernel_release": "7.0.0-56-generic",
+ "driver": "620.85.02",
+ "python": "3.12.3",
+ "torch": "2.10.0+cu128",
+ "cuda": "12.8",
+ "gpu": "NVIDIA GeForce RTX 3060",
+ "nvidia_smi": "name, driver_version, pci.device_id, power.limit [W], clocks.max.sm [MHz], clocks.max.memory [MHz], temperature.gpu\nNVIDIA GeForce RTX 3060, 620.85.02, 0x248710DE, 170.00 W, 2100 MHz, 7501 MHz, 36.41",
+ "cpu": "Model name:                              AMD Ryzen 5 3600X 6-Core Processor",
+ "mem": "total        utiliz     liber     condiv buff/cache   disponibile\nMem:              78           2          74           0           1          75",
+ "unlock": {
+  "cmdline": "BOOT_IMAGE=/boot/vmlinuz-7.0.0-56-generic root=UUID=46a0d8ca-e262-4941-9dc7-c12ee2dea633 ro quiet splash vt.handoff=7",
+  "targets_in_cmdline": false,
+  "module_loaded": false,
+  "unlocked_in_log": false,
+  "kernel_log": "",
+  "active": false,
+  "partial": false
+ },
+ "mounts": "TARGET SOURCE    FSTYPE  OPTIONS\n/mnt/d /dev/sdc1 fuseblk rw,relatime,user_id=0,group_id=0,default_permissions,allow_other,blksize=4096",
+ "sources_sha256": {
+  "benchmarks/sparse_capacity/sc1a.py": "c1bc72813def97ea9855b7c3c66afd7070c8d6f26a87ce7690f204928abde279",
+  "benchmarks/sparse_capacity/sc1a_verdict.py": "d0425868a1d1f6d696b5502346356888c76dc81b6b29185d7b9e186d74051013",
+  "benchmarks/sparse_capacity/sc1b.py": "83131a1aa1aaeb4fa31c867aa5f35e6e4a8ff1c8001e68cf0c371966d5640107",
+  "benchmarks/sparse_capacity/sc1b_cpu.c": "70b14408d526540f0f07effbc1e7905e3cf5174ca8b716f619b3e12f3d2eaec4",
+  "benchmarks/sparse_capacity/sc1b_model.py": "de33ddc07b54195033dbcb8435e65fbbe2a4ebd698d91cb0a5fcefdc41ac8274",
+  "benchmarks/sparse_capacity/sc1b_predict.py": "e6ba9adab75868111623ef9c9d48c0e58a6a84378e501e558974c18dee40f4fc",
+  "benchmarks/sparse_capacity/sc1b_verdict.py": "87923f89f0f69c55db6afae1506414b66ca8b826af93ae035beb7d92cc2b44cb",
+  "benchmarks/sparse_capacity/sc2_chain.py": "4124d10b5f61485c33d9554cf84613b4d4dcfb08a6df1b759038d7ba0e9cbda0",
+  "benchmarks/sparse_capacity/sc2_model.py": "884665f96ff465e7ef1d3a7e1937ac00d0910da10b84f0de5b47b2b7b654aa44",
+  "benchmarks/sparse_capacity/sc2_probes.py": "2e2186481dc49a6ae4afd5f7191bd680a7fbfc1287ff54c6f1128ebc53b47cfa",
+  "benchmarks/sparse_capacity/sc2_train.py": "ebd36dbd61674c2e7a14b323251a013f19edee987cf56b031950ae9fb97602bc",
+  "benchmarks/sparse_capacity/sc2_verdict.py": "91ed9c4f24d6cec45351960df1e83115470c6b74ec44b8f3f04fe2568f4a75f4",
+  "benchmarks/sparse_capacity/sc3_stream.py": "694f36eb9fb99b85d7a5afe64cbaa9eec1ff8995f4e2dac9975a69ed32669b8d",
+  "benchmarks/sparse_capacity/sc3_train.py": "91737ecd011e84333ca2c335da87a663b91962485b48723035952379f5871de9",
+  "benchmarks/sparse_capacity/sc3_verdict.py": "bc480cf9be217ee7addf7b35ed6f7c40c437e8c40ca1bfa082c4aaa1ff5feff1",
+  "benchmarks/sparse_capacity/sc4_adamw.py": "92b400828386a5986f3c
+{
+ "fp16": {
+  "tflops": 24.97671880432272,
+  "s_median": 0.04402146000001039
+ },
+ "bf16": {
+  "tflops": 27.161990763805388,
+  "s_median": 0.04047978799997054
+ },
+ "tf32": {
+  "tflops": 13.436865654366052,
+  "s_median": 0.08182798400002866
+ },
+ "fp32": {
+  "tflops": 9.452540664550366,
+  "s_median": 0.1163191639999468
+ }
+}
+BF16 27.2 TFLOPS: consistent with stock
+{"size": "d256_e2k", "core": "hybrid", "lever": 0, "lever_name": "today", "best_mb": 8, "error": null} 4.504472532500017
+{"size": "d256_e2k", "core": "hybrid", "lever": 1, "lever_name": "chunked loop under checkpoint", "best_mb": 16, "error": null} 4.8196886559999825
+{"size": "d256_e2k", "core": "hybrid", "lever": 2, "lever_name": "fused Triton scan", "best_mb": 16, "error": null} 1.8080171634999829
+{"size": "d256_e2k", "core": "hybrid", "lever": 3, "lever_name": "torch.compile of the mixers", "best_mb": 16, "error": null} 2.538013238499957
+{"size": "d256_e2k", "core": "hybrid", "lever": 4, "lever_name": "mamba_ssm selective_scan_fn (Linux)", "best_mb": 16, "error": null} 1.7663853210000298
+{"size": "d256_e2k", "core": "attn", "lever": 0, "lever_name": "today", "best_mb": 16, "error": null} 1.7374849595000228
+{"size": "d256_e2k", "core": "attn", "lever": 3, "lever_name": "torch.compile of the mixers", "best_mb": 16, "error": null} 1.6186964699999749
+{"size": "d256_e2k", "core": "m2h", "lever": 0, "lever_name": "today", "best_mb": 16, "error": null} 1.773285799499945
+{"size": "d256_e2k", "core": "m2h", "lever": 3, "lever_name": "torch.compile of the mixers", "best_mb": 16, "error": null} 1.6716453515000467
+{"size": "d512_e2k", "core": "hybrid", "lever": 0, "lever_name": "today", "best_mb": 8, "error": null} 16.849632806500153
+{"size": "d512_e2k", "core": "hybrid", "lever": 1, "lever_name": "chunked loop under checkpoint", "best_mb": 16, "error": null} 18.02426281800001
+{"size": "d512_e2k", "core": "hybrid", "lever": 2, "lever_name": "fused Triton scan", "best_mb": 16, "error": null} 8.997412349000001
+{"size": "d512_e2k", "core": "hybrid", "lever": 3, "lever_name": "torch.compile of the mixers", "best_mb": 16, "error": null} 11.152804562500023
+{"size": "d512_e2k", "core": "hybrid", "lever": 4, "lever_name": "mamba_ssm selective_scan_fn (Linux)", "best_mb": 16, "error": null} 8.884222784499798
+{"size": "d512_e2k", "core": "attn", "lever": 0, "lever_name": "today", "best_mb": 16, "error": null} 8.62499496449982
+{"size": "d512_e2k", "core": "attn", "lever": 3, "lever_name": "torch.compile of the mixers", "best_mb": 16, "error": null} 8.41008071899978
+{"size": "d512_e2k", "core": "m2h", "lever": 0, "lever_name": "today", "best_mb": 16, "error": null} 8.92775495900014
+{"size": "d512_e2k", "core": "m2h", "lever": 3, "lever_name": "torch.compile of the mixers", "best_mb": 16, "error": null} 8.644646644500199
+{"size": "d512_e16k", "core": "hybrid", "lever": 0, "lever_name": "today", "best_mb": 4, "error": null} 33.75375535950002
+{"size": "d512_e16k", "core": "hybrid", "lever": 1, "lever_name": "chunked loop under checkpoint", "best_mb": 16, "error": null} 29.88070715999993
+{"size": "d512_e16k", "core": "hybrid", "lever": 2, "lever_name": "fused Triton scan", "best_mb": 16, "error": null} 20.939660666500004
+{"size": "d512_e16k", "core": "hybrid", "lever": 3, "lever_name": "torch.compile of the mixers", "best_mb": 16, "error": null} 23.01069562199973
+{"size": "d512_e16k", "core": "hybrid", "lever": 4, "lever_name": "mamba_ssm selective_scan_fn (Linux)", "best_mb": 16, "error": null} 20.77639082900032
+{"size": "d512_e16k", "core": "attn", "lever": 0, "lever_name": "today", "best_mb": 16, "error": null} 20.493208391999815
+{"size": "d512_e16k", "core": "attn", "lever": 3, "lever_name": "torch.compile of the mixers", "best_mb": 16, "error": null} 20.27437246550062
+{"size": "d512_e16k", "core": "m2h", "lever": 0, "lever_name": "today", "best_mb": 16, "error": null} 20.655754667500332
+{"size": "d512_e16k", "core": "m2h", "lever": 3, "lever_name": "torch.compile of the mixers", "best_mb": 16, "error": null} 20.37241346549945
+{"size": "d384_e2k", "core": "hybrid", "lever": 2, "bank_lever": 0, "best_mb": 16, "error": null} 4.633233510499849
+{"size": "d384_e2k", "core": "hybrid", "lever": 2, "bank_lever": 2, "best_mb": 16, "error": null} 1.7364324575000865
+{"size": "d384_e16k", "core": "hybrid", "lever": 2, "bank_lever": 0, "best_mb": 16, "error": null} 10.29300722149992
+{"size": "d384_e16k", "core": "hybrid", "lever": 2, "bank_lever": 2, "best_mb": 16, "error": null} 4.326576205000038
+{"size": "d512_e2k", "core": "hybrid", "lever": 2, "bank_lever": 0, "best_mb": 16, "error": null} 8.859776567499921
+{"size": "d512_e2k", "core": "hybrid", "lever": 2, "bank_lever": 2, "best_mb": 16, "error": null} 2.905117601499569
+{"size": "d512_e16k", "core": "hybrid", "lever": 2, "bank_lever": 0, "best_mb": 16, "error": null} 20.838426566499948
+{"size": "d512_e16k", "core": "hybrid", "lever": 2, "bank_lever": 2, "best_mb": 16, "error": null} 7.030558148499949
+{"size": "d384_dense", "core": "hybrid_dense", "lever": 2, "bank_lever": 0, "best_mb": 16, "error": null} 0.7507944024996505
+{"size": "d512_dense", "core": "hybrid_dense", "lever": 2, "bank_lever": 0, "best_mb": 16, "error": null} 1.3200398895005492
+DONE stock

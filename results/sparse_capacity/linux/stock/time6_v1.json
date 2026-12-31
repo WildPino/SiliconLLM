@@ -1,0 +1,535 @@
+{
+ "time": "2026-12-30 17:52:59",
+ "rows": [
+  {
+   "core": "hybrid",
+   "D": 384,
+   "L": 10,
+   "H": 8,
+   "E": 2048,
+   "bank_on_host": true,
+   "lever": 2,
+   "lever_name": "fused Triton scan",
+   "lever_T": null,
+   "bank_lever": 0,
+   "bank_lever_name": "today",
+   "mixers": [
+    "m1",
+    "m1",
+    "m1",
+    "m1",
+    "m1",
+    "swa",
+    "m1",
+    "m1",
+    "m1",
+    "m1"
+   ],
+   "mixer_params": 9603360,
+   "cpu_load_before": null,
+   "params": {
+    "bank": 188743680,
+    "router": 553920,
+    "core_and_router": 11738208,
+    "total": 200481888,
+    "active": 29432928,
+    "E": 2048
+   },
+   "mb16": {
+    "step_s_median": 4.665776189000098,
+    "step_s_min": 4.651760620999994,
+    "step_s_max": 4.718812705001255,
+    "tok_s": 1755.763600344403,
+    "accum": 1,
+    "gpu_peak_gb": 2.975581184,
+    "gpu_reserved_gb": 3.821010944
+   },
+   "best_mb": 16,
+   "host_mem_after": {
+    "error": "module 'ctypes' has no attribute 'WinDLL'"
+   },
+   "cpu_load_after": null,
+   "bank_path_seen": [
+    "today"
+   ],
+   "size": "d384_e2k",
+   "wall_s": 76.23966097831726
+  },
+  {
+   "core": "hybrid",
+   "D": 384,
+   "L": 10,
+   "H": 8,
+   "E": 2048,
+   "bank_on_host": true,
+   "lever": 2,
+   "lever_name": "fused Triton scan",
+   "lever_T": null,
+   "bank_lever": 2,
+   "bank_lever_name": "bank out of the recompute, Triton kernels on the 2-bit codes",
+   "mixers": [
+    "m1",
+    "m1",
+    "m1",
+    "m1",
+    "m1",
+    "swa",
+    "m1",
+    "m1",
+    "m1",
+    "m1"
+   ],
+   "mixer_params": 9603360,
+   "cpu_load_before": null,
+   "params": {
+    "bank": 188743680,
+    "router": 553920,
+    "core_and_router": 11738208,
+    "total": 200481888,
+    "active": 29432928,
+    "E": 2048
+   },
+   "mb16": {
+    "step_s_median": 1.736105651500111,
+    "step_s_min": 1.7290094159998262,
+    "step_s_max": 1.7454903210000339,
+    "tok_s": 4718.6068387724945,
+    "accum": 1,
+    "gpu_peak_gb": 3.89223168,
+    "gpu_reserved_gb": 4.584374272
+   },
+   "best_mb": 16,
+   "host_mem_after": {
+    "error": "module 'ctypes' has no attribute 'WinDLL'"
+   },
+   "cpu_load_after": null,
+   "bank_path_seen": [
+    "kernel"
+   ],
+   "size": "d384_e2k",
+   "wall_s": 35.03119611740112
+  },
+  {
+   "core": "hybrid",
+   "D": 384,
+   "L": 10,
+   "H": 8,
+   "E": 16384,
+   "bank_on_host": true,
+   "lever": 2,
+   "lever_name": "fused Triton scan",
+   "lever_T": null,
+   "bank_lever": 0,
+   "bank_lever_name": "today",
+   "mixers": [
+    "m1",
+    "m1",
+    "m1",
+    "m1",
+    "m1",
+    "swa",
+    "m1",
+    "m1",
+    "m1",
+    "m1"
+   ],
+   "mixer_params": 9603360,
+   "cpu_load_before": null,
+   "params": {
+    "bank": 1509949440,
+    "router": 657920,
+    "core_and_router": 11842208,
+    "total": 1521791648,
+    "active": 29536928,
+    "E": 16384
+   },
+   "mb16": {
+    "step_s_median": 10.346626948499761,
+    "step_s_min": 10.336191487000178,
+    "step_s_max": 10.41220315099963,
+    "tok_s": 791.7556166638271,
+    "accum": 1,
+    "gpu_peak_gb": 5.120620032,
+    "gpu_reserved_gb": 6.285164544
+   },
+   "best_mb": 16,
+   "host_mem_after": {
+    "error": "module 'ctypes' has no attribute 'WinDLL'"
+   },
+   "cpu_load_after": null,
+   "bank_path_seen": [
+    "today"
+   ],
+   "size": "d384_e16k",
+   "wall_s": 178.12002730369568
+  },
+  {
+   "core": "hybrid",
+   "D": 384,
+   "L": 10,
+   "H": 8,
+   "E": 16384,
+   "bank_on_host": true,
+   "lever": 2,
+   "lever_name": "fused Triton scan",
+   "lever_T": null,
+   "bank_lever": 2,
+   "bank_lever_name": "bank out of the recompute, Triton kernels on the 2-bit codes",
+   "mixers": [
+    "m1",
+    "m1",
+    "m1",
+    "m1",
+    "m1",
+    "swa",
+    "m1",
+    "m1",
+    "m1",
+    "m1"
+   ],
+   "mixer_params": 9603360,
+   "cpu_load_before": null,
+   "params": {
+    "bank": 1509949440,
+    "router": 657920,
+    "core_and_router": 11842208,
+    "total": 1521791648,
+    "active": 29536928,
+    "E": 16384
+   },
+   "mb16": {
+    "step_s_median": 4.34020842100108,
+    "step_s_min": 4.335313876999862,
+    "step_s_max": 4.348850325000967,
+    "tok_s": 1887.4669613470992,
+    "accum": 1,
+    "gpu_peak_gb": 5.74322176,
+    "gpu_reserved_gb": 6.383730688
+   },
+   "best_mb": 16,
+   "host_mem_after": {
+    "error": "module 'ctypes' has no attribute 'WinDLL'"
+   },
+   "cpu_load_after": null,
+   "bank_path_seen": [
+    "kernel"
+   ],
+   "size": "d384_e16k",
+   "wall_s": 88.10497117042542
+  },
+  {
+   "core": "hybrid",
+   "D": 512,
+   "L": 12,
+   "H": 8,
+   "E": 2048,
+   "bank_on_host": true,
+   "lever": 2,
+   "lever_name": "fused Triton scan",
+   "lever_T": null,
+   "bank_lever": 0,
+   "bank_lever_name": "today",
+   "mixers": [
+    "m1",
+    "m1",
+    "m1",
+    "m1",
+    "m1",
+    "swa",
+    "m1",
+    "m1",
+    "m1",
+    "m1",
+    "m1",
+    "m1"
+   ],
+   "mixer_params": 20042848,
+   "cpu_load_before": null,
+   "params": {
+    "bank": 301989888,
+    "router": 861312,
+    "core_and_router": 23014112,
+    "total": 325004000,
+    "active": 60762848,
+    "E": 2048
+   },
+   "mb16": {
+    "step_s_median": 8.91641062149938,
+    "step_s_min": 8.909929295001348,
+    "step_s_max": 8.979322487999525,
+    "tok_s": 918.7553543403809,
+    "accum": 1,
+    "gpu_peak_gb": 4.08889856,
+    "gpu_reserved_gb": 6.643777536
+   },
+   "best_mb": 16,
+   "host_mem_after": {
+    "error": "module 'ctypes' has no attribute 'WinDLL'"
+   },
+   "cpu_load_after": null,
+   "bank_path_seen": [
+    "today"
+   ],
+   "size": "d512_e2k",
+   "wall_s": 141.01568961143494
+  },
+  {
+   "core": "hybrid",
+   "D": 512,
+   "L": 12,
+   "H": 8,
+   "E": 2048,
+   "bank_on_host": true,
+   "lever": 2,
+   "lever_name": "fused Triton scan",
+   "lever_T": null,
+   "bank_lever": 2,
+   "bank_lever_name": "bank out of the recompute, Triton kernels on the 2-bit codes",
+   "mixers": [
+    "m1",
+    "m1",
+    "m1",
+    "m1",
+    "m1",
+    "swa",
+    "m1",
+    "m1",
+    "m1",
+    "m1",
+    "m1",
+    "m1"
+   ],
+   "mixer_params": 20042848,
+   "cpu_load_before": null,
+   "params": {
+    "bank": 301989888,
+    "router": 861312,
+    "core_and_router": 23014112,
+    "total": 325004000,
+    "active": 60762848,
+    "E": 2048
+   },
+   "mb16": {
+    "step_s_median": 2.917231035000441,
+    "step_s_min": 2.908304485001281,
+    "step_s_max": 2.922119869001108,
+    "tok_s": 2808.142345160112,
+    "accum": 1,
+    "gpu_peak_gb": 5.983913472,
+    "gpu_reserved_gb": 6.440353792
+   },
+   "best_mb": 16,
+   "host_mem_after": {
+    "error": "module 'ctypes' has no attribute 'WinDLL'"
+   },
+   "cpu_load_after": null,
+   "bank_path_seen": [
+    "kernel"
+   ],
+   "size": "d512_e2k",
+   "wall_s": 52.837403774261475
+  },
+  {
+   "core": "hybrid",
+   "D": 512,
+   "L": 12,
+   "H": 8,
+   "E": 16384,
+   "bank_on_host": true,
+   "lever": 2,
+   "lever_name": "fused Triton scan",
+   "lever_T": null,
+   "bank_lever": 0,
+   "bank_lever_name": "today",
+   "mixers": [
+    "m1",
+    "m1",
+    "m1",
+    "m1",
+    "m1",
+    "swa",
+    "m1",
+    "m1",
+    "m1",
+    "m1",
+    "m1",
+    "m1"
+   ],
+   "mixer_params": 20042848,
+   "cpu_load_before": null,
+   "params": {
+    "bank": 2415919104,
+    "router": 986112,
+    "core_and_router": 23138912,
+    "total": 2439058016,
+    "active": 60887648,
+    "E": 16384
+   },
+   "mb16": "OOM",
+   "mb8": {
+    "step_s_median": 22.43343955199998,
+    "step_s_min": 22.415680342000996,
+    "step_s_max": 22.482671584000855,
+    "tok_s": 365.1691476472527,
+    "accum": 2,
+    "gpu_peak_gb": 6.10593536,
+    "gpu_reserved_gb": 7.73849088
+   },
+   "best_mb": 8,
+   "host_mem_after": {
+    "error": "module 'ctypes' has no attribute 'WinDLL'"
+   },
+   "cpu_load_after": null,
+   "bank_path_seen": [
+    "today"
+   ],
+   "size": "d512_e16k",
+   "wall_s": 394.4369788169861
+  },
+  {
+   "core": "hybrid",
+   "D": 512,
+   "L": 12,
+   "H": 8,
+   "E": 16384,
+   "bank_on_host": true,
+   "lever": 2,
+   "lever_name": "fused Triton scan",
+   "lever_T": null,
+   "bank_lever": 2,
+   "bank_lever_name": "bank out of the recompute, Triton kernels on the 2-bit codes",
+   "mixers": [
+    "m1",
+    "m1",
+    "m1",
+    "m1",
+    "m1",
+    "swa",
+    "m1",
+    "m1",
+    "m1",
+    "m1",
+    "m1",
+    "m1"
+   ],
+   "mixer_params": 20042848,
+   "cpu_load_before": null,
+   "params": {
+    "bank": 2415919104,
+    "router": 986112,
+    "core_and_router": 23138912,
+    "total": 2439058016,
+    "active": 60887648,
+    "E": 16384
+   },
+   "mb16": "OOM",
+   "mb8": "OOM",
+   "mb4": "OOM",
+   "mb2": "OOM",
+   "mb1": "OOM",
+   "host_mem_after": {
+    "error": "module 'ctypes' has no attribute 'WinDLL'"
+   },
+   "cpu_load_after": null,
+   "bank_path_seen": [
+    "kernel"
+   ],
+   "size": "d512_e16k",
+   "wall_s": 33.564921379089355
+  },
+  {
+   "core": "hybrid_dense",
+   "D": 384,
+   "L": 10,
+   "H": 8,
+   "E": 1024,
+   "bank_on_host": false,
+   "lever": 2,
+   "lever_name": "fused Triton scan",
+   "lever_T": null,
+   "bank_lever": 0,
+   "bank_lever_name": "today",
+   "mixers": [
+    "m1",
+    "m1",
+    "m1",
+    "m1",
+    "m1",
+    "swa",
+    "m1",
+    "m1",
+    "m1",
+    "m1"
+   ],
+   "mixer_params": 9603360,
+   "cpu_load_before": null,
+   "params": {
+    "total": 28879008
+   },
+   "mb16": {
+    "step_s_median": 0.7584710905002794,
+    "step_s_min": 0.7567025360003754,
+    "step_s_max": 0.759083606000786,
+    "tok_s": 10800.67533568965,
+    "accum": 1,
+    "gpu_peak_gb": 1.880718336,
+    "gpu_reserved_gb": 2.101346304
+   },
+   "best_mb": 16,
+   "host_mem_after": {
+    "error": "module 'ctypes' has no attribute 'WinDLL'"
+   },
+   "cpu_load_after": null,
+   "size": "d384_dense",
+   "wall_s": 15.134222507476807
+  },
+  {
+   "core": "hybrid_dense",
+   "D": 512,
+   "L": 12,
+   "H": 8,
+   "E": 1024,
+   "bank_on_host": false,
+   "lever": 2,
+   "lever_name": "fused Triton scan",
+   "lever_T": null,
+   "bank_lever": 0,
+   "bank_lever_name": "today",
+   "mixers": [
+    "m1",
+    "m1",
+    "m1",
+    "m1",
+    "m1",
+    "swa",
+    "m1",
+    "m1",
+    "m1",
+    "m1",
+    "m1",
+    "m1"
+   ],
+   "mixer_params": 20042848,
+   "cpu_load_before": null,
+   "params": {
+    "total": 59901536
+   },
+   "mb16": {
+    "step_s_median": 1.329836721999527,
+    "step_s_min": 1.323935595999501,
+    "step_s_max": 1.3345662749998155,
+    "tok_s": 6160.154750188131,
+    "accum": 1,
+    "gpu_peak_gb": 2.879061504,
+    "gpu_reserved_gb": 3.112173568
+   },
+   "best_mb": 16,
+   "host_mem_after": {
+    "error": "module 'ctypes' has no attribute 'WinDLL'"
+   },
+   "cpu_load_after": null,
+   "size": "d512_dense",
+   "wall_s": 24.25317358970642
+  }
+ ]
+}

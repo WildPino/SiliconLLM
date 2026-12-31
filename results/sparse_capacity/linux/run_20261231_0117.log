@@ -1,0 +1,100 @@
+LABEL unlock  (gpu_unlock module loaded True, targets in cmdline True, unlocked in the kernel log True)
+{
+ "time": "2026-12-31 01:17:48",
+ "uname": "Linux 7.0.0-56-generic #56~24.04.1-Ubuntu SMP PREEMPT_DYNAMIC Thu Dec 10 13:49:54 UTC 2 x86_64",
+ "kernel_release": "7.0.0-56-generic",
+ "driver": "620.85.02",
+ "python": "3.12.3",
+ "torch": "2.10.0+cu128",
+ "cuda": "12.8",
+ "gpu": "NVIDIA GeForce RTX 3060",
+ "nvidia_smi": "name, driver_version, pci.device_id, power.limit [W], clocks.max.sm [MHz], clocks.max.memory [MHz], temperature.gpu\nNVIDIA GeForce RTX 3060, 620.85.02, 0x248710DE, 170.00 W, 2100 MHz, 7501 MHz, 35.84",
+ "cpu": "Model name:                              AMD Ryzen 5 3600X 6-Core Processor",
+ "mem": "total        utiliz     liber     condiv buff/cache   disponibile\nMem:              78           2          74           0           1          76",
+ "unlock": {
+  "cmdline": "BOOT_IMAGE=/boot/vmlinuz-7.0.0-56-generic root=UUID=46a0d8ca-e262-4941-9dc7-c12ee2dea633 ro quiet splash gpu_unlock.targets=0000:0a:00.0 vt.handoff=7",
+  "targets_in_cmdline": true,
+  "module_loaded": true,
+  "unlocked_in_log": true,
+  "kernel_log": "Command line: BOOT_IMAGE=/boot/vmlinuz-7.0.0-56-generic root=UUID=46a0d8ca-e262-4941-9dc7-c12ee2dea633 ro quiet splash gpu_unlock.targets=0000:0a:00.0 vt.handoff=7\nKernel command line: BOOT_IMAGE=/boot/vmlinuz-7.0.0-56-generic root=UUID=46a0d8ca-e262-4941-9dc7-c12ee2dea633 ro quiet splash gpu_unlock.targets=0000:0a:00.0 vt.handoff=7\ngpu_unlock: loading out-of-tree module taints kernel.\npci 0000:0a:00.0: gpu_unlock: stage=claim device=0x2487 family=GA102/GA103/GA104/GA106 cmd=0x2 original=0x2 bar_len=0x1000000 region=1 enabled=0 master=0\npci 0000:0a:00.0: gpu_unlock: stage=layout fb=0x300000000 vga=0x2fff00000 frts=0x100000 wpr=0x2f5400000..0x2fff00000 boot=0x2ffdfa000 gsp=0x2fada0000 heap=0x2f5500000\npci 0000:0a:00.0: gpu_unlock: stage=dma booter=60416 payload=0xfa00 pages=20606 meta=0xfeddf000 sig=0xfede0000 stock=0xfedde000 boot=0xfedd0000\npci 0000:0a:00.0: gpu_unlock: stage=gfw plm=0xffffff8f ss0=0x5200000 ss1=0x6 wpr2_hi=0x0\npci 0000:0a:00.0: gpu_unlock: stage=fwsec version=3 fuse=0x3 ver=2 scratch=0x0 wpr2_raw=0x2ffe000:0x2ffee00 frts=0x2ffe000:0x2ffee00\npci 0000:0a:00.0: gpu_unlock: stage=publish meta=0xfeddf000 sig=0xfede0000 size=0xfa00 radix=0xfedcf000\npci 0000:0a:00.0: gpu_unlock: pass=1/2 attempt=1 target=0x1fa7cc value=0xfffff0ff before=0x4cb8f after=0xfffff0ff wpr2=0x2f54000:0x2ffee00 reset_plm=0xffffffff mbox=0x0:0xfeddf000 ret=0\npci 0000:0a:00.0: gpu_unlock: pass=2/2 attempt=1 target=0x823804 value=0xffffffff before=0x4cb8f after=0xffffffff wpr2=0x2f54000:0x2ffee00 reset_plm=0xffffffff mbox=0x0:0xfeddf000 ret=0\npci 0000:0a:00.0: gpu_unlock: stage=host ss0=0x88888888 ss1=0x8 plm_feat=0xffffffff plm_wpr_cfg=0xfffff0ff\npci 0000:0a:00.0: gpu_unlock: stage=flr post_wpr2=0x1ffffe00:0x0 ss0=0x88888888 ss1=0x8 plm=0xffffffff cmd=0x2 devsta=0x0 chip=0xb74000a1\npci 0000:0a:00.0: gpu_unlock: stage=handoff ret=0 state=4 retained=0 pages=0/20606 cleanup=0\npci 0000:0a:00.0: gpu_unlock: unlocked",
+  "activ
+{
+ "fp16": {
+  "tflops": 47.789332237492964,
+  "s_median": 0.023007470000038666
+ },
+ "bf16": {
+  "tflops": 49.738979552171955,
+  "s_median": 0.022105633000023772
+ },
+ "tf32": {
+  "tflops": 24.19831793596215,
+  "s_median": 0.0454375229999755
+ },
+ "fp32": {
+  "tflops": 9.528261893174136,
+  "s_median": 0.11539477400003761
+ }
+}
+BF16 49.7 TFLOPS: consistent with unlock
+{
+ "fused_triton": {
+  "fp32_out": 8.283716823598297e-08,
+  "fp32_grad_max": 2.4535805209779937e-07,
+  "bf16_out": 2.1408925022115e-05,
+  "bf16_grad_max": 0.0028935482259839773,
+  "bf16_floor_lever_grad_max": 0.0028917964082211256
+ },
+ "mamba_ssm": {
+  "fp32_out": 3.236219754398917e-07,
+  "fp32_grad_max": 5.104051865600923e-07,
+  "bf16_out": 8.482502744300291e-05,
+  "bf16_grad_max": 0.0029051387682557106,
+  "bf16_floor_lever_grad_max": 0.0028917964082211256
+ },
+ "compile_chunk": {
+  "fp32_out": 7.848230865192818e-08,
+  "fp32_grad_max": 2.6555187560006743e-07,
+  "bf16_out": 1.4724365428264719e-05,
+  "bf16_grad_max": 0.0028934201691299677,
+  "bf16_floor_lever_grad_max": 0.0028934201691299677
+ }
+}
+{"size": "d256_e2k", "core": "hybrid", "lever": 0, "lever_name": "today", "best_mb": 8, "error": null} 4.462535224500016
+{"size": "d256_e2k", "core": "hybrid", "lever": 1, "lever_name": "chunked loop under checkpoint", "best_mb": 16, "error": null} 4.802116100000035
+{"size": "d256_e2k", "core": "hybrid", "lever": 2, "lever_name": "fused Triton scan", "best_mb": 16, "error": null} 1.7964460035001366
+{"size": "d256_e2k", "core": "hybrid", "lever": 3, "lever_name": "torch.compile of the mixers", "best_mb": 16, "error": null} 2.5230277409999644
+{"size": "d256_e2k", "core": "hybrid", "lever": 4, "lever_name": "mamba_ssm selective_scan_fn (Linux)", "best_mb": 16, "error": null} 1.7563208204999228
+{"size": "d256_e2k", "core": "attn", "lever": 0, "lever_name": "today", "best_mb": 16, "error": null} 1.7260924420000947
+{"size": "d256_e2k", "core": "attn", "lever": 3, "lever_name": "torch.compile of the mixers", "best_mb": 16, "error": null} 1.6121653580000839
+{"size": "d256_e2k", "core": "m2h", "lever": 0, "lever_name": "today", "best_mb": 16, "error": null} 1.7623392710000871
+{"size": "d256_e2k", "core": "m2h", "lever": 3, "lever_name": "torch.compile of the mixers", "best_mb": 16, "error": null} 1.6620504539999956
+{"size": "d512_e2k", "core": "hybrid", "lever": 0, "lever_name": "today", "best_mb": 8, "error": null} 16.774038165499974
+{"size": "d512_e2k", "core": "hybrid", "lever": 1, "lever_name": "chunked loop under checkpoint", "best_mb": 16, "error": null} 17.935714982500144
+{"size": "d512_e2k", "core": "hybrid", "lever": 2, "lever_name": "fused Triton scan", "best_mb": 16, "error": null} 8.944355821000045
+{"size": "d512_e2k", "core": "hybrid", "lever": 3, "lever_name": "torch.compile of the mixers", "best_mb": 16, "error": null} 11.093400456500149
+{"size": "d512_e2k", "core": "hybrid", "lever": 4, "lever_name": "mamba_ssm selective_scan_fn (Linux)", "best_mb": 16, "error": null} 8.820883586000264
+{"size": "d512_e2k", "core": "attn", "lever": 0, "lever_name": "today", "best_mb": 16, "error": null} 8.565960888500058
+{"size": "d512_e2k", "core": "attn", "lever": 3, "lever_name": "torch.compile of the mixers", "best_mb": 16, "error": null} 8.354198316499833
+{"size": "d512_e2k", "core": "m2h", "lever": 0, "lever_name": "today", "best_mb": 16, "error": null} 8.86916171300004
+{"size": "d512_e2k", "core": "m2h", "lever": 3, "lever_name": "torch.compile of the mixers", "best_mb": 16, "error": null} 8.583489672500036
+{"size": "d512_e16k", "core": "hybrid", "lever": 0, "lever_name": "today", "best_mb": 4, "error": null} 33.661287551999976
+{"size": "d512_e16k", "core": "hybrid", "lever": 1, "lever_name": "chunked loop under checkpoint", "best_mb": 16, "error": null} 30.05332501599969
+{"size": "d512_e16k", "core": "hybrid", "lever": 2, "lever_name": "fused Triton scan", "best_mb": 16, "error": null} 21.065439509000043
+{"size": "d512_e16k", "core": "hybrid", "lever": 3, "lever_name": "torch.compile of the mixers", "best_mb": 16, "error": null} 23.13536985749988
+{"size": "d512_e16k", "core": "hybrid", "lever": 4, "lever_name": "mamba_ssm selective_scan_fn (Linux)", "best_mb": 16, "error": null} 20.91530955999997
+{"size": "d512_e16k", "core": "attn", "lever": 0, "lever_name": "today", "best_mb": 16, "error": null} 20.60921891099997
+{"size": "d512_e16k", "core": "attn", "lever": 3, "lever_name": "torch.compile of the mixers", "best_mb": 16, "error": null} 20.369297959499818
+{"size": "d512_e16k", "core": "m2h", "lever": 0, "lever_name": "today", "best_mb": 16, "error": null} 20.785700001500118
+{"size": "d512_e16k", "core": "m2h", "lever": 3, "lever_name": "torch.compile of the mixers", "best_mb": 16, "error": null} 20.498399816500296
+{"size": "d384_e2k", "core": "hybrid", "lever": 2, "bank_lever": 0, "best_mb": 16, "error": null} 4.656352204000086
+{"size": "d384_e2k", "core": "hybrid", "lever": 2, "bank_lever": 2, "best_mb": 16, "error": null} 1.7414903605003929
+{"size": "d384_e16k", "core": "hybrid", "lever": 2, "bank_lever": 0, "best_mb": 16, "error": null} 10.358418884000457
+{"size": "d384_e16k", "core": "hybrid", "lever": 2, "bank_lever": 2, "best_mb": 16, "error": null} 4.342050032000316
+{"size": "d512_e2k", "core": "hybrid", "lever": 2, "bank_lever": 0, "best_mb": 16, "error": null} 8.909607982500347
+{"size": "d512_e2k", "core": "hybrid", "lever": 2, "bank_lever": 2, "best_mb": 16, "error": null} 2.9032114689998707
+{"size": "d512_e16k", "core": "hybrid", "lever": 2, "bank_lever": 0, "best_mb": 16, "error": null} 20.970366603000002
+{"size": "d512_e16k", "core": "hybrid", "lever": 2, "bank_lever": 2, "best_mb": 16, "error": null} 7.026927406500363
+{"size": "d384_dense", "core": "hybrid_dense", "lever": 2, "bank_lever": 0, "best_mb": 16, "error": null} 0.7467340005000551
+{"size": "d512_dense", "core": "hybrid_dense", "lever": 2, "bank_lever": 0, "best_mb": 16, "error": null} 1.3068080780003584
+DONE unlock
