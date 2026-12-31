@@ -4,9 +4,8 @@
 per core, with the levers that do not exist on Windows. Next to it is [F6_SCAN_KERNEL](F6_SCAN_KERNEL.md), which covers
 the fused kernel on Windows.
 
-**Status:** first `stock` session run on 2026-12-30. Three defects were found, and amendment 1 (at the end) corrects
-them. Still to run: the `stock` session again with `--fresh-times`, then `unlock`. **No system change** (installation
-of gpu-unlock, kernel command line, Windows settings) until this page is approved.
+**Status:** done. The `stock` session ran on 2026-12-30, again after amendment 1 (at the end), and the `unlock`
+session ran on 2026-12-31. The result is at the end of this page.
 
 ## The levers, each on its own
 
@@ -160,3 +159,40 @@ module signed with one's own MOK key.
   time and time6 (~2 h).
 - The `stock`/`unlock` comparison uses these measures. The first measures stay as `*_v1.json` and are not compared.
 - attn and m2h keep their parity files of the first session: they ran before the scan-lever test.
+
+## Result (2026-12-31)
+
+**Sessions:**
+- `stock` again on 2026-12-30, 21:06-23:02, at `e22bfbb`;
+- `unlock` on 2026-12-31, 01:17-03:18, the same 88 sources;
+- both on kernel `7.0.0-56-generic` with driver 620.85.02; gpu-unlock at commit `7eb51bc` (2.0.0).
+
+The notes are in `results/sparse_capacity/linux/SESSION_NOTES.md`, and the reading in `report.json`. No row has an
+error, no row is OOM at every micro-batch, and after the build the context and other processes hold at most 0.33 GB.
+
+| | stock | unlock |
+|---|---|---|
+| GEMM 8192^3, BF16 / FP16 / TF32 / FP32 (TFLOPS) | 27.2 / 25.0 / 13.4 / 9.5 | 49.7 / 47.8 / 24.2 / 9.5 |
+| Step, 37 rows of time and time6, unlock/stock | | 0.991 to 1.007 |
+| D384 e2k with the bank kernel / e16k / without a bank (s) | 1.736 / 4.327 / 0.751 | 1.742 / 4.342 / 0.747 |
+| D512 e2k with the bank kernel / e16k / without a bank (s) | 2.905 / 7.031 / 1.320 | 2.903 / 7.027 / 1.307 |
+| Phase 6 tokens per arm in 4 weeks, bank kernel, D384 / D512 | 2.08 G / 1.26 G | 2.07 G / 1.26 G |
+| Parity, 20 steps of each core: same boot / across boots | identical | identical |
+
+**What it says:**
+- **The unlock does what it claims on the GEMM** (BF16 x1.83) **and changes the numbers nowhere,** but it does not move
+  our training step. The step does not wait on the tensor cores at these sizes. At D384 without a bank, a step does
+  about 6 x 28.9 M parameters x 8,192 tokens = 1.4 TFLOP, ~0.05 s at 27 TFLOPS, out of 0.75 s (an estimate, not
+  a profile).
+- **The Linux-only levers move the step by at most 3%:**
+  - mamba_ssm for the hybrid's scan: 8.884 s against 8.997 s for the fused Triton scan at D512 e2k (-1.3%);
+  - torch.compile for attn and m2h: -2.5% and -3.2%.
+- **Linux against Windows,** at the same rows: 1-2% faster. D384 e2k with the kernel runs at 1.736 s against 1.757 s,
+  D512 at 2.905 s against 2.949 s, and the tokens per arm are 2.08 and 1.26 G against 2.03 and 1.24 G.
+
+**Recommendation:** phase 6 runs on Windows, with the tokens per arm of [F6_BANK_KERNEL](F6_BANK_KERNEL.md) §6 (D384
+2.03 G, D512 1.24 G). Linux and the unlock add at most a few percent. On Windows the launch, the bookings and the
+chains are already tested.
+
+**What would refute it:** a phase 6 step that, at the size chosen, waits on the matmuls, for example with a larger
+batch or a wider core. That shows up as a step that falls with the unlock by more than 10%.

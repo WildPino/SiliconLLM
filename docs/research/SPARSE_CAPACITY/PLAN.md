@@ -201,7 +201,8 @@ The protocol replaces the arms and the baseline below (baseline m1 instead of th
     done ([`F6_PROFILE_RESULT.md`](F6_PROFILE_RESULT.md)). The bank kernel comes before the protocol: lever 1 (the
     bank out of the recompute), then lever 2 (the down and the backward of the gate-up without the pairs x D
     buffer), in bf16 with fp32 accumulation. Its step is given as a fraction of the step of the bankless model at the
-    same active parameters (0.76 s at D384). The Linux sessions of [`F6_LINUX.md`](F6_LINUX.md) come after it;
+    same active parameters (0.76 s at D384). The Linux sessions of [`F6_LINUX.md`](F6_LINUX.md) came after it:
+    no Linux lever moves the step by more than 3%, the unlock none (0.991-1.007), so phase 6 runs on Windows;
   - the equal-bytes cell of F6_ENGRAM, AGAINST at equal parameters ([`F6_ENGRAM_RESULT.md`](F6_ENGRAM_RESULT.md) §5):
     AGAINST AT EQUAL BYTES ([`F6_ENGRAM_EM1_RESULT.md`](F6_ENGRAM_EM1_RESULT.md)); then the mixed cell
     ([`F6_MIXED_PROTOCOL.md`](F6_MIXED_PROTOCOL.md)), registered on 2026-12-27: BETTER THAN THE TABLE ONLY
