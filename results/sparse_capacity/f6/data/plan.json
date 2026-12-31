@@ -1,0 +1,681 @@
+{
+ "repo": "common-pile/comma_v0.1_training_dataset",
+ "seed": 6,
+ "total_bytes": 25000000000,
+ "ratio_plan": 2.2,
+ "sources": {
+  "arxiv_abstracts": {
+   "quota_bytes": 82169586,
+   "share": 0.0032867834570388405,
+   "n_files": 64,
+   "files": [
+    {
+     "path": "arxiv_abstracts/arxiv_abstracts.chunk.10.jsonl.gz",
+     "size": 13909840,
+     "oid": "72a781c2f160f6dc411d03683d36d095052420fc"
+    },
+    {
+     "path": "arxiv_abstracts/arxiv_abstracts.chunk.33.jsonl.gz",
+     "size": 13918216,
+     "oid": "b3ef2782eaf7bf20920e33401b75538f7b79f63d"
+    },
+    {
+     "path": "arxiv_abstracts/arxiv_abstracts.chunk.62.jsonl.gz",
+     "size": 13936117,
+     "oid": "b15ee9408d2a7934eb5fe06b3690e93b0765dd72"
+    }
+   ]
+  },
+  "arxiv_papers": {
+   "quota_bytes": 865197410,
+   "share": 0.03460789640058543,
+   "n_files": 64,
+   "files": [
+    {
+     "path": "arxiv_papers/arxiv_papers.chunk.00.jsonl.gz",
+     "size": 94803464,
+     "oid": "26db181557b89d18a8301e7e7a54f79bb6ad04c1"
+    },
+    {
+     "path": "arxiv_papers/arxiv_papers.chunk.04.jsonl.gz",
+     "size": 92933630,
+     "oid": "e482618995e2a02f21b26621be11ce951bcfe7f2"
+    },
+    {
+     "path": "arxiv_papers/arxiv_papers.chunk.18.jsonl.gz",
+     "size": 92973385,
+     "oid": "599a51ab0a6364ff721228e4172b82b42960bf73"
+    },
+    {
+     "path": "arxiv_papers/arxiv_papers.chunk.47.jsonl.gz",
+     "size": 94233200,
+     "oid": "af680e7207222dd9588b2881bf5dd990832bc059"
+    },
+    {
+     "path": "arxiv_papers/arxiv_papers.chunk.60.jsonl.gz",
+     "size": 93443661,
+     "oid": "a3efd6989b3a0dacf556934aea5ce0fb10023b33"
+    }
+   ]
+  },
+  "biodiversity_heritage_library": {
+   "quota_bytes": 60418813,
+   "share": 0.0024167525419403237,
+   "n_files": 64,
+   "files": [
+    {
+     "path": "biodiversity_heritage_library/biodiversity_heritage_library.chunk.40.jsonl.gz",
+     "size": 225673100,
+     "oid": "dc6803fdf10cc3116e5e50f6639ae5b9b099afd2"
+    }
+   ]
+  },
+  "caselaw_access_project": {
+   "quota_bytes": 476100250,
+   "share": 0.01904401003048975,
+   "n_files": 64,
+   "files": [
+    {
+     "path": "caselaw_access_project/caselaw_access_project.chunk.02.jsonl.gz",
+     "size": 389205722,
+     "oid": "6c86753f6e23264a32a174a2b5aca4316d045d99"
+    }
+   ]
+  },
+  "cccc": {
+   "quota_bytes": 2208911823,
+   "share": 0.08835647293333825,
+   "n_files": 64,
+   "files": [
+    {
+     "path": "cccc/cccc.chunk.25.jsonl.gz",
+     "size": 325189143,
+     "oid": "0aa04adb48c2b81b333d076e016e837e27225d33"
+    },
+    {
+     "path": "cccc/cccc.chunk.34.jsonl.gz",
+     "size": 326057212,
+     "oid": "a76fc05d08e60b4ff7d2ec880d50acc9fe661cf3"
+    },
+    {
+     "path": "cccc/cccc.chunk.52.jsonl.gz",
+     "size": 329187576,
+     "oid": "193a637cdc9a1714d5db333a3f1c4383b65a2fce"
+    },
+    {
+     "path": "cccc/cccc.chunk.62.jsonl.gz",
+     "size": 322033419,
+     "oid": "ea74afc2d42ecbae983a790e3c3a7f9abc95fe9e"
+    }
+   ]
+  },
+  "data_provenance_initiative": {
+   "quota_bytes": 132921389,
+   "share": 0.005316855592268712,
+   "n_files": 64,
+   "files": [
+    {
+     "path": "data_provenance_initiative/data_provenance_initiative.chunk.11.jsonl.gz",
+     "size": 19691299,
+     "oid": "cd692c32e866111c3225fff1220fd8c4e8607ce2"
+    },
+    {
+     "path": "data_provenance_initiative/data_provenance_initiative.chunk.12.jsonl.gz",
+     "size": 19655746,
+     "oid": "fc8555cc92a01eccf37d22041aa865cb7a70c245"
+    },
+    {
+     "path": "data_provenance_initiative/data_provenance_initiative.chunk.24.jsonl.gz",
+     "size": 20014700,
+     "oid": "0fc9c689a5d49e4c87292e5cb95667216d736cb7"
+    },
+    {
+     "path": "data_provenance_initiative/data_provenance_initiative.chunk.33.jsonl.gz",
+     "size": 19832682,
+     "oid": "b0c2b47ce7fa3866b23ba470c088581be5c2ad32"
+    }
+   ]
+  },
+  "doab": {
+   "quota_bytes": 439848962,
+   "share": 0.017593958505325556,
+   "n_files": 64,
+   "files": [
+    {
+     "path": "doab/doab.chunk.11.jsonl.gz",
+     "size": 54873402,
+     "oid": "4c2cfd1ca1a6beba862b3a907df1031aac9f8bd2"
+    },
+    {
+     "path": "doab/doab.chunk.42.jsonl.gz",
+     "size": 53349027,
+     "oid": "5f6959016a36d738a4d26de494b7ecd2b7fe9dcf"
+    },
+    {
+     "path": "doab/doab.chunk.46.jsonl.gz",
+     "size": 56887533,
+     "oid": "012874bf39ed28c2d40ae242216373ec3faed869"
+    },
+    {
+     "path": "doab/doab.chunk.54.jsonl.gz",
+     "size": 54509739,
+     "oid": "a70281fbc309516fa903d4e7cf135fc84c638eb6"
+    }
+   ]
+  },
+  "foodista": {
+   "quota_bytes": 3625128,
+   "share": 0.00014500515251641941,
+   "n_files": 64,
+   "files": [
+    {
+     "path": "foodista/foodista.chunk.12.jsonl.gz",
+     "size": 507395,
+     "oid": "56b75b842b4b7cc2e253f2ef0bc67b91f2025307"
+    },
+    {
+     "path": "foodista/foodista.chunk.32.jsonl.gz",
+     "size": 495640,
+     "oid": "f6b00221c1502bb897fa329cb0ed17e8bd795093"
+    },
+    {
+     "path": "foodista/foodista.chunk.52.jsonl.gz",
+     "size": 504619,
+     "oid": "6c0f90fb3b3f09a62efef8e3b898046f8c99a33f"
+    },
+    {
+     "path": "foodista/foodista.chunk.56.jsonl.gz",
+     "size": 478469,
+     "oid": "d63f91ab12e9908c5c2943dd13fad121c356c14c"
+    }
+   ]
+  },
+  "github_archive": {
+   "quota_bytes": 1597473430,
+   "share": 0.06389893720890216,
+   "n_files": 64,
+   "files": [
+    {
+     "path": "github_archive/github_archive.chunk.05.jsonl.gz",
+     "size": 214139404,
+     "oid": "267dbae5fc1058f21404c6d3f9c0351904f89de2"
+    },
+    {
+     "path": "github_archive/github_archive.chunk.12.jsonl.gz",
+     "size": 213844575,
+     "oid": "a763e4a5c613f02d0a65cdecdf98b4116eed94b8"
+    },
+    {
+     "path": "github_archive/github_archive.chunk.25.jsonl.gz",
+     "size": 215732326,
+     "oid": "d0c5226f6fc94293134d94e42f68bb6db5578b6e"
+    },
+    {
+     "path": "github_archive/github_archive.chunk.37.jsonl.gz",
+     "size": 214192614,
+     "oid": "ad4f48ae3d6b3e17fd7263b1aa618aa059d538d7"
+    }
+   ]
+  },
+  "library_of_congress": {
+   "quota_bytes": 58002061,
+   "share": 0.0023200824402627106,
+   "n_files": 64,
+   "files": [
+    {
+     "path": "library_of_congress/library_of_congress.chunk.25.jsonl.gz",
+     "size": 201070768,
+     "oid": "da713a0867982bc7f4c8006fa2f9dee0284d68a3"
+    }
+   ]
+  },
+  "libretexts": {
+   "quota_bytes": 13533814,
+   "share": 0.0005413525693946326,
+   "n_files": 64,
+   "files": [
+    {
+     "path": "libretexts/libretexts.chunk.03.jsonl.gz",
+     "size": 2310353,
+     "oid": "3f27cefc9ea911f09e3e962a8edbad96ee29d795"
+    },
+    {
+     "path": "libretexts/libretexts.chunk.24.jsonl.gz",
+     "size": 2096398,
+     "oid": "7cab28af4c39da7cbcad31713cd15f3e3b46d1e9"
+    },
+    {
+     "path": "libretexts/libretexts.chunk.46.jsonl.gz",
+     "size": 1742586,
+     "oid": "97c280eda90bd5ee6ddbafdde509aa67fb2b8464"
+    },
+    {
+     "path": "libretexts/libretexts.chunk.62.jsonl.gz",
+     "size": 1794864,
+     "oid": "108465a08db333c24f792b0a786ce12e0bdf7b75"
+    }
+   ]
+  },
+  "news": {
+   "quota_bytes": 9183659,
+   "share": 0.00036734638637492923,
+   "n_files": 64,
+   "files": [
+    {
+     "path": "news/news.chunk.31.jsonl.gz",
+     "size": 1510449,
+     "oid": "a023f66fffa2be49cfcbe9db5fa75d276d3cbef8"
+    },
+    {
+     "path": "news/news.chunk.46.jsonl.gz",
+     "size": 1609219,
+     "oid": "0e0fdeaee4dc40892cea12106df97d5bd348a992"
+    },
+    {
+     "path": "news/news.chunk.55.jsonl.gz",
+     "size": 1525976,
+     "oid": "630f795d940ae582bff22f19d2c8ee3216884ff2"
+    }
+   ]
+  },
+  "oercommons": {
+   "quota_bytes": 1691726,
+   "share": 6.766907117432908e-05,
+   "n_files": 64,
+   "files": [
+    {
+     "path": "oercommons/oercommons.chunk.15.jsonl.gz",
+     "size": 270818,
+     "oid": "4e8d1165174f60bde8726b11be54621b16f7fb12"
+    },
+    {
+     "path": "oercommons/oercommons.chunk.38.jsonl.gz",
+     "size": 201604,
+     "oid": "813b8daa16f1eccd6e0c9efe95e87c601abc5c4e"
+    },
+    {
+     "path": "oercommons/oercommons.chunk.45.jsonl.gz",
+     "size": 226320,
+     "oid": "8fc1563caadb0df21ff150f6232ce46d62595e5c"
+    }
+   ]
+  },
+  "peS2o": {
+   "quota_bytes": 6283556609,
+   "share": 0.2513422643617937,
+   "n_files": 64,
+   "files": [
+    {
+     "path": "peS2o/peS2o.chunk.11.jsonl.gz",
+     "size": 863286900,
+     "oid": "7327d7a552ec694c6c09a4f8c7ff6c9515371009"
+    },
+    {
+     "path": "peS2o/peS2o.chunk.14.jsonl.gz",
+     "size": 862946088,
+     "oid": "7a1e58ae2807138673228cf9087e38f5d10c8f47"
+    },
+    {
+     "path": "peS2o/peS2o.chunk.25.jsonl.gz",
+     "size": 864982161,
+     "oid": "e06e6bc9dced32e1359bd53a6f5ac9fb605a9415"
+    },
+    {
+     "path": "peS2o/peS2o.chunk.34.jsonl.gz",
+     "size": 862784637,
+     "oid": "90a67799b3f7904a77ff48b2f9e316389e228c7f"
+    }
+   ]
+  },
+  "pre_1929_books": {
+   "quota_bytes": 299677315,
+   "share": 0.011987092608024006,
+   "n_files": 64,
+   "files": [
+    {
+     "path": "pre_1929_books/pre_1929_books.chunk.39.jsonl.gz",
+     "size": 260623356,
+     "oid": "cbd731b835ccb25016a566407c359d5adee1a8c1"
+    }
+   ]
+  },
+  "pressbooks": {
+   "quota_bytes": 20784071,
+   "share": 0.0008313628744274714,
+   "n_files": 64,
+   "files": [
+    {
+     "path": "pressbooks/pressbooks.chunk.25.jsonl.gz",
+     "size": 3140727,
+     "oid": "be522be3a8062245a143aa16b49bc334c7540a1b"
+    },
+    {
+     "path": "pressbooks/pressbooks.chunk.28.jsonl.gz",
+     "size": 3307877,
+     "oid": "daeb68f7ea6d41f22f0788b8414f02a86d5ef813"
+    },
+    {
+     "path": "pressbooks/pressbooks.chunk.48.jsonl.gz",
+     "size": 3148899,
+     "oid": "4130e062f804c1d994998c0ab6c2d2c7b649addd"
+    },
+    {
+     "path": "pressbooks/pressbooks.chunk.61.jsonl.gz",
+     "size": 3310024,
+     "oid": "6dbb0b3ca00ef86e89b52a1aaba90a4de9318013"
+    }
+   ]
+  },
+  "project_gutenberg": {
+   "quota_bytes": 137754894,
+   "share": 0.005510195795623938,
+   "n_files": 64,
+   "files": [
+    {
+     "path": "project_gutenberg/project_gutenberg.chunk.17.jsonl.gz",
+     "size": 119021300,
+     "oid": "545ad18e611b5de5e3d3777791db94dd196106e4"
+    }
+   ]
+  },
+  "public_domain_review": {
+   "quota_bytes": 241675,
+   "share": 9.667010167761296e-06,
+   "n_files": 64,
+   "files": [
+    {
+     "path": "public_domain_review/public_domain_review.chunk.01.jsonl.gz",
+     "size": 39533,
+     "oid": "55d17d3e0f925a5fc30c120547513b7e1047d770"
+    },
+    {
+     "path": "public_domain_review/public_domain_review.chunk.24.jsonl.gz",
+     "size": 38151,
+     "oid": "7b7438fd85417f7d77df70d813ea730dc599daa2"
+    },
+    {
+     "path": "public_domain_review/public_domain_review.chunk.26.jsonl.gz",
+     "size": 69642,
+     "oid": "3a93cf84b25a9414cfcbb0db4cd86a18ebd4510f"
+    }
+   ]
+  },
+  "pubmed": {
+   "quota_bytes": 884531430,
+   "share": 0.03538125721400634,
+   "n_files": 64,
+   "files": [
+    {
+     "path": "pubmed/pubmed.chunk.21.jsonl.gz",
+     "size": 672537585,
+     "oid": "4c5e5328b97611e6ab665e51738333abed2d7fbd"
+    }
+   ]
+  },
+  "python_enhancement_proposals": {
+   "quota_bytes": 386680,
+   "share": 1.5467216268418073e-05,
+   "n_files": 64,
+   "files": [
+    {
+     "path": "python_enhancement_proposals/python_enhancement_proposals.chunk.02.jsonl.gz",
+     "size": 66796,
+     "oid": "180a43f2a997f2d02f02d3899b93609dc9551c99"
+    },
+    {
+     "path": "python_enhancement_proposals/python_enhancement_proposals.chunk.39.jsonl.gz",
+     "size": 56131,
+     "oid": "b11f68b3ca5fa3bba4c7a3bc74bdd3ade76ee02c"
+    },
+    {
+     "path": "python_enhancement_proposals/python_enhancement_proposals.chunk.42.jsonl.gz",
+     "size": 34389,
+     "oid": "4f7893b3e7bd9cc053f60692ab562af8ed76aabe"
+    },
+    {
+     "path": "python_enhancement_proposals/python_enhancement_proposals.chunk.47.jsonl.gz",
+     "size": 88119,
+     "oid": "80695a3e9d8fffcad433abe28e458afc297b4109"
+    }
+   ]
+  },
+  "regulations": {
+   "quota_bytes": 198173708,
+   "share": 0.007926948337564261,
+   "n_files": 64,
+   "files": [
+    {
+     "path": "regulations/regulations.chunk.16.jsonl.gz",
+     "size": 20956580,
+     "oid": "768f25ec7ddb11f1a735b672e925aa7937a3d7b2"
+    },
+    {
+     "path": "regulations/regulations.chunk.37.jsonl.gz",
+     "size": 20790156,
+     "oid": "83381fe9f0cfc92b17a8c908855512426f659e4f"
+    },
+    {
+     "path": "regulations/regulations.chunk.48.jsonl.gz",
+     "size": 20406446,
+     "oid": "1927a0835ebb2b98f5b5216ab5eca06edb940fda"
+    },
+    {
+     "path": "regulations/regulations.chunk.49.jsonl.gz",
+     "size": 20787839,
+     "oid": "1748a5890f450338a4e252e15e34d0fff90c34e2"
+    },
+    {
+     "path": "regulations/regulations.chunk.62.jsonl.gz",
+     "size": 21113287,
+     "oid": "bb67792d7cc12ff153a787625124fc9317fe6338"
+    }
+   ]
+  },
+  "stackexchange": {
+   "quota_bytes": 3460789640,
+   "share": 0.13843158560234173,
+   "n_files": 64,
+   "files": [
+    {
+     "path": "stackexchange/stackexchange.chunk.06.jsonl.gz",
+     "size": 506028606,
+     "oid": "82e0c844a7ac6c59606b0b3e39d1f13abd7d34f1"
+    },
+    {
+     "path": "stackexchange/stackexchange.chunk.23.jsonl.gz",
+     "size": 506573403,
+     "oid": "a9b46f7ad516ee222cda4919b4b430c4931fb07f"
+    },
+    {
+     "path": "stackexchange/stackexchange.chunk.50.jsonl.gz",
+     "size": 504431565,
+     "oid": "54c0ff6e3a9b84383e811cad6ae971b3f075f9fd"
+    },
+    {
+     "path": "stackexchange/stackexchange.chunk.54.jsonl.gz",
+     "size": 504865649,
+     "oid": "89034a8c9a200323768b76e2144b7cfccba47e05"
+    }
+   ]
+  },
+  "stackv2_edu": {
+   "quota_bytes": 3274699694,
+   "share": 0.13098798777316556,
+   "n_files": 64,
+   "files": [
+    {
+     "path": "stackv2_edu/stackv2_edu.chunk.12.jsonl.gz",
+     "size": 992866623,
+     "oid": "049d8ab902d95f5f193dfd384994d7be9687ccdf"
+    },
+    {
+     "path": "stackv2_edu/stackv2_edu.chunk.56.jsonl.gz",
+     "size": 992844066,
+     "oid": "bd12c60762cb01f0d93d7d5218a81ab91d81646d"
+    }
+   ]
+  },
+  "stackv2_html": {
+   "quota_bytes": 60418813,
+   "share": 0.0024167525419403237,
+   "n_files": 64,
+   "files": [
+    {
+     "path": "stackv2_html/stackv2_html.chunk.11.jsonl.gz",
+     "size": 23469363,
+     "oid": "61bba025dd98df5f8b33a7c5f7152e1ec74d9569"
+    },
+    {
+     "path": "stackv2_html/stackv2_html.chunk.31.jsonl.gz",
+     "size": 23331578,
+     "oid": "8fef455d4301554c700440e43ee98e3801242835"
+    }
+   ]
+  },
+  "ubuntu_irc": {
+   "quota_bytes": 268259532,
+   "share": 0.010730381286215037,
+   "n_files": 64,
+   "files": [
+    {
+     "path": "ubuntu_irc/ubuntu_irc.chunk.09.jsonl.gz",
+     "size": 28941924,
+     "oid": "c4faaed9618787d2d3175cee3705b73a48df7c86"
+    },
+    {
+     "path": "ubuntu_irc/ubuntu_irc.chunk.48.jsonl.gz",
+     "size": 28897416,
+     "oid": "86fe9b3918225471837146a23b5f905a260c3fdd"
+    },
+    {
+     "path": "ubuntu_irc/ubuntu_irc.chunk.54.jsonl.gz",
+     "size": 27867295,
+     "oid": "67033c850da018022aeb17eefee349d722ed2efd"
+    },
+    {
+     "path": "ubuntu_irc/ubuntu_irc.chunk.57.jsonl.gz",
+     "size": 28094038,
+     "oid": "1af73ad8d32f446c04b28a3008aa145fe9a2d0db"
+    },
+    {
+     "path": "ubuntu_irc/ubuntu_irc.chunk.60.jsonl.gz",
+     "size": 28974909,
+     "oid": "f335fddf6fdc08164fffc3251ee1cbe598b18169"
+    }
+   ]
+  },
+  "uk_hansard": {
+   "quota_bytes": 338345355,
+   "share": 0.013533814234865814,
+   "n_files": 64,
+   "files": [
+    {
+     "path": "uk_hansard/uk_hansard.chunk.10.jsonl.gz",
+     "size": 48619602,
+     "oid": "018eb62558f8bb44870643f4398a384d67c5da60"
+    },
+    {
+     "path": "uk_hansard/uk_hansard.chunk.24.jsonl.gz",
+     "size": 48938583,
+     "oid": "895a4e0d380fce7463df003c637fa94ba5325e3b"
+    },
+    {
+     "path": "uk_hansard/uk_hansard.chunk.38.jsonl.gz",
+     "size": 48346144,
+     "oid": "835c8606ab603ced0d88abbf592cecb8d8f08f09"
+    },
+    {
+     "path": "uk_hansard/uk_hansard.chunk.52.jsonl.gz",
+     "size": 47294836,
+     "oid": "15c39f75a8ad9e1de827c3c10f5b9cd3e70110b1"
+    }
+   ]
+  },
+  "usgpo": {
+   "quota_bytes": 53168555,
+   "share": 0.002126742236907485,
+   "n_files": 64,
+   "files": [
+    {
+     "path": "usgpo/usgpo.chunk.34.jsonl.gz",
+     "size": 161330578,
+     "oid": "366c32265e92c78e7a8f8ede1d1bc10352f4b448"
+    }
+   ]
+  },
+  "uspto": {
+   "quota_bytes": 952200501,
+   "share": 0.0380880200609795,
+   "n_files": 64,
+   "files": [
+    {
+     "path": "uspto/uspto.chunk.57.jsonl.gz",
+     "size": 2299444870,
+     "oid": "6ccd4aa46ed09247edafeab81b08f6796a914847"
+    }
+   ]
+  },
+  "wikimedia": {
+   "quota_bytes": 2288664657,
+   "share": 0.09154658628869947,
+   "n_files": 64,
+   "files": [
+    {
+     "path": "wikimedia/wikimedia.chunk.02.jsonl.gz",
+     "size": 332445516,
+     "oid": "0a888e965036ca1877000c1a740f32b0162fb5bb"
+    },
+    {
+     "path": "wikimedia/wikimedia.chunk.15.jsonl.gz",
+     "size": 331975746,
+     "oid": "0c7a04c625d1e4fbe783aac30beb182a6fc2b965"
+    },
+    {
+     "path": "wikimedia/wikimedia.chunk.22.jsonl.gz",
+     "size": 332451008,
+     "oid": "97364857f222217d3ce576e0170f58faa06ec3c0"
+    },
+    {
+     "path": "wikimedia/wikimedia.chunk.62.jsonl.gz",
+     "size": 334759490,
+     "oid": "d44537ac8f6dbd98e894660f0272d5dd0586b3a3"
+    }
+   ]
+  },
+  "wikiteam": {
+   "quota_bytes": 415681437,
+   "share": 0.016627257488549426,
+   "n_files": 128,
+   "files": [
+    {
+     "path": "wikiteam/00048_wikiteam.json.gz",
+     "size": 67511511,
+     "oid": "2fcf7d3b9d8ec7eac02cbdbaaefd80b25b42edb3"
+    },
+    {
+     "path": "wikiteam/wikiteam.chunk.00.jsonl.gz",
+     "size": 90519343,
+     "oid": "44b95d7b4b56c9568d5cec47d37415167bb08120"
+    },
+    {
+     "path": "wikiteam/wikiteam.chunk.28.jsonl.gz",
+     "size": 91141325,
+     "oid": "351225302ed8561abfb90bc09495dc690231af98"
+    }
+   ]
+  },
+  "youtube": {
+   "quota_bytes": 113587369,
+   "share": 0.004543494778847809,
+   "n_files": 64,
+   "files": [
+    {
+     "path": "youtube/youtube.chunk.32.jsonl.gz",
+     "size": 98969141,
+     "oid": "571ce7f8a21f6695c860c3e1e6fb57095771e0b1"
+    }
+   ]
+  }
+ },
+ "download_bytes": 16955036961
+}

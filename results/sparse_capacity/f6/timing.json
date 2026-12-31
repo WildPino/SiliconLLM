@@ -1,0 +1,97 @@
+{
+ "time": "2026-12-31 16:03:11",
+ "git_head": "b0190fa3826a1638815186fafc98e08d88c222ad",
+ "arms": {
+  "none": {
+   "arm": "none",
+   "s_per_step": 0.765911073999996,
+   "h_per_G_tokens": 25.970834486219484,
+   "params": {
+    "total": 33597600,
+    "active": 33597600
+   },
+   "gpu_peak_gb": 2.419899392,
+   "rss_gb": 2.061594624,
+   "mixers": [
+    "m1",
+    "m1",
+    "m1",
+    "m1",
+    "m1",
+    "swa",
+    "m1",
+    "m1",
+    "m1",
+    "m1"
+   ],
+   "threads": null,
+   "cpu_before": 4,
+   "other_python": [],
+   "again": {
+    "s_per_step": 0.7658734879999974,
+    "time": "2026-12-31 16:16",
+    "why": "a short single-thread script of another session ran during none's first seconds; timed again alone, CPU 7% before"
+   }
+  },
+  "e2k": {
+   "arm": "e2k",
+   "s_per_step": 1.499554582000019,
+   "h_per_G_tokens": 50.84752678765255,
+   "params": {
+    "bank": 188743680,
+    "router": 553920,
+    "core_and_router": 16456800,
+    "total": 205200480,
+    "active": 34151520,
+    "E": 2048
+   },
+   "gpu_peak_gb": 4.173474816,
+   "rss_gb": 5.60349184,
+   "mixers": [
+    "m1",
+    "m1",
+    "m1",
+    "m1",
+    "m1",
+    "swa",
+    "m1",
+    "m1",
+    "m1",
+    "m1"
+   ],
+   "threads": 8,
+   "cpu_before": 3,
+   "other_python": []
+  },
+  "e16k": {
+   "arm": "e16k",
+   "s_per_step": 2.9340102609999668,
+   "h_per_G_tokens": 99.4876526217979,
+   "params": {
+    "bank": 1509949440,
+    "router": 657920,
+    "core_and_router": 16560800,
+    "total": 1526510240,
+    "active": 34255520,
+    "E": 16384
+   },
+   "gpu_peak_gb": 5.909877248,
+   "rss_gb": 29.222428672,
+   "mixers": [
+    "m1",
+    "m1",
+    "m1",
+    "m1",
+    "m1",
+    "swa",
+    "m1",
+    "m1",
+    "m1",
+    "m1"
+   ],
+   "threads": 8,
+   "cpu_before": 3,
+   "other_python": []
+  }
+ }
+}
