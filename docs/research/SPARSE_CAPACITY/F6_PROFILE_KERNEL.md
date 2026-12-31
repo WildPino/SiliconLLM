@@ -125,3 +125,26 @@ These are desk estimates from these numbers. A set is one set of arms, as in §1
   - the paper covers neither a half-stale model nor the clip;
   - at e2k it gives at most −3%.
 - **What would refute it:** a digest that differs, or an e16k step in a run that falls by less than 10%.
+
+## 5. Levers 1-3: parity (2026-12-31)
+
+Levers 1-3 were approved, the delayed update was not. Code `82bf7d2` (`sc4_host`: `ZERO_SKIP`, `HOST_THREADS` 8,
+`COPY_STREAM`); test `sc6_host_levers.py`; result `results/sparse_capacity/f6_host_levers_parity.json` and its log,
+10:58-11:11.
+- **The comparison:** the levers on against off (no skip, 6 threads, the copy on the compute stream), at D384 lever 2 on
+  real data. Each arm runs in its own process from the same init and batches.
+- **What must be equal:** every step's loss and gradient norm (hex), and one digest of the GPU parameters, the GPU
+  AdamW's state and the host's masters, moments, codes and scales.
+
+| Cell | Arms | Result |
+|---|---|---|
+| e2k, one micro-batch, 3 steps | off, on, planted | on = off; planted differs from step 3's loss |
+| e2k, two micro-batches of 8, 3 steps | off, on | on = off (the first writes, the second adds) |
+| e16k, one micro-batch, 30 steps | off, off, on | off = off; on = off |
+| e16k, two micro-batches, 30 steps | off, on | on = off (the second stream with the accumulation's wait) |
+
+- **The planted arm** has the levers on, and its first micro-batch adds to the stale host gradient. That is the fault
+  lever 1 would bring if the overwrite failed, and the test sees it.
+- **The GPU peak** does not change with the second stream (5.74 GB at e16k).
+- **The 30-step walls** go from 128-129 s to 99 s at one micro-batch, and from 157 to 119 s at two. This is not a
+  timing: the step in a run is measured on an idle PC with `sc6_profile.py --kernel --name f6_profile_kernel_levers.json`.

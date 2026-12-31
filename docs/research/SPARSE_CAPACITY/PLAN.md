@@ -204,7 +204,10 @@ The protocol replaces the arms and the baseline below (baseline m1 instead of th
     same active parameters (0.76 s at D384). The Linux sessions of [`F6_LINUX.md`](F6_LINUX.md) came after it:
     no Linux lever moves the step by more than 3%, the unlock none (0.991-1.007), so phase 6 runs on Windows;
     the profile on the kernel ([`F6_PROFILE_KERNEL.md`](F6_PROFILE_KERNEL.md)): at e16k the step waits on the host
-    update; recommended, three bitwise levers on it (−11% per set of arms), the choice goes back to the user;
+    update. Levers 1-3 approved on 2026-12-31 (bitwise, −11% per set of arms on the desk), the delayed update not;
+    parity at one and two micro-batches, 30 steps for the second stream, then the step in a run. The protocol states
+    that with the large bank the step depends on the CPU: how the real speed is measured in the first days, with the
+    PC in use, and what happens if the 4 weeks are not enough;
   - the equal-bytes cell of F6_ENGRAM, AGAINST at equal parameters ([`F6_ENGRAM_RESULT.md`](F6_ENGRAM_RESULT.md) §5):
     AGAINST AT EQUAL BYTES ([`F6_ENGRAM_EM1_RESULT.md`](F6_ENGRAM_EM1_RESULT.md)); then the mixed cell
     ([`F6_MIXED_PROTOCOL.md`](F6_MIXED_PROTOCOL.md)), registered on 2026-12-27: BETTER THAN THE TABLE ONLY
