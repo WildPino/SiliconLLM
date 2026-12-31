@@ -51,7 +51,7 @@ CURVE_EVERY = 2000            # ~16 M tokens
 TIME_EVERY = 50
 PILOT_STEPS = 1000           # phase 6 (F6_CORES_PROTOCOL section 2): the lr pilots
 CKPT_MIN = {False: 60, True: 180}
-NTHR = 6
+NTHR = None                  # the host AdamW's threads: sc4_host.HOST_THREADS (8 from F6_PROFILE_KERNEL; phases 4-5: 6)
 
 
 class Data4:
@@ -549,7 +549,8 @@ def main():
                lr_floor=T.LR_FLOOR, schedule="phase 2 (linear warmup, cosine to the floor)", wd=T.WD, betas=T.BETAS,
                eps=KA.EPS, clip=T.CLIP, shares=dict(k=S_K, p=S_P, e=S_E), p_books=P_BOOKS, p_digits_spaced=True,
                tokens_per_expert=steps * SEQ * MB * (SM.ACTIVE // SM.H_EXP) / arm["E"],
-               data_dir=a.data_dir, ts_sha256_first256MiB=data.ts_sha, threads=NTHR)
+               data_dir=a.data_dir, ts_sha256_first256MiB=data.ts_sha, threads=hws[0].nthreads if hws else None,
+               host_levers=dict(zero_skip=H4.ZERO_SKIP, copy_stream=H4.COPY_STREAM) if hws else None)
     for k, v in cfg.items():
         print(f"CONFIG {k} = {v}")
     refuse = []

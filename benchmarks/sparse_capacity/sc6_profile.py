@@ -36,7 +36,9 @@
 #      (embedding, norms, residuals, head and loss) is what remains of the forward and backward; the host gradient's
 #      zeroing inside the host update.
 #   E. with a bank: one layer's host update in parts (zeroing, the fused AdamW at 4, 6, 8, 12 threads, the upload).
-#   python benchmarks/sparse_capacity/sc6_profile.py --kernel
+#   python benchmarks/sparse_capacity/sc6_profile.py --kernel [--name f6_profile_kernel_levers.json]
+# From 2026-12-31 the host update runs with levers 1-3 of F6_PROFILE_KERNEL (sc4_host: no zeroing of the host gradient,
+# 8 threads, the gradient copy on a second stream); f6_profile_kernel.json was measured without them.
 #   python benchmarks/sparse_capacity/sc6_profile.py --one-kernel hybrid 384 10 2048 --steps 3   (one configuration)
 import argparse, json, os, re, statistics, subprocess, sys, time
 
@@ -183,6 +185,7 @@ def one_kernel(core, D, L, E, steps):
     out = dict(core=core, D=D, L=L, E=E if bank else None, lever="fused Triton scan",
                bank_lever="2: bank out of the recompute, Triton kernels on the 2-bit codes" if bank else None, mb=16,
                cpu_load_before=load0, gpu_after_build=TM.gpu_state(), mixers=kinds,
+               host_levers=dict(zero_skip=H4.ZERO_SKIP, threads=hws[0].nthreads, copy_stream=H4.COPY_STREAM) if bank else None,
                params=M4.counts(m) if bank else dict(total=sum(p.numel() for p in m.parameters())))
     xy = lambda: torch.randint(0, V, (16, T.SEQ + 1), device=dev)
     for i in range(WARM):
@@ -396,6 +399,7 @@ def main():
     ap = argparse.ArgumentParser(); ap.add_argument("--one", nargs=3, type=int); ap.add_argument("--steps", type=int, default=STEPS)
     ap.add_argument("--kernel", action="store_true", help="the lever-2 path, with and without a bank -> f6_profile_kernel.json")
     ap.add_argument("--one-kernel", nargs=4, help="core D L E (core hybrid or hybrid_dense)")
+    ap.add_argument("--name", help="the result's file name in results/sparse_capacity (default f6_profile_kernel.json)")
     a = ap.parse_args()
     if a.one:
         return one(*a.one, a.steps)
@@ -405,7 +409,7 @@ def main():
         return one_kernel(c, *map(int, r), a.steps)
     tw = "E:/SiliconLLM_Artifacts/tools/triton_windows_3.7.1"                # triton-windows, isolated (F6_SCAN_KERNEL)
     os.environ["PYTHONPATH"] = tw; os.environ["CC"] = os.path.join(tw, "triton", "runtime", "tcc", "tcc.exe")
-    rows = []; path = os.path.join(ROOT, "results", "sparse_capacity", "f6_profile_kernel.json" if a.kernel else "f6_profile.json")
+    rows = []; path = os.path.join(ROOT, "results", "sparse_capacity", (a.name or "f6_profile_kernel.json") if a.kernel else "f6_profile.json")
     for cfg in (CONFIGS_KERNEL if a.kernel else CONFIGS):
         t0 = time.time()
         cmd = ["--one-kernel"] if a.kernel else ["--one"]
