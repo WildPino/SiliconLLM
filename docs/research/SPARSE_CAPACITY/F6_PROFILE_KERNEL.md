@@ -148,3 +148,31 @@ Levers 1-3 were approved, the delayed update was not. Code `82bf7d2` (`sc4_host`
 - **The GPU peak** does not change with the second stream (5.74 GB at e16k).
 - **The 30-step walls** go from 128-129 s to 99 s at one micro-batch, and from 157 to 119 s at two. This is not a
   timing: the step in a run is measured on an idle PC with `sc6_profile.py --kernel --name f6_profile_kernel_levers.json`.
+
+## 6. Levers 1-3: the step in a run (2026-12-31)
+
+`sc6_profile.py --kernel --name f6_profile_kernel_levers.json`, code `8e09129`, idle PC 11:13-11:22. CPU load 1-7%
+before each row, 1-6% after: not VOID. Against the same script without the levers (§1):
+
+| Size | In a run, without → with | Serial | Host update | GPU busy |
+|---|---|---|---|---|
+| D384 e2k | 1.557 → 1.499 s (−3.7%) | 1.763 → 1.634 s | 0.285 → 0.196 s | 95 → 96% |
+| D384 e16k | 4.093 → **2.985 s (−27%)** | 4.608 → 3.355 s | 2.343 → 1.505 s | 54 → 63% |
+| D512 e2k | 2.591 → 2.493 s (−3.8%) | 2.936 → 2.739 s | 0.457 → 0.313 s | 95 → 97% |
+| D512 e16k | 6.546 → **4.892 s (−25%)** | 7.387 → 5.696 s | 3.687 → 2.418 s | 55 → 65% |
+
+- **The rows without a bank do not move** (0.755 and 1.320 s), and neither does the GPU peak.
+- **Inside the host update at D384 e16k:**
+  - the zeroing goes from 0.415 s to 0;
+  - the AdamW at 8 threads goes from 1.926 to 1.503 s (−22%). In pass E it was −15%; here the main thread waits for
+    the codes during the update.
+- **One set of arms** goes from 8.76 to 7.48 s at D384 (−15%) and from 14.32 to 12.37 s at D512 (−14%). In 4 weeks
+  that is **2.65 G tokens per arm at D384 and 1.60 G at D512** (2.26 and 1.38 G without the levers in a run; 2.03 and
+  1.24 G in F6_BANK_KERNEL §6, from serial steps).
+- **Against §4:** the e16k step falls by 25-27%, more than the 10% that would refute the levers, and more than the
+  desk's 24%. Not refuted.
+- **For the size:** at 1.60 G the nearest Pythia point of D512 at equal tokens becomes 160m step1000 (0.50 G away,
+  against 0.53 G for step512). There [F6_PYTHIA_RESULT](F6_PYTHIA_RESULT.md) reads LAMBADA (its row at equal hours).
+  At D384, 2.65 G stays nearest to step1000.
+- **Still waiting on the CPU:** at e16k the GPU works 63-65% of the step. The host update, 1.5 s and 2.4 s, is still
+  on the critical path.

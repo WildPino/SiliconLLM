@@ -204,8 +204,8 @@ The protocol replaces the arms and the baseline below (baseline m1 instead of th
     same active parameters (0.76 s at D384). The Linux sessions of [`F6_LINUX.md`](F6_LINUX.md) came after it:
     no Linux lever moves the step by more than 3%, the unlock none (0.991-1.007), so phase 6 runs on Windows;
     the profile on the kernel ([`F6_PROFILE_KERNEL.md`](F6_PROFILE_KERNEL.md)): at e16k the step waits on the host
-    update. Levers 1-3 approved on 2026-12-31 (bitwise, −11% per set of arms on the desk), the delayed update not;
-    parity at one and two micro-batches, 30 steps for the second stream, then the step in a run. The protocol states
+    update. Levers 1-3 approved on 2026-12-31 (bitwise, −11% per set of arms on the desk), the delayed update not.
+    They run bit for bit and give 2.65 G tokens per arm at D384, 1.60 G at D512 (§5-6 of the page). The protocol states
     that with the large bank the step depends on the CPU: how the real speed is measured in the first days, with the
     PC in use, and what happens if the 4 weeks are not enough;
   - the equal-bytes cell of F6_ENGRAM, AGAINST at equal parameters ([`F6_ENGRAM_RESULT.md`](F6_ENGRAM_RESULT.md) §5):
@@ -308,3 +308,4 @@ This plan starts from an initial charter. What it removes from it, and why:
 | 2026-12-30 | F6_PYTHIA amended before any score (§5a, review §7): the first launch ran out of GPU memory at batch 32. Loglikelihood at 8, per-doc data, floors from the docs, the nearest grid point per core, (b) also at the small bank's total parameters, the 410m at steps 0-1,000. |
 | 2026-12-30 | Pythia result ([F6_PYTHIA_RESULT](F6_PYTHIA_RESULT.md)): (b) rests on the K phone books alone at either size; (c) at equal tokens LAMBADA at D384, none at D512, warmup-sensitive. Recommended: the protocol does not choose the size on this reading. Next: the phase 6 protocol. |
 | 2026-12-31 | Profile on the bank kernel ([F6_PROFILE_KERNEL](F6_PROFILE_KERNEL.md)): in a run 1.56 s (e2k) and 4.09 s (e16k) at D384; at e16k the GPU is busy 54%, the host update sets the step. Recommended: three bitwise host levers (no zeroing, 8 threads, copy on a second stream), −11% per set. |
+| 2026-12-31 | Host levers 1-3 ([F6_PROFILE_KERNEL](F6_PROFILE_KERNEL.md) §5-6): bit for bit; in a run the e16k step −27% (D384) and −25% (D512), a set −15%; tokens per arm 2.65 G at D384, 1.60 G at D512. D512's nearest Pythia point at equal tokens becomes 160m step1000. |
