@@ -1,0 +1,294 @@
+
+==== 2026-12-31 16:35:33 --run pilot --lr 0.00075 --to 12288
+E:\SiliconLLM_Artifacts\tools\triton_windows_3.7.1\triton\windows_utils.py:425: UserWarning: Failed to find CUDA. Install CUDA Toolkit (https://developer.nvidia.com/cuda-downloads) or set CUDA_HOME / CUDA_PATH environment variable.
+  warnings.warn("Failed to find CUDA."
+CONFIG mode = RUN
+CONFIG run = pilot
+CONFIG arm = none
+CONFIG seed = 0
+CONFIG git_head = 80503c26a7ae5e2bf317017f54db66bb2e34b1bd
+CONFIG pushed = True
+CONFIG dirty_files = []
+CONFIG src_digest = 3001758c8eb7ce41
+CONFIG registered = True
+CONFIG python = 3.12.10
+CONFIG torch = 2.11.0+cu128
+CONFIG gpu = NVIDIA GeForce RTX 3060
+CONFIG cpu = AMD64 Family 23 Model 113 Stepping 0, AuthenticAMD
+CONFIG shape = {'D': 384, 'L': 10, 'H': 8, 'active_hidden': 1536}
+CONFIG mixers = ['m1', 'm1', 'm1', 'm1', 'm1', 'swa', 'm1', 'm1', 'm1', 'm1']
+CONFIG core = hybrid_dense
+CONFIG E = 2048
+CONFIG bank_on_host = False
+CONFIG bank_lever = None
+CONFIG params = {'total': 33597600, 'active': 33597600}
+CONFIG V = 8192
+CONFIG seq = 512
+CONFIG tokens_per_step = 8192
+CONFIG micro_batch = 16
+CONFIG schedule = {'lr': 0.00075, 'warmup': 2000, 'cool_from': 9831, 'end': 12288, 'form': 'constant, then 1 - sqrt to zero'}
+CONFIG to = 12288
+CONFIG opt_groups = [{'n': 109, 'weight_decay': 0.1}, {'n': 36, 'weight_decay': 0.0}]
+CONFIG betas = (0.9, 0.95)
+CONFIG wd = 0.1
+CONFIG eps = 1e-08
+CONFIG clip = 1.0
+CONFIG shares = {'k': 0.04, 'p': 0.012, 'e': 0.004}
+CONFIG k_books = (16384, 65536, 262144)
+CONFIG p_books = (64, 512)
+CONFIG data_dir = E:/SiliconLLM_Artifacts/sparse_capacity/f6/data
+CONFIG tok_dir = C:/SiliconLLM_f6
+CONFIG tokenizer_sha256 = 61ede0a182acfa644a752ae94b84a2ef974444d862034b90cca7dd99795eb911
+CONFIG train_tokens = 7956923645
+CONFIG threads = None
+CONFIG host_levers = None
+CONFIG restart = None
+CONFIG skip_to = None
+step       0 loss 9.1813 gn 0.69 lr 3.75e-07
+step      50 loss 9.0274 gn 0.58 lr 1.91e-05 s/step 0.766
+step     100 loss 8.1947 gn 1.07 lr 3.79e-05 s/step 0.769
+step     150 loss 7.0839 gn 1.04 lr 5.66e-05 s/step 0.767
+step     200 loss 6.7141 gn 0.69 lr 7.54e-05 s/step 0.765
+step     250 loss 6.6524 gn 0.61 lr 9.41e-05 s/step 0.766
+step     300 loss 5.9977 gn 0.79 lr 1.13e-04 s/step 0.766
+step     350 loss 5.1526 gn 0.76 lr 1.32e-04 s/step 0.766
+step     400 loss 6.0957 gn 0.91 lr 1.50e-04 s/step 0.765
+step     450 loss 5.9185 gn 0.82 lr 1.69e-04 s/step 0.767
+step     500 loss 5.5052 gn 0.73 lr 1.88e-04 s/step 0.766
+step     550 loss 5.5657 gn 0.89 lr 2.07e-04 s/step 0.766
+step     600 loss 5.2571 gn 0.89 lr 2.25e-04 s/step 0.766
+step     650 loss 5.2756 gn 0.89 lr 2.44e-04 s/step 0.766
+step     700 loss 5.2500 gn 0.81 lr 2.63e-04 s/step 0.766
+step     750 loss 5.3736 gn 0.91 lr 2.82e-04 s/step 0.767
+step     800 loss 4.9695 gn 0.86 lr 3.00e-04 s/step 0.767
+step     850 loss 4.7041 gn 0.74 lr 3.19e-04 s/step 0.766
+step     900 loss 5.2217 gn 0.87 lr 3.38e-04 s/step 0.766
+step     950 loss 4.9168 gn 0.86 lr 3.57e-04 s/step 0.765
+step    1000 loss 4.7307 gn 0.87 lr 3.75e-04 s/step 0.766
+step    1050 loss 4.9048 gn 0.74 lr 3.94e-04 s/step 0.766
+step    1100 loss 4.9695 gn 0.75 lr 4.13e-04 s/step 0.765
+step    1150 loss 4.1930 gn 0.68 lr 4.32e-04 s/step 0.766
+step    1200 loss 4.5623 gn 0.98 lr 4.50e-04 s/step 0.768
+step    1250 loss 4.6357 gn 0.78 lr 4.69e-04 s/step 0.767
+step    1300 loss 4.0922 gn 0.70 lr 4.88e-04 s/step 0.770
+step    1350 loss 4.8414 gn 0.80 lr 5.07e-04 s/step 0.773
+step    1400 loss 3.9395 gn 0.71 lr 5.25e-04 s/step 0.769
+step    1450 loss 4.2583 gn 0.74 lr 5.44e-04 s/step 0.767
+step    1500 loss 4.3011 gn 0.84 lr 5.63e-04 s/step 0.766
+step    1550 loss 4.0806 gn 0.76 lr 5.82e-04 s/step 0.769
+step    1600 loss 4.5473 gn 0.76 lr 6.00e-04 s/step 0.766
+step    1650 loss 4.2975 gn 0.72 lr 6.19e-04 s/step 0.766
+step    1700 loss 4.1093 gn 0.77 lr 6.38e-04 s/step 0.770
+step    1750 loss 4.3702 gn 0.66 lr 6.57e-04 s/step 0.766
+step    1800 loss 4.2052 gn 0.78 lr 6.75e-04 s/step 0.767
+step    1850 loss 4.2070 gn 0.70 lr 6.94e-04 s/step 0.766
+step    1900 loss 4.4216 gn 0.84 lr 7.13e-04 s/step 0.767
+step    1950 loss 4.2147 gn 0.68 lr 7.32e-04 s/step 0.766
+step    2000 loss 4.0163 gn 0.72 lr 7.50e-04 s/step 0.767
+step    2050 loss 4.2942 gn 1.27 lr 7.50e-04 s/step 0.766
+step    2100 loss 3.9039 gn 0.74 lr 7.50e-04 s/step 0.766
+step    2150 loss 3.9216 gn 0.71 lr 7.50e-04 s/step 0.769
+step    2200 loss 3.3411 gn 0.74 lr 7.50e-04 s/step 0.766
+step    2250 loss 3.9269 gn 0.69 lr 7.50e-04 s/step 0.766
+step    2300 loss 3.7852 gn 0.64 lr 7.50e-04 s/step 0.766
+step    2350 loss 3.4768 gn 0.70 lr 7.50e-04 s/step 0.765
+step    2400 loss 3.7182 gn 0.66 lr 7.50e-04 s/step 0.763
+step    2450 loss 3.8669 gn 0.59 lr 7.50e-04 s/step 0.763
+step    2500 loss 3.7218 gn 0.61 lr 7.50e-04 s/step 0.763
+step    2550 loss 4.1251 gn 0.60 lr 7.50e-04 s/step 0.763
+step    2600 loss 3.7415 gn 0.64 lr 7.50e-04 s/step 0.764
+step    2650 loss 3.8526 gn 0.65 lr 7.50e-04 s/step 0.763
+step    2700 loss 3.7215 gn 0.60 lr 7.50e-04 s/step 0.763
+step    2750 loss 3.9409 gn 0.62 lr 7.50e-04 s/step 0.764
+step    2800 loss 3.9096 gn 0.65 lr 7.50e-04 s/step 0.767
+step    2850 loss 3.9813 gn 0.63 lr 7.50e-04 s/step 0.766
+step    2900 loss 3.8981 gn 0.63 lr 7.50e-04 s/step 0.766
+step    2950 loss 3.5495 gn 0.63 lr 7.50e-04 s/step 0.765
+step    3000 loss 3.5786 gn 0.61 lr 7.50e-04 s/step 0.766
+step    3050 loss 4.0667 gn 0.62 lr 7.50e-04 s/step 0.766
+step    3100 loss 3.7345 gn 0.93 lr 7.50e-04 s/step 0.767
+step    3150 loss 3.3363 gn 0.68 lr 7.50e-04 s/step 0.764
+step    3200 loss 3.6885 gn 0.74 lr 7.50e-04 s/step 0.763
+step    3250 loss 3.5405 gn 0.60 lr 7.50e-04 s/step 0.763
+step    3300 loss 3.5724 gn 0.67 lr 7.50e-04 s/step 0.763
+step    3350 loss 3.1805 gn 0.68 lr 7.50e-04 s/step 0.763
+step    3400 loss 3.6639 gn 0.62 lr 7.50e-04 s/step 0.763
+step    3450 loss 3.4541 gn 0.56 lr 7.50e-04 s/step 0.763
+step    3500 loss 3.6949 gn 0.60 lr 7.50e-04 s/step 0.763
+step    3550 loss 3.7561 gn 0.57 lr 7.50e-04 s/step 0.765
+step    3600 loss 3.4420 gn 0.60 lr 7.50e-04 s/step 0.766
+step    3650 loss 3.4595 gn 0.58 lr 7.50e-04 s/step 0.766
+step    3700 loss 3.0209 gn 0.57 lr 7.50e-04 s/step 0.766
+step    3750 loss 3.7852 gn 0.55 lr 7.50e-04 s/step 0.766
+step    3800 loss 3.4200 gn 0.70 lr 7.50e-04 s/step 0.766
+step    3850 loss 2.9868 gn 0.63 lr 7.50e-04 s/step 0.765
+step    3900 loss 3.2661 gn 0.60 lr 7.50e-04 s/step 0.766
+step    3950 loss 3.3664 gn 0.58 lr 7.50e-04 s/step 0.764
+step    4000 loss 3.4270 gn 0.55 lr 7.50e-04 s/step 0.763
+step    4050 loss 3.2888 gn 0.56 lr 7.50e-04 s/step 0.764
+step    4100 loss 3.6363 gn 0.63 lr 7.50e-04 s/step 0.763
+step    4150 loss 3.7214 gn 0.83 lr 7.50e-04 s/step 0.763
+step    4200 loss 3.5331 gn 0.63 lr 7.50e-04 s/step 0.763
+step    4250 loss 3.4232 gn 0.59 lr 7.50e-04 s/step 0.763
+step    4300 loss 3.6341 gn 0.59 lr 7.50e-04 s/step 0.763
+step    4350 loss 3.4847 gn 0.59 lr 7.50e-04 s/step 0.767
+step    4400 loss 3.6571 gn 0.53 lr 7.50e-04 s/step 0.766
+step    4450 loss 3.3939 gn 0.60 lr 7.50e-04 s/step 0.766
+step    4500 loss 3.2963 gn 0.52 lr 7.50e-04 s/step 0.767
+step    4550 loss 3.4780 gn 0.56 lr 7.50e-04 s/step 0.766
+step    4600 loss 3.2518 gn 0.57 lr 7.50e-04 s/step 0.766
+step    4650 loss 3.3837 gn 0.53 lr 7.50e-04 s/step 0.766
+step    4700 loss 3.2268 gn 0.58 lr 7.50e-04 s/step 0.766
+step    4750 loss 3.1708 gn 0.61 lr 7.50e-04 s/step 0.764
+step    4800 loss 3.4175 gn 0.61 lr 7.50e-04 s/step 0.763
+step    4850 loss 3.4003 gn 0.55 lr 7.50e-04 s/step 0.763
+step    4900 loss 3.2465 gn 0.72 lr 7.50e-04 s/step 0.763
+step    4950 loss 3.3468 gn 0.55 lr 7.50e-04 s/step 0.764
+step    5000 loss 3.1706 gn 0.57 lr 7.50e-04 s/step 0.763
+step    5050 loss 3.6870 gn 0.55 lr 7.50e-04 s/step 0.763
+step    5100 loss 3.3345 gn 0.55 lr 7.50e-04 s/step 0.763
+step    5150 loss 3.1502 gn 0.55 lr 7.50e-04 s/step 0.765
+step    5200 loss 3.2646 gn 0.53 lr 7.50e-04 s/step 0.766
+step    5250 loss 3.5490 gn 0.59 lr 7.50e-04 s/step 0.765
+step    5300 loss 3.4569 gn 0.55 lr 7.50e-04 s/step 0.766
+step    5350 loss 2.9240 gn 0.59 lr 7.50e-04 s/step 0.765
+step    5400 loss 3.4741 gn 0.56 lr 7.50e-04 s/step 0.766
+step    5450 loss 3.4283 gn 0.62 lr 7.50e-04 s/step 0.769
+step    5500 loss 3.3754 gn 0.59 lr 7.50e-04 s/step 0.766
+step    5550 loss 3.4813 gn 0.57 lr 7.50e-04 s/step 0.764
+step    5600 loss 2.9363 gn 0.52 lr 7.50e-04 s/step 0.763
+step    5650 loss 3.1719 gn 0.58 lr 7.50e-04 s/step 0.762
+step    5700 loss 3.0209 gn 0.54 lr 7.50e-04 s/step 0.763
+step    5750 loss 3.5879 gn 0.60 lr 7.50e-04 s/step 0.763
+step    5800 loss 3.3779 gn 0.57 lr 7.50e-04 s/step 0.763
+step    5850 loss 3.2554 gn 0.59 lr 7.50e-04 s/step 0.763
+step    5900 loss 3.4394 gn 0.57 lr 7.50e-04 s/step 0.763
+step    5950 loss 3.3027 gn 0.63 lr 7.50e-04 s/step 0.763
+step    6000 loss 3.4269 gn 0.61 lr 7.50e-04 s/step 0.763
+step    6050 loss 2.7366 gn 0.60 lr 7.50e-04 s/step 0.763
+step    6100 loss 3.1470 gn 0.57 lr 7.50e-04 s/step 0.763
+step    6150 loss 3.3483 gn 0.60 lr 7.50e-04 s/step 0.763
+step    6200 loss 3.1975 gn 0.58 lr 7.50e-04 s/step 0.763
+step    6250 loss 3.2471 gn 0.56 lr 7.50e-04 s/step 0.763
+step    6300 loss 2.8582 gn 0.55 lr 7.50e-04 s/step 0.763
+step    6350 loss 3.3298 gn 0.54 lr 7.50e-04 s/step 0.763
+step    6400 loss 3.5376 gn 0.56 lr 7.50e-04 s/step 0.764
+step    6450 loss 3.2940 gn 0.57 lr 7.50e-04 s/step 0.764
+step    6500 loss 3.0925 gn 0.55 lr 7.50e-04 s/step 0.763
+step    6550 loss 3.2449 gn 0.55 lr 7.50e-04 s/step 0.763
+step    6600 loss 3.3282 gn 0.55 lr 7.50e-04 s/step 0.763
+step    6650 loss 3.5963 gn 0.62 lr 7.50e-04 s/step 0.764
+step    6700 loss 3.1648 gn 0.54 lr 7.50e-04 s/step 0.764
+step    6750 loss 3.3946 gn 0.57 lr 7.50e-04 s/step 0.763
+step    6800 loss 3.2168 gn 0.57 lr 7.50e-04 s/step 0.763
+step    6850 loss 3.4952 gn 0.61 lr 7.50e-04 s/step 0.764
+step    6900 loss 3.3125 gn 0.55 lr 7.50e-04 s/step 0.763
+step    6950 loss 3.2349 gn 0.58 lr 7.50e-04 s/step 0.763
+step    7000 loss 3.3047 gn 0.57 lr 7.50e-04 s/step 0.763
+step    7050 loss 3.4439 gn 0.59 lr 7.50e-04 s/step 0.763
+step    7100 loss 3.2236 gn 0.61 lr 7.50e-04 s/step 0.762
+step    7150 loss 3.1781 gn 0.58 lr 7.50e-04 s/step 0.763
+step    7200 loss 3.4068 gn 0.55 lr 7.50e-04 s/step 0.763
+step    7250 loss 3.4168 gn 0.57 lr 7.50e-04 s/step 0.763
+step    7300 loss 3.2400 gn 0.58 lr 7.50e-04 s/step 0.763
+step    7350 loss 3.1841 gn 0.57 lr 7.50e-04 s/step 0.762
+step    7400 loss 3.1261 gn 0.55 lr 7.50e-04 s/step 0.763
+step    7450 loss 3.1471 gn 0.55 lr 7.50e-04 s/step 0.763
+step    7500 loss 3.1675 gn 0.54 lr 7.50e-04 s/step 0.763
+step    7550 loss 3.0066 gn 0.58 lr 7.50e-04 s/step 0.763
+step    7600 loss 3.3351 gn 0.56 lr 7.50e-04 s/step 0.763
+step    7650 loss 3.1439 gn 0.57 lr 7.50e-04 s/step 0.763
+step    7700 loss 3.2335 gn 0.56 lr 7.50e-04 s/step 0.763
+step    7750 loss 3.0904 gn 0.57 lr 7.50e-04 s/step 0.763
+step    7800 loss 2.8245 gn 0.56 lr 7.50e-04 s/step 0.765
+step    7850 loss 2.9467 gn 0.56 lr 7.50e-04 s/step 0.763
+step    7900 loss 3.0752 gn 0.61 lr 7.50e-04 s/step 0.763
+step    7950 loss 3.0963 gn 0.56 lr 7.50e-04 s/step 0.763
+step    8000 loss 3.2256 gn 0.58 lr 7.50e-04 s/step 0.763
+step    8050 loss 3.0074 gn 0.57 lr 7.50e-04 s/step 0.763
+step    8100 loss 3.1683 gn 0.55 lr 7.50e-04 s/step 0.763
+step    8150 loss 3.4985 gn 0.60 lr 7.50e-04 s/step 0.762
+step    8200 loss 3.2507 gn 0.54 lr 7.50e-04 s/step 0.763
+step    8250 loss 3.1088 gn 0.59 lr 7.50e-04 s/step 0.764
+step    8300 loss 3.1427 gn 0.63 lr 7.50e-04 s/step 0.763
+step    8350 loss 3.3986 gn 0.62 lr 7.50e-04 s/step 0.763
+step    8400 loss 3.2246 gn 0.62 lr 7.50e-04 s/step 0.763
+step    8450 loss 3.4644 gn 0.60 lr 7.50e-04 s/step 0.763
+step    8500 loss 3.5388 gn 0.58 lr 7.50e-04 s/step 0.763
+step    8550 loss 3.1590 gn 0.57 lr 7.50e-04 s/step 0.763
+step    8600 loss 2.9410 gn 0.58 lr 7.50e-04 s/step 0.763
+step    8650 loss 3.1098 gn 0.55 lr 7.50e-04 s/step 0.763
+step    8700 loss 3.1205 gn 0.58 lr 7.50e-04 s/step 0.763
+step    8750 loss 3.2288 gn 0.60 lr 7.50e-04 s/step 0.763
+step    8800 loss 2.9094 gn 0.57 lr 7.50e-04 s/step 0.763
+step    8850 loss 3.3139 gn 0.58 lr 7.50e-04 s/step 0.763
+step    8900 loss 3.1119 gn 0.58 lr 7.50e-04 s/step 0.763
+step    8950 loss 3.2826 gn 0.58 lr 7.50e-04 s/step 0.763
+step    9000 loss 3.4117 gn 0.60 lr 7.50e-04 s/step 0.763
+step    9050 loss 2.8346 gn 0.60 lr 7.50e-04 s/step 0.763
+step    9100 loss 3.4337 gn 0.55 lr 7.50e-04 s/step 0.763
+step    9150 loss 2.9569 gn 0.57 lr 7.50e-04 s/step 0.763
+step    9200 loss 3.2023 gn 0.62 lr 7.50e-04 s/step 0.764
+step    9250 loss 3.3048 gn 0.54 lr 7.50e-04 s/step 0.764
+step    9300 loss 3.1686 gn 0.56 lr 7.50e-04 s/step 0.763
+step    9350 loss 3.1376 gn 0.60 lr 7.50e-04 s/step 0.764
+step    9400 loss 3.1716 gn 0.58 lr 7.50e-04 s/step 0.763
+step    9450 loss 2.8901 gn 0.53 lr 7.50e-04 s/step 0.763
+step    9500 loss 3.1574 gn 0.58 lr 7.50e-04 s/step 0.764
+step    9550 loss 2.9088 gn 0.57 lr 7.50e-04 s/step 0.763
+step    9600 loss 3.3655 gn 0.57 lr 7.50e-04 s/step 0.763
+step    9650 loss 3.3352 gn 0.61 lr 7.50e-04 s/step 0.764
+step    9700 loss 3.1350 gn 0.54 lr 7.50e-04 s/step 0.763
+step    9750 loss 3.0665 gn 0.60 lr 7.50e-04 s/step 0.763
+step    9800 loss 2.9995 gn 0.63 lr 7.50e-04 s/step 0.764
+step    9850 loss 2.9390 gn 0.59 lr 6.84e-04 s/step 0.763
+step    9900 loss 2.9376 gn 0.57 lr 6.24e-04 s/step 0.763
+step    9950 loss 3.4864 gn 0.61 lr 5.85e-04 s/step 0.763
+step   10000 loss 3.4560 gn 0.60 lr 5.53e-04 s/step 0.763
+step   10050 loss 2.9056 gn 0.55 lr 5.26e-04 s/step 0.763
+step   10100 loss 2.8401 gn 0.56 lr 5.02e-04 s/step 0.763
+step   10150 loss 3.2323 gn 0.56 lr 4.80e-04 s/step 0.763
+step   10200 loss 3.2870 gn 0.55 lr 4.59e-04 s/step 0.762
+step   10250 loss 3.0963 gn 0.55 lr 4.40e-04 s/step 0.763
+step   10300 loss 3.0146 gn 0.55 lr 4.22e-04 s/step 0.763
+step   10350 loss 3.2743 gn 0.56 lr 4.05e-04 s/step 0.763
+step   10400 loss 3.0321 gn 0.56 lr 3.89e-04 s/step 0.763
+step   10450 loss 3.0513 gn 0.53 lr 3.74e-04 s/step 0.763
+step   10500 loss 3.1412 gn 0.55 lr 3.59e-04 s/step 0.763
+step   10550 loss 2.6732 gn 0.55 lr 3.44e-04 s/step 0.763
+step   10600 loss 3.1727 gn 0.54 lr 3.30e-04 s/step 0.764
+step   10650 loss 2.9628 gn 0.57 lr 3.17e-04 s/step 0.763
+step   10700 loss 3.1015 gn 0.60 lr 3.04e-04 s/step 0.763
+step   10750 loss 3.2487 gn 0.60 lr 2.91e-04 s/step 0.763
+step   10800 loss 2.8992 gn 0.60 lr 2.79e-04 s/step 0.762
+step   10850 loss 3.2896 gn 0.57 lr 2.67e-04 s/step 0.763
+step   10900 loss 2.7694 gn 0.59 lr 2.55e-04 s/step 0.762
+step   10950 loss 2.9926 gn 0.58 lr 2.44e-04 s/step 0.763
+step   11000 loss 3.0914 gn 0.58 lr 2.33e-04 s/step 0.763
+step   11050 loss 2.6919 gn 0.55 lr 2.22e-04 s/step 0.763
+step   11100 loss 2.8376 gn 0.52 lr 2.11e-04 s/step 0.763
+step   11150 loss 3.1790 gn 0.55 lr 2.00e-04 s/step 0.763
+step   11200 loss 3.0869 gn 0.57 lr 1.90e-04 s/step 0.763
+step   11250 loss 2.9166 gn 0.56 lr 1.80e-04 s/step 0.763
+step   11300 loss 3.0810 gn 0.55 lr 1.70e-04 s/step 0.762
+step   11350 loss 2.8124 gn 0.54 lr 1.60e-04 s/step 0.763
+step   11400 loss 2.7503 gn 0.53 lr 1.51e-04 s/step 0.762
+step   11450 loss 2.9950 gn 0.53 lr 1.41e-04 s/step 0.763
+step   11500 loss 2.8613 gn 0.52 lr 1.32e-04 s/step 0.763
+step   11550 loss 3.0876 gn 0.59 lr 1.23e-04 s/step 0.763
+step   11600 loss 3.1138 gn 0.59 lr 1.14e-04 s/step 0.762
+step   11650 loss 3.3678 gn 0.59 lr 1.05e-04 s/step 0.763
+step   11700 loss 3.1812 gn 0.59 lr 9.59e-05 s/step 0.763
+step   11750 loss 3.0017 gn 0.53 lr 8.72e-05 s/step 0.763
+step   11800 loss 3.2290 gn 0.57 lr 7.86e-05 s/step 0.764
+step   11850 loss 3.1100 gn 0.59 lr 7.01e-05 s/step 0.763
+step   11900 loss 2.8050 gn 0.61 lr 6.18e-05 s/step 0.763
+step   11950 loss 2.9607 gn 0.54 lr 5.35e-05 s/step 0.762
+step   12000 loss 2.9606 gn 0.57 lr 4.53e-05 s/step 0.764
+step   12050 loss 2.5377 gn 0.51 lr 3.72e-05 s/step 0.763
+step   12100 loss 2.8098 gn 0.55 lr 2.93e-05 s/step 0.762
+step   12150 loss 2.9959 gn 0.55 lr 2.14e-05 s/step 0.763
+step   12200 loss 2.9246 gn 0.56 lr 1.36e-05 s/step 0.762
+step   12250 loss 2.6417 gn 0.54 lr 5.82e-06 s/step 0.763
+RESULT {"run": "pilot", "arm": "none", "seed": 0, "lr": 0.00075, "steps": 12288, "tokens": 100663296, "train_hours": 2.608260280754831, "counts": {"c": 185470, "k": 7977, "p": 2348, "e": 813}, "git_head": "80503c26a7ae5e2bf317017f54db66bb2e34b1bd", "src_digest": "3001758c8eb7ce41", "registered": true, "params": {"total": 33597600, "active": 33597600}, "val": {"bpb": 1.3779744440745434, "top1": 0.43406828036994366, "bytes": 6340508, "tokens": 1999872, "temp_fit": 1.0, "bpb_B_t1": 1.3382516382449612, "bpb_B_tfit": 1.3382516382449612}, "val_slice": [20000000, 22000000]}
+CHUNK DONE pilot 0 -> 12288

@@ -1,0 +1,92 @@
+{
+ "mode": "RUN",
+ "run": "pilot",
+ "arm": "none",
+ "seed": 0,
+ "git_head": "80503c26a7ae5e2bf317017f54db66bb2e34b1bd",
+ "pushed": true,
+ "dirty_files": [],
+ "src_digest": "3001758c8eb7ce41",
+ "registered": true,
+ "python": "3.12.10",
+ "torch": "2.11.0+cu128",
+ "gpu": "NVIDIA GeForce RTX 3060",
+ "cpu": "AMD64 Family 23 Model 113 Stepping 0, AuthenticAMD",
+ "shape": {
+  "D": 384,
+  "L": 10,
+  "H": 8,
+  "active_hidden": 1536
+ },
+ "mixers": [
+  "m1",
+  "m1",
+  "m1",
+  "m1",
+  "m1",
+  "swa",
+  "m1",
+  "m1",
+  "m1",
+  "m1"
+ ],
+ "core": "hybrid_dense",
+ "E": 2048,
+ "bank_on_host": false,
+ "bank_lever": null,
+ "params": {
+  "total": 33597600,
+  "active": 33597600
+ },
+ "V": 8192,
+ "seq": 512,
+ "tokens_per_step": 8192,
+ "micro_batch": 16,
+ "schedule": {
+  "lr": 0.00075,
+  "warmup": 2000,
+  "cool_from": 9831,
+  "end": 12288,
+  "form": "constant, then 1 - sqrt to zero"
+ },
+ "to": 12288,
+ "opt_groups": [
+  {
+   "n": 109,
+   "weight_decay": 0.1
+  },
+  {
+   "n": 36,
+   "weight_decay": 0.0
+  }
+ ],
+ "betas": [
+  0.9,
+  0.95
+ ],
+ "wd": 0.1,
+ "eps": 1e-08,
+ "clip": 1.0,
+ "shares": {
+  "k": 0.04,
+  "p": 0.012,
+  "e": 0.004
+ },
+ "k_books": [
+  16384,
+  65536,
+  262144
+ ],
+ "p_books": [
+  64,
+  512
+ ],
+ "data_dir": "E:/SiliconLLM_Artifacts/sparse_capacity/f6/data",
+ "tok_dir": "C:/SiliconLLM_f6",
+ "tokenizer_sha256": "61ede0a182acfa644a752ae94b84a2ef974444d862034b90cca7dd99795eb911",
+ "train_tokens": 7956923645,
+ "threads": null,
+ "host_levers": null,
+ "restart": null,
+ "skip_to": null
+}

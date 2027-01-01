@@ -17,7 +17,7 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 ROOT = os.path.abspath(os.path.join(HERE, "..", ".."))
 RESULTS = os.path.join(ROOT, "results", "sparse_capacity", "f6")
 DELTA = 0.2                    # (c): the bank arm keeps at least 80% of none's skill above chance
-PLANT = 2.0                    # (c): the planted deficit, in units of DELTA: e2k s1 brought to Delta = -0.4 must FAIL
+PLANT = 2.0                    # (c): the planted deficit, in units of DELTA: e2k s1 brought to Delta = -0.4 (a reading, amendment 1)
 B = 10_000                     # bootstrap resamples (paired, over docs, within each task)
 SE_K = 4                       # every "above" and every (b) gap: 4 standard errors
 K_PRIMARY, K_BOOKS, K_CEIL = "65536", ("16384", "65536", "262144"), 0.9
@@ -89,15 +89,17 @@ def decide(est, var):
 
 
 def plant(x_docs, n_docs, refs, seed=1):
-    """An independent arm (e2k s1, its own noise against none) with correct answers flipped to wrong at random in every
-    counted task, so that its Delta is -PLANT x DELTA: a share f of its scores, with
-    f = (sum acc_x - sum acc_n + PLANT x DELTA x sum(acc_n - ref)) / sum acc_x."""
+    """e2k s1 with correct answers flipped to wrong in every counted task, so that its Delta on these docs is
+    -PLANT x DELTA: a share f of its correct docs in each task, drawn at random, exactly round(f x correct) of them, with
+    f = (sum acc_x - sum acc_n + PLANT x DELTA x sum(acc_n - ref)) / sum acc_x. Its Delta is set on the observed
+    accuracies, so it carries no seed noise: it FAILs when the half-width is below DELTA (amendment 1: a reading)."""
     rng = np.random.default_rng(seed)
     ax, an = [x.mean() for x in x_docs], [n.mean() for n in n_docs]
     f = min(1.0, max(0.0, (sum(ax) - sum(an) + PLANT * DELTA * sum(a - r for a, r in zip(an, refs))) / sum(ax)))
     out = []
     for x in x_docs:
-        y = x.copy(); y[rng.random(len(y)) < f] = 0.0; out.append(y)
+        y = x.copy(); idx = np.flatnonzero(y > 0); k = min(len(idx), int(round(f * y.sum())))
+        y[rng.choice(idx, size=k, replace=False)] = 0.0; out.append(y)
     return out, f
 
 
@@ -128,11 +130,9 @@ def c_rule(suite, seed_var=False):
     res["e2k"] = decide(delta(acc(e2k), an, refs), float(np.var(bs["e2k"])) + 1.5 * sig2)
     res["e16k"] = decide(delta(acc(e16), an, refs), float(np.var(bs["e16k"])) + 2.0 * sig2)
     res["planted"] = dict(decide(delta(acc(pl), an, refs), float(np.var(bs["planted"])) + 2.0 * sig2), flip_share=f)
-    res["planted"]["ok"] = res["planted"]["decision"] == "FAIL"
-    if floor2 is None:
+    res["planted"]["ok"] = res["planted"]["decision"] == "FAIL"                 # amendment 1: a reading of the power,
+    if floor2 is None:                                                          # as the seed gap; the bounds carry the seeds
         res["verdict"] = "NOT DECIDED (the seed floor is not recorded)"
-    elif not (res["seed"]["ok"] and res["planted"]["ok"]):
-        res["verdict"] = "NOT DECIDED (" + ("seed gap above delta" if not res["seed"]["ok"] else "the planted deficit is not failed") + ")"
     else:
         v = {a: res[a]["decision"] for a in ("e2k", "e16k")}
         v["as_a_whole"] = "PASS" if all(x == "PASS" for x in v.values()) else "FAIL" if "FAIL" in v.values() else "NOT DECIDED"
@@ -237,10 +237,14 @@ def selftest():
     r = c_rule(synth_suite(0.0, -0.5, rng=rng), sd)
     check("(c) a bank arm at -0.5 of none's skill fails", isinstance(r["verdict"], dict) and r["verdict"]["e16k"] == "FAIL", fmt(r, "e16k"))
     r = c_rule(synth_suite(0.0, 0.0, seed_gap=0.6, rng=rng), sd)
-    check("(c) a seed gap above delta is NOT DECIDED", str(r["verdict"]).startswith("NOT DECIDED"), f"gap {r['seed']['gap']:.3f}")
+    check("(c) a seed gap above delta widens the bounds: NOT DECIDED", isinstance(r["verdict"], dict) and r["verdict"]["as_a_whole"] == "NOT DECIDED"
+          and not r["seed"]["ok"], f"gap {r['seed']['gap']:.3f}, " + fmt(r, "e16k"))
     r = c_rule(synth_suite(0.0, 0.0, rng=rng, n=(300, 150)), sd)
-    check("(c) too few docs: the planted deficit is not failed, so NOT DECIDED", str(r["verdict"]).startswith("NOT DECIDED")
-          and r["planted"]["decision"] != "FAIL", fmt(r, "planted"))
+    check("(c) too few docs: the arms and the planted arm are NOT DECIDED", isinstance(r["verdict"], dict) and r["verdict"]["as_a_whole"] == "NOT DECIDED"
+          and r["planted"]["decision"] != "FAIL", fmt(r, "e16k") + "; " + fmt(r, "planted"))
+    r = c_rule(synth_suite(0.0, -1.0, rng=rng), 2 * 0.045 ** 2)
+    check("(c) a large loss fails even where the planted -0.4 cannot", isinstance(r["verdict"], dict) and r["verdict"]["e16k"] == "FAIL"
+          and r["planted"]["decision"] != "FAIL", fmt(r, "e16k") + "; " + fmt(r, "planted"))
     r = c_rule(synth_suite(0.0, 0.0, rng=rng, acc=(0.015, 0.29)), sd)
     check("(c) none at its reference: no fixed task counts", r["counted"] == [] and r["verdict"].startswith("NOT DECIDED"), r["counted"])
     r0 = c_rule(synth_suite(0.0, 0.0, rng=np.random.default_rng(3)), 0.0)

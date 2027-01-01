@@ -1,0 +1,87 @@
+{
+ "time": "2026-12-31 17:46:09",
+ "git_head": "80503c26a7ae5e2bf317017f54db66bb2e34b1bd",
+ "revision": "step1000",
+ "models": [
+  "pythia-70m",
+  "pythia-70m-seed1",
+  "pythia-70m-seed2",
+  "pythia-70m-seed3",
+  "pythia-70m-seed4",
+  "pythia-70m-seed5",
+  "pythia-70m-seed6",
+  "pythia-70m-seed7",
+  "pythia-70m-seed8",
+  "pythia-70m-seed9"
+ ],
+ "tasks": [
+  "lambada_openai",
+  "sciq"
+ ],
+ "limit": null,
+ "acc": {
+  "pythia-70m": {
+   "lambada_openai": 0.050067921599068504,
+   "sciq": 0.423
+  },
+  "pythia-70m-seed1": {
+   "lambada_openai": 0.07180283330098972,
+   "sciq": 0.414
+  },
+  "pythia-70m-seed2": {
+   "lambada_openai": 0.0392004657481079,
+   "sciq": 0.434
+  },
+  "pythia-70m-seed3": {
+   "lambada_openai": 0.04211139142247235,
+   "sciq": 0.423
+  },
+  "pythia-70m-seed4": {
+   "lambada_openai": 0.04405200853871531,
+   "sciq": 0.425
+  },
+  "pythia-70m-seed5": {
+   "lambada_openai": 0.04346982340384242,
+   "sciq": 0.44
+  },
+  "pythia-70m-seed6": {
+   "lambada_openai": 0.04754511934795265,
+   "sciq": 0.435
+  },
+  "pythia-70m-seed7": {
+   "lambada_openai": 0.04909761304094702,
+   "sciq": 0.405
+  },
+  "pythia-70m-seed8": {
+   "lambada_openai": 0.053949155831554435,
+   "sciq": 0.409
+  },
+  "pythia-70m-seed9": {
+   "lambada_openai": 0.05297884727343295,
+   "sciq": 0.458
+  }
+ },
+ "sum": [
+  0.4730679215990685,
+  0.4858028333009897,
+  0.4732004657481079,
+  0.4651113914224723,
+  0.4690520085387153,
+  0.4834698234038424,
+  0.48254511934795263,
+  0.45409761304094703,
+  0.4629491558315544,
+  0.510978847273433
+ ],
+ "var_sum": 0.00025017272442034815,
+ "sd": {
+  "lambada_openai": 0.00919107534861045,
+  "sciq": 0.01582684077410552
+ },
+ "sd_sum": 0.015816849383500753,
+ "n_seeds": 10,
+ "check_pythia_70m_gpu": {
+  "lambada_openai": 0.050067921599068504,
+  "sciq": 0.423
+ }
+}

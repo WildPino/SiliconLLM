@@ -1,6 +1,7 @@
 # Phase 6: the model to show (protocol)
 
-2026-12-31. **REGISTERED** after two independent reviews (§8). Phase 6 of the [plan](PLAN.md), sized on the
+2026-12-31. **REGISTERED** after two independent reviews (§8); amendment 1 on 2027-01-01, before the launch, after a third
+review (§8-9). Phase 6 of the [plan](PLAN.md), sized on the
 finish line ([F6_ARRIVO](F6_ARRIVO.md), approved on 2026-12-23 with 4 weeks of the PC). Before it came:
 - the core ([F6_CORES](F6_CORES_RESULT.md)): hybrid;
 - the bank kernel ([F6_BANK_KERNEL](F6_BANK_KERNEL.md)) and the host levers ([F6_PROFILE_KERNEL](F6_PROFILE_KERNEL.md) §5-6);
@@ -233,17 +234,17 @@ small bank depends on it less (0.20 s, mostly hidden), and the bankless arm not 
     batch composition".
   - Without the floor, (c) is NOT DECIDED.
 - **(c) as a whole:** PASS if e2k and e16k both pass.
-- **Checks; if either fails, (c) is NOT DECIDED:**
-  - **seeds:** |Δ(e2k s0) − Δ(e2k s1)| ≤ δ;
-  - **planted control:** e2k s1, an arm with its own noise against none, with correct answers flipped to wrong at
-    random in every counted task until its Δ is −2δ. It must FAIL. Otherwise the suite cannot tell an arm at 0 from
-    one at −0.4.
+- **Read beside it (amendment 1: readings, not gates):**
+  - **seeds:** |Δ(e2k s0) − Δ(e2k s1)| against δ;
+  - **planted arm:** e2k s1 with round(f × correct) of its correct answers flipped to wrong at random in every counted
+    task, so that its Δ on these docs is −2δ. Its Δ is set on the observed accuracies, so it carries no seed noise: it
+    FAILs when its half-width is below δ, a reading of the half-width that can be seen.
 - **Read beside it:** from each arm's half-width, P(PASS | Δ = 0), P(FAIL | Δ = 0) and P(FAIL | Δ = −2δ); the Δ on the
   docs with no 13-gram overlap.
 - **Before the launch:** the same chances projected from the Pythia files (70m against 160m at step1000: a doc
   half-width of 0.115) and the seed floor, in the page to the user. Rule 5 applies to them.
 - NOT DECIDED also if no task counts (`sc6_f6verdict.py`, with a selftest on planted suites).
-- **Prediction:** PASS, with LAMBADA and SciQ counted.
+- **Prediction (amendment 1):** NOT DECIDED for both arms, with LAMBADA and SciQ counted (§9).
 
 **Readings:**
 - BPB and top-1 on the held-out text, with the BPB at the fitted temperature and the top-1 of the commonest token.
@@ -262,7 +263,8 @@ small bank depends on it less (0.20 s, mostly hidden), and the bankless arm not 
 | (c) PASS for e16k | The model to show is e16k, with the claims that passed: weights, engine and the table against Pythia and the public model |
 | (c) FAIL for e16k, PASS for e2k | The model to show is e2k. e16k is shown as "more memory at a cost to the suite", with the caveat that its LR comes from none |
 | (c) NOT DECIDED for e16k, PASS for e2k | The model to show is e2k. e16k is "not shown to be not worse": one seed, so its bounds are wider than e2k's |
-| (c) passes for no bank arm | No claim of "not worse". The result page makes one recommendation (rule 7) |
+| (c) passes for no bank arm (amendment 1) | No claim of "not worse"; (c) is reported as each arm's Δ with its bounds. The model to show is the bank arm that does not FAIL; if both are NOT DECIDED, e16k if (b) passes, e2k otherwise. A FAILing e16k is "more memory at a cost to the suite" |
+| (c) FAIL for both bank arms | No bank model is shown. The result page makes one recommendation (rule 7) |
 | (b) FAIL or NOT DECIDED | No claim that the bank adds knowledge. The claims are speed and (c). Caveat: e16k's LR comes from none, and each of its experts gets 1/8 of e2k's updates |
 | (a) FAIL | The bank path is not free of size at 8 times: engine work before any claim on speed |
 | (a) NOT DECIDED | The export is fixed until the parity passes, then the timing |
@@ -292,9 +294,11 @@ small bank depends on it less (0.20 s, mostly hidden), and the bankless arm not 
    - the spike restart: the latest checkpoint before the block, then the batches since are skipped;
    - the driver's 4 weeks simulated in seven cases: 10, 45 and 60% slower; T down at day 7; e16k slower after day 14
      with a crash; every run 2.5 times slower after day 14; a run that crashes twice. Done: resume PASS at e2k and
-     e16k on the real data (`resume_parity.json`); selftests 9/9, 18/18 and 16/16.
+     e16k on the real data (`resume_parity.json`); selftests 9/9, 18/18 and 16/16 (17/17 after amendment 1).
 4. **Timing on an idle PC** at V = 8,192: the three steps, the idle maximum of T, and T_h. Done (`timing.json`).
-5. **The pilots and the seed floor,** then a page to the user before the launch.
+5. **The pilots and the seed floor,** then a page to the user before the launch. Done: LR 3e-3 (held-out BPB 1.378,
+   1.357, 1.350, 1.372 at 7.5e-4, 1.5e-3, 3e-3 and 6e-3, the last beyond the edge); T_max 294,912 steps (2.42 G tokens),
+   floor 221,184 (1.81 G) (`plan.json`); the seed floor (`seed_floor.json`).
 6. **Before the first arm ends,** each in new files, so the hashed sources of the arms do not change: the D-R stages
    on this stream (a dry run); the suite on the final checkpoints, writing `suite.json` with the settings of
    `sc6_pythia.py`, and a dry run of the verdict end to end on the Pythia files; the overlap of §2; the engine export
@@ -312,7 +316,7 @@ small bank depends on it less (0.20 s, mostly hidden), and the bankless arm not 
 | Phase 4's stream: K books of 256-16,384, P 12%, explicit 4% | K books of 16,384-262,144, P 1.2%, explicit 0.4% | at 10 times the tokens the old books sit at the ceiling (§2) |
 | EX "in the stream" (PLAN, phase 6) | EX from the two D-R stages after the training | the F6_CORES instrument: EX was always read after its stages |
 | Phase 4's cosine to 10% | constant LR and cooldown | T is fixed after 72 h, and the bankless arm needs two ends (§3) |
-| One seed of none and e16k | as F6_ARRIVO §4 | (c) has a fixed margin, and the seed pair is a check (§5) |
+| One seed of none and e16k | as F6_ARRIVO §4 | (c) has a fixed margin and a seed term in its bounds; the seed pair is a reading (amendment 1, §9) |
 | Context 2,048 | trained and read at 512 | all phases at 512; the shown model is a 512-token model. (a) is timed over 4,096 tokens; lm_eval requests longer than 512 are cut on the left and counted |
 | The delayed update of ZeRO-Offload | not used | it changes the maths (F6_PROFILE_KERNEL §3) |
 | The whole suite in (c) | LAMBADA and SciQ decide; the rest is a reading | the others are not measurable at D384's tokens (F6_PYTHIA), and a counting rule on the arms would drop the tasks a bank arm loses |
@@ -325,7 +329,7 @@ important ones and 9 minor ones.
 
 | # | Objection | Answer |
 |---|---|---|
-| 1, blocking | (c)'s margin from one seed pair passes or fails on noise; the tasks are averaged raw; the T/2 control does not test the margin | Fixed margin in units of none's skill, a decision on the bootstrap bounds, the seed pair as a check, a planted deficit of 2δ that must FAIL (§5) |
+| 1, blocking | (c)'s margin from one seed pair passes or fails on noise; the tasks are averaged raw; the T/2 control does not test the margin | Fixed margin in units of none's skill, a decision on the bootstrap bounds, the seed pair as a check, a planted deficit of 2δ that must FAIL (§5). The two checks became readings in amendment 1 (§9) |
 | 2, blocking | GPT-2 pre-tokenization merges digits and spaces: the probes' checks would refuse | Digits apart and a space joined to letters only; the checks give 0 bad cases (§2) |
 | 3 | The size and the 1.7 G floor rest on a stand-in that F6_PYTHIA itself rejects | D384 on tokens and RAM, Pythia as an expectation, the floor at 0.75 of the budget (§1, §4) |
 | 4 | The counting rule drops the question-less control and counts on the comparator | Counted on the mean of the arms, against chance and the control; the metric pinned (§5) |
@@ -346,7 +350,7 @@ important ones and 4 minor ones.
 
 | # | Objection | Answer |
 |---|---|---|
-| 1, blocking | (c)'s bounds resample docs only: a lucky e16k or an unlucky none passes, and the seed check accepts noise as large as δ | A seed term in the bounds, with a floor from ten Pythia 70m seeds fixed before the launch (§5). A second none seed in place of the continuation is not taken: the continuation is approved in F6_ARRIVO |
+| 1, blocking | (c)'s bounds resample docs only: a lucky e16k or an unlucky none passes, and the seed check accepts noise as large as δ | A seed term in the bounds, with a floor from ten Pythia 70m seeds fixed before the launch (§5). A second none seed in place of the continuation is not taken: the continuation is approved in F6_ARRIVO. The seed check became a reading in amendment 1 (§9) |
 | 2 | Counting on the mean of the arms drops the tasks a bank arm loses, toward PASS | Two tasks fixed now; the guard on none alone; Δ over every task as a reading (§5) |
 | 3 | The chance of a decision is not stated | Read per arm from its half-width, and projected before the launch in the page (§5) |
 | 4 | The input to (c) is not defined; LAMBADA has no control | References are constants in the script; SciQ alone has a control; `suite.json` and a dry run before the first arm ends (§6) |
@@ -357,3 +361,55 @@ important ones and 4 minor ones.
 | minor | The T rule spends T on a reading | The continuation leaves the fit below 0.9 T_max (§4) |
 | minor | `--plan-init` again would erase T | It refuses once the driver has started; the LR is in the checkpoint key |
 | minor | The name replaced the F6_CORES verdict; skill against chance for SciQ | `sc6_f6verdict.py`; SciQ against the higher of chance and its control |
+
+A third reviewer read amendment 1 and the projection on 2027-01-01. It raised no blocking objection, 5 important ones
+and 3 minor ones.
+
+| # | Objection | Answer |
+|---|---|---|
+| 1 | The floor holds the doc noise that the bootstrap also counts; the pair estimate subtracts it | Not taken: the floor stays as registered. It is conservative (26% of its variance), and the margin covers e16k's seed variance, never measured (§9) |
+| 2 | The projection set e16k's loss on each draw's accuracies, so its Δ had no seed noise | A fixed flip rate: at L = 0.5 FAIL 49%, at 0.35 9%; a PASS at the margin 1.3% (§9) |
+| 3 | The outcome table does not say what (c) decides when e2k does not pass | Rows added: the bank arm that does not FAIL is shown; both NOT DECIDED, e16k if (b) passes (§5) |
+| 4 | The floor comes from Pythia inside its warmup, and as a maximum it can only widen | Stated in §9; a later floor would not change the verdict |
+| 5 | The answers to the two earlier blocking objections still cite the gates | Marked in §7, §8 and the script |
+| minor | The planted arm restates the half-width and lands at −0.357; "holds at any power" needs its condition; a PASS needs Δ ≥ +0.10; ~0.19 is ~0.18; the arms are drawn as independent seeds | round(f × correct) flips, −0.400, described as a reading; the rest stated in §9 |
+
+## 9. Amendment 1 (2027-01-01, before the launch)
+
+**What the seed floor and the projection say.**
+- The summed accuracy of LAMBADA and SciQ over the ten Pythia 70m seeds at step1000 has an SD of 0.016 (0.454-0.511),
+  against a skill above the references of ~0.18 (`seed_floor.json`). On the CPU, pythia-70m gives the GPU's numbers of
+  F6_PYTHIA to the last digit.
+- `sc6_c_power.py` takes four of the ten seeds as four arms of equal skill, and gives e16k a true loss L: its correct
+  answers flipped at a fixed rate, so its seed noise stays (150 draws, `c_power.json`).
+  - The half-width of e16k is 0.30 and of e2k 0.26, above δ. The floor sets σ² in 74% of draws.
+  - At L = 0, e16k passes 17% of the time, e2k 31%, both 7%, and the planted arm never FAILs. Under the rules as
+    registered, (c) would be NOT DECIDED in every draw.
+  - At L = δ, e16k passes 1.3% of the time (nominal 2.5%); the bounds hold the true Δ in 97-99% of draws.
+  - e16k FAILs 9% of the time at L = 0.35, 49% at 0.5 and 98% at 0.8.
+  - The chances rest on ten seeds, drawn as independent arms. In the run none, e2k s0 and e16k share seed 0: if that
+    brings them closer, a PASS at L = 0 is rarer than projected, and the bounds, which assume independent seeds, hold.
+
+**What changes.** The seed gap and the planted arm become readings.
+- As gates, the two checks made (c) NOT DECIDED by construction.
+- Since the second review the bounds carry the seed variance, so a PASS or a FAIL they give holds if e16k's seed
+  variance is at most the larger of the e2k pair's and the floor. e16k's own is never measured. The floor is kept as
+  registered: it also holds the doc noise that the bootstrap counts (26% of its variance), and that margin covers e16k.
+- The planted arm flips round(f × correct) answers per task, so its Δ is −0.400 on the docs (random flips gave −0.357).
+- The margin, the tasks and the floor are unchanged. The outcome table gains the rows with no PASS (§5). `sc6_f6verdict.py`
+  selftest 17/17.
+
+**What it means for the finish line.** At this size a PASS needs Δ ≥ about +0.10, so the public claim is "not worse",
+never the Δ read as a gain. (c) catches a loss of half of none's skill about half the time, and of 0.8 almost always.
+A FAIL changes a decision: e16k is not the model to show (§5).
+
+**Nothing in the 4 weeks brings the half-width below δ.**
+- The seed term alone gives e16k a half-width of ~0.25 at Pythia 70m's skill: more docs cannot fix it.
+- A second seed of none in place of the continuation takes e16k's half-width from ~0.30 to ~0.27.
+- A second seed of e16k costs ~240 h.
+
+**What would change the prediction.**
+- If none's skill ends well above Pythia 70m's at step1000, the floor falls in Δ units, and the verdict computes it.
+- The floor comes from step1000, inside Pythia's warmup of 1,430 steps (F6_PYTHIA); the arms make ~295,000 updates and
+  end in a cooldown. Whether their seed variance is larger or smaller is not known. As a maximum, the floor can only
+  widen the bounds: it costs power, not validity. A floor at later steps would not change the verdict, and is not read.
